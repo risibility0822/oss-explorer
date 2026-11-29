@@ -1,0 +1,16 @@
+{
+  "name": "oss-explorer-ep-005-mosaic",
+  "private": true,
+  "description": "第 005 集 Demo 打包：npm install --ignore-scripts 後執行 npm run build",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --minify --format=iife --global-name=FL --outfile=../mosaic.bundle.js"
+  },
+  "dependencies": {
+    "@uwdata/vgplot": "0.35.1",
+    "@duckdb/duckdb-wasm": "1.33.1-dev114.0",
+    "@uwdata/mosaic-core": "0.35.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -179,5 +179,75 @@
   "lab": "ep-004-ruff/lab",
   "thumb": "ep-004-ruff/og.jpg",
   "createdAt": "2026-11-27T11:17:09+08:00"
+ },
+ {
+  "no": 5,
+  "id": "ep-005",
+  "date": "2026-11-30",
+  "title": "一拖就重算 300 萬班航班：越晚起飛越誤點（Mosaic）",
+  "oneliner": "Mosaic 把資料庫搬進瀏覽器：拖一下圖，300 萬班航班幾毫秒內重新統計，還看得出越晚起飛越容易誤點。",
+  "domain": "資料庫與後端基礎設施",
+  "format": "單品",
+  "tier": "寶石",
+  "lens": "好玩",
+  "resources": [
+   {
+    "name": "uwdata/mosaic",
+    "url": "https://github.com/uwdata/mosaic",
+    "license": "BSD-3-Clause",
+    "stars": "1.4k（2026-11-30）",
+    "lang": "TypeScript",
+    "role": "main",
+    "title": "Mosaic",
+    "what": "讓網頁圖表互相連動、交給 DuckDB 算的框架",
+    "commercial": "可免費商用（BSD-3，保留版權聲明）"
+   },
+   {
+    "name": "duckdb/duckdb-wasm",
+    "url": "https://github.com/duckdb/duckdb-wasm",
+    "license": "MIT",
+    "stars": "2.2k（2026-11-30）",
+    "lang": "C++",
+    "role": "support",
+    "title": "DuckDB-WASM",
+    "what": "跑在瀏覽器裡的統計用資料庫"
+   },
+   {
+    "name": "vega/vega-datasets",
+    "url": "https://github.com/vega/vega-datasets",
+    "license": "BSD-3-Clause（資料：BTS，條款未明確）",
+    "stars": "—",
+    "lang": "資料",
+    "role": "support",
+    "title": "vega-datasets",
+    "what": "300 萬班美國航班資料（2001 上半年）"
+   }
+  ],
+  "demo": "在三張長條圖上拖一段（起飛時刻、誤點、距離），300 萬班航班在你的瀏覽器裡幾毫秒內重新統計；可以關掉小抄比較速度。",
+  "highlights": [
+   "早上 6 點起飛的航班 7.3% 誤點超過 15 分，晚上 9 點升到 32.6%",
+   "用小抄拖曳每次重算 15 毫秒，關掉要 106 毫秒，慢 7 倍",
+   "代價是第一次要下載約 44 MB，其中八成是 DuckDB 引擎"
+  ],
+  "tags": [
+   "DuckDB",
+   "WebAssembly",
+   "資料視覺化",
+   "交叉篩選",
+   "航班資料"
+  ],
+  "trend": {
+   "kind": "public",
+   "topic": "飛機",
+   "source": "Google Trends 台灣每日熱搜",
+   "url": "https://trends.google.com/trending?geo=TW",
+   "date": "2026-11-29",
+   "traffic": "1000+",
+   "why": "「飛機」熱搜：用開源工具在瀏覽器翻 300 萬班航班，看誤點藏在哪個時段"
+  },
+  "path": "ep-005-mosaic/",
+  "lab": "ep-005-mosaic/lab",
+  "thumb": "ep-005-mosaic/og.jpg",
+  "createdAt": "2026-11-30T07:41:27+08:00"
  }
 ]

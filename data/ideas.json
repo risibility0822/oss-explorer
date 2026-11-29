@@ -158,5 +158,45 @@
   "effort": "一個週末",
   "value": "小額買斷的 Mac App；MIT 授權可以把 Ruff 一起包進 app",
   "starred": false
+ },
+ {
+  "id": "ep-005-1",
+  "episode": "ep-005",
+  "no": 5,
+  "title": "macOS app 的使用數據看板，資料不出機器",
+  "pitch": "把 app 的使用紀錄存成本機檔案，用 Mosaic 拖一拖就篩出哪個版本、功能、時段最常當掉。",
+  "effort": "一個月",
+  "value": "隱私當賣點的分析功能，可做成 app 內建付費功能",
+  "starred": false
+ },
+ {
+  "id": "ep-005-2",
+  "episode": "ep-005",
+  "no": 5,
+  "title": "政府開放資料 CSV 拖進來就能篩",
+  "pitch": "data.gov.tw 下載的檔案丟進頁面，自動幫每個數字欄位畫一張可拖曳的長條圖。",
+  "effort": "一個週末",
+  "value": "給記者和研究生的免費工具，帶流量",
+  "starred": false
+ },
+ {
+  "id": "ep-005-3",
+  "episode": "ep-005",
+  "no": 5,
+  "title": "FastAPI 後台的大報表",
+  "pitch": "資料上億筆時改用 Mosaic 附的 Python 伺服器（同樣是 DuckDB），放在現有 FastAPI 服務旁邊。",
+  "effort": "一個月",
+  "value": "接案或 SaaS 的報表模組",
+  "starred": false
+ },
+ {
+  "id": "ep-005-4",
+  "episode": "ep-005",
+  "no": 5,
+  "title": "網拍小店的訂單時段分析",
+  "pitch": "賣家把訂單匯出檔拖進來，框一個時段就看到客單價和退貨率。",
+  "effort": "一個週末",
+  "value": "付費小工具",
+  "starred": false
  }
 ]

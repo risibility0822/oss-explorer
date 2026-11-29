@@ -1,0 +1,147 @@
+{
+ "no": 5,
+ "id": "ep-005",
+ "slug": "ep-005-mosaic",
+ "date": "2026-11-30",
+ "title": "一拖就重算 300 萬班航班：越晚起飛越誤點（Mosaic）",
+ "oneliner": "Mosaic 把資料庫搬進瀏覽器：拖一下圖，300 萬班航班幾毫秒內重新統計，還看得出越晚起飛越容易誤點。",
+ "domain": "資料庫與後端基礎設施",
+ "format": "單品",
+ "tier": "寶石",
+ "lens": "好玩",
+ "resources": [
+  {
+   "name": "uwdata/mosaic",
+   "url": "https://github.com/uwdata/mosaic",
+   "license": "BSD-3-Clause",
+   "stars": "1.4k（2026-11-30）",
+   "lang": "TypeScript",
+   "role": "main",
+   "title": "Mosaic",
+   "what": "讓網頁圖表互相連動、交給 DuckDB 算的框架",
+   "commercial": "可免費商用（BSD-3，保留版權聲明）"
+  },
+  {
+   "name": "duckdb/duckdb-wasm",
+   "url": "https://github.com/duckdb/duckdb-wasm",
+   "license": "MIT",
+   "stars": "2.2k（2026-11-30）",
+   "lang": "C++",
+   "role": "support",
+   "title": "DuckDB-WASM",
+   "what": "跑在瀏覽器裡的統計用資料庫"
+  },
+  {
+   "name": "vega/vega-datasets",
+   "url": "https://github.com/vega/vega-datasets",
+   "license": "BSD-3-Clause（資料：BTS，條款未明確）",
+   "stars": "—",
+   "lang": "資料",
+   "role": "support",
+   "title": "vega-datasets",
+   "what": "300 萬班美國航班資料（2001 上半年）"
+  }
+ ],
+ "demo": "在三張長條圖上拖一段（起飛時刻、誤點、距離），300 萬班航班在你的瀏覽器裡幾毫秒內重新統計；可以關掉小抄比較速度。",
+ "highlights": [
+  "早上 6 點起飛的航班 7.3% 誤點超過 15 分，晚上 9 點升到 32.6%",
+  "用小抄拖曳每次重算 15 毫秒，關掉要 106 毫秒，慢 7 倍",
+  "代價是第一次要下載約 44 MB，其中八成是 DuckDB 引擎"
+ ],
+ "tags": [
+  "DuckDB",
+  "WebAssembly",
+  "資料視覺化",
+  "交叉篩選",
+  "航班資料"
+ ],
+ "ideas": [
+  {
+   "title": "macOS app 的使用數據看板，資料不出機器",
+   "pitch": "把 app 的使用紀錄存成本機檔案，用 Mosaic 拖一拖就篩出哪個版本、功能、時段最常當掉。",
+   "effort": "一個月",
+   "value": "隱私當賣點的分析功能，可做成 app 內建付費功能"
+  },
+  {
+   "title": "政府開放資料 CSV 拖進來就能篩",
+   "pitch": "data.gov.tw 下載的檔案丟進頁面，自動幫每個數字欄位畫一張可拖曳的長條圖。",
+   "effort": "一個週末",
+   "value": "給記者和研究生的免費工具，帶流量"
+  },
+  {
+   "title": "FastAPI 後台的大報表",
+   "pitch": "資料上億筆時改用 Mosaic 附的 Python 伺服器（同樣是 DuckDB），放在現有 FastAPI 服務旁邊。",
+   "effort": "一個月",
+   "value": "接案或 SaaS 的報表模組"
+  },
+  {
+   "title": "網拍小店的訂單時段分析",
+   "pitch": "賣家把訂單匯出檔拖進來，框一個時段就看到客單價和退貨率。",
+   "effort": "一個週末",
+   "value": "付費小工具"
+  }
+ ],
+ "sources": [
+  "https://github.com/uwdata/mosaic",
+  "https://idl.uw.edu/mosaic/",
+  "https://idl.uw.edu/papers/mosaic",
+  "https://github.com/duckdb/duckdb-wasm",
+  "https://github.com/vega/vega-datasets",
+  "https://github.com/vega/vega-datasets/blob/main/scripts/flights.py",
+  "https://www.transtats.bts.gov/",
+  "https://trends.google.com/trending?geo=TW"
+ ],
+ "poolAdd": [
+  {
+   "name": "rpbouman/huey",
+   "url": "https://github.com/rpbouman/huey",
+   "domain": "資料庫與後端基礎設施",
+   "why": "DuckDB-WASM 樞紐分析表，MIT，639★（2026-11-30）"
+  },
+  {
+   "name": "tobilg/polyglot",
+   "url": "https://github.com/tobilg/polyglot",
+   "domain": "資料庫與後端基礎設施",
+   "why": "Rust/wasm 的 SQL 方言互轉，MIT，1.0k★（2026-11-30）"
+  },
+  {
+   "name": "simonw/datasette-lite",
+   "url": "https://github.com/simonw/datasette-lite",
+   "domain": "資料庫與後端基礎設施",
+   "why": "Pyodide 跑 Datasette，Apache-2.0，420★"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 006 集：換到自架服務，找一個一行指令就能架起來、取代付費 SaaS 的工具",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 28,
+  "accent": 3,
+  "stage": 5,
+  "colors": [
+   "#ffbf00",
+   "#e83f6f",
+   "#2274a5",
+   "#32936f",
+   "#f1f1f1"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "航空：藍＝天空與被選中的航班，琥珀＝跑道燈與誤點，綠＝準點，粉紅＝嚴重誤點",
+  "url": "https://slidehelper.com"
+ },
+ "trend": {
+  "kind": "public",
+  "topic": "飛機",
+  "source": "Google Trends 台灣每日熱搜",
+  "url": "https://trends.google.com/trending?geo=TW",
+  "date": "2026-11-29",
+  "traffic": "1000+",
+  "why": "「飛機」熱搜：用開源工具在瀏覽器翻 300 萬班航班，看誤點藏在哪個時段"
+ }
+}

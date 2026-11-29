@@ -735,6 +735,7 @@ def cmd_qa(a):
                 pg.on("console", lambda m: cerr.append(m.text) if m.type == "error" else None)
                 pg.on("requestfailed", lambda r: rfail.append(r.url))
                 t0 = time.time(); pg.goto(url, wait_until="load", timeout=45000); pg.wait_for_timeout(800)
+                pg.evaluate("()=>Promise.race([window.__qaReady||null,new Promise(r=>setTimeout(r,60000))])")  # 頁面可設 window.__qaReady（Promise）：等 Demo 載完再截圖（2026-11-30，ep-005）
                 info = pg.evaluate("""() => {
                   const de=document.documentElement, over=de.scrollWidth-window.innerWidth;
                   const wide=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>window.innerWidth+2&&getComputedStyle(e).position!=='fixed'&&!e.closest('pre,.scroll,table,[data-allow-overflow]')}).slice(0,5).map(e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.split(' ')[0]:''));
@@ -967,6 +968,7 @@ def cmd_live(a):
                 pg.on("console", lambda m: cerr.append(m.text) if m.type == "error" else None)
                 pg.on("requestfailed", lambda r: rfail.append(r.url))
                 t0 = time.time(); resp = pg.goto(url, wait_until="load", timeout=60000); pg.wait_for_timeout(2500)
+                pg.evaluate("()=>Promise.race([window.__qaReady||null,new Promise(r=>setTimeout(r,60000))])")
                 if not resp or resp.status >= 400: errs.append(f"[{name}] 網址回應 {resp.status if resp else '無'}")
                 pg.screenshot(path=str(out / f"{name}.png"))
                 v = {"loadSec": round(time.time() - t0, 2), "over": pg.evaluate("document.documentElement.scrollWidth - innerWidth")}

@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-11-27T11:17:09+08:00</updated>
+  <updated>2026-11-30T07:41:27+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#005｜一拖就重算 300 萬班航班：越晚起飛越誤點（Mosaic）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-005-mosaic/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-005-mosaic/</id>
+    <updated>2026-11-30T07:41:27+08:00</updated>
+    <category term="資料庫與後端基礎設施"/>
+    <summary>Mosaic 把資料庫搬進瀏覽器：拖一下圖，300 萬班航班幾毫秒內重新統計，還看得出越晚起飛越容易誤點。</summary>
+  </entry>
   <entry>
     <title>#004｜Python 程式健檢，16 萬行 0.06 秒看完：比 flake8 快 66 倍（Ruff）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-004-ruff/"/>

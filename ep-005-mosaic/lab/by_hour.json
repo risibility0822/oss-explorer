@@ -1,0 +1,156 @@
+{
+ "total": {
+  "flights": 3000000,
+  "avg_delay": 6.67,
+  "late15_pct": 20.0,
+  "first": "2001-01-01 00:01:00",
+  "last": "2001-07-01 00:00:00",
+  "origins": 229
+ },
+ "by_hour": [
+  {
+   "hour": 0,
+   "flights": 10349,
+   "avg_delay": 43.67,
+   "late15_pct": 45.9
+  },
+  {
+   "hour": 1,
+   "flights": 6098,
+   "avg_delay": 29.06,
+   "late15_pct": 29.0
+  },
+  {
+   "hour": 2,
+   "flights": 931,
+   "avg_delay": 88.83,
+   "late15_pct": 67.8
+  },
+  {
+   "hour": 3,
+   "flights": 241,
+   "avg_delay": 105.88,
+   "late15_pct": 66.0
+  },
+  {
+   "hour": 4,
+   "flights": 340,
+   "avg_delay": 13.14,
+   "late15_pct": 9.4
+  },
+  {
+   "hour": 5,
+   "flights": 38442,
+   "avg_delay": -3.81,
+   "late15_pct": 4.0
+  },
+  {
+   "hour": 6,
+   "flights": 200792,
+   "avg_delay": -2.18,
+   "late15_pct": 7.3
+  },
+  {
+   "hour": 7,
+   "flights": 196576,
+   "avg_delay": -0.55,
+   "late15_pct": 11.1
+  },
+  {
+   "hour": 8,
+   "flights": 196142,
+   "avg_delay": 1.13,
+   "late15_pct": 13.8
+  },
+  {
+   "hour": 9,
+   "flights": 187010,
+   "avg_delay": 2.06,
+   "late15_pct": 15.1
+  },
+  {
+   "hour": 10,
+   "flights": 167980,
+   "avg_delay": 3.86,
+   "late15_pct": 16.5
+  },
+  {
+   "hour": 11,
+   "flights": 189333,
+   "avg_delay": 3.8,
+   "late15_pct": 16.7
+  },
+  {
+   "hour": 12,
+   "flights": 179797,
+   "avg_delay": 5.16,
+   "late15_pct": 18.9
+  },
+  {
+   "hour": 13,
+   "flights": 188995,
+   "avg_delay": 5.53,
+   "late15_pct": 19.4
+  },
+  {
+   "hour": 14,
+   "flights": 173645,
+   "avg_delay": 6.68,
+   "late15_pct": 20.6
+  },
+  {
+   "hour": 15,
+   "flights": 180127,
+   "avg_delay": 7.78,
+   "late15_pct": 22.3
+  },
+  {
+   "hour": 16,
+   "flights": 173484,
+   "avg_delay": 8.96,
+   "late15_pct": 23.7
+  },
+  {
+   "hour": 17,
+   "flights": 200642,
+   "avg_delay": 8.52,
+   "late15_pct": 23.5
+  },
+  {
+   "hour": 18,
+   "flights": 176484,
+   "avg_delay": 10.68,
+   "late15_pct": 25.7
+  },
+  {
+   "hour": 19,
+   "flights": 172233,
+   "avg_delay": 12.06,
+   "late15_pct": 27.9
+  },
+  {
+   "hour": 20,
+   "flights": 151987,
+   "avg_delay": 12.54,
+   "late15_pct": 26.8
+  },
+  {
+   "hour": 21,
+   "flights": 108349,
+   "avg_delay": 17.59,
+   "late15_pct": 32.6
+  },
+  {
+   "hour": 22,
+   "flights": 73553,
+   "avg_delay": 19.89,
+   "late15_pct": 32.4
+  },
+  {
+   "hour": 23,
+   "flights": 26470,
+   "avg_delay": 35.59,
+   "late15_pct": 41.7
+  }
+ ]
+}

@@ -172,5 +172,23 @@
    "live": "fallback",
    "played": "pass"
   }
+ },
+ {
+  "runId": "20261130-0725",
+  "startedAt": "2026-11-30T07:25:18+08:00",
+  "endedAt": "2026-11-30T07:57:57+08:00",
+  "status": "ok",
+  "episode": "ep-005",
+  "note": "",
+  "steps": {
+   "radar": "pass",
+   "palette": "pass",
+   "check": "pass",
+   "qa": "pass",
+   "register": "pass",
+   "build": "pass",
+   "review": "pass",
+   "design": "pass"
+  }
  }
 ]

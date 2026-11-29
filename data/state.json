@@ -1,22 +1,25 @@
 {
- "episodeCount": 4,
+ "episodeCount": 5,
  "domainCounts": {
   "AI 模型與推論": 1,
   "好玩・怪奇・創意程式・藝術": 1,
   "AI 應用與 Agent 框架": 1,
-  "開發者工具": 1
+  "開發者工具": 1,
+  "資料庫與後端基礎設施": 1
  },
  "recentDomains": [
   "AI 模型與推論",
   "好玩・怪奇・創意程式・藝術",
   "AI 應用與 Agent 框架",
-  "開發者工具"
+  "開發者工具",
+  "資料庫與後端基礎設施"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
   "https://github.com/danielgatis/rembg",
   "https://github.com/headroomlabs-ai/headroom",
-  "https://github.com/astral-sh/ruff"
+  "https://github.com/astral-sh/ruff",
+  "https://github.com/uwdata/mosaic"
  ],
  "pool": [
   {
@@ -120,11 +123,29 @@
    "url": "https://github.com/tree-sitter/tree-sitter",
    "domain": "開發者工具",
    "why": "編輯器與 coding agent 用的增量語法解析（MIT，27.6k ★），web-tree-sitter 可在瀏覽器即時畫語法樹"
+  },
+  {
+   "name": "rpbouman/huey",
+   "url": "https://github.com/rpbouman/huey",
+   "domain": "資料庫與後端基礎設施",
+   "why": "DuckDB-WASM 樞紐分析表，MIT，639★（2026-11-30）"
+  },
+  {
+   "name": "tobilg/polyglot",
+   "url": "https://github.com/tobilg/polyglot",
+   "domain": "資料庫與後端基礎設施",
+   "why": "Rust/wasm 的 SQL 方言互轉，MIT，1.0k★（2026-11-30）"
+  },
+  {
+   "name": "simonw/datasette-lite",
+   "url": "https://github.com/simonw/datasette-lite",
+   "domain": "資料庫與後端基礎設施",
+   "why": "Pyodide 跑 Datasette，Apache-2.0，420★"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-11-27T11:17:09+08:00",
- "nextHint": "第 005 集：換到資料庫或自架服務，找一個能在瀏覽器裡直接查資料的工具",
+ "lastRunAt": "2026-11-30T07:57:57+08:00",
+ "nextHint": "第 006 集：換到自架服務，找一個一行指令就能架起來、取代付費 SaaS 的工具",
  "feedback": {},
  "starNotes": []
 }

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #005｜一拖就重算 300 萬班航班：越晚起飛越誤點（Mosaic）</title>
+<meta name="description" content="Mosaic 把資料庫搬進瀏覽器：拖一下圖，300 萬班航班幾毫秒內重新統計，還看得出越晚起飛越容易誤點。">
+<meta property="og:title" content="開源探索誌 #005｜一拖就重算 300 萬班航班：越晚起飛越誤點（Mosaic）">
+<meta property="og:description" content="Mosaic 把資料庫搬進瀏覽器：拖一下圖，300 萬班航班幾毫秒內重新統計，還看得出越晚起飛越容易誤點。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-005-mosaic/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-005-mosaic/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 28 組：色1 #ffbf00、色2 #e83f6f、色3 #2274a5、色4 #32936f、色5 #f1f1f1。重點色＝第 3 色、舞台＝第 5 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#2274a5,#3d8cbe);
+  --accent-ink:light-dark(#176c9d,#509fd2);
+  --accent-soft:light-dark(#d9efff,#142e3f);
+  --stage:light-dark(#ededed,#292929);
+  --pal-1:light-dark(#ae8100,#ffbf00);
+  --pal-1-ink:light-dark(#876400,#ffbf00);
+  --pal-1-soft:light-dark(#f6ead1,#36290e);
+  --pal-1-mark:light-dark(#ffe1a5,#634800);
+  --pal-2:light-dark(#e83f6f,#e83f6f);
+  --pal-2-ink:light-dark(#cb1d58,#ff5581);
+  --pal-2-soft:light-dark(#ffe3e7,#3e2227);
+  --pal-2-mark:light-dark(#ffdadf,#753643);
+  --pal-3:light-dark(#2274a5,#2678a9);
+  --pal-3-ink:light-dark(#1c6fa0,#4d9bce);
+  --pal-3-soft:light-dark(#d9efff,#142e3f);
+  --pal-3-mark:light-dark(#cce9ff,#0e5279);
+  --pal-4:light-dark(#32936f,#32936f);
+  --pal-4-ink:light-dark(#057856,#45a47f);
+  --pal-4-soft:light-dark(#d7f3e5,#123226);
+  --pal-4-mark:light-dark(#b3f6d7,#005b40);
+  --pal-5:light-dark(#898888,#f1f1f1);
+  --pal-5-ink:light-dark(#6a6969,#f1f1f1);
+  --pal-5-soft:light-dark(#ebebeb,#2b2b2b);
+  --pal-5-mark:light-dark(#f1f1f1,#4d4d4d);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 機場的航班看板與塔台雷達：一排排起降時刻、誤點分鐘、跑道燈號。資料是美國 2001 年上半年 300 萬班真實航班。
+   COLOR:   SlideHelper 第 28 組：藍（第 3 色）＝天空／被你選中的航班（長條上層），灰＝全部航班（底層影子）；琥珀（第 1 色）＝跑道燈：只用在「誤點」相關的數字、拖曳框與機制圖的加總小表；綠、粉紅不用。
+   TYPE:    骨架字型；Demo 的看板數字用 Bricolage 大字、等寬對齊，像機場翻牌看板。
+   LAYOUT:  主線照骨架；唯一大膽的地方是 Demo：一塊「航班看板」，上面四個大數字隨你拖曳即時翻動，下面三張疊在一起的長條圖（灰影子＝全部、藍＝選中）。
+   CHECKED: 不用黑底螢光的「戰情室」儀表板；不用圓角卡片牆；標題不單獨上色；看板數字用比例字不用等寬字；沒有進場動畫，只有你拖曳時數字變化。
+   ===== */
+/* ===== Demo：航班看板 ===== */
+#demo [hidden]{display:none!important}
+.demo-board{background:var(--stage);border-radius:18px;padding-top:20px;padding-bottom:20px;padding-left:20px;padding-right:20px}
+@media(max-width:520px){.demo-board{padding-left:14px;padding-right:14px}}
+.demo-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 14px;margin:0 0 10px;padding:0;list-style:none}
+@media(max-width:640px){.demo-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}.demo-stats .share{display:none}}
+.demo-stats li{border-top:2px solid var(--line);padding-top:6px}
+.demo-stats b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(24px,3.6vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}
+.demo-stats span{font-size:14px;color:var(--mute)}
+.demo-stats .sel b{color:var(--accent-ink)}
+.demo-stats .late b{color:var(--pal-1-ink)}
+.demo-stats .late{border-top-color:var(--pal-1)}
+.demo-stats .sel{border-top-color:var(--accent)}
+.demo-bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 8px}
+.demo-bar>span{font-size:14px;color:var(--mute);margin-right:2px;flex:0 0 auto;white-space:nowrap}
+.demo-bar .btn{min-height:44px;font-size:15px}
+.demo-hint{font-size:15px;line-height:1.5;margin:0 0 6px;max-width:none}
+.demo-hint b{color:var(--accent-ink)}
+#demoPlots{min-height:300px}
+#demoPlots>*{margin-bottom:6px}
+.demo-cap{font-size:14px;font-weight:600;margin:0;max-width:none}
+#demoPlots svg{overflow:visible;max-width:100%;height:auto}
+#demoPlots text{fill:var(--mute);font-size:12px}
+#demoPlots [fill="gainsboro"],#demoPlots [fill="gainsboro"] rect{fill:color-mix(in srgb,var(--mute) 30%,transparent)}
+#demoPlots [fill="steelblue"],#demoPlots [fill="steelblue"] rect{fill:var(--accent)}
+#demoPlots .brush .selection,#demoPlots rect.selection{fill:var(--pal-1);fill-opacity:.18;stroke:var(--pal-1);stroke-width:1.5}
+#demoPlots .overlay{cursor:crosshair}
+.demo-load{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;min-height:300px;font-size:15px;color:var(--mute)}
+.demo-load b{font-family:var(--disp);font-size:22px;color:var(--ink)}
+.demo-err{color:var(--risk)}
+.demo-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.demo-switch input{width:20px;height:20px;accent-color:var(--accent)}
+.demo-foot{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin:0 0 6px;font-size:14px;color:var(--mute)}
+.demo-foot small{font-size:13px;flex-basis:100%}
+@media(max-width:640px){.demo-stats b{font-size:19px}.demo-stats span{font-size:13px}.demo-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.demo-bar .btn{flex:0 0 auto;font-size:14px;padding-left:10px;padding-right:10px}.demo-hint{font-size:14px}}
+.demo-foot b{font-family:var(--disp);font-variant-numeric:tabular-nums;color:var(--ink);font-size:17px}
+/* 發現一：每小時誤點率的小長條（跑道燈琥珀） */
+.fx-hours{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));align-items:end;gap:3px;height:150px;margin-top:30px}
+.fx-hours i{display:block;background:var(--pal-1);border-radius:2px 2px 0 0;min-height:2px}
+.fx-hours i.hi{background:var(--pal-1-ink);position:relative;outline:2px solid var(--ink);outline-offset:1px}
+.fx-hours i[data-v]::after{content:attr(data-v);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font-family:var(--disp);font-weight:800;font-size:14px;color:var(--ink);white-space:nowrap}
+.fx-axis{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:3px;font-size:13px;color:var(--mute);margin-top:4px}
+.fx-axis span{text-align:center}
+.fx-unit{font-size:13px;color:var(--mute);margin:2px 0 0;text-align:right;max-width:none}
+.fx-tiny{grid-template-columns:minmax(0,7em) minmax(0,1fr) 5.2em}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">005</p><p class="meta">2026-11-30　<br>資料庫與後端基礎設施　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>一拖就重算 300 萬班航班：越晚起飛越誤點</h1>
+    <p class="dek">拖一下圖，300 萬班航班在你的瀏覽器裡立刻重算。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>Mosaic</p><a class="open" href="https://github.com/uwdata/mosaic">看原始碼</a>
+        <p class="what">讓網頁圖表互相連動、交給 DuckDB 算的框架</p>
+        <p class="facts"><span><b>★ 約 1,400</b> GitHub 星</span><span>BSD-3-Clause：可免費商用（BSD-3，保留版權聲明）</span></p>
+        <p class="src">uwdata/mosaic（星數 2026-11-30 查）</p>
+        <p class="also">搭配：<a href="https://github.com/duckdb/duckdb-wasm">DuckDB-WASM</a>（跑在瀏覽器裡的統計用資料庫）、<a href="https://github.com/vega/vega-datasets">vega-datasets</a>（300 萬班美國航班資料（2001 上半年））</p>
+        <p class="why"><b>為什麼是現在</b>「飛機」熱搜：用開源工具在瀏覽器翻 300 萬班航班，看誤點藏在哪個時段（Google Trends 台灣每日熱搜，2026-11-29）</p>
+      </aside>
+      <!-- subject:end -->
+    <nav class="toc" aria-label="本集目錄"><p class="t">本集</p><ol><li><a href="#tldr"><i>01</i><span>30 秒看懂</span></a></li><li><a href="#how"><i>02</i><span>拖曳變成問句，問句先翻加總好的小表</span></a></li><li><a href="#findings"><i>03</i><span>越晚越容易誤點、小抄快 7 倍、代價是先下載 44 MB</span></a></li><li><a href="#ideas"><i>04</i><span>你可以拿它做什麼</span></a></li><li><a href="#deep"><i>05</i><span>想深入再展開</span></a></li></ol></nav>
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="Demo：航班看板">
+  <div class="demo-board">
+    <ul class="demo-stats" aria-live="polite">
+      <li class="sel"><b id="demoN">—</b><span>選中的航班</span></li>
+      <li class="share"><b id="demoShare">—</b><span>佔全部 300 萬班</span></li>
+      <li><b id="demoAvg">—</b><span>平均抵達誤點</span></li>
+      <li class="late"><b id="demoLate">—</b><span>誤點超過 15 分鐘</span></li>
+    </ul>
+    <p class="demo-hint" id="demoHint">在任一張圖上<b>左右拖曳</b>框出一段，其他兩張圖和上面的數字會跟著重算。</p>
+    <div class="demo-bar" role="group" aria-label="快速篩選">
+      <span>試試看</span>
+      <button type="button" class="btn" data-preset="time" data-range="6,9">早上 6–9 點起飛</button>
+      <button type="button" class="btn" data-preset="time" data-range="19,24">晚上 7 點以後</button>
+      <button type="button" class="btn" data-preset="distance" data-range="1500,5000">長程 1500 英里以上</button>
+      <button type="button" class="btn" id="demoClear">全部清除</button>
+    </div>
+    <div class="demo-foot">
+      <label class="demo-switch"><input type="checkbox" id="demoPre" checked>用預先加總好的小表（小抄）</label>
+      <span>上次重算 <b id="demoMs">—</b></span>
+      <small>關掉再拖拖看，比較速度；按上面的按鈕不經過小抄</small>
+    </div>
+    <div id="demoPlots" role="group" aria-label="三張會互相連動的長條圖：起飛時刻、抵達誤點、飛行距離。灰色是全部航班，藍色是目前選中的航班">
+      <div class="demo-load" id="demoLoad"><b>準備中</b><span id="demoStage">載入資料庫引擎（第一次約 44 MB）…</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap tldr" data-section="tldr" id="tldr">
+  <div class="sec" aria-hidden="true"><i>01</i><em>Briefing</em></div>
+  <h2>30 秒看懂</h2>
+  <dl>
+    <dt>先說背景</dt><dd>網頁上的互動圖表，資料一多就得每拖一下都去問一次<dfn>伺服器</dfn><span class="gloss">（遠端幫你算的電腦）</span>，慢、也要花錢養主機。</dd>
+    <dt>它是什麼</dt><dd>Mosaic 把每張圖的篩選變成一句問資料庫的問題，交給跑在瀏覽器裡的 <dfn>DuckDB</dfn><span class="gloss">（一個專門做統計的小型資料庫）</span>；BSD-3 授權，可免費商用。</dd>
+    <dt>為什麼值得看</dt><dd>它會先把班數加總成一張小表（這頁叫它小抄），所以 300 萬筆拖起來也跟得上手指：每次約 15 <dfn>毫秒</dfn><span class="gloss">（千分之一秒；眨一次眼約 100 毫秒）</span>。</dd>
+    <dt>要注意</dt><dd>第一次打開要下載約 44 MB（差不多 10 張手機照片）；資料到上億筆就該改用它的伺服器版本。</dd>
+    <dt>最適合你的點子</dt><dd>給你的 macOS app 做一個<a href="#ideas">資料不出機器的使用數據看板</a>。</dd>
+  </dl>
+</section>
+
+<section class="wrap" data-section="how" id="how">
+  <div class="sec" aria-hidden="true"><i>02</i><em>How it Works</em></div>
+  <h2>拖曳變成問句，問句先翻加總好的小表</h2>
+  <figure class="mech">
+    <svg viewBox="0 0 440 640" role="img" aria-label="機制圖：你在圖上拖曳；整包航班資料已經下載進瀏覽器裡的 DuckDB；你拖出的範圍變成一個篩選條件，傳給另外兩張圖，各自變成一句 SQL 查詢；Mosaic 第一次拖曳時先把每一小格的計數算成小抄，之後每次拖動只查小抄，幾毫秒就回來" id="mechSvg">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g class="st" data-s="1">
+        <rect class="nd you" x="110" y="8" width="220" height="50" rx="8"/><text class="v" x="220" y="40" text-anchor="middle">你在圖上拖一段</text>
+        <path class="e hero" d="M220 58V86" marker-end="url(#ah)"/>
+        <rect x="8" y="90" width="424" height="450" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <text class="lbl" x="24" y="116">瀏覽器分頁</text>
+        <path class="e hero" d="M220 540V578" marker-end="url(#ah)"/>
+        <rect class="nd you" x="70" y="582" width="300" height="50" rx="8"/><text class="v" x="220" y="614" text-anchor="middle">其他圖跟著重畫</text>
+      </g>
+      <g data-only="1"><text class="v" x="220" y="300" text-anchor="middle" style="font-size:40px">？</text><text class="sub" x="220" y="340" text-anchor="middle">中間先當成黑盒子</text></g>
+      <g class="st" data-s="2">
+        <rect class="nd" x="24" y="420" width="392" height="104" rx="8"/>
+        <text class="v" x="40" y="452">DuckDB：分頁裡的資料庫</text>
+        <text class="sub" x="40" y="480">300 萬班航班整包下載進來</text>
+        <text class="sub" x="40" y="506">不用伺服器</text>
+        <g fill="var(--accent)"><rect x="330" y="446" width="12" height="60" rx="2"/><rect x="348" y="446" width="12" height="60" rx="2"/><rect x="366" y="446" width="12" height="60" rx="2"/><rect x="384" y="446" width="12" height="60" rx="2"/></g>
+      </g>
+      <g class="st" data-s="3">
+        <rect class="nd key" x="24" y="128" width="392" height="120" rx="8"/>
+        <text class="v" x="40" y="160">範圍變成篩選條件</text>
+        <text class="sub" x="40" y="190">「起飛 19–24 點」</text>
+        <text class="sub" x="40" y="222">另外兩張圖各問一句</text>
+      </g>
+      <g data-only="3">
+        <path class="e" d="M260 248V416" marker-end="url(#ah)"/><text class="lbl" x="272" y="300">問：每根長條幾班？</text>
+        <path class="e" d="M120 416V252" marker-end="url(#ah)"/><text class="lbl" x="132" y="390">答：班數</text>
+      </g>
+      <g class="st" data-s="4">
+        <rect x="200" y="272" width="216" height="128" rx="8" fill="var(--pal-1-soft)" stroke="var(--pal-1)" stroke-width="1.5"/>
+        <text class="v" x="214" y="298">加總好的小表</text>
+        <g fill="var(--bg)" stroke="var(--line)"><rect x="214" y="306" width="44" height="20"/><rect x="258" y="306" width="44" height="20"/><rect x="302" y="306" width="44" height="20"/><rect x="346" y="306" width="44" height="20"/><rect x="214" y="326" width="44" height="20"/><rect x="258" y="326" width="44" height="20"/><rect x="302" y="326" width="44" height="20"/><rect x="346" y="326" width="44" height="20"/><rect x="214" y="346" width="44" height="20"/><rect x="258" y="346" width="44" height="20"/><rect x="302" y="346" width="44" height="20"/><rect x="346" y="346" width="44" height="20"/></g>
+        <rect x="256" y="302" width="92" height="68" fill="none" stroke="var(--pal-1-ink)" stroke-width="3" stroke-dasharray="6 4"/>
+        <text class="sub" x="214" y="392">框住的格子加起來</text>
+        <path class="e hero" d="M180 248V290H196" marker-end="url(#ah)"/><text class="lbl" x="120" y="282">翻表</text>
+        <path class="e" d="M100 420V330H196" marker-end="url(#ah)"/><text class="lbl" x="108" y="360">先算一次</text>
+      </g>
+    </svg>
+    <div class="stepper">
+      <ol class="caps" id="mCaps">
+        <li data-n="1" data-of="4"><b class="h">拖一下圖，300 萬班航班立刻重算</b>這是你在上面 Demo 做的事。按「下一步」打開中間。</li>
+        <li data-n="2" data-of="4"><b class="h">資料庫就在你的分頁裡</b>打開頁面時，300 萬班航班（壓縮後 8.4 MB）和 <dfn>DuckDB</dfn><span class="gloss">（專門做統計的小資料庫）</span>一起下載進瀏覽器，之後不再連網。</li>
+        <li data-n="3" data-of="4"><b class="h">你拖的範圍變成一個篩選條件</b>Mosaic 把它傳給另外兩張圖，每張圖各問資料庫一句：「符合條件的航班，我的每根長條各有幾班？」這種問句叫 <dfn>SQL</dfn><span class="gloss">（問資料庫問題的語言）</span>。</li>
+        <li data-n="4" data-of="4"><b class="h">先加總成小表，之後只翻小表</b>滑鼠一移到圖上，它就先把「你這張圖的每一小段 × 別張圖的每根長條各有幾班」加總成一張小表（這頁叫它小抄）。之後手指每動一下，只要把框住的格子加起來，不用重掃 300 萬筆。</li>
+      </ol>
+      <div class="ctrl"><button type="button" id="mPrev">上一步</button><span class="pos" id="mPos" aria-live="polite"></span><button type="button" id="mNext">下一步</button></div>
+    </div>
+    <figcaption>重點在第 4 步：拖曳時翻的是加總好的小表，不是 300 萬筆原始資料。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <div class="sec" aria-hidden="true"><i>03</i><em>Findings</em></div>
+  <h2>越晚越容易誤點、小抄快 7 倍、代價是先下載 44 MB</h2>
+  <div class="finding">
+    <figure class="fig">
+      <div class="fx-hours" role="img" aria-label="每個起飛小時誤點超過 15 分鐘的比例，從早上 5 點 4.0% 整體往上升，晚上 11 點到 41.7%" id="fxHours"></div>
+      <div class="fx-axis" aria-hidden="true" id="fxAxis"></div>
+      <p class="fx-unit">起飛時刻（點）</p>
+      <figcaption>越晚起飛越容易誤點超過 15 分鐘：早上 6 點 7.3%，晚上 9 點 32.6%，晚上 11 點 41.7%。</figcaption>
+    </figure>
+    <div><h3>早上 6 點起飛，誤點的只有 7%；晚上 9 點起飛，每 3 班就有 1 班誤點</h3></div>
+  </div>
+  <div class="finding">
+    <figure class="fig">
+      <div class="bars fx-tiny" role="img" aria-label="拖曳時每次重算的毫秒數：用小抄 15 毫秒，不用小抄 106 毫秒；第一次先算小表約 540 毫秒">
+        <span>不用小抄</span><span class="t"><i class="base" style="width:100%"></i></span><span class="v">106 毫秒</span>
+        <span>用小抄</span><span class="t"><i style="width:14.1%"></i></span><span class="v">15 毫秒</span>
+      </div>
+      <figcaption>有加總好的小表，畫面追上手指快 7 倍（關掉時常跟不上、幾次移動併成一次）；只有第一次要多等約半秒先算表。</figcaption>
+    </figure>
+    <div><h3>用小抄，手指每動一下只要 15 毫秒；關掉要 106 毫秒，慢 7 倍</h3></div>
+  </div>
+  <div class="finding">
+    <figure class="fig">
+      <div class="bars fx-tiny" role="img" aria-label="第一次打開要下載的檔案大小：DuckDB 引擎 34.6 MB、航班資料 8.4 MB、Mosaic 程式 0.8 MB">
+        <span>DuckDB 引擎</span><span class="t"><i class="base" style="width:100%"></i></span><span class="v">34.6 MB</span>
+        <span>300 萬班資料</span><span class="t"><i style="width:24.4%"></i></span><span class="v">8.4 MB</span>
+        <span>Mosaic 程式</span><span class="t"><i style="width:2.2%"></i></span><span class="v">0.8 MB</span>
+      </div>
+      <figcaption>八成是資料庫程式本身，300 萬班資料壓縮後只有 8.4 MB；不算網路下載，從啟動到能拖約 2 秒。</figcaption>
+    </figure>
+    <div><h3>代價在第一次：要先下載 44 MB（差不多 10 張手機照片），八成是資料庫程式本身</h3></div>
+  </div>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <div class="sec" aria-hidden="true"><i>04</i><em>Ideas</em></div>
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>macOS app 的使用數據看板，資料不出機器<span class="effort">一個月</span></h3><p>把 app 的使用紀錄存成本機檔案，用 Mosaic 拖一拖就篩出「哪個版本、哪個功能、什麼時段最常當掉」，隱私也能拿來當賣點。</p></div>
+  <div class="idea"><h3>政府開放資料 CSV 拖進來就能篩<span class="effort">一個週末</span></h3><p>從 data.gov.tw 下載的檔案丟進頁面，自動幫每個數字欄位畫一張可拖曳的長條圖，給記者和研究生用。</p></div>
+  <div class="idea"><h3>FastAPI 後台的大報表<span class="effort">一個月</span></h3><p>資料上億筆時改用 Mosaic 附的 Python 伺服器（同樣是 DuckDB），網頁上的圖表程式不用改，放在你現有的 FastAPI 服務旁邊。</p></div>
+  <div class="idea"><h3>網拍小店的訂單時段分析<span class="effort">一個週末</span></h3><p>賣家把訂單匯出檔拖進來，框一個時段就看到那段時間的客單價和退貨率，可以當付費小工具。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <div class="sec" aria-hidden="true"><i>05</i><em>Deep Dive</em></div>
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>資料怎麼轉檔、誤點怎麼算、拖曳速度怎麼量</span></summary><div class="body">
+    <p>2026-11-30 在雲端工作區實際執行（4 核 CPU、無 GPU，Chromium 無頭模式）。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-005-mosaic/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    <table class="stack"><thead><tr><th>做什麼</th><th>腳本</th><th>結果</th></tr></thead><tbody>
+      <tr><td>把 vega-datasets 的 flights-3m.parquet 轉成 DuckDB-WASM 內建就能讀的 Arrow 檔，只留三欄</td><td><a href="lab/prepare_data.py">prepare_data.py</a></td><td>300 萬筆；轉換前後總和一模一樣；gzip 後 8.4 MB（<a href="lab/prepare_data.json">輸出</a>）</td></tr>
+      <tr><td>每個起飛小時的誤點率</td><td><a href="lab/by_hour.py">by_hour.py</a>（DuckDB 1.4.2）</td><td>全部平均 +6.7 分、20.0% 誤點超過 15 分（<a href="lab/by_hour.json">輸出</a>）</td></tr>
+      <tr><td>Chromium 159 裡拖曳 30 步，小抄開／關各 3 次</td><td><a href="lab/bench.py">bench.py</a></td><td>穩定拖曳中位數 14.9 毫秒 vs 106.1 毫秒；最慢的一成 21.4 vs 450.7 毫秒（關掉小抄時常常跟不上手指，幾次移動併成一筆）；從開頁到能拖約 1.9–2.0 秒（<a href="lab/bench.json">輸出</a>）</td></tr>
+      <tr><td>Demo 會真的點按鈕、拖曳並檢查數字</td><td><a href="lab/qa_check.py">qa_check.py</a></td><td>按「晚上 7 點以後」選出 532,592 班，誤點率 29.8%</td></tr>
+    </tbody></table>
+    <p>工作區：x86_64、4 個 CPU 核心、無 GPU。Demo 用的 Mosaic 是 npm <code>@uwdata/vgplot@0.35.1</code>，DuckDB-WASM 是 <code>1.33.1-dev114.0</code> 單執行緒版。速度會因電腦不同而變，倍數比較可信。</p>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>改寫自官方範例的最小版本，十幾行</span></summary><div class="body">
+    <p>改寫自 Mosaic 官方的 flights-200k 範例（@uwdata/vgplot 0.35.1，npm 安裝後用 esbuild 打包）。<code>wasmConnector()</code> 在 0.35.1 已標示即將淘汰，新程式可改用 <code>DuckDBWASMConnector</code>；它預設從 jsDelivr 下載 DuckDB，讀 Parquet 還要連 extensions.duckdb.org。本集的 <a href="https://github.com/risibility0822/oss-explorer/blob/main/ep-005-mosaic/lab/entry.js">entry.js</a> 示範自架引擎、改用 Arrow 檔載入，原因見「授權、限制與替代品」。</p>
+    <div class="codehead"><span>三張互相連動的長條圖</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">import * as vg from '@uwdata/vgplot';
+
+const coord = vg.coordinator();
+coord.databaseConnector(vg.wasmConnector());   // DuckDB 跑在瀏覽器裡
+await coord.exec(vg.loadParquet('flights', 'flights-200k.parquet'));
+
+const brush = vg.Selection.crossfilter();     // 一個共用的篩選條件
+const hist = (field) => vg.plot(
+  vg.rectY(vg.from('flights', { filterBy: brush }),
+           { x: vg.bin(field), y: vg.count() }),
+  vg.intervalX({ as: brush }),                // 拖曳＝更新篩選條件
+  vg.xDomain(vg.Fixed)
+);
+document.body.append(hist('delay'), hist('time'), hist('distance'));</pre>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>BSD-3 可商用；預設會連外部下載站；資料上億筆要換伺服器</span></summary><div class="body">
+    <ul>
+      <li><b>授權</b>：Mosaic 是 BSD-3-Clause（repo 的 LICENSE 原文），商用、改寫都可以，保留版權聲明即可。DuckDB-WASM 是 MIT。航班資料來自美國運輸統計局（BTS），vega-datasets 標示「依法規蒐集、授權條款未明確」，本集只做示範。</li>
+      <li><b>預設依賴外部網站</b>：<code>wasmConnector()</code> 預設從 jsDelivr 下載 DuckDB；Mosaic 0.35.1 指定的 DuckDB-WASM 讀 Parquet 還要從 extensions.duckdb.org 下載擴充套件（本集的工作區連不到，實測報錯）。本集改成自架引擎，資料轉成 DuckDB 內建就能讀的 Arrow 格式。</li>
+      <li><b>第一次很重</b>：引擎 34.6 MB（wasm 33.8＋worker 0.8）＋資料 8.4 MB＋程式 0.8 MB。適合內部工具或資料探索頁，不適合一般官網首頁。</li>
+      <li><b>小抄只對拖曳有效</b>：滑鼠移到圖上時才會先算小表；Demo 的預設按鈕是用程式直接設定篩選，不經過小抄，所以按按鈕要 0.1–0.5 秒。</li>
+      <li><b>資料的意思</b>：時刻是「實際起飛」，取消的航班已被排除；誤點是「抵達誤點」。所以深夜的高誤點率很大一部分是傍晚班機被拖到半夜。凌晨 0–4 點班次極少（合計不到 2 萬班、誤點率 29–68%），發現一沒有畫。</li>
+      <li><b>版本還在 0.x</b>：一年發了很多版，API 會變（本集用 0.35.1，<code>wasmConnector</code> 已標示即將淘汰）。</li>
+    </ul>
+    <table class="stack"><thead><tr><th>工具</th><th>做法</th><th>適合</th><th>授權</th></tr></thead><tbody>
+      <tr><td>Mosaic</td><td>每張圖都是 SQL，交給 DuckDB；自動算小抄</td><td>幾百萬到上億筆、多圖連動</td><td>BSD-3</td></tr>
+      <tr><td>Observable Plot＋自己寫篩選</td><td>資料全部放 JavaScript 陣列</td><td>幾萬筆以內的靜態圖</td><td>ISC</td></tr>
+      <tr><td>Perspective（FINOS）</td><td>自己的 C++／wasm 引擎，表格加圖</td><td>即時串流、金融報價</td><td>Apache-2.0</td></tr>
+      <tr><td>Huey</td><td>DuckDB-WASM 做樞紐分析表</td><td>拖檔案進來做樞紐表</td><td>MIT</td></tr>
+    </tbody></table>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>論文、官方範例，以及跟第 4 集 Ruff 一樣「把程式搬進瀏覽器跑」的做法</span></summary><div class="body">
+    <ul>
+      <li><a href="https://idl.uw.edu/mosaic/examples/">Mosaic 官方範例</a>：1000 萬班航班、地圖、文字搜尋都有。</li>
+      <li><a href="https://idl.uw.edu/papers/mosaic">Mosaic 論文（IEEE VIS 2023）</a>：小抄（預先彙總）怎麼做、為什麼快。</li>
+      <li><a href="https://github.com/rpbouman/huey">Huey</a>：同樣用 DuckDB-WASM，做成拖檔案就能用的樞紐分析表。</li>
+      <li>跨集組合：<a href="../ep-004-ruff/">第 4 集 Ruff</a> 也是把一個原本在終端機跑的工具編成 wasm 放進網頁；本集把資料庫也放進去了。兩者合起來就是「在瀏覽器裡檢查並分析資料的 Python 筆記本」。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>9 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/uwdata/mosaic">uwdata/mosaic</a>：★ 1.4k、BSD-3-Clause（GitHub API，2026-11-30 查詢；LICENSE 原文）；最新版 v0.35.1（2026-11-16）、最後 commit 2026-11-28。</li>
+    <li><a href="https://idl.uw.edu/mosaic/">Mosaic 官方文件</a></li>
+    <li><a href="https://idl.uw.edu/papers/mosaic">Heer &amp; Moritz（2024），Mosaic: An Architecture for Scalable &amp; Interoperable Data Views，IEEE TVCG 30(1)</a></li>
+    <li><a href="https://github.com/duckdb/duckdb-wasm">duckdb/duckdb-wasm</a>：MIT；本集用 npm 1.33.1-dev114.0（Mosaic 0.35.1 指定的版本）。</li>
+    <li><a href="https://github.com/vega/vega-datasets">vega/vega-datasets</a> 3.3.1：flights-3m.parquet 與 datapackage.json 的資料說明。</li>
+    <li><a href="https://github.com/vega/vega-datasets/blob/main/scripts/flights.py">vega-datasets scripts/flights.py</a>：date＝實際起飛時刻（DepTime）、delay＝抵達誤點（ArrDelay）、排除取消航班。</li>
+    <li><a href="https://www.transtats.bts.gov/">美國運輸統計局 BTS On-Time Performance</a>：原始資料。</li>
+    <li><a href="https://trends.google.com/trending?geo=TW">Google Trends 台灣每日熱搜</a>：「飛機」1000+ 次搜尋（2026-11-29）。</li>
+    <li><a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-005-mosaic/lab">本集 lab/</a>：所有數字的腳本與原始輸出。配色：參考 SlideHelper 配色第 28 組。</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>005</i>開源探索誌｜Mosaic</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-11-30。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script src="mosaic.bundle.js"></script>
+<script>
+{
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+{const $=id=>document.getElementById(id),groups=[...document.querySelectorAll("#mechSvg .st")],caps=[...document.querySelectorAll("#mCaps li")],N=caps.length;let step=1;
+ const go=k=>{step=Math.max(1,Math.min(N,k));groups.forEach(g=>{const s=+g.dataset.s;g.classList.toggle("off",s>step);g.classList.toggle("now",s===step&&step<N)});caps.forEach(li=>li.classList.toggle("on",+li.dataset.n===step));document.querySelectorAll("#mechSvg [data-only]").forEach(g=>g.style.display=+g.dataset.only===step?"":"none");$("mPos").textContent=`${step} / ${N}`;$("mPrev").disabled=step===1;$("mNext").disabled=step===N};
+ if(N){$("mPrev").addEventListener("click",()=>go(step-1));$("mNext").addEventListener("click",()=>go(step+1));go(1);window.__mech={go,get step(){return step}}}}
+// 發現一：每小時誤點率（數字來自 lab/by_hour.json，5–23 點）
+{const H=[[5,4.0],[6,7.3],[7,11.1],[8,13.8],[9,15.1],[10,16.5],[11,16.7],[12,18.9],[13,19.4],[14,20.6],[15,22.3],[16,23.7],[17,23.5],[18,25.7],[19,27.9],[20,26.8],[21,32.6],[22,32.4],[23,41.7]];
+ const box=document.getElementById("fxHours"),ax=document.getElementById("fxAxis");
+ for(const [h,p] of H){const i=document.createElement("i");i.style.height=(p/45*100).toFixed(1)+"%";i.title=`${h} 點：${p}%`;if(h===6||h===21||h===23){i.className="hi";i.dataset.v=p+"%"}box.appendChild(i);const s=document.createElement("span");s.textContent=(h%3===0||h===23)&&h!==22?String(h):"";ax.appendChild(s)}}
+// ↓ Demo：航班看板
+{const $=id=>document.getElementById(id);
+ const P=new URLSearchParams(location.search);
+ const fmt=n=>n.toLocaleString("zh-TW");
+ const state={app:null,ready:false,lastMs:null,queries:0,timings:[]};
+ window.__demo=state;
+ const plots=$("demoPlots");
+ const width=()=>Math.max(280,Math.min(1000,plots.clientWidth||600));
+ const onStats=s=>{$("demoN").textContent=fmt(s.n);$("demoShare").textContent=(s.n/3e6*100).toFixed(1)+"%";
+   $("demoAvg").textContent=s.n?(s.d>=0?"+":"")+s.d.toFixed(1)+" 分":"—";$("demoLate").textContent=s.n?(s.late*100).toFixed(1)+"%":"—";state.stats=s};
+ const onTiming=t=>{state.lastMs=t.ms;state.queries=t.queries;state.timings.push(t.ms);$("demoMs").textContent=t.ms<10?t.ms.toFixed(1)+" 毫秒":Math.round(t.ms)+" 毫秒"};
+ const pressed=b=>document.querySelectorAll("[data-preset]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+ const init=FL.init({base:new URL("../vendor/duckdb-wasm-1.33.1-dev114.0/",location.href).href,data:"flights-3m.arrow.gz",el:plots,width:width(),
+   preagg:P.get("preagg")!=="0",onStats,onTiming,onStage:s=>{$("demoStage").textContent=s}})
+ window.__qaReady=init.then(()=>new Promise(r=>{const t=()=>document.querySelectorAll("#demoPlots svg").length>=3?setTimeout(r,300):setTimeout(t,100);t()})).catch(()=>{});
+ init.then(app=>{state.app=app;state.ready=true;state.T=app.T;$("demoLoad").remove();$("demoPre").checked=P.get("preagg")!=="0";
+   $("demoHint").innerHTML=`準備好了（花了 ${((app.T.table-app.T.start)/1000).toFixed(1)} 秒）。在任一張圖上<b>左右拖曳</b>框出一段，其他兩張圖和上面的數字會跟著重算。`})
+ .catch(e=>{$("demoStage").textContent="載入失敗："+String(e&&e.message||e);$("demoStage").className="demo-err";state.error=String(e)});
+ document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{if(!state.app)return;
+   state.app.preset(b.dataset.preset,b.dataset.range.split(",").map(Number));pressed(b)}));
+ $("demoClear").addEventListener("click",()=>{if(!state.app)return;state.app.clear();pressed(null)});
+ $("demoPre").addEventListener("change",e=>{if(state.app)state.app.setPreagg(e.target.checked)});
+ plots.addEventListener("pointerdown",()=>pressed(null));
+}
+}
+</script>
+</body>
+</html>
