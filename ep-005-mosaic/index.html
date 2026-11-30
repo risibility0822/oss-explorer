@@ -87,7 +87,7 @@
 .demo-switch input{width:20px;height:20px;accent-color:var(--accent)}
 .demo-foot{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin:0 0 6px;font-size:14px;color:var(--mute)}
 .demo-foot small{font-size:13px;flex-basis:100%}
-@media(max-width:640px){.demo-stats b{font-size:19px}.demo-stats span{font-size:13px}.demo-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.demo-bar .btn{flex:0 0 auto;font-size:14px;padding-left:10px;padding-right:10px}.demo-hint{font-size:14px}}
+@media(max-width:640px){.demo-stats b{font-size:19px}.demo-stats span{font-size:13px}.demo-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-mask-image:linear-gradient(to right,black 88%,transparent);mask-image:linear-gradient(to right,black 88%,transparent)}.demo-bar .btn{flex:0 0 auto;font-size:14px;padding-left:10px;padding-right:10px}.demo-hint{font-size:14px}}
 .demo-foot b{font-family:var(--disp);font-variant-numeric:tabular-nums;color:var(--ink);font-size:17px}
 /* 發現一：每小時誤點率的小長條（跑道燈琥珀） */
 .fx-hours{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));align-items:end;gap:3px;height:150px;margin-top:30px}
@@ -141,7 +141,7 @@
     </div>
     <div class="demo-foot">
       <label class="demo-switch"><input type="checkbox" id="demoPre" checked>用預先加總好的小表（小抄）</label>
-      <span>上次重算 <b id="demoMs">—</b></span>
+      <span>畫面追上手指花了 <b id="demoMs">—</b></span>
       <small>關掉再拖拖看，比較速度；按上面的按鈕不經過小抄</small>
     </div>
     <div id="demoPlots" role="group" aria-label="三張會互相連動的長條圖：起飛時刻、抵達誤點、飛行距離。灰色是全部航班，藍色是目前選中的航班">

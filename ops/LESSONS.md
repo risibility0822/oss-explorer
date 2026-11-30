@@ -50,3 +50,6 @@
 - 2026-11-27：主題色改用和田三造《配色事典》（ops/palettes/wada，MIT）：oss.py palette 列候選、--pick 套用。原色當重點色常常要壓暗才過 4.5:1，黃色壓暗會變土黃，所以預設挑「改動最少」的顏色當重點；純黃（#fff200）直接當螢光筆整片塗太刺眼，--pal-N-mark 會降彩度。頁面不要再寫自己的色碼。
 - 2026-11-27：配色要分「圖形用」和「文字用」：--pal-N 只保證 3:1（長條、圓點、邊框），當文字或實心按鈕底（上面放紙色字）要用 --pal-N-ink（4.6:1，也對重點色淡底）。axe 只會在真的出現的元素上抓，Demo 互動後的狀態要另外跑一次。
 - 2026-11-27：2026-11-27 主人決定配色全面改用 SlideHelper（ops/palettes/slidehelper，精選 24 組），和田三造資料已移除。不要自己從網路找別的配色；要加組合就從主人的 SlideHelper XML 挑、補進 palettes.json。
+- 2026-11-30：Mosaic 0.35.1 指定的 duckdb-wasm（1.33.1-dev114.0）讀 Parquet 要在執行期從 extensions.duckdb.org 下載擴充套件（工作區 403）。改成 DuckDB 內建可讀的 Arrow IPC（pyarrow 轉檔、gzip 後瀏覽器用 DecompressionStream 解壓），引擎放 vendor/duckdb-wasm-1.33.1-dev114.0/（34.6 MB，單執行緒、不需 COOP/COEP）。python3 -I 讀不到 ~/.local 的套件，要 pip install --target /usr/local/lib/python3.11/dist-packages。
+- 2026-11-30：Demo 要載入數秒時，頁面設 window.__qaReady（Promise），qa／live 會等它再截圖與做縮圖（oss.py 已支援）。另外 series.css 改成手機版主角卡隱藏「搭配」與「為什麼是現在」（design.md 原本就規定手機只留名字、它是什麼、星數、授權），手機第一屏才看得到 Demo。
+- 2026-11-30：量互動延遲不要『每個查詢回來就記一筆』：Mosaic 一次篩選會發好幾個查詢，要等沒有待處理查詢再記（內容審查員抓到中間值把 117 ms 記成 92 ms）。Mosaic 的圖每次更新都重建 svg，Playwright 要定位外層 .plot 容器、等 svg 數量到齊再操作。
