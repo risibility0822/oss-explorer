@@ -249,5 +249,67 @@
   "lab": "ep-005-mosaic/lab",
   "thumb": "ep-005-mosaic/og.jpg",
   "createdAt": "2026-11-30T07:41:27+08:00"
+ },
+ {
+  "no": 6,
+  "id": "ep-006",
+  "date": "2026-12-01",
+  "title": "改一行網址，App 的錯誤報告收回自己的機器（Rustrak）",
+  "oneliner": "Rustrak 是自架的錯誤收件匣，聽得懂 Sentry 的格式：FastAPI 只改一行網址就搬家，2 萬則真實錯誤只讓它多用約 20 MB 記憶體。",
+  "domain": "自架服務 self-hosted",
+  "format": "組合技",
+  "tier": "新星",
+  "lens": "商業潛力",
+  "resources": [
+   {
+    "name": "rustrak/rustrak",
+    "url": "https://github.com/rustrak/rustrak",
+    "license": "AGPL-3.0",
+    "stars": "2.0k（2026-12-01）",
+    "lang": "Rust",
+    "role": "main",
+    "title": "Rustrak",
+    "what": "自架的錯誤收件匣，吃 Sentry 套件寄來的報告",
+    "commercial": "自用免費；改程式再對外服務須開源（AGPL）"
+   },
+   {
+    "name": "getsentry/sentry-python",
+    "url": "https://github.com/getsentry/sentry-python",
+    "license": "MIT",
+    "stars": "2.2k（2026-12-01）",
+    "lang": "Python",
+    "role": "support",
+    "title": "sentry-python",
+    "what": "在 Python 程式裡收集錯誤、寄出去的套件"
+   },
+   {
+    "name": "fastapi/fastapi",
+    "url": "https://github.com/fastapi/fastapi",
+    "license": "MIT",
+    "stars": "105.1k（2026-12-01）",
+    "lang": "Python",
+    "role": "support",
+    "title": "FastAPI",
+    "what": "實測用的小網店 API"
+   }
+  ],
+  "demo": "按三顆按鈕，回放實測的 180 則錯誤怎麼在 Rustrak 收件匣疊成 32 件；切到「加 3 行修正」變成 3 件。",
+  "highlights": [
+   "同一個 bug 的訊息夾著商品名，就被拆成 30 件；App 加 3 行自己寫指紋，180 則疊回 3 件",
+   "灌 2 萬則真實錯誤（每則 41 KB），記憶體從 63 MB 只長到約 83 MB，55 秒收完也整理完",
+   "每月 50 萬則錯誤：Sentry Team 約 US$132／月，自架換成每月約 4.1 GB 磁碟"
+  ],
+  "tags": [
+   "錯誤追蹤",
+   "自架",
+   "Sentry",
+   "FastAPI",
+   "Rust",
+   "SQLite"
+  ],
+  "path": "ep-006-rustrak/",
+  "lab": "ep-006-rustrak/lab",
+  "thumb": "ep-006-rustrak/og.jpg",
+  "createdAt": "2026-12-01T08:01:57+08:00"
  }
 ]

@@ -198,5 +198,45 @@
   "effort": "一個週末",
   "value": "付費小工具",
   "starred": false
+ },
+ {
+  "id": "ep-006-1",
+  "episode": "ep-006",
+  "no": 6,
+  "title": "macOS app 的當機報告收回自己家",
+  "pitch": "App 裝 Sentry 官方的 Apple 套件，網址指到自己的 Rustrak，當機資料不經第三方。",
+  "effort": "一個週末",
+  "value": "省 SaaS 月費，隱私當賣點",
+  "starred": false
+ },
+ {
+  "id": "ep-006-2",
+  "episode": "ep-006",
+  "no": 6,
+  "title": "接案標配：每個客戶一台錯誤看板",
+  "pitch": "用 FastAPI（Python 寫網站後端的框架）做的案子交付時附一個 Rustrak，客戶看得到「上線後壞了幾次」，維護合約更好談。",
+  "effort": "一個週末",
+  "value": "接案加值、維護合約",
+  "starred": false
+ },
+ {
+  "id": "ep-006-3",
+  "episode": "ep-006",
+  "no": 6,
+  "title": "FastAPI 指紋小套件",
+  "pitch": "把發現一的 3 行做成套件：用「錯誤種類＋網址」當指紋，Sentry 和 Rustrak 都適用。",
+  "effort": "一個週末",
+  "value": "開源帶名聲，順便導流到接案",
+  "starred": false
+ },
+ {
+  "id": "ep-006-4",
+  "episode": "ep-006",
+  "no": 6,
+  "title": "台灣中小企業的代管錯誤收件匣",
+  "pitch": "幫客戶在台灣機房代管、中文介面說明、按台數收費；AGPL 要求你改過的程式碼也要公開。",
+  "effort": "一個月",
+  "value": "按台數月費的代管服務",
+  "starred": false
  }
 ]

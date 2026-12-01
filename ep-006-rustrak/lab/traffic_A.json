@@ -1,0 +1,391 @@
+{
+ "requests": 280,
+ "status_codes": {
+  "bug1": {
+   "500": 50
+  },
+  "bug2": {
+   "500": 100
+  },
+  "bug3": {
+   "500": 30
+  },
+  "ok": {
+   "200": 100
+  }
+ },
+ "send_seconds": 3.2,
+ "issues": [
+  {
+   "id": "fe60eeee-dc62-4775-bb2e-99cb9c468694",
+   "short_id": "SHOP-API-32",
+   "title": "KeyError: 'crepe'",
+   "value": "'crepe'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.997874096Z",
+   "last_seen": "2026-11-30T23:50:53.997874096Z"
+  },
+  {
+   "id": "d9f80d42-cab7-4426-a0b3-4d1660efdae6",
+   "short_id": "SHOP-API-31",
+   "title": "KeyError: 'cookie'",
+   "value": "'cookie'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.979978369Z",
+   "last_seen": "2026-11-30T23:50:53.979978369Z"
+  },
+  {
+   "id": "f35dddf6-492d-4a19-a4fe-8f77fdd32637",
+   "short_id": "SHOP-API-30",
+   "title": "KeyError: 'muffin'",
+   "value": "'muffin'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.962692878Z",
+   "last_seen": "2026-11-30T23:50:53.962692878Z"
+  },
+  {
+   "id": "a5b6be85-13d0-48f2-8e6f-a74d93f0ff68",
+   "short_id": "SHOP-API-29",
+   "title": "KeyError: 'bagel'",
+   "value": "'bagel'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.944169094Z",
+   "last_seen": "2026-11-30T23:50:53.944169094Z"
+  },
+  {
+   "id": "039db683-1516-4c8a-97a4-8b8e99469cc2",
+   "short_id": "SHOP-API-28",
+   "title": "KeyError: 'donut'",
+   "value": "'donut'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.926653273Z",
+   "last_seen": "2026-11-30T23:50:53.926653273Z"
+  },
+  {
+   "id": "c7426265-6635-40e1-87a1-62d3eb8bde4d",
+   "short_id": "SHOP-API-27",
+   "title": "KeyError: 'tart'",
+   "value": "'tart'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.910056773Z",
+   "last_seen": "2026-11-30T23:50:53.910056773Z"
+  },
+  {
+   "id": "df55cfa8-3d07-4ddf-9416-c9391aa5187b",
+   "short_id": "SHOP-API-26",
+   "title": "KeyError: 'mochi'",
+   "value": "'mochi'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.893389359Z",
+   "last_seen": "2026-11-30T23:50:53.893389359Z"
+  },
+  {
+   "id": "3a192b59-98fb-493b-9f4d-d465c2ddf9e1",
+   "short_id": "SHOP-API-25",
+   "title": "KeyError: 'redbean'",
+   "value": "'redbean'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.875887712Z",
+   "last_seen": "2026-11-30T23:50:53.875887712Z"
+  },
+  {
+   "id": "08c08e10-d46e-4595-8071-33565bbae6d1",
+   "short_id": "SHOP-API-24",
+   "title": "KeyError: 'sesame'",
+   "value": "'sesame'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.859804354Z",
+   "last_seen": "2026-11-30T23:50:53.859804354Z"
+  },
+  {
+   "id": "46cd0a86-3c45-468b-91cf-1f37fc7263ee",
+   "short_id": "SHOP-API-23",
+   "title": "KeyError: 'papaya'",
+   "value": "'papaya'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.843064913Z",
+   "last_seen": "2026-11-30T23:50:53.843064913Z"
+  },
+  {
+   "id": "c21a6827-51bf-44ea-adf4-f668ecefdfc8",
+   "short_id": "SHOP-API-22",
+   "title": "KeyError: 'guava'",
+   "value": "'guava'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.827993012Z",
+   "last_seen": "2026-11-30T23:50:53.827993012Z"
+  },
+  {
+   "id": "45e1b5be-76a3-4ff0-848f-a4568bcbed88",
+   "short_id": "SHOP-API-21",
+   "title": "KeyError: 'lychee'",
+   "value": "'lychee'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.811725977Z",
+   "last_seen": "2026-11-30T23:50:53.811725977Z"
+  },
+  {
+   "id": "65b2e7c1-e9df-4e4d-a470-e4bc3c11dc23",
+   "short_id": "SHOP-API-20",
+   "title": "KeyError: 'durian'",
+   "value": "'durian'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.796997578Z",
+   "last_seen": "2026-11-30T23:50:53.796997578Z"
+  },
+  {
+   "id": "733ff17c-9c3b-4f8f-9670-35b236d8cd24",
+   "short_id": "SHOP-API-19",
+   "title": "KeyError: 'kiwi'",
+   "value": "'kiwi'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.781542013Z",
+   "last_seen": "2026-11-30T23:50:53.781542013Z"
+  },
+  {
+   "id": "f58079d2-1c82-48b5-9d2d-12cca712e103",
+   "short_id": "SHOP-API-18",
+   "title": "KeyError: 'melon'",
+   "value": "'melon'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.766693724Z",
+   "last_seen": "2026-11-30T23:50:53.766693724Z"
+  },
+  {
+   "id": "1386118e-f7d7-42e9-b097-509bb80dc498",
+   "short_id": "SHOP-API-17",
+   "title": "KeyError: 'grape'",
+   "value": "'grape'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.751126650Z",
+   "last_seen": "2026-11-30T23:50:53.751126650Z"
+  },
+  {
+   "id": "5b717819-5d56-42d5-9505-bee899ff65b6",
+   "short_id": "SHOP-API-16",
+   "title": "KeyError: 'peach'",
+   "value": "'peach'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.735957978Z",
+   "last_seen": "2026-11-30T23:50:53.735957978Z"
+  },
+  {
+   "id": "368e01bf-b711-4b58-889a-2f8fda9519e1",
+   "short_id": "SHOP-API-15",
+   "title": "KeyError: 'lemon'",
+   "value": "'lemon'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.720633805Z",
+   "last_seen": "2026-11-30T23:50:53.720633805Z"
+  },
+  {
+   "id": "1ee9a6be-8b7c-486e-993a-f66d8bbd40bc",
+   "short_id": "SHOP-API-14",
+   "title": "KeyError: 'jasmine'",
+   "value": "'jasmine'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.705826480Z",
+   "last_seen": "2026-11-30T23:50:53.705826480Z"
+  },
+  {
+   "id": "e191a814-cd5b-4b76-9139-bc059ceb5dfb",
+   "short_id": "SHOP-API-13",
+   "title": "KeyError: 'oolong'",
+   "value": "'oolong'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.690759176Z",
+   "last_seen": "2026-11-30T23:50:53.690759176Z"
+  },
+  {
+   "id": "958ee700-22f4-4b9e-81de-94c56f2ef108",
+   "short_id": "SHOP-API-12",
+   "title": "KeyError: 'boba'",
+   "value": "'boba'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.675007940Z",
+   "last_seen": "2026-11-30T23:50:53.675007940Z"
+  },
+  {
+   "id": "98b259df-a37d-42f9-8193-14cccde7e9a7",
+   "short_id": "SHOP-API-11",
+   "title": "KeyError: 'taro'",
+   "value": "'taro'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.660607247Z",
+   "last_seen": "2026-11-30T23:50:53.660607247Z"
+  },
+  {
+   "id": "c69aa067-61b9-4654-8ae6-7c3605a7a2c7",
+   "short_id": "SHOP-API-10",
+   "title": "KeyError: 'pudding'",
+   "value": "'pudding'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.644210142Z",
+   "last_seen": "2026-11-30T23:50:53.644210142Z"
+  },
+  {
+   "id": "42f7f8ba-f23b-4d04-98f9-a5585962a3ea",
+   "short_id": "SHOP-API-9",
+   "title": "KeyError: 'waffle'",
+   "value": "'waffle'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.628371636Z",
+   "last_seen": "2026-11-30T23:50:53.628371636Z"
+  },
+  {
+   "id": "d7ae9736-4324-4ce2-ad9a-2e47c363c960",
+   "short_id": "SHOP-API-8",
+   "title": "KeyError: 'scone'",
+   "value": "'scone'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.613194894Z",
+   "last_seen": "2026-11-30T23:50:53.613194894Z"
+  },
+  {
+   "id": "f176b45c-fd72-48c8-939b-09cdca5ebef7",
+   "short_id": "SHOP-API-7",
+   "title": "KeyError: 'brownie'",
+   "value": "'brownie'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.597924077Z",
+   "last_seen": "2026-11-30T23:50:53.597924077Z"
+  },
+  {
+   "id": "729a0e6e-2eff-45da-aa90-9d37ce3cc33d",
+   "short_id": "SHOP-API-6",
+   "title": "KeyError: 'mocha'",
+   "value": "'mocha'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.582564767Z",
+   "last_seen": "2026-11-30T23:50:53.582564767Z"
+  },
+  {
+   "id": "af016070-a570-436d-b551-eefb0212b17b",
+   "short_id": "SHOP-API-5",
+   "title": "KeyError: 'latte'",
+   "value": "'latte'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.568316558Z",
+   "last_seen": "2026-11-30T23:50:53.568316558Z"
+  },
+  {
+   "id": "340569ea-2315-4fb1-ba64-bf60deebd52e",
+   "short_id": "SHOP-API-4",
+   "title": "KeyError: 'mango'",
+   "value": "'mango'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.552187467Z",
+   "last_seen": "2026-11-30T23:50:53.552187467Z"
+  },
+  {
+   "id": "7a454569-7152-4ea3-a1fb-ac8b307f2980",
+   "short_id": "SHOP-API-3",
+   "title": "KeyError: 'matcha'",
+   "value": "'matcha'",
+   "culprit": "/price/{name}",
+   "event_count": 1,
+   "first_seen": "2026-11-30T23:50:53.537156880Z",
+   "last_seen": "2026-11-30T23:50:53.537156880Z"
+  },
+  {
+   "id": "9ae086d6-f5dc-4c15-bfcf-c32f553794bf",
+   "short_id": "SHOP-API-2",
+   "title": "KeyError: 'user 101 not found'",
+   "value": "'user 101 not found'",
+   "culprit": "/users/{uid}",
+   "event_count": 100,
+   "first_seen": "2026-11-30T23:50:51.911178634Z",
+   "last_seen": "2026-11-30T23:50:53.521542804Z"
+  },
+  {
+   "id": "e856a26c-cf75-4b72-ace3-ebb72048283d",
+   "short_id": "SHOP-API-1",
+   "title": "ZeroDivisionError: division by zero",
+   "value": "division by zero",
+   "culprit": "/checkout",
+   "event_count": 50,
+   "first_seen": "2026-11-30T23:50:51.054096082Z",
+   "last_seen": "2026-11-30T23:50:51.894226341Z"
+  }
+ ],
+ "raw_first_issue": {
+  "id": "fe60eeee-dc62-4775-bb2e-99cb9c468694",
+  "project_id": 1,
+  "short_id": "SHOP-API-32",
+  "title": "KeyError: 'crepe'",
+  "value": "'crepe'",
+  "culprit": "/price/{name}",
+  "logger": "",
+  "first_seen": "2026-11-30T23:50:53.997874096Z",
+  "last_seen": "2026-11-30T23:50:53.997874096Z",
+  "event_count": 1,
+  "level": "error",
+  "platform": "python",
+  "status": "unresolved",
+  "substatus": "new",
+  "priority": "high",
+  "assigned_to": null,
+  "assignee_type": null,
+  "issue_type": "error",
+  "issue_category": "error",
+  "first_release": "shop-api@1.4.2",
+  "last_release": "shop-api@1.4.2",
+  "status_details": {},
+  "user_count": 0,
+  "trend": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ }
+}

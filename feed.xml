@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-11-30T07:41:27+08:00</updated>
+  <updated>2026-12-01T08:01:57+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#006｜改一行網址，App 的錯誤報告收回自己的機器（Rustrak）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-006-rustrak/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-006-rustrak/</id>
+    <updated>2026-12-01T08:01:57+08:00</updated>
+    <category term="自架服務 self-hosted"/>
+    <summary>Rustrak 是自架的錯誤收件匣，聽得懂 Sentry 的格式：FastAPI 只改一行網址就搬家，2 萬則真實錯誤只讓它多用約 20 MB 記憶體。</summary>
+  </entry>
   <entry>
     <title>#005｜一拖就重算 300 萬班航班：越晚起飛越誤點（Mosaic）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-005-mosaic/"/>

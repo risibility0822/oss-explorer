@@ -1,177 +1,177 @@
 {
- "updatedAt": "2026-11-30T07:25:21+08:00",
+ "updatedAt": "2026-12-01T07:25:05+08:00",
  "public": {
   "TW": {
    "source": {
     "name": "Google Trends 台灣每日熱搜",
     "url": "https://trends.google.com/trending?geo=TW",
-    "fetchedAt": "2026-11-30T07:25:21+08:00",
+    "fetchedAt": "2026-12-01T07:25:05+08:00",
     "via": "RSS"
    },
    "items": [
     {
-     "title": "飛機",
-     "traffic": "1000+",
-     "pubDate": "Sun, 29 Nov 2026 14:50:00 -0800",
-     "news": [],
-     "n": 1000,
+     "title": "俠盜獵車手vi",
+     "traffic": "2000+",
+     "pubDate": "Mon, 30 Nov 2026 14:30:00 -0800",
+     "news": [
+      {
+       "title": "GTA 6帶旺遊戲生態系 宏碁遊戲看好長尾效應",
+       "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000776477_JGM3VOIB8KL0ET6GQLDOP",
+       "source": "DIGITIMES"
+      },
+      {
+       "title": "太操效能？部分玩家回報《GTA6》導致 PS5 故障，一位實況主的主機還玩到冒煙",
+       "url": "https://www.kocpc.com.tw/archives/705048",
+       "source": "電腦王阿達"
+      }
+     ],
+     "n": 2000,
      "stock": false
     },
     {
-     "title": "氣溫",
-     "traffic": "1000+",
-     "pubDate": "Sun, 29 Nov 2026 14:40:00 -0800",
+     "title": "退休",
+     "traffic": "2000+",
+     "pubDate": "Mon, 30 Nov 2026 14:20:00 -0800",
      "news": [
       {
-       "title": "一早冷到剩8.1°C！未來1週天氣大反轉 白天暖如春、早晚仍涼",
-       "url": "https://tw.news.yahoo.com/%E6%97%A9%E5%86%B7%E5%88%B0%E5%89%A98-1-c-%E6%9C%AA%E4%BE%861%E9%80%B1%E5%A4%A9%E6%B0%A3%E5%A4%A7%E5%8F%8D%E8%BD%89-%E7%99%BD%E5%A4%A9%E6%9A%96%E5%A6%82%E6%98%A5-072700805.html",
-       "source": "Yahoo新聞"
+       "title": "「剩最後100萬」卻賣房…退休夫妻背逾20年房貸 1隱形開銷逼到含淚租屋",
+       "url": "https://udn.com/news/story/6812/9909327",
+       "source": "UDN"
       },
       {
-       "title": "未來1周日夜溫差大！明清晨低溫下探10度 這日東北季風增強",
-       "url": "https://udn.com/news/story/7266/9909382",
+       "title": "退休爽玩10年花掉775萬！75歲阿公驚覺算錯1事慘了",
+       "url": "https://ec.ltn.com.tw/article/breakingnews/5657549",
+       "source": "自由財經"
+      }
+     ],
+     "n": 2000,
+     "stock": false
+    },
+    {
+     "title": "衛星",
+     "traffic": "200+",
+     "pubDate": "Mon, 30 Nov 2026 15:10:00 -0800",
+     "news": [
+      {
+       "title": "US approves SpaceX plan to send a million data satellites to space",
+       "url": "https://www.bbc.com/news/articles/cwp836l8n1jgo",
+       "source": "BBC"
+      },
+      {
+       "title": "SpaceX Gets Approval to Launch One Million Satellites for Orbital Data Centers",
+       "url": "https://www.wsj.com/business/fcc-authorizes-spacex-to-build-1-million-data-centers-in-space-0eb20ee7",
+       "source": "WSJ"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "博通",
+     "traffic": "200+",
+     "pubDate": "Mon, 30 Nov 2026 14:40:00 -0800",
+     "news": [
+      {
+       "title": "客製化晶片商機爆發 博通獲AI巨頭大單力抗晶片族群回檔",
+       "url": "https://tw.stock.yahoo.com/news/%E5%AE%A2%E8%A3%BD%E5%8C%96%E6%99%B6%E7%89%87%E5%95%86%E6%A9%9F%E7%88%86%E7%99%BC-%E5%8D%9A%E9%80%9A%E7%8D%B2ai%E5%B7%A8%E9%A0%AD%E5%A4%A7%E5%96%AE%E5%8A%9B%E6%8A%97%E6%99%B6%E7%89%87%E6%97%8F%E7%BE%A4%E5%9B%9E%E6%AA%94-032612598.html",
+       "source": "Yahoo股市"
+      },
+      {
+       "title": "《美股主題週報》ASIC與GPU的競合—AVGO、TSM",
+       "url": "https://www.ttv.com.tw/finance/view/112026301400BBEF48DC6A864D348A21C7A62DA9E5D08678/587",
+       "source": "台視全球資訊網"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "機器人",
+     "traffic": "200+",
+     "pubDate": "Mon, 30 Nov 2026 14:40:00 -0800",
+     "news": [],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "新光人壽",
+     "traffic": "100+",
+     "pubDate": "Mon, 30 Nov 2026 14:50:00 -0800",
+     "news": [],
+     "n": 100,
+     "stock": false
+    },
+    {
+     "title": "價格",
+     "traffic": "100+",
+     "pubDate": "Mon, 30 Nov 2026 14:40:00 -0800",
+     "news": [
+      {
+       "title": "全球汽柴油降價通膨減壓 各國央行鷹調有望變小",
+       "url": "https://money.udn.com/money/story/5599/9909655",
+       "source": "經濟日報"
+      },
+      {
+       "title": "美汽油價格繼續下降 平均每加侖3.51美元",
+       "url": "https://www.epochtimes.com/b5/26/11/30/n14898378.htm",
+       "source": "大紀元"
+      }
+     ],
+     "n": 100,
+     "stock": false
+    },
+    {
+     "title": "apple",
+     "traffic": "100+",
+     "pubDate": "Mon, 30 Nov 2026 14:40:00 -0800",
+     "news": [
+      {
+       "title": "Save on Apple Watches, AirTags, AirPods, Macs and iPads for Cyber Monday",
+       "url": "https://www.cnn.com/cnn-underscored/deals/apple-cyber-monday-deals-2026-11-30",
+       "source": "CNN"
+      },
+      {
+       "title": "Save Up to $300 on a MacBook By Shopping During Cyber Monday",
+       "url": "https://www.wired.com/story/best-cyber-monday-macbook-deals-11-30-2026/",
+       "source": "WIRED"
+      }
+     ],
+     "n": 100,
+     "stock": false
+    },
+    {
+     "title": "那斯達克綜合指數",
+     "traffic": "100+",
+     "pubDate": "Mon, 30 Nov 2026 14:40:00 -0800",
+     "news": [
+      {
+       "title": "〈美股盤後〉AI股強彈難救11月！費半漲近3%、Anthropic飆近16% 標普寫3月來最慘",
+       "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E7%9B%A4%E5%BE%8C-ai%E8%82%A1%E5%BC%B7%E5%BD%88%E9%9B%A3%E6%95%9111%E6%9C%88-%E8%B2%BB%E5%8D%8A%E6%BC%B2%E8%BF%913-anthropic%E9%A3%86%E8%BF%9116-%E6%A8%99%E6%99%AE%E5%AF%AB3%E6%9C%88%E4%BE%86%E6%9C%80%E6%85%98-220042575.html",
+       "source": "Yahoo股市"
+      },
+      {
+       "title": "美股早盤／Anthropic、特斯拉領軍...四大指數齊揚 台積電ADR強彈4%",
+       "url": "https://udn.com/news/story/6811/9911753",
        "source": "UDN"
       }
      ],
-     "n": 1000,
-     "stock": false
-    },
-    {
-     "title": "馬刺對塞爾提克",
-     "traffic": "1000+",
-     "pubDate": "Sun, 29 Nov 2026 13:30:00 -0800",
-     "news": [
-      {
-       "title": "NBA》灰狼客場戰國王！雙方皆有課題待解",
-       "url": "https://tw.sports.yahoo.com/news/nba-%E7%81%B0%E7%8B%BC%E5%AE%A2%E5%A0%B4%E6%88%B0%E5%9C%8B%E7%8E%8B-%E9%9B%99%E6%96%B9%E7%9A%86%E6%9C%89%E8%AA%B2%E9%A1%8C%E5%BE%85%E8%A7%A3-130952543.html",
-       "source": "Yahoo運動"
-      },
-      {
-       "title": "NBA頂尖對決！西區龍頭馬刺主場迎戰塞爾提克 | 民視新聞網",
-       "url": "https://today.line.me/tw/v3/article/QwkM5Qz",
-       "source": "LINE TODAY"
-      }
-     ],
-     "n": 1000,
-     "stock": false
-    },
-    {
-     "title": "每股盈餘",
-     "traffic": "1000+",
-     "pubDate": "Sun, 29 Nov 2026 13:20:00 -0800",
-     "news": [
-      {
-       "title": "Rubrik 11/30 公佈Q3財報倒數：營收暴增22.9%但EPS恐下滑20%，能否延續「全勝」驚喜？",
-       "url": "https://www.forecastock.tw/article/cmoneyairesearcher-ffdea84f-ec48-11f1-82df-c91c09d5d344",
-       "source": "美股放大鏡"
-      },
-      {
-       "title": "Guggenheim維持Rubrik「買進」評等，目標價從116美元調升至120美元",
-       "url": "https://tw.tradingview.com/news/tradingview:9876a59dcf90c:0/",
-       "source": "TradingView"
-      }
-     ],
-     "n": 1000,
-     "stock": false
-    },
-    {
-     "title": "灰熊對湖人",
-     "traffic": "1000+",
-     "pubDate": "Sun, 29 Nov 2026 13:00:00 -0800",
-     "news": [
-      {
-       "title": "[流言板]湖人官方：东契奇半场20+次数超越詹姆斯位居历史第二",
-       "url": "https://bbs.hupu.com/644311185.html",
-       "source": "虎扑"
-      },
-      {
-       "title": "湖人队对阵灰熊队伤病报告：格莱姆斯、伊迪及斯图尔特的情况更新",
-       "url": "https://www.sohu.com/a/1108076179_120753534",
-       "source": "Sohu"
-      }
-     ],
-     "n": 1000,
-     "stock": false
-    },
-    {
-     "title": "thứ hạng của arsenal gặp man city",
-     "traffic": "200+",
-     "pubDate": "Sun, 29 Nov 2026 14:40:00 -0800",
-     "news": [
-      {
-       "title": "TRỰC TIẾPTrực tiếp Arsenal vs Manchester City: Arsenal nhỉnh hơn trước Manchester City, chưa có bàn thắng",
-       "url": "https://twaslnews1.twaslnews.com/8504893/",
-       "source": "شبكة تواصل الإخبارية"
-      },
-      {
-       "title": "Sao Man City bị chỉ trích 'như đứa trẻ' trong trận đại chiến với Arsenal",
-       "url": "https://thethao247.vn/493-sao-man-city-bi-chi-trich-nhu-dua-tre-trong-tran-dai-chien-voi-arsenal-c2-d448622.html",
-       "source": "Thể Thao 247"
-      }
-     ],
-     "n": 200,
-     "stock": false
-    },
-    {
-     "title": "f1 卡達",
-     "traffic": "200+",
-     "pubDate": "Sun, 29 Nov 2026 14:10:00 -0800",
-     "news": [
-      {
-       "title": "F1》不滿梅賽德斯排位賽安排 Antonelli錯失桿位後要求車隊檢討",
-       "url": "https://tw.sports.yahoo.com/news/f1-%E4%B8%8D%E6%BB%BF%E6%A2%85%E8%B3%BD%E5%BE%B7%E6%96%AF%E6%8E%92%E4%BD%8D%E8%B3%BD%E5%AE%89%E6%8E%92-antonelli%E9%8C%AF%E5%A4%B1%E6%A1%BF%E4%BD%8D%E5%BE%8C%E8%A6%81%E6%B1%82%E8%BB%8A%E9%9A%8A%E6%AA%A2%E8%A8%8E-102300930.html",
-       "source": "Yahoo運動"
-      },
-      {
-       "title": "【F1】2026-23卡達GP排位賽：Russell與Mercedes車隊展現壓倒性實力 紅軍陷入泥沼讓Lindblad乘隙而入- 賽車",
-       "url": "https://www.sportsv.net/articles/129652",
-       "source": "運動視界Sports Vision"
-      }
-     ],
-     "n": 200,
-     "stock": false
-    },
-    {
-     "title": "klasemen arsenal vs man city",
-     "traffic": "100+",
-     "pubDate": "Sun, 29 Nov 2026 15:00:00 -0800",
-     "news": [
-      {
-       "title": "Maresca Coret Cherki dari Skuad Manchester City Lawan Arsenal",
-       "url": "https://twaslnews1.twaslnews.com/8498695/",
-       "source": "شبكة تواصل الإخبارية"
-      },
-      {
-       "title": "Arsenal bermain imbang dengan Man City dalam pertandingan yang penuh kontroversi.",
-       "url": "https://www.vietnam.vn/id/arsenal-hoa-man-city-trong-tran-cau-gay-tranh-cai",
-       "source": "Vietnam.vn"
-      }
-     ],
      "n": 100,
      "stock": false
     },
     {
-     "title": "洛杉矶道奇",
+     "title": "goog",
      "traffic": "100+",
-     "pubDate": "Sun, 29 Nov 2026 15:00:00 -0800",
-     "news": [],
-     "n": 100,
-     "stock": false
-    },
-    {
-     "title": "能源政策",
-     "traffic": "100+",
-     "pubDate": "Sun, 29 Nov 2026 14:50:00 -0800",
+     "pubDate": "Mon, 30 Nov 2026 14:10:00 -0800",
      "news": [
       {
-       "title": "廢除非核家園公投案通過 政院強調遵循三原則審慎作業",
-       "url": "https://news.pts.org.tw/article/837834",
-       "source": "你的公共電視"
+       "title": "Alphabet Stock Just Hit a 1-Year Low. Why Is Google's Parent Borrowing So Much Money?",
+       "url": "https://www.fool.com/investing/2026/11/21/alphabet-stock-just-hit-a-1-year-low-why-is-google-s-parent-borrowing-so-much-money/",
+       "source": "The Motley Fool"
       },
       {
-       "title": "選後拚經濟 工商協進會︰基本面穩健",
-       "url": "https://ec.ltn.com.tw/article/paper/1780429",
-       "source": "自由財經"
+       "title": "Prediction: Google’s Next Rally Is Just Getting Started",
+       "url": "https://247wallst.com/investing/2026/11/30/prediction-googles-next-rally-is-just-getting-started/",
+       "source": "24/7 Wall St."
       }
      ],
      "n": 100,
@@ -183,56 +183,42 @@
    "source": {
     "name": "Google Trends 美國每日熱搜",
     "url": "https://trends.google.com/trending?geo=US",
-    "fetchedAt": "2026-11-30T07:25:21+08:00",
+    "fetchedAt": "2026-12-01T07:25:05+08:00",
     "via": "RSS"
    },
    "items": [
     {
-     "title": "joe montana",
+     "title": "wizards vs hornets",
      "traffic": "2000+",
-     "pubDate": "Sun, 29 Nov 2026 15:00:00 -0800",
+     "pubDate": "Mon, 30 Nov 2026 15:00:00 -0800",
      "news": [
       {
-       "title": "Is Brock Purdy Really the Next Joe Montana?",
-       "url": "https://bvmsports.com/2026/11/27/is-brock-purdy-really-the-next-joe-montana/",
-       "source": "BVM Sports"
+       "title": "Wizards at Hornets preview: Washington kicks off the Adam Caporn Era on Monday",
+       "url": "https://www.bulletsforever.com/washington-wizards-preview/74453/washington-wizards-charlotte-hornets-nba-game-preview",
+       "source": "Bullets Forever"
+      },
+      {
+       "title": "Hornets vs Wizards Prediction, Pick, NBA Odds for Monday, November 30",
+       "url": "https://sports.yahoo.com/betting/articles/hornets-vs-wizards-prediction-pick-143244152.html",
+       "source": "Yahoo Sports"
       }
      ],
      "n": 2000,
      "stock": false
     },
     {
-     "title": "boca juniors - gimnasia",
+     "title": "nuggets vs pistons",
      "traffic": "2000+",
-     "pubDate": "Sun, 29 Nov 2026 15:00:00 -0800",
+     "pubDate": "Mon, 30 Nov 2026 15:00:00 -0800",
      "news": [
       {
-       "title": "Watch Boca Juniors vs Gimnasia y Esgrima La Plata",
-       "url": "https://www.fubo.tv/welcome/matches/EP015987116210",
-       "source": "Fubo"
+       "title": "Pistons vs. Nuggets preview: Bounce back chance for both teams",
+       "url": "https://www.detroitbadboys.com/detroit-pistons-game-day/51626/pistons-vs-nuggets-preview",
+       "source": "Detroit Bad Boys"
       },
       {
-       "title": "La formación de Boca vs. Gimnasia (LP), por el Torneo Clausura",
-       "url": "https://www.tycsports.com/boca-juniors/formacion-boca-gimnasia-lp-torneo-clausura-id773340.html",
-       "source": "TyC Sports"
-      }
-     ],
-     "n": 2000,
-     "stock": false
-    },
-    {
-     "title": "is mike evans playing today",
-     "traffic": "2000+",
-     "pubDate": "Sun, 29 Nov 2026 14:50:00 -0800",
-     "news": [
-      {
-       "title": "Greenlaw Returns, Evans Active vs. Seahawks; Inactives Week 12 #SEAvsSF",
-       "url": "https://www.49ers.com/news/greenlaw-returns-evans-active-vs-seahawks-inactives-week-12-seavssf",
-       "source": "49ers.com"
-      },
-      {
-       "title": "Mike Evans is expected to play against the Seahawks",
-       "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/mike-evans-is-expected-to-play-against-the-seahawks",
+       "title": "Jamal Murray (knee) downgraded to out Monday",
+       "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-11-30/jamal-murray-knee-downgraded-to-out-monday",
        "source": "NBC Sports"
       }
      ],
@@ -240,133 +226,152 @@
      "stock": false
     },
     {
-     "title": "i play rocky cast",
+     "title": "blue jackets vs penguins",
      "traffic": "500+",
-     "pubDate": "Sun, 29 Nov 2026 15:00:00 -0800",
+     "pubDate": "Mon, 30 Nov 2026 15:10:00 -0800",
      "news": [
       {
-       "title": "Strong ‘I Play Rocky,’ ‘How to Rob a Bank’ KO and More: Amazon MGM Distribution Head on 2026 Highs and Lows",
-       "url": "https://www.hollywoodreporter.com/movies/movie-features/amazon-mgm-theatrical-i-play-rocky-rob-a-bank-bond-madden-1236764040/",
-       "source": "The Hollywood Reporter"
+       "title": "Blue Jackets vs Penguins Prediction, Pick, NHL Odds for Monday, November 30",
+       "url": "https://sports.yahoo.com/betting/articles/blue-jackets-vs-penguins-prediction-182418618.html",
+       "source": "Yahoo Sports"
       },
       {
-       "title": "‘I’m dyslexic and I’m a writer’: How ‘I Play Rocky’ screenwriter Peter Gamble beat his own long odds",
-       "url": "https://www.yahoo.com/entertainment/movies/articles/m-dyslexic-m-writer-play-130500423.html",
+       "title": "Game Preview: Battling in the Burgh",
+       "url": "https://www.nhl.com/bluejackets/news/game-preview-113026",
+       "source": "NHL.com"
+      }
+     ],
+     "n": 500,
+     "stock": false
+    },
+    {
+     "title": "rider vs uconn",
+     "traffic": "500+",
+     "pubDate": "Mon, 30 Nov 2026 15:10:00 -0800",
+     "news": [
+      {
+       "title": "How to watch UConn men's basketball vs. Rider: Time, TV and more",
+       "url": "https://www.ctinsider.com/sports/uconn-mens-basketball/article/how-to-watch-uconn-vs-rider-time-tv-lineups-22554933.php",
+       "source": "CT Insider"
+      },
+      {
+       "title": "UConn men's basketball vs Rider | Live updates",
+       "url": "https://sports.yahoo.com/mens-college-basketball/articles/uconn-mens-basketball-vs-rider-213044902.html",
+       "source": "Yahoo Sports"
+      }
+     ],
+     "n": 500,
+     "stock": false
+    },
+    {
+     "title": "burger king snoopy meal",
+     "traffic": "500+",
+     "pubDate": "Mon, 30 Nov 2026 15:10:00 -0800",
+     "news": [
+      {
+       "title": "I Tried Burger King’s New Peanuts Menu—And It Deserves Its Own Holiday Special",
+       "url": "https://www.yahoo.com/lifestyle/food-drink/articles/tried-burger-king-peanuts-menu-212452539.html",
        "source": "Yahoo"
-      }
-     ],
-     "n": 500,
-     "stock": false
-    },
-    {
-     "title": "hunter king",
-     "traffic": "500+",
-     "pubDate": "Sun, 29 Nov 2026 15:00:00 -0800",
-     "news": [
-      {
-       "title": "‘Eight Nights for Love’ Cast, Plot, Filming Locations & How to Watch the Hunter King Holiday Movie",
-       "url": "https://www.imdb.com/it/news/ni66133164/?ref_=nwc_art_perm",
-       "source": "IMDb"
       },
       {
-       "title": "Hallmark’s Hunter King Chats Hanukkah Traditions, Working with Dan Jeannotte, & Being ‘Team Ruin the Friendship’ in Exclusive Interview",
-       "url": "https://www.newsbreak.com/just-jared-291401107/5036825330260-hallmark-s-hunter-king-chats-hanukkah-traditions-working-with-dan-jeannotte-being-team-ruin-the-friendship-in-exclusive-interview",
-       "source": "NewsBreak: Local News & Alerts"
+       "title": "Burger King and ‘Peanuts’ holiday collaboration welcomes Snoopy & the gang",
+       "url": "https://www.ocregister.com/2026/11/30/burger-king-and-peanuts-holiday-collaboration-welcomes-snoopy-the-gang/",
+       "source": "Orange County Register"
       }
      ],
      "n": 500,
      "stock": false
     },
     {
-     "title": "miami heat vs cleveland cavaliers timeline",
-     "traffic": "500+",
-     "pubDate": "Sun, 29 Nov 2026 15:00:00 -0800",
-     "news": [
-      {
-       "title": "NBA fills out Heat schedule with games vs. Pacers, Cavs; Adebayo bristles at Cup tiebreaker",
-       "url": "https://www.sun-sentinel.com/2026/11/28/nba-fills-out-heat-schedule-with-games-vs-pacers-cavs-adebayo-bristles-at-cup-tiebreaker/",
-       "source": "Sun Sentinel"
-      },
-      {
-       "title": "Heat gets clarity on schedule after being eliminated from NBA Cup. Also, clutch stuff and more",
-       "url": "https://www.miamiherald.com/sports/nba/miami-heat/article318282449.html",
-       "source": "Miami Herald"
-      }
-     ],
-     "n": 500,
-     "stock": false
-    },
-    {
-     "title": "fc porto vs sporting cp standings",
-     "traffic": "500+",
-     "pubDate": "Sun, 29 Nov 2026 14:50:00 -0800",
-     "news": [
-      {
-       "title": "Gabri Veiga scores as Porto lead Sporting Lisboa 1-0 in Primeira Liga",
-       "url": "https://m.dongqiudi.com/en/news/288918",
-       "source": "懂球帝"
-      },
-      {
-       "title": "Licensable picture: Primeira Liga - FC Porto v Sporting CP",
-       "url": "https://www.reutersconnect.com/item/primeira-liga-fc-porto-v-sporting-cp/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1VQMUVNQlQxT0xDM1o",
-       "source": "Reuters Connect"
-      }
-     ],
-     "n": 500,
-     "stock": false
-    },
-    {
-     "title": "eric winter",
+     "title": "prison",
      "traffic": "200+",
-     "pubDate": "Sun, 29 Nov 2026 15:10:00 -0800",
+     "pubDate": "Mon, 30 Nov 2026 15:10:00 -0800",
      "news": [
       {
-       "title": "'The Rookie's Eric Winter Asks Fans Not To \"Blur The Lines\"",
-       "url": "https://deadline.com/2026/11/the-rookie-eric-winter-asks-fans-not-blur-lines-onscreen-relationship-1237234957/",
-       "source": "Deadline"
+       "title": "Alabama settles with DOJ over allegations of widespread prison abuse",
+       "url": "https://www.washingtonpost.com/national-security/2026/11/30/alabama-settles-with-doj-over-allegations-widespread-prison-abuse/",
+       "source": "The Washington Post"
       },
       {
-       "title": "Eric Winter Calls Out ‘The Rookie’ Fans For Shipping Him With His Co-Star Ahead of 18th Wedding Anniversary",
-       "url": "https://www.imdb.com/it/news/ni66132313/?ref_=nm_nwr_2",
-       "source": "IMDb"
+       "title": "U.S. Department of Justice reaches settlement with Alabama over prison conditions lawsuit",
+       "url": "https://whnt.com/news/alabama-news/us-department-of-justice-reaches-settlement-with-alabama-department-of-corrections/",
+       "source": "WHNT.com"
       }
      ],
      "n": 200,
      "stock": false
     },
     {
-     "title": "jon bernthal",
+     "title": "airline",
      "traffic": "200+",
-     "pubDate": "Sun, 29 Nov 2026 15:10:00 -0800",
+     "pubDate": "Mon, 30 Nov 2026 15:10:00 -0800",
      "news": [
       {
-       "title": "Jon Bernthal’s Gritty Taylor Sheridan Thriller Is Officially Being Removed From Netflix",
-       "url": "https://collider.com/taylor-sheridan-those-who-wish-me-dead-leaving-netflix-december-2026/",
-       "source": "Collider"
+       "title": "Budget airline unleashes $399 ‘all-you-can-fly’ pass with one big catch",
+       "url": "https://www.foxnews.com/travel/budget-airline-unleashes-399-all-you-can-fly-pass-one-big-catch",
+       "source": "Fox News"
       },
       {
-       "title": "Those Who Wish Me Dead Leaves Netflix on December 1",
-       "url": "https://demokratis.co.id/en/those-who-wish-me-dead-netflix-removal",
-       "source": "Demokratis.co.id"
+       "title": "Frontier Airlines Begins Black Friday With Head-Turning Deals On Its All-You-Can-Fly GoWild Pass",
+       "url": "https://www.thetravel.com/frontier-airlines-gowild-annual-pass-2027-black-friday-cyber-week-deal-launch/",
+       "source": "TheTravel"
       }
      ],
      "n": 200,
      "stock": false
     },
     {
-     "title": "cne ecuador",
+     "title": "george clooney",
      "traffic": "200+",
-     "pubDate": "Sun, 29 Nov 2026 15:00:00 -0800",
+     "pubDate": "Mon, 30 Nov 2026 15:00:00 -0800",
      "news": [
       {
-       "title": "Ecuador acude a las urnas en jornada clave para gobierno de Noboa y afectada por las lluvias",
-       "url": "https://apnews.com/article/ecuador-elecciones-intermedias-cc3ba923250d47c33a0e87245ff4754f",
-       "source": "AP News"
+       "title": "George Clooney, 64: “I’m Only Two Years Older Than Brad Pitt, but I Look Much Older”",
+       "url": "https://graziamagazine.com/us/articles/george-clooney-64-im-only-two-years-older-than-brad-pitt-but-i-look-much-older/",
+       "source": "Grazia"
       },
       {
-       "title": "Cierran las urnas en comicios intermedios clave para el gobierno de Noboa en Ecuador",
-       "url": "https://www.houstonchronicle.com/news/world/article/ecuador-acude-a-las-urnas-en-jornada-clave-para-22554894.php",
-       "source": "Houston Chronicle"
+       "title": "In 1994, George Clooney was making $40,000 a week and still “could not get an audition for two lines in a movie”",
+       "url": "https://faroutmagazine.co.uk/george-clooney-could-not-get-an-audition-for-two-lines-in-a-movie/",
+       "source": "Far Out Magazine"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "accident lawyer",
+     "traffic": "200+",
+     "pubDate": "Mon, 30 Nov 2026 15:00:00 -0800",
+     "news": [
+      {
+       "title": "Car Accident Lawyers in Denver, CO: 3 Local Firms to Know",
+       "url": "https://ritzherald.com/car-accident-lawyers-in-denver-co-3-local-firms-to-know/",
+       "source": "The Ritz Herald"
+      },
+      {
+       "title": "Phillips Law Group: Arizona’s Most Highly Reviewed, Rated & Awarded Personal Injury Law Firm",
+       "url": "https://www.kitsapsun.com/press-release/story/831530/phillips-law-group-arizonas-most-highly-reviewed-rated-awarded-personal-injury-law-firm/",
+       "source": "Kitsap Sun"
+      }
+     ],
+     "n": 200,
+     "stock": false
+    },
+    {
+     "title": "equifax settlement",
+     "traffic": "200+",
+     "pubDate": "Mon, 30 Nov 2026 15:00:00 -0800",
+     "news": [
+      {
+       "title": "Equifax settlement: How to claim up to $280",
+       "url": "https://www.usatoday.com/story/money/2026/11/28/equifax-settlement-deadline-claim-payment/92829310007/",
+       "source": "USA Today"
+      },
+      {
+       "title": "Deadline nears to claim payment from Equifax's $100M credit score settlement",
+       "url": "https://www.fox13news.com/news/deadline-nears-claim-payment-from-equifaxs-100m-credit-score-settlement",
+       "source": "FOX 13 Tampa Bay"
       }
      ],
      "n": 200,
@@ -380,137 +385,127 @@
    "source": {
     "name": "Hacker News 首頁",
     "url": "https://news.ycombinator.com/",
-    "fetchedAt": "2026-11-30T07:25:26+08:00"
+    "fetchedAt": "2026-12-01T07:25:09+08:00"
    },
    "items": [
     {
-     "title": "MIT cryptography workshop had a panel on \"Understanding the Anthropic results\"",
-     "url": "https://news.ycombinator.com/item?id=50692564",
-     "link": "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3",
-     "score": 175,
-     "comments": 84
+     "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography (CIRG)",
+     "url": "https://news.ycombinator.com/item?id=50707834",
+     "link": "https://cirg.org/statements/1/?dedupe",
+     "score": 79,
+     "comments": 25
     },
     {
-     "title": "Why I can't sell you a €1 email inbox",
-     "url": "https://news.ycombinator.com/item?id=50690685",
-     "link": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
-     "score": 576,
-     "comments": 282
+     "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices [pdf]",
+     "url": "https://news.ycombinator.com/item?id=50707904",
+     "link": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+     "score": 36,
+     "comments": 5
     },
     {
-     "title": "Banned from Google?",
-     "url": "https://news.ycombinator.com/item?id=50693315",
-     "link": "https://bannedfromgoogle.com/",
-     "score": 19,
-     "comments": 4
+     "title": "CrowdGPT – A Collaboratively Trained AI",
+     "url": "https://news.ycombinator.com/item?id=50705136",
+     "link": "https://www.crowdgpt.net/",
+     "score": 231,
+     "comments": 89
     },
     {
-     "title": "If you want failover to work well, use it often",
-     "url": "https://news.ycombinator.com/item?id=50689816",
-     "link": "https://bencane.com/posts/2026-11-25-failover-often/",
-     "score": 241,
-     "comments": 64
+     "title": "Cryptanalytic result from Anthropic: paper title leaked",
+     "url": "https://news.ycombinator.com/item?id=50701252",
+     "link": "https://twitter.com/justalexoki/status/2127397764250456277",
+     "score": 476,
+     "comments": 616
     },
     {
-     "title": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
-     "url": "https://news.ycombinator.com/item?id=50689903",
-     "link": "https://arxiv.org/abs/2611.27425",
-     "score": 177,
-     "comments": 65
+     "title": "Quantum Quasi-polynomial algorithms for lattice problems",
+     "url": "https://news.ycombinator.com/item?id=50704958",
+     "link": "https://scottaaronson.blog/?p=10405",
+     "score": 134,
+     "comments": 44
     },
     {
-     "title": "Nearly 2B credentials exposed in a publicly accessible database",
-     "url": "https://news.ycombinator.com/item?id=50690043",
-     "link": "https://www.expressvpn.com/research/2billion-credentials-exposed",
-     "score": 165,
-     "comments": 77
+     "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+     "url": "https://news.ycombinator.com/item?id=50698903",
+     "link": "https://github.com/QuixiAI/nvdriver",
+     "score": 758,
+     "comments": 381
     },
     {
-     "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-     "url": "https://news.ycombinator.com/item?id=50686688",
-     "link": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
-     "score": 570,
-     "comments": 291
+     "title": "Usb2shell: Root on Linux from a USB Plug-In",
+     "url": "https://news.ycombinator.com/item?id=50706614",
+     "link": "https://usb2shell.com/",
+     "score": 63,
+     "comments": 16
     },
     {
-     "title": "The End of Robot Learning and the Last Research Agenda",
-     "url": "https://news.ycombinator.com/item?id=50692592",
-     "link": "https://vedder.io/misc/end_of_robot_learning.html",
-     "score": 17,
-     "comments": 9
-    },
-    {
-     "title": "Microplastics in household dust",
-     "url": "https://news.ycombinator.com/item?id=50690267",
-     "link": "https://idw-online.de/en/news881452",
-     "score": 112,
-     "comments": 130
-    },
-    {
-     "title": "ICE Is Spiking Its Use of Flock Cameras to Apprehend Immigrants",
-     "url": "https://news.ycombinator.com/item?id=50692780",
-     "link": "https://futurism.com/future-society/ice-immigration-enforcement-flock-alpr-surveillance-cops",
-     "score": 57,
-     "comments": 10
-    },
-    {
-     "title": "A Completely Useless Instruction?",
-     "url": "https://news.ycombinator.com/item?id=50670180",
-     "link": "https://www.os2museum.com/wp/a-completely-useless-instruction/",
-     "score": 25,
+     "title": "ItaliaCiv",
+     "url": "https://news.ycombinator.com/item?id=50707363",
+     "link": "https://italiaciv.it/",
+     "score": 12,
      "comments": 0
     },
     {
-     "title": "Underrated reasons to be thankful VI",
-     "url": "https://news.ycombinator.com/item?id=50690404",
-     "link": "https://dynomight.net/thanks-6/",
-     "score": 97,
-     "comments": 35
+     "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
+     "url": "https://news.ycombinator.com/item?id=50699217",
+     "link": "https://weights-as-code.pages.dev/",
+     "score": 462,
+     "comments": 149
     },
     {
-     "title": "Borland's DOS compilers, rebuilt from their own binaries",
-     "url": "https://news.ycombinator.com/item?id=50687448",
-     "link": "https://github.com/abedegno/borland-reborn",
-     "score": 188,
-     "comments": 75
+     "title": "Behringer shuts down its German development center after 37 Years",
+     "url": "https://news.ycombinator.com/item?id=50705876",
+     "link": "https://synthanatomy.com/2026/11/behringer-shuts-down-its-german-development-center-after-37-years.html",
+     "score": 191,
+     "comments": 96
     },
     {
-     "title": "Four federal cases trace $974M in Nvidia chips and servers to China",
-     "url": "https://news.ycombinator.com/item?id=50690625",
-     "link": "https://ailately.com/articles/chip-smuggling-route-to-china",
-     "score": 171,
-     "comments": 76
+     "title": "We Must Pace the Frontier, Part 2",
+     "url": "https://news.ycombinator.com/item?id=50699609",
+     "link": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "score": 316,
+     "comments": 591
     },
     {
-     "title": "\"This message has been on the screen for almost two hours now.\"",
-     "url": "https://news.ycombinator.com/item?id=50680841",
-     "link": "https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/",
-     "score": 199,
-     "comments": 126
+     "title": "Rail Cube in Prolog",
+     "url": "https://news.ycombinator.com/item?id=50686625",
+     "link": "https://chen.cat/prolog/railcube/",
+     "score": 13,
+     "comments": 0
+    },
+    {
+     "title": "Show HN: Device, a free open-source DAW for Mac, Windows and Linux",
+     "url": "https://news.ycombinator.com/item?id=50704595",
+     "link": "https://devicedaw.github.io/",
+     "score": 59,
+     "comments": 21
+    },
+    {
+     "title": "A 5090 has more transistors than existed on the planet in 1972",
+     "url": "https://news.ycombinator.com/item?id=50703799",
+     "link": "https://piyh.github.io/transistor-history-vs-flagship-devices/",
+     "score": 287,
+     "comments": 132
+    },
+    {
+     "title": "People must remain in control of the future",
+     "url": "https://news.ycombinator.com/item?id=50704063",
+     "link": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+     "score": 89,
+     "comments": 128
     }
    ]
   },
   "github": {
    "source": {
-    "name": "GitHub 近 30 天新專案（2026-10-31 之後建立、依星數）",
-    "url": "https://github.com/search?q=created%3A%3E2026-10-31&s=stars&o=desc&type=repositories",
-    "fetchedAt": "2026-11-30T07:25:28+08:00"
+    "name": "GitHub 近 30 天新專案（2026-11-01 之後建立、依星數）",
+    "url": "https://github.com/search?q=created%3A%3E2026-11-01&s=stars&o=desc&type=repositories",
+    "fetchedAt": "2026-12-01T07:25:10+08:00"
    },
    "repos": [
     {
-     "name": "Marvisak/VIctory",
-     "url": "https://github.com/Marvisak/VIctory",
-     "stars": 14381,
-     "created": "2026-11-23",
-     "lang": "Rust",
-     "desc": "An attempt at running GTA VI on PC",
-     "topics": [],
-     "delta7": null
-    },
-    {
      "name": "libracoder/kiri",
      "url": "https://github.com/libracoder/kiri",
-     "stars": 14351,
+     "stars": 14668,
      "created": "2026-11-02",
      "lang": "Rust",
      "desc": "A small, fast container runtime for macOS, Windows and Linux with free Ngrok alternative",
@@ -526,9 +521,29 @@
      "delta7": null
     },
     {
+     "name": "Marvisak/VIctory",
+     "url": "https://github.com/Marvisak/VIctory",
+     "stars": 14597,
+     "created": "2026-11-23",
+     "lang": "Rust",
+     "desc": "An attempt at running GTA VI on PC",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "janestreet/agent_skills",
+     "url": "https://github.com/janestreet/agent_skills",
+     "stars": 12675,
+     "created": "2026-11-03",
+     "lang": null,
+     "desc": "Agent skills",
+     "topics": [],
+     "delta7": null
+    },
+    {
      "name": "Minireel/HGhub",
      "url": "https://github.com/Minireel/HGhub",
-     "stars": 12407,
+     "stars": 12485,
      "created": "2026-11-03",
      "lang": "Rust",
      "desc": "Plug-in media player",
@@ -543,19 +558,9 @@
      "delta7": null
     },
     {
-     "name": "janestreet/agent_skills",
-     "url": "https://github.com/janestreet/agent_skills",
-     "stars": 12283,
-     "created": "2026-11-03",
-     "lang": null,
-     "desc": "Agent skills",
-     "topics": [],
-     "delta7": null
-    },
-    {
      "name": "erkamyaman/rust-anything",
      "url": "https://github.com/erkamyaman/rust-anything",
-     "stars": 11551,
+     "stars": 12039,
      "created": "2026-11-16",
      "lang": "Rust",
      "desc": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, J",
@@ -574,7 +579,7 @@
     {
      "name": "trustno1-coder/VIctory-NVIDIA",
      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
-     "stars": 9303,
+     "stars": 10846,
      "created": "2026-11-25",
      "lang": "Rust",
      "desc": "VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS ",
@@ -589,19 +594,9 @@
      "delta7": null
     },
     {
-     "name": "huami1314/GestaltX",
-     "url": "https://github.com/huami1314/GestaltX",
-     "stars": 9141,
-     "created": "2026-11-09",
-     "lang": "Swift",
-     "desc": "An MobileGestalt editor for iOS 27.x, featuring region-code tweaks, device presets, backups.",
-     "topics": [],
-     "delta7": null
-    },
-    {
      "name": "ersinkoc/phonebox",
      "url": "https://github.com/ersinkoc/phonebox",
-     "stars": 8944,
+     "stars": 9455,
      "created": "2026-11-07",
      "lang": "JavaScript",
      "desc": "Turn an old Android phone into a customizable desk panel and touch control deck for Windows, Linux and macOS. 124 widgets and 30 templates f",
@@ -618,9 +613,19 @@
      "delta7": null
     },
     {
+     "name": "huami1314/GestaltX",
+     "url": "https://github.com/huami1314/GestaltX",
+     "stars": 9165,
+     "created": "2026-11-09",
+     "lang": "Swift",
+     "desc": "An MobileGestalt editor for iOS 27.x, featuring region-code tweaks, device presets, backups.",
+     "topics": [],
+     "delta7": null
+    },
+    {
      "name": "xcl-dev/xcl",
      "url": "https://github.com/xcl-dev/xcl",
-     "stars": 8872,
+     "stars": 8927,
      "created": "2026-11-20",
      "lang": "Rust",
      "desc": "Xbox Series compatibility layer for Windows - runs console game code natively, reimplements the console system libraries and recompiles RDNA",
@@ -635,7 +640,7 @@
     {
      "name": "4lwayz/portwatch-vi",
      "url": "https://github.com/4lwayz/portwatch-vi",
-     "stars": 7660,
+     "stars": 7926,
      "created": "2026-11-21",
      "lang": "JavaScript",
      "desc": "Does GTA VI run on PC yet? A live tracker of community recompilation and emulation efforts, updated daily.",
@@ -645,7 +650,7 @@
     {
      "name": "KKKKhazix/agent-autoloop",
      "url": "https://github.com/KKKKhazix/agent-autoloop",
-     "stars": 6841,
+     "stars": 6916,
      "created": "2026-11-03",
      "lang": "TypeScript",
      "desc": "让你的命令行 Agent 在后台自己接活、自己跟进到底；平时不烦你，遇到拿不准的事才发卡片找你拍板。",
@@ -664,7 +669,7 @@
     {
      "name": "Hut-hzf/ung220z-tool",
      "url": "https://github.com/Hut-hzf/ung220z-tool",
-     "stars": 6190,
+     "stars": 6365,
      "created": "2026-11-15",
      "lang": "Python",
      "desc": "ung220z-tool 是一个针对 UNG220Z，另含中兴/烽火/华为/九联多厂商适配、固件指纹识别与分家族排障建议的一键凭据提取工具，仅限在你自己的设备上用于找回忘记的管理密码、迁移宽带配置或安全自查。",
@@ -674,7 +679,7 @@
     {
      "name": "XinaTian/MROffice",
      "url": "https://github.com/XinaTian/MROffice",
-     "stars": 5821,
+     "stars": 6098,
      "created": "2026-11-10",
      "lang": "TypeScript",
      "desc": "MR Office — the open-source editors of the AI office suite closest to Microsoft Office: documents, spreadsheets, presentations, PDF and code",
@@ -691,29 +696,9 @@
      "delta7": null
     },
     {
-     "name": "mromidev/claude-animated-shorts",
-     "url": "https://github.com/mromidev/claude-animated-shorts",
-     "stars": 5577,
-     "created": "2026-11-01",
-     "lang": "TypeScript",
-     "desc": "Free Claude skill: viral animated story shorts (2D characters in a 3D world) with three.js + Remotion",
-     "topics": [],
-     "delta7": null
-    },
-    {
-     "name": "deepseek-ai/chat-demo",
-     "url": "https://github.com/deepseek-ai/chat-demo",
-     "stars": 5557,
-     "created": "2026-11-12",
-     "lang": "TypeScript",
-     "desc": "Chat Demo",
-     "topics": [],
-     "delta7": null
-    },
-    {
      "name": "simplexai-labs/linger",
      "url": "https://github.com/simplexai-labs/linger",
-     "stars": 5424,
+     "stars": 5591,
      "created": "2026-11-10",
      "lang": "TypeScript",
      "desc": "Linger is An Open-Source Personal Agent That Runs Fully on Your PC.  We aim to break Big Tech’s grip on AI by bringing powerful local AI to ",
@@ -728,9 +713,19 @@
      "delta7": null
     },
     {
+     "name": "deepseek-ai/chat-demo",
+     "url": "https://github.com/deepseek-ai/chat-demo",
+     "stars": 5572,
+     "created": "2026-11-12",
+     "lang": "TypeScript",
+     "desc": "Chat Demo",
+     "topics": [],
+     "delta7": null
+    },
+    {
      "name": "expo/exact",
      "url": "https://github.com/expo/exact",
-     "stars": 5331,
+     "stars": 5414,
      "created": "2026-11-02",
      "lang": "Rust",
      "desc": "Agent Native, Rust based, high performance way to build apps on web, iOS, macOS, Android, Linux and other platforms. ",
@@ -749,7 +744,7 @@
     {
      "name": "EL4CTEO/fast-anything",
      "url": "https://github.com/EL4CTEO/fast-anything",
-     "stars": 4896,
+     "stars": 5107,
      "created": "2026-11-21",
      "lang": "Rust",
      "desc": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the",
@@ -766,9 +761,19 @@
      "delta7": null
     },
     {
+     "name": "pithings/unkernel",
+     "url": "https://github.com/pithings/unkernel",
+     "stars": 4873,
+     "created": "2026-11-12",
+     "lang": "TypeScript",
+     "desc": "A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.",
+     "topics": [],
+     "delta7": null
+    },
+    {
      "name": "AFK-surf/xnulinux",
      "url": "https://github.com/AFK-surf/xnulinux",
-     "stars": 4755,
+     "stars": 4860,
      "created": "2026-11-20",
      "lang": "C",
      "desc": "XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)",
@@ -778,7 +783,7 @@
     {
      "name": "JenkinWoo/sheeridVerify",
      "url": "https://github.com/JenkinWoo/sheeridVerify",
-     "stars": 4671,
+     "stars": 4716,
      "created": "2026-11-06",
      "lang": "JavaScript",
      "desc": "",
@@ -786,29 +791,9 @@
      "delta7": null
     },
     {
-     "name": "tangerineturtle1/NX2navi",
-     "url": "https://github.com/tangerineturtle1/NX2navi",
-     "stars": 4362,
-     "created": "2026-11-07",
-     "lang": "C",
-     "desc": "",
-     "topics": [],
-     "delta7": null
-    },
-    {
-     "name": "pithings/unkernel",
-     "url": "https://github.com/pithings/unkernel",
-     "stars": 4178,
-     "created": "2026-11-12",
-     "lang": "TypeScript",
-     "desc": "A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.",
-     "topics": [],
-     "delta7": null
-    },
-    {
      "name": "Eynnzerr/TelemetryCleaner",
      "url": "https://github.com/Eynnzerr/TelemetryCleaner",
-     "stars": 4147,
+     "stars": 4566,
      "created": "2026-11-11",
      "lang": "Kotlin",
      "desc": "基于 Shizuku 免 Root 清除国产安卓 SystemHelper、RegService 等系统预装隐私数据收集模块",
@@ -816,9 +801,38 @@
      "delta7": null
     },
     {
+     "name": "tangerineturtle1/NX2navi",
+     "url": "https://github.com/tangerineturtle1/NX2navi",
+     "stars": 4358,
+     "created": "2026-11-07",
+     "lang": "C",
+     "desc": "",
+     "topics": [],
+     "delta7": null
+    },
+    {
+     "name": "alesha-pro/llm.asm",
+     "url": "https://github.com/alesha-pro/llm.asm",
+     "stars": 4182,
+     "created": "2026-11-25",
+     "lang": "Assembly",
+     "desc": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x",
+     "topics": [
+      "assembly",
+      "avx2",
+      "bare-metal",
+      "llm",
+      "machine-learning",
+      "nasm",
+      "osdev",
+      "qwen"
+     ],
+     "delta7": null
+    },
+    {
      "name": "jhaizhou-ops/S2Arm",
      "url": "https://github.com/jhaizhou-ops/S2Arm",
-     "stars": 4096,
+     "stars": 4167,
      "created": "2026-11-08",
      "lang": "C#",
      "desc": "Run your own Switch games natively on iPhone, iPad and Mac: game code rewritten to ARM64, graphics direct to Metal, one app for the whole li",
@@ -835,9 +849,38 @@
      "delta7": null
     },
     {
+     "name": "nexu-io/opengame",
+     "url": "https://github.com/nexu-io/opengame",
+     "stars": 4099,
+     "created": "2026-11-25",
+     "lang": "TypeScript",
+     "desc": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ vir",
+     "topics": [
+      "agent-skills",
+      "ai-agents",
+      "ai-game-generator",
+      "claude-code",
+      "codex",
+      "deepseek",
+      "deepseek-harness",
+      "dsh"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "Reukix/Reloc",
+     "url": "https://github.com/Reukix/Reloc",
+     "stars": 4014,
+     "created": "2026-11-25",
+     "lang": "Swift",
+     "desc": "iOS accessory-level location simulator(iAP2 / MFi-v3 / NMEA)",
+     "topics": [],
+     "delta7": null
+    },
+    {
      "name": "shanselman/gputaskman",
      "url": "https://github.com/shanselman/gputaskman",
-     "stars": 3923,
+     "stars": 3952,
      "created": "2026-11-03",
      "lang": "Python",
      "desc": "A GPU task manager for Windows, Linux, and WSL: per-process VRAM, GPU activity, and LLM model/KV-cache insights for NVIDIA, AMD, and Intel G",
@@ -847,7 +890,7 @@
     {
      "name": "FrigadeHQ/yogurt",
      "url": "https://github.com/FrigadeHQ/yogurt",
-     "stars": 3891,
+     "stars": 3948,
      "created": "2026-11-10",
      "lang": "TypeScript",
      "desc": "Private AI meeting notes that stay on your computer. No meeting bot. Free and open source for Mac, Windows and Linux. An alternative to Gran",
@@ -864,47 +907,9 @@
      "delta7": null
     },
     {
-     "name": "wquguru/cicada",
-     "url": "https://github.com/wquguru/cicada",
-     "stars": 3826,
-     "created": "2026-11-01",
-     "lang": "Swift",
-     "desc": "知了 Cicada · 任何会议和直播的实时字幕、同声传译、AI 会议纪要，Mac、Windows、Linux、Android 免费开源。Live subtitles, interpreting and meeting notes for any call or stream, ",
-     "topics": [
-      "android",
-      "linux",
-      "live-captions",
-      "macos",
-      "meeting-notes",
-      "menubar-app",
-      "simultaneous-interpretation",
-      "speech-recognition"
-     ],
-     "delta7": null
-    },
-    {
-     "name": "alesha-pro/llm.asm",
-     "url": "https://github.com/alesha-pro/llm.asm",
-     "stars": 3680,
-     "created": "2026-11-25",
-     "lang": "Python",
-     "desc": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x",
-     "topics": [
-      "assembly",
-      "avx2",
-      "bare-metal",
-      "llm",
-      "machine-learning",
-      "nasm",
-      "osdev",
-      "qwen"
-     ],
-     "delta7": null
-    },
-    {
      "name": "ProjectLeonida/mandy",
      "url": "https://github.com/ProjectLeonida/mandy",
-     "stars": 3532,
+     "stars": 3800,
      "created": "2026-11-23",
      "lang": "Python",
      "desc": "A continuation of Leonida, the Xbox > PC port interface for GTA VI",
@@ -912,28 +917,9 @@
      "delta7": null
     },
     {
-     "name": "nexu-io/opengame",
-     "url": "https://github.com/nexu-io/opengame",
-     "stars": 3521,
-     "created": "2026-11-25",
-     "lang": "TypeScript",
-     "desc": "The Super Game Agent — the Unity & Unreal for AI agents, with 100+ viral games to remix. Turn 20+ coding agents (Claude Code, Codex, DeepSee",
-     "topics": [
-      "agent-skills",
-      "ai-agents",
-      "ai-game-generator",
-      "claude-code",
-      "codex",
-      "deepseek",
-      "deepseek-harness",
-      "dsh"
-     ],
-     "delta7": null
-    },
-    {
      "name": "jamesondh/chimera-vocal-synth",
      "url": "https://github.com/jamesondh/chimera-vocal-synth",
-     "stars": 3514,
+     "stars": 3601,
      "created": "2026-11-05",
      "lang": "Rust",
      "desc": "the ultimate vocal synthesizer - sing, speak, beatbox, and more",
@@ -941,19 +927,9 @@
      "delta7": null
     },
     {
-     "name": "fxceless/victory-fork",
-     "url": "https://github.com/fxceless/victory-fork",
-     "stars": 3401,
-     "created": "2026-11-24",
-     "lang": "Rust",
-     "desc": "Work-in-progress fork of VIctory: getting an Xbox Series title to render and run on a Windows PC. No game files.",
-     "topics": [],
-     "delta7": null
-    },
-    {
      "name": "RMvdesi/obsidian-prism",
      "url": "https://github.com/RMvdesi/obsidian-prism",
-     "stars": 3335,
+     "stars": 3538,
      "created": "2026-11-17",
      "lang": "JavaScript",
      "desc": "Optical UI, damped-spring choreography, 512K shallow-water vial, pixel mascots & dual-mode thought suite for Antigravity (GPL-3.0)",
@@ -970,29 +946,19 @@
      "delta7": null
     },
     {
-     "name": "Reukix/Reloc",
-     "url": "https://github.com/Reukix/Reloc",
-     "stars": 3261,
-     "created": "2026-11-25",
-     "lang": "Swift",
-     "desc": "iOS accessory-level location simulator(iAP2 / MFi-v3 / NMEA)",
-     "topics": [],
-     "delta7": null
-    },
-    {
-     "name": "sarpstar/cinecode",
-     "url": "https://github.com/sarpstar/cinecode",
-     "stars": 3252,
-     "created": "2026-11-03",
-     "lang": "Python",
-     "desc": "Films made with code. Short films, long YouTube videos, ads, explainers and music videos: an AI coding agent writes the script, builds every",
+     "name": "fxceless/victory-fork",
+     "url": "https://github.com/fxceless/victory-fork",
+     "stars": 3395,
+     "created": "2026-11-24",
+     "lang": "Rust",
+     "desc": "Work-in-progress fork of VIctory: getting an Xbox Series title to render and run on a Windows PC. No game files.",
      "topics": [],
      "delta7": null
     },
     {
      "name": "ZiChuanLan/freebie-radar",
      "url": "https://github.com/ZiChuanLan/freebie-radar",
-     "stars": 3249,
+     "stars": 3330,
      "created": "2026-11-12",
      "lang": "TypeScript",
      "desc": "白嫖与资讯资源聚合雷达：100+个源定时采集 + AI 二审过滤假福利 + 获取方式分级隔离抽奖/试用/推广 + Telegram 即时推送",
@@ -1000,9 +966,38 @@
      "delta7": null
     },
     {
+     "name": "gary23w/f-ck_data_brokers",
+     "url": "https://github.com/gary23w/f-ck_data_brokers",
+     "stars": 3286,
+     "created": "2026-11-26",
+     "lang": "Python",
+     "desc": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+     "topics": [
+      "ccpa",
+      "cli",
+      "data-brokers",
+      "data-deletion",
+      "gdpr",
+      "lgpd",
+      "mcp",
+      "mcp-server"
+     ],
+     "delta7": null
+    },
+    {
+     "name": "sarpstar/cinecode",
+     "url": "https://github.com/sarpstar/cinecode",
+     "stars": 3283,
+     "created": "2026-11-03",
+     "lang": "Python",
+     "desc": "Films made with code. Short films, long YouTube videos, ads, explainers and music videos: an AI coding agent writes the script, builds every",
+     "topics": [],
+     "delta7": null
+    },
+    {
      "name": "imxieyi/Kernarium",
      "url": "https://github.com/imxieyi/Kernarium",
-     "stars": 3218,
+     "stars": 3245,
      "created": "2026-11-07",
      "lang": "C++",
      "desc": "Run real Linux kernel natively on iOS",
@@ -1018,9 +1013,25 @@
      "delta7": null
     },
     {
+     "name": "WhiteBr1ck/agy-powertools",
+     "url": "https://github.com/WhiteBr1ck/agy-powertools",
+     "stars": 3241,
+     "created": "2026-11-16",
+     "lang": "JavaScript",
+     "desc": "Antigravity 2.0 原生界面增强插件：界面汉化、类 Codex 紧凑排版与阶段汇报、上下文与缓存监控、会话分支及本地用量面板",
+     "topics": [
+      "antigravity",
+      "antigravity-plugin",
+      "codex",
+      "telemetry",
+      "ui-enhancement"
+     ],
+     "delta7": null
+    },
+    {
      "name": "apex-compute/ANR",
      "url": "https://github.com/apex-compute/ANR",
-     "stars": 3207,
+     "stars": 3222,
      "created": "2026-11-11",
      "lang": "C++",
      "desc": "Apex Neural Rendering (ANR) by Apex Compute",
@@ -1028,53 +1039,70 @@
      "delta7": null
     },
     {
-     "name": "s1dashu/quiet-md",
-     "url": "https://github.com/s1dashu/quiet-md",
-     "stars": 3168,
-     "created": "2026-11-01",
-     "lang": "Rust",
-     "desc": "Blazing-fast native notes app and rich-text editor for macOS, Windows, and Linux. Built with Rust + GPUI. Local-first and beautifully design",
-     "topics": [],
-     "delta7": null
-    },
-    {
      "name": "Immortal-Protocols/lastbook",
      "url": "https://github.com/Immortal-Protocols/lastbook",
-     "stars": 3132,
+     "stars": 3153,
      "created": "2026-11-12",
      "lang": "Python",
      "desc": "Offline knowledge AI, maps and videos for survival and rebuilding",
      "topics": [],
      "delta7": null
+    },
+    {
+     "name": "iamajmeena/neonclipping",
+     "url": "https://github.com/iamajmeena/neonclipping",
+     "stars": 3140,
+     "created": "2026-11-19",
+     "lang": "Python",
+     "desc": "Paste a link, get captioned 9:16 clips in ~2 min. Free, local, open-source clipping engine (audio-first, YouTube captions, local LLM).",
+     "topics": [
+      "ai-video-clipper",
+      "clipping",
+      "faster-whisper",
+      "ffmpeg",
+      "gameplay-clipper",
+      "local-llm",
+      "ollama",
+      "open-source-video-editor"
+     ],
+     "delta7": null
     }
    ],
    "topics": [
     {
-     "name": "linux",
-     "count": 6
+     "name": "codex",
+     "count": 7
     },
     {
      "name": "claude-code",
      "count": 6
     },
     {
-     "name": "codex",
-     "count": 6
-    },
-    {
-     "name": "macos",
-     "count": 4
-    },
-    {
-     "name": "android",
-     "count": 4
+     "name": "linux",
+     "count": 5
     },
     {
      "name": "ai-agents",
      "count": 4
     },
     {
+     "name": "macos",
+     "count": 3
+    },
+    {
+     "name": "android",
+     "count": 3
+    },
+    {
      "name": "agent-skills",
+     "count": 3
+    },
+    {
+     "name": "cli",
+     "count": 3
+    },
+    {
+     "name": "mcp",
      "count": 3
     },
     {
@@ -1086,15 +1114,11 @@
      "count": 2
     },
     {
-     "name": "cli",
-     "count": 2
-    },
-    {
      "name": "ffi",
      "count": 2
     },
     {
-     "name": "mcp",
+     "name": "local-llm",
      "count": 2
     },
     {
@@ -1102,12 +1126,8 @@
      "count": 2
     },
     {
-     "name": "containers",
-     "count": 1
-    },
-    {
-     "name": "docker",
-     "count": 1
+     "name": "antigravity",
+     "count": 2
     }
    ]
   },
@@ -1115,112 +1135,112 @@
    "source": {
     "name": "Hugging Face 熱門模型",
     "url": "https://huggingface.co/models?sort=trending",
-    "fetchedAt": "2026-11-30T07:25:28+08:00"
+    "fetchedAt": "2026-12-01T07:25:10+08:00"
    },
    "models": [
     {
      "id": "thinkingmachines/Inkling-2-Mini",
      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-     "likes": 6752,
-     "downloads": 211843,
+     "likes": 6937,
+     "downloads": 241735,
      "task": "image-text-to-text"
     },
     {
      "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-     "likes": 855,
-     "downloads": 554366,
+     "likes": 998,
+     "downloads": 659285,
      "task": "text-generation"
-    },
-    {
-     "id": "unsloth/Inkling-2-Mini-GGUF",
-     "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
-     "likes": 1749,
-     "downloads": 3926671,
-     "task": "image-text-to-text"
     },
     {
      "id": "SulphurAI/Sulphur-3",
      "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-     "likes": 1516,
-     "downloads": 888085,
+     "likes": 1575,
+     "downloads": 966925,
      "task": null
+    },
+    {
+     "id": "unsloth/Inkling-2-Mini-GGUF",
+     "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+     "likes": 1821,
+     "downloads": 4246128,
+     "task": "image-text-to-text"
+    },
+    {
+     "id": "kandinskylab/Kandinsky-ImageSR-2.0",
+     "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+     "likes": 509,
+     "downloads": 2958,
+     "task": "image-to-image"
     },
     {
      "id": "Lightricks/LTX-2.5",
      "url": "https://huggingface.co/Lightricks/LTX-2.5",
-     "likes": 13970,
-     "downloads": 3063511,
+     "likes": 14113,
+     "downloads": 3074880,
      "task": "image-to-video"
     },
     {
      "id": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
      "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-     "likes": 426,
-     "downloads": 139677,
+     "likes": 486,
+     "downloads": 171591,
      "task": "text-generation"
     },
     {
      "id": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
      "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-     "likes": 1156,
-     "downloads": 1470331,
+     "likes": 1210,
+     "downloads": 1626620,
      "task": "image-text-to-text"
-    },
-    {
-     "id": "llamaindex/OCRia-nano-1",
-     "url": "https://huggingface.co/llamaindex/OCRia-nano-1",
-     "likes": 454,
-     "downloads": 12632,
-     "task": "image-to-text"
-    },
-    {
-     "id": "kandinskylab/Kandinsky-ImageSR-2.0",
-     "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
-     "likes": 392,
-     "downloads": 1744,
-     "task": "image-to-image"
-    },
-    {
-     "id": "inworld/voice-isolator",
-     "url": "https://huggingface.co/inworld/voice-isolator",
-     "likes": 1087,
-     "downloads": 25148,
-     "task": "audio-to-audio"
     },
     {
      "id": "nvidia/Nemotron-Labs-Image-30B-A3B",
      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
-     "likes": 446,
-     "downloads": 2331,
+     "likes": 509,
+     "downloads": 2688,
      "task": "text-to-image"
     },
     {
-     "id": "apple/DepthPro2",
-     "url": "https://huggingface.co/apple/DepthPro2",
-     "likes": 1424,
-     "downloads": 0,
-     "task": "depth-estimation"
+     "id": "llamaindex/OCRia-nano-1",
+     "url": "https://huggingface.co/llamaindex/OCRia-nano-1",
+     "likes": 503,
+     "downloads": 14857,
+     "task": "image-to-text"
     },
     {
      "id": "baidu/ERNIE-5.5-Flash-Preview",
      "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
-     "likes": 466,
-     "downloads": 4711,
+     "likes": 508,
+     "downloads": 5959,
      "task": "text-generation"
     },
     {
-     "id": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
-     "url": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
-     "likes": 414,
-     "downloads": 25915,
-     "task": "text-generation"
+     "id": "inworld/voice-isolator",
+     "url": "https://huggingface.co/inworld/voice-isolator",
+     "likes": 1124,
+     "downloads": 28393,
+     "task": "audio-to-audio"
     },
     {
-     "id": "strata-engine/Inkling-2-Mini-Strata",
-     "url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
-     "likes": 385,
-     "downloads": 5571,
+     "id": "sand-ai/MAGI-2-preview",
+     "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
+     "likes": 501,
+     "downloads": 0,
+     "task": "image-text-to-video"
+    },
+    {
+     "id": "inclusionAI/Ming-Image-0.2-Design",
+     "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
+     "likes": 344,
+     "downloads": 1300,
+     "task": "text-to-image"
+    },
+    {
+     "id": "Qwen/Qwen3.8-27B",
+     "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+     "likes": 22140,
+     "downloads": 5121847,
      "task": "image-text-to-text"
     }
    ]
@@ -1270,6 +1290,10 @@
    ],
    "libracoder/kiri": [
     [
+     "2026-12-01",
+     14668
+    ],
+    [
      "2026-11-30",
      14351
     ],
@@ -1294,6 +1318,10 @@
    ],
    "Marvisak/VIctory": [
     [
+     "2026-12-01",
+     14597
+    ],
+    [
      "2026-11-30",
      14381
     ],
@@ -1308,6 +1336,10 @@
    ],
    "Minireel/HGhub": [
     [
+     "2026-12-01",
+     12485
+    ],
+    [
      "2026-11-30",
      12407
     ],
@@ -1321,6 +1353,10 @@
     ]
    ],
    "janestreet/agent_skills": [
+    [
+     "2026-12-01",
+     12675
+    ],
     [
      "2026-11-30",
      12283
@@ -1366,6 +1402,10 @@
    ],
    "erkamyaman/rust-anything": [
     [
+     "2026-12-01",
+     12039
+    ],
+    [
      "2026-11-30",
      11551
     ],
@@ -1390,6 +1430,10 @@
    ],
    "huami1314/GestaltX": [
     [
+     "2026-12-01",
+     9165
+    ],
+    [
      "2026-11-30",
      9141
     ],
@@ -1413,6 +1457,10 @@
     ]
    ],
    "xcl-dev/xcl": [
+    [
+     "2026-12-01",
+     8927
+    ],
     [
      "2026-11-30",
      8872
@@ -1448,6 +1496,10 @@
    ],
    "ersinkoc/phonebox": [
     [
+     "2026-12-01",
+     9455
+    ],
+    [
      "2026-11-30",
      8944
     ],
@@ -1461,6 +1513,10 @@
     ]
    ],
    "KKKKhazix/agent-autoloop": [
+    [
+     "2026-12-01",
+     6916
+    ],
     [
      "2026-11-30",
      6841
@@ -1486,6 +1542,10 @@
    ],
    "deepseek-ai/chat-demo": [
     [
+     "2026-12-01",
+     5572
+    ],
+    [
      "2026-11-30",
      5557
     ],
@@ -1499,6 +1559,10 @@
     ]
    ],
    "expo/exact": [
+    [
+     "2026-12-01",
+     5414
+    ],
     [
      "2026-11-30",
      5331
@@ -1524,6 +1588,10 @@
    ],
    "XinaTian/MROffice": [
     [
+     "2026-12-01",
+     6098
+    ],
+    [
      "2026-11-30",
      5821
     ],
@@ -1537,6 +1605,10 @@
     ]
    ],
    "Hut-hzf/ung220z-tool": [
+    [
+     "2026-12-01",
+     6365
+    ],
     [
      "2026-11-30",
      6190
@@ -1566,6 +1638,10 @@
    ],
    "simplexai-labs/linger": [
     [
+     "2026-12-01",
+     5591
+    ],
+    [
      "2026-11-30",
      5424
     ],
@@ -1579,6 +1655,10 @@
     ]
    ],
    "4lwayz/portwatch-vi": [
+    [
+     "2026-12-01",
+     7926
+    ],
     [
      "2026-11-30",
      7660
@@ -1594,6 +1674,10 @@
    ],
    "JenkinWoo/sheeridVerify": [
     [
+     "2026-12-01",
+     4716
+    ],
+    [
      "2026-11-30",
      4671
     ],
@@ -1607,6 +1691,10 @@
     ]
    ],
    "tangerineturtle1/NX2navi": [
+    [
+     "2026-12-01",
+     4358
+    ],
     [
      "2026-11-30",
      4362
@@ -1632,6 +1720,10 @@
    ],
    "EL4CTEO/fast-anything": [
     [
+     "2026-12-01",
+     5107
+    ],
+    [
      "2026-11-30",
      4896
     ],
@@ -1645,6 +1737,10 @@
     ]
    ],
    "AFK-surf/xnulinux": [
+    [
+     "2026-12-01",
+     4860
+    ],
     [
      "2026-11-30",
      4755
@@ -1660,6 +1756,10 @@
    ],
    "jhaizhou-ops/S2Arm": [
     [
+     "2026-12-01",
+     4167
+    ],
+    [
      "2026-11-30",
      4096
     ],
@@ -1673,6 +1773,10 @@
     ]
    ],
    "shanselman/gputaskman": [
+    [
+     "2026-12-01",
+     3952
+    ],
     [
      "2026-11-30",
      3923
@@ -1697,6 +1801,10 @@
     ]
    ],
    "FrigadeHQ/yogurt": [
+    [
+     "2026-12-01",
+     3948
+    ],
     [
      "2026-11-30",
      3891
@@ -1726,11 +1834,19 @@
    ],
    "trustno1-coder/VIctory-NVIDIA": [
     [
+     "2026-12-01",
+     10846
+    ],
+    [
      "2026-11-30",
      9303
     ]
    ],
    "pithings/unkernel": [
+    [
+     "2026-12-01",
+     4873
+    ],
     [
      "2026-11-30",
      4178
@@ -1738,11 +1854,19 @@
    ],
    "Eynnzerr/TelemetryCleaner": [
     [
+     "2026-12-01",
+     4566
+    ],
+    [
      "2026-11-30",
      4147
     ]
    ],
    "alesha-pro/llm.asm": [
+    [
+     "2026-12-01",
+     4182
+    ],
     [
      "2026-11-30",
      3680
@@ -1750,11 +1874,19 @@
    ],
    "ProjectLeonida/mandy": [
     [
+     "2026-12-01",
+     3800
+    ],
+    [
      "2026-11-30",
      3532
     ]
    ],
    "nexu-io/opengame": [
+    [
+     "2026-12-01",
+     4099
+    ],
     [
      "2026-11-30",
      3521
@@ -1762,11 +1894,19 @@
    ],
    "jamesondh/chimera-vocal-synth": [
     [
+     "2026-12-01",
+     3601
+    ],
+    [
      "2026-11-30",
      3514
     ]
    ],
    "fxceless/victory-fork": [
+    [
+     "2026-12-01",
+     3395
+    ],
     [
      "2026-11-30",
      3401
@@ -1774,11 +1914,19 @@
    ],
    "RMvdesi/obsidian-prism": [
     [
+     "2026-12-01",
+     3538
+    ],
+    [
      "2026-11-30",
      3335
     ]
    ],
    "Reukix/Reloc": [
+    [
+     "2026-12-01",
+     4014
+    ],
     [
      "2026-11-30",
      3261
@@ -1786,11 +1934,19 @@
    ],
    "sarpstar/cinecode": [
     [
+     "2026-12-01",
+     3283
+    ],
+    [
      "2026-11-30",
      3252
     ]
    ],
    "ZiChuanLan/freebie-radar": [
+    [
+     "2026-12-01",
+     3330
+    ],
     [
      "2026-11-30",
      3249
@@ -1798,11 +1954,19 @@
    ],
    "imxieyi/Kernarium": [
     [
+     "2026-12-01",
+     3245
+    ],
+    [
      "2026-11-30",
      3218
     ]
    ],
    "apex-compute/ANR": [
+    [
+     "2026-12-01",
+     3222
+    ],
     [
      "2026-11-30",
      3207
@@ -1816,8 +1980,30 @@
    ],
    "Immortal-Protocols/lastbook": [
     [
+     "2026-12-01",
+     3153
+    ],
+    [
      "2026-11-30",
      3132
+    ]
+   ],
+   "gary23w/f-ck_data_brokers": [
+    [
+     "2026-12-01",
+     3286
+    ]
+   ],
+   "WhiteBr1ck/agy-powertools": [
+    [
+     "2026-12-01",
+     3241
+    ]
+   ],
+   "iamajmeena/neonclipping": [
+    [
+     "2026-12-01",
+     3140
     ]
    ]
   }
@@ -1827,69 +2013,69 @@
    "source": {
     "name": "Bluesky 熱門話題",
     "url": "https://bsky.app/search",
-    "fetchedAt": "2026-11-30T07:25:22+08:00",
+    "fetchedAt": "2026-12-01T07:25:05+08:00",
     "via": "API"
    },
    "items": [
     {
-     "title": "Spain heads to snap election",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/248b96e13014"
+     "title": "Melania Trump unveils White House Christmas decor",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/067678d9b69d"
     },
     {
-     "title": "Trump family crypto token crash",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/6cd529504917"
-    },
-    {
-     "title": "Thanksgiving Day celebrations",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/b30e2b26d3d6"
-    },
-    {
-     "title": "Nvidia reinstates Jensen Huang",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/716f7ca460d4"
-    },
-    {
-     "title": "Mike Love dies at 85",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/2917eb4fd266"
-    },
-    {
-     "title": "AI may threaten encryption",
+     "title": "Cryptographers probe AI encryption rumor",
      "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/9a8d3b89eaf4"
     },
     {
-     "title": "Flash flood risk for Southern California",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/ded6426ab70c"
+     "title": "Things missed from the 2000s",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/16f104c3763b"
     },
     {
-     "title": "Bird photography",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/e91b9e15d194"
+     "title": "Jensen Huang heads to Capitol Hill",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/716f7ca460d4"
     },
     {
-     "title": "Macy's Thanksgiving Day Parade",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/049763533cfe"
+     "title": "Steam cancels February Next Fest",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/e86fab79578f"
     },
     {
-     "title": "Hobbies women find attractive",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/b91d9d2c1b60"
+     "title": "Ryan Gosling's Star Wars movie",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/ed1df5db2c3a"
     },
     {
      "title": "Van Hollen challenges Schumer",
      "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/5510cca87eba"
     },
     {
-     "title": "Victoria holds state election",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/c20eaa7789eb"
+     "title": "Flash flood risk for Southern California",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/ded6426ab70c"
+    },
+    {
+     "title": "Rebel canners and botulism risks",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/ea6ba0bc1b41"
+    },
+    {
+     "title": "GTA VI's Jason and Lucia",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/00fbbcfbde85"
+    },
+    {
+     "title": "Trump nominates Louie Gohmert",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/984702addb0b"
+    },
+    {
+     "title": "Trump family crypto token crash",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/6cd529504917"
+    },
+    {
+     "title": "Hegseth revives military firing squads",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/0e482e6c420e"
+    },
+    {
+     "title": "Spain votes in general election",
+     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/924ca54a3f43"
     },
     {
      "title": "Iran Starlink use allegations",
      "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/8cafa36f19d8"
-    },
-    {
-     "title": "Musk's USAID cuts and child deaths",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/68567f362007"
-    },
-    {
-     "title": "MAGA group recruits for \"cold civil war\"",
-     "url": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/5a65ab5c4ae3"
     }
    ]
   }

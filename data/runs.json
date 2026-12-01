@@ -192,5 +192,23 @@
    "live": "pass",
    "played": "pass"
   }
+ },
+ {
+  "runId": "20261201-0724",
+  "startedAt": "2026-12-01T07:24:59+08:00",
+  "endedAt": "2026-12-01T08:16:01+08:00",
+  "status": "ok",
+  "episode": "ep-006",
+  "note": "",
+  "steps": {
+   "radar": "pass",
+   "palette": "pass",
+   "check": "pass",
+   "qa": "pass",
+   "register": "pass",
+   "build": "pass",
+   "review": "pass",
+   "design": "pass"
+  }
  }
 ]

@@ -1,0 +1,16 @@
+# 實測用的 Rustrak 啟動設定：固定 DSN，讓 FastAPI 一開始就知道要送去哪
+[bootstrap.superuser]
+email = "jack@example.com"
+password = "lab-only-password"
+
+[[bootstrap.projects]]
+id = 1
+name = "Shop API"
+slug = "shop-api"
+sentry_key = "0123456789abcdef0123456789abcdef"
+platform = "python-fastapi"
+
+[[bootstrap.tokens]]
+name = "lab"
+token = "0123456789abcdef0123456789abcdef01234567"
+description = "lab scripts"

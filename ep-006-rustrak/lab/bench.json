@@ -1,0 +1,19 @@
+{
+ "N": 20000,
+ "accepted": 20000,
+ "failed": 0,
+ "accept_seconds": 54.72,
+ "accept_per_sec": 366,
+ "all_processed_seconds": 54.78,
+ "processed_events": 20000,
+ "issues_after": 32,
+ "rss_before_mb": 62.6,
+ "rss_peak_mb": 82.2,
+ "rss_after_mb": 83.0,
+ "disk_before_mb": 6.71,
+ "disk_after_mb": 174.59,
+ "avg_envelope_bytes": 41593,
+ "concurrency": 32,
+ "cpu_count": 4,
+ "disk_per_10k_events_mb": 83.9
+}

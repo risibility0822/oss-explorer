@@ -1,0 +1,101 @@
+{
+ "requests": 280,
+ "status_codes": {
+  "bug1": {
+   "500": 50
+  },
+  "bug2": {
+   "500": 100
+  },
+  "bug3": {
+   "500": 30
+  },
+  "ok": {
+   "200": 100
+  }
+ },
+ "send_seconds": 3.36,
+ "issues": [
+  {
+   "id": "8f48efda-32ee-4ae7-a2cd-4f89b3cb1d79",
+   "short_id": "SHOP-API-3",
+   "title": "KeyError: 'crepe'",
+   "value": "'crepe'",
+   "culprit": "/price/{name}",
+   "event_count": 30,
+   "first_seen": "2026-11-30T23:52:02.271979561Z",
+   "last_seen": "2026-11-30T23:52:02.725322541Z"
+  },
+  {
+   "id": "112cd009-088c-4a3e-878e-fe90827491a1",
+   "short_id": "SHOP-API-2",
+   "title": "KeyError: 'user 101 not found'",
+   "value": "'user 101 not found'",
+   "culprit": "/users/{uid}",
+   "event_count": 100,
+   "first_seen": "2026-11-30T23:52:00.547951235Z",
+   "last_seen": "2026-11-30T23:52:02.255628578Z"
+  },
+  {
+   "id": "8fc26c27-2b03-4f8e-8a58-ff0892e8a0a2",
+   "short_id": "SHOP-API-1",
+   "title": "ZeroDivisionError: division by zero",
+   "value": "division by zero",
+   "culprit": "/checkout",
+   "event_count": 50,
+   "first_seen": "2026-11-30T23:51:59.651711653Z",
+   "last_seen": "2026-11-30T23:52:00.526432326Z"
+  }
+ ],
+ "raw_first_issue": {
+  "id": "8f48efda-32ee-4ae7-a2cd-4f89b3cb1d79",
+  "project_id": 1,
+  "short_id": "SHOP-API-3",
+  "title": "KeyError: 'crepe'",
+  "value": "'crepe'",
+  "culprit": "/price/{name}",
+  "logger": "",
+  "first_seen": "2026-11-30T23:52:02.271979561Z",
+  "last_seen": "2026-11-30T23:52:02.725322541Z",
+  "event_count": 30,
+  "level": "error",
+  "platform": "python",
+  "status": "unresolved",
+  "substatus": "new",
+  "priority": "high",
+  "assigned_to": null,
+  "assignee_type": null,
+  "issue_type": "error",
+  "issue_category": "error",
+  "first_release": "shop-api@1.4.2",
+  "last_release": "shop-api@1.4.2",
+  "status_details": {},
+  "user_count": 0,
+  "trend": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   30
+  ]
+ }
+}

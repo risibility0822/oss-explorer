@@ -1,0 +1,8 @@
+# 2026-12-01 實測用的版本（python 3.11）
+sentry-sdk[fastapi]==3.0.2
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn==0.55.0
+httpx==0.29.0
+psutil==7.2.2
+# 截圖用 playwright（工作區預裝）

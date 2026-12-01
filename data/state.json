@@ -1,25 +1,28 @@
 {
- "episodeCount": 5,
+ "episodeCount": 6,
  "domainCounts": {
   "AI 模型與推論": 1,
   "好玩・怪奇・創意程式・藝術": 1,
   "AI 應用與 Agent 框架": 1,
   "開發者工具": 1,
-  "資料庫與後端基礎設施": 1
+  "資料庫與後端基礎設施": 1,
+  "自架服務 self-hosted": 1
  },
  "recentDomains": [
   "AI 模型與推論",
   "好玩・怪奇・創意程式・藝術",
   "AI 應用與 Agent 框架",
   "開發者工具",
-  "資料庫與後端基礎設施"
+  "資料庫與後端基礎設施",
+  "自架服務 self-hosted"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
   "https://github.com/danielgatis/rembg",
   "https://github.com/headroomlabs-ai/headroom",
   "https://github.com/astral-sh/ruff",
-  "https://github.com/uwdata/mosaic"
+  "https://github.com/uwdata/mosaic",
+  "https://github.com/rustrak/rustrak"
  ],
  "pool": [
   {
@@ -141,11 +144,29 @@
    "url": "https://github.com/simonw/datasette-lite",
    "domain": "資料庫與後端基礎設施",
    "why": "Pyodide 跑 Datasette，Apache-2.0，420★"
+  },
+  {
+   "name": "talivia-group/talivia",
+   "url": "https://github.com/talivia-group/talivia",
+   "domain": "自架服務 self-hosted",
+   "why": "自架的網站分析＋營收歸因，MIT，2.1k★（2026-12-01）"
+  },
+  {
+   "name": "Higangssh/homebutler",
+   "url": "https://github.com/Higangssh/homebutler",
+   "domain": "自架服務 self-hosted",
+   "why": "單一 Go 執行檔，只告訴你伺服器哪裡變了，MIT，412★（2026-12-01）"
+  },
+  {
+   "name": "goposta/posta",
+   "url": "https://github.com/goposta/posta",
+   "domain": "自架服務 self-hosted",
+   "why": "自架寄信 API（取代 SendGrid 類服務），AGPL-3.0，652★（2026-12-01）"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-11-30T07:57:57+08:00",
- "nextHint": "第 006 集：換到自架服務，找一個一行指令就能架起來、取代付費 SaaS 的工具",
+ "lastRunAt": "2026-12-01T08:16:01+08:00",
+ "nextHint": "第 007 集：開放資料集，找一份台灣人每天會用到、但很少人畫成圖的公開資料",
  "feedback": {},
  "starNotes": []
 }

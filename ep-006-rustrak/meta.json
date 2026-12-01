@@ -1,0 +1,140 @@
+{
+ "no": 6,
+ "id": "ep-006",
+ "slug": "ep-006-rustrak",
+ "date": "2026-12-01",
+ "title": "改一行網址，App 的錯誤報告收回自己的機器（Rustrak）",
+ "oneliner": "Rustrak 是自架的錯誤收件匣，聽得懂 Sentry 的格式：FastAPI 只改一行網址就搬家，2 萬則真實錯誤只讓它多用約 20 MB 記憶體。",
+ "domain": "自架服務 self-hosted",
+ "format": "組合技",
+ "tier": "新星",
+ "lens": "商業潛力",
+ "resources": [
+  {
+   "name": "rustrak/rustrak",
+   "url": "https://github.com/rustrak/rustrak",
+   "license": "AGPL-3.0",
+   "stars": "2.0k（2026-12-01）",
+   "lang": "Rust",
+   "role": "main",
+   "title": "Rustrak",
+   "what": "自架的錯誤收件匣，吃 Sentry 套件寄來的報告",
+   "commercial": "自用免費；改程式再對外服務須開源（AGPL）"
+  },
+  {
+   "name": "getsentry/sentry-python",
+   "url": "https://github.com/getsentry/sentry-python",
+   "license": "MIT",
+   "stars": "2.2k（2026-12-01）",
+   "lang": "Python",
+   "role": "support",
+   "title": "sentry-python",
+   "what": "在 Python 程式裡收集錯誤、寄出去的套件"
+  },
+  {
+   "name": "fastapi/fastapi",
+   "url": "https://github.com/fastapi/fastapi",
+   "license": "MIT",
+   "stars": "105.1k（2026-12-01）",
+   "lang": "Python",
+   "role": "support",
+   "title": "FastAPI",
+   "what": "實測用的小網店 API"
+  }
+ ],
+ "demo": "按三顆按鈕，回放實測的 180 則錯誤怎麼在 Rustrak 收件匣疊成 32 件；切到「加 3 行修正」變成 3 件。",
+ "highlights": [
+  "同一個 bug 的訊息夾著商品名，就被拆成 30 件；App 加 3 行自己寫指紋，180 則疊回 3 件",
+  "灌 2 萬則真實錯誤（每則 41 KB），記憶體從 63 MB 只長到約 83 MB，55 秒收完也整理完",
+  "每月 50 萬則錯誤：Sentry Team 約 US$132／月，自架換成每月約 4.1 GB 磁碟"
+ ],
+ "tags": [
+  "錯誤追蹤",
+  "自架",
+  "Sentry",
+  "FastAPI",
+  "Rust",
+  "SQLite"
+ ],
+ "ideas": [
+  {
+   "title": "macOS app 的當機報告收回自己家",
+   "pitch": "App 裝 Sentry 官方的 Apple 套件，網址指到自己的 Rustrak，當機資料不經第三方。",
+   "effort": "一個週末",
+   "value": "省 SaaS 月費，隱私當賣點"
+  },
+  {
+   "title": "接案標配：每個客戶一台錯誤看板",
+   "pitch": "用 FastAPI（Python 寫網站後端的框架）做的案子交付時附一個 Rustrak，客戶看得到「上線後壞了幾次」，維護合約更好談。",
+   "effort": "一個週末",
+   "value": "接案加值、維護合約"
+  },
+  {
+   "title": "FastAPI 指紋小套件",
+   "pitch": "把發現一的 3 行做成套件：用「錯誤種類＋網址」當指紋，Sentry 和 Rustrak 都適用。",
+   "effort": "一個週末",
+   "value": "開源帶名聲，順便導流到接案"
+  },
+  {
+   "title": "台灣中小企業的代管錯誤收件匣",
+   "pitch": "幫客戶在台灣機房代管、中文介面說明、按台數收費；AGPL 要求你改過的程式碼也要公開。",
+   "effort": "一個月",
+   "value": "按台數月費的代管服務"
+  }
+ ],
+ "sources": [
+  "https://github.com/rustrak/rustrak",
+  "https://rustrak.dev/",
+  "https://github.com/rustrak/rustrak/blob/main/apps/server/src/services/grouping.rs",
+  "https://github.com/getsentry/sentry-docs/blob/master/docs/pricing/index.mdx",
+  "https://www.withorb.com/pricing-atlas/sentry",
+  "https://last9.io/blog/sentry-pricing/",
+  "https://github.com/getsentry/sentry-python",
+  "https://github.com/getsentry/sentry",
+  "https://github.com/bugsink/bugsink"
+ ],
+ "poolAdd": [
+  {
+   "name": "talivia-group/talivia",
+   "url": "https://github.com/talivia-group/talivia",
+   "domain": "自架服務 self-hosted",
+   "why": "自架的網站分析＋營收歸因，MIT，2.1k★（2026-12-01）"
+  },
+  {
+   "name": "Higangssh/homebutler",
+   "url": "https://github.com/Higangssh/homebutler",
+   "domain": "自架服務 self-hosted",
+   "why": "單一 Go 執行檔，只告訴你伺服器哪裡變了，MIT，412★（2026-12-01）"
+  },
+  {
+   "name": "goposta/posta",
+   "url": "https://github.com/goposta/posta",
+   "domain": "自架服務 self-hosted",
+   "why": "自架寄信 API（取代 SendGrid 類服務），AGPL-3.0，652★（2026-12-01）"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 007 集：開放資料集，找一份台灣人每天會用到、但很少人畫成圖的公開資料",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 108,
+  "accent": 4,
+  "stage": 5,
+  "colors": [
+   "#f0ad44",
+   "#385052",
+   "#128085",
+   "#c74029",
+   "#fae8cd"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "鏽紅＝錯誤與 Rust，琥珀＝被拆開的重複件，青綠＝修好後，深灰綠＝修正開關與中性資料",
+  "url": "https://slidehelper.com"
+ }
+}

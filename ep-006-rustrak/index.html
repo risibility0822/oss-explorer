@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #006｜改一行網址，App 的錯誤報告收回自己的機器（Rustrak）</title>
+<meta name="description" content="Rustrak 是自架的錯誤收件匣，聽得懂 Sentry 的格式：FastAPI 只改一行網址就搬家，2 萬則真實錯誤只讓它多用 20 MB 記憶體。">
+<meta property="og:title" content="開源探索誌 #006｜改一行網址，App 的錯誤報告收回自己的機器（Rustrak）">
+<meta property="og:description" content="Rustrak 是自架的錯誤收件匣，聽得懂 Sentry 的格式：FastAPI 只改一行網址就搬家，2 萬則真實錯誤只讓它多用 20 MB 記憶體。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-006-rustrak/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-006-rustrak/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 108 組：色1 #f0ad44、色2 #385052、色3 #128085、色4 #c74029、色5 #fae8cd。重點色＝第 4 色、舞台＝第 5 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#c74029,#e15840);
+  --accent-ink:light-dark(#bb341e,#f56a51);
+  --accent-soft:light-dark(#ffe4df,#3f231d);
+  --stage:light-dark(#f2ece3,#2e281f);
+  --pal-1:light-dark(#b97c00,#f0ad44);
+  --pal-1-ink:light-dark(#8e5e00,#f0ad44);
+  --pal-1-soft:light-dark(#f9e8d2,#382810);
+  --pal-1-mark:light-dark(#ffdfb4,#694500);
+  --pal-2:light-dark(#385052,#5d7678);
+  --pal-2-ink:light-dark(#385052,#7d979a);
+  --pal-2-soft:light-dark(#e4edee,#242d2e);
+  --pal-2-mark:light-dark(#d5e9eb,#385052);
+  --pal-3:light-dark(#128085,#128085);
+  --pal-3-ink:light-dark(#007479,#3fa0a4);
+  --pal-3-soft:light-dark(#d4f2f3,#0e3133);
+  --pal-3-mark:light-dark(#b0f3f6,#00585c);
+  --pal-4:light-dark(#c74029,#ca422b);
+  --pal-4-ink:light-dark(#be3821,#f1674e);
+  --pal-4-soft:light-dark(#ffe4df,#3f231d);
+  --pal-4-mark:light-dark(#ffdbd4,#76382c);
+  --pal-5:light-dark(#97866e,#fae8cd);
+  --pal-5-ink:light-dark(#76664f,#fae8cd);
+  --pal-5-soft:light-dark(#f0eae1,#302a21);
+  --pal-5-mark:light-dark(#f6e9d5,#594b34);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 錯誤追蹤＝一個收件匣：程式出錯時寄出一封「信封」，收件匣把同一件事疊成一疊，旁邊寫著第幾次。行話：DSN（收件地址）、envelope（信封）、issue（一件事）、fingerprint（指紋）。
+   COLOR:   SlideHelper 第 108 組。第 4 色鏽紅＝Rust 與錯誤（只給「還沒處理的那一件」和計數），第 3 色青綠＝正常回應與修好後，第 1 色琥珀＝被拆開的重複件。
+   TYPE:    骨架字型；Demo 的錯誤訊息與 API 路徑用等寬字（只在 Demo 裡，是程式碼本身，不是小標籤）。
+   LAYOUT:  主線照骨架；唯一大膽的地方是 Demo：左邊三顆「製造錯誤」按鈕，右邊收件匣一疊一疊長高。
+   CHECKED: 沒有大數字英雄區、沒有卡片牆、沒有漸層、沒有全大寫小標、沒有「→」連結；收件匣的列用細線分隔，不用圓角陰影卡。
+   ANSWER:  改一行網址，就把 App 的錯誤報告收回自己的機器，同一種錯自動疊成一件。 */
+/* ↓ Demo 自己的元素 */
+#demo .demo-stage{background:var(--stage);border-radius:14px;padding:clamp(14px,2.4vw,24px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,2.4vw,28px)}
+
+#demo [hidden]{display:none!important}
+#demo .demo-h{font-size:17px;font-weight:700;margin:0 0 8px}
+#demo .demo-app p.demo-note{font-size:14px;color:var(--mute);margin:0 0 10px}
+#demo .demo-bugs{display:grid;gap:8px}
+#demo .demo-bug{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;text-align:start;min-height:56px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px}
+#demo .demo-bug:hover{border-color:var(--accent)}
+#demo .demo-bug:disabled{cursor:progress;opacity:.7}
+#demo .demo-bug b{font-weight:700}
+#demo .demo-bug code{grid-column:1;font-size:13px;color:var(--mute)}
+#demo .demo-bug .demo-n{grid-row:1/3;grid-column:2;font-variant-numeric:tabular-nums;color:var(--accent-ink);font-weight:700}
+#demo .demo-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+#demo .demo-row button{min-height:44px}
+#demo .demo-mode{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
+#demo .demo-mode button{flex:1;min-height:44px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px;padding:6px 8px}
+#demo .demo-mode button[aria-pressed="true"]{background:var(--pal-2-ink);color:var(--bg);font-weight:700}
+#demo .demo-inbox{background:var(--bg);border-radius:10px;border:1px solid var(--line);padding:12px 14px;min-height:300px}
+#demo .demo-tally{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px;font-size:15px}
+#demo .demo-tally b{font-family:var(--disp);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+#demo .demo-tally .demo-issues{color:var(--accent-ink)}
+#demo .demo-list{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
+#demo .demo-list li{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:2px 10px;padding:7px 2px;border-top:1px solid var(--line);font-size:14px}
+#demo .demo-list li .demo-t{font-family:var(--mono);overflow-wrap:anywhere}
+#demo .demo-list li .demo-api{grid-column:1;color:var(--mute);font-size:13px;font-family:var(--mono)}
+#demo .demo-list li .demo-c{grid-row:1/3;grid-column:2;text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+#demo .demo-list li.demo-dup .demo-t::before{content:"";display:inline-block;width:9px;height:9px;margin-inline-end:6px;border-radius:2px;background:var(--pal-1);vertical-align:1px}
+#demo .demo-list li.demo-hit{background:var(--accent-soft)}
+#demo .demo-empty{color:var(--mute);font-size:15px;padding:18px 0}
+#demo .demo-env{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:14px}
+#demo .demo-env pre{margin:6px 0 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--stage);border-radius:8px;padding:8px 10px}
+#demo .demo-legend{font-size:13px;color:var(--mute);margin:8px 0 0}
+#demo .demo-modenote{font-size:13px;color:var(--mute);margin:6px 0 0}
+@media(max-width:760px){#demo .demo-stage{grid-template-columns:minmax(0,1fr);gap:12px}
+  #demo .demo-app p.demo-note{display:none}
+  #demo .demo-bugs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #demo .demo-bug{grid-template-columns:1fr;padding:6px 8px;font-size:14px;min-height:60px;align-content:center}
+  #demo .demo-bug code{display:none}
+  #demo .demo-bug .demo-n{grid-row:auto;grid-column:1}
+  #demo .demo-list{max-height:230px}
+  #demo .demo-tally b{font-size:28px}
+  #demo .demo-app{display:contents}
+  #demo .demo-app>.demo-h{display:none}
+  #demo .demo-bugs{order:1}#demo .demo-inbox{order:2;min-height:0}#demo .demo-mode{order:3;margin-top:0}#demo .demo-modenote{order:4;margin-top:-6px}#demo .demo-row{order:5;margin-top:0}}
+/* 主題小細節：收件匣的郵戳式計數（只在發現 1 的小圖） */
+.fx-pile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fx-pile .p .ph{font-size:15px;font-weight:700;margin:0 0 6px}
+.fx-pile .p ul{list-style:none;margin:0;padding:0;font-size:14px}
+.fx-pile .p li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-top:1px solid var(--line)}
+.fx-pile .p li.more{color:var(--mute)}
+.fx-pile .p li .k{font-weight:700;font-variant-numeric:tabular-nums}
+.fx-pile .p li.split .k{color:var(--pal-1-ink)}
+.fx-pile .p li.ok .k{color:var(--pal-3-ink)}
+.fx-pile .tot{font-size:14px;margin:6px 0 0}
+.fx-pile .tot b{font-size:22px;font-variant-numeric:tabular-nums}
+.fx-cost label{display:block;font-size:15px;margin-bottom:6px}
+.fx-cost input[type=range]{width:100%;margin:0;box-sizing:border-box;min-height:44px;accent-color:var(--accent)}
+.fx-cost .out{font-size:15px;margin:4px 0 0}
+.fx-shot{margin:0}
+.fx-shot img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+#mechSvg .pkt{fill:var(--accent-soft);stroke:var(--accent)}
+#mechSvg .db{fill:var(--pal-3-soft);stroke:var(--pal-3)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">006</p><p class="meta">2026-12-01　<br>自架服務 self-hosted　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>改一行網址，App 的錯誤報告<wbr>收回自己的機器<wbr>（Rustrak）</h1>
+    <p class="dek">Rustrak 把 App 出錯時寄出的報告收到你自己的機器上，同一種錯疊成一件。下面回放實測的 180 則。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>Rustrak</p><a class="open" href="https://github.com/rustrak/rustrak">看原始碼</a>
+        <p class="what">自架的錯誤收件匣，吃 Sentry 套件寄來的報告</p>
+        <p class="facts"><span><b>★ 約 2,000</b> GitHub 星</span><span>AGPL-3.0：自用免費；改程式再對外服務須開源（AGPL）</span></p>
+        <p class="src">rustrak/rustrak（星數 2026-12-01 查）</p>
+        <p class="also">搭配：<a href="https://github.com/getsentry/sentry-python">sentry-python</a>（在 Python 程式裡收集錯誤、寄出去的套件）、<a href="https://github.com/fastapi/fastapi">FastAPI</a>（實測用的小網店 API）</p>
+      </aside>
+      <!-- subject:end -->
+    <nav class="toc" aria-label="本集目錄"><p class="t">本集</p><ol><li><a href="#tldr"><i>01</i><span>30 秒看懂</span></a></li><li><a href="#how"><i>02</i><span>先收下、立刻回覆，再到背後比指紋疊成一件</span></a></li><li><a href="#findings"><i>03</i><span>文字會拆件、資源很省、月費變成磁碟</span></a></li><li><a href="#ideas"><i>04</i><span>你可以拿它做什麼</span></a></li><li><a href="#deep"><i>05</i><span>想深入再展開</span></a></li></ol></nav>
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="Demo">
+  <div class="demo-stage">
+    <div class="demo-app">
+      <p class="demo-h">你的網店程式（有三個 bug）</p>
+      <p class="demo-note">每顆按鈕回放一批實測時真的打出去的請求；程式裡的錯誤回報套件把每次出錯寄給 Rustrak。</p>
+      <div class="demo-bugs">
+        <button type="button" class="demo-bug" data-bug="bug1"><b>空購物車結帳</b><span class="demo-n">×50</span><code>/checkout → 除以 0</code></button>
+        <button type="button" class="demo-bug" data-bug="bug2"><b>查不存在的會員</b><span class="demo-n">×100</span><code>/users/2 … /users/101</code></button>
+        <button type="button" class="demo-bug" data-bug="bug3"><b>查打錯的商品名</b><span class="demo-n">×30</span><code>/price/matcha、/price/mango…</code></button>
+      </div>
+      <div class="demo-mode" role="group" aria-label="分組方式">
+        <button type="button" data-mode="A" aria-pressed="true">預設分組</button>
+        <button type="button" data-mode="B" aria-pressed="false">加 3 行修正</button>
+      </div>
+      <p class="demo-modenote">修正＝程式送出前改用「錯誤種類＋網址」當指紋。</p>
+      <div class="demo-row"><button type="button" class="btn" id="demoAll">三個一起送</button><button type="button" class="btn" id="demoReset">清空收件匣</button></div>
+    </div>
+    <div class="demo-inbox" aria-live="polite">
+      <p class="demo-h">Rustrak 收件匣</p>
+      <p class="demo-tally"><span><b id="demoEv">0</b> 則錯誤</span><span>疊成</span><span class="demo-issues"><b id="demoIs">0</b> 件</span></p>
+      <p class="demo-empty" id="demoEmpty">還沒有錯誤。按左邊任一顆按鈕。</p>
+      <ul class="demo-list" id="demoList" tabindex="0" aria-label="收件匣裡的每一件"></ul>
+      <p class="demo-legend" id="demoLegend" hidden>琥珀色方塊＝其實是同一個 bug，卻被拆成另一件。</p>
+      <div class="demo-env" id="demoEnv" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap tldr" data-section="tldr" id="tldr">
+  <div class="sec" aria-hidden="true"><i>01</i><em>Briefing</em></div>
+  <h2>30 秒看懂</h2>
+  <dl>
+    <dt>先說背景</dt><dd>App 在使用者手上出錯時，要有人把錯誤收集起來告訴你；多數人在程式裡裝一個<dfn>套件</dfn><span class="gloss">（別人寫好、裝進你程式的一小段功能）</span>，把錯誤寄給付費的 <dfn>Sentry</dfn><span class="gloss">（最常見的錯誤收集服務，按錯誤數量收費）</span>。</dd>
+    <dt>它是什麼</dt><dd>Rustrak 是用 <dfn>Rust</dfn><span class="gloss">（一種跑得快、省記憶體的程式語言）</span>寫的<dfn>自架</dfn><span class="gloss">（裝在你自己租或擁有的機器上）</span>收件匣，聽得懂 Sentry 套件寄出的格式，不用付月費。</dd>
+    <dt>為什麼值得看</dt><dd>程式只改一個網址；我們灌了 2 萬則真實錯誤，它的記憶體從 63 MB 只長到約 83 MB，不到測試機的 1%。</dd>
+    <dt>要注意</dt><dd>錯誤訊息裡夾著每次不同的文字（例如商品名），同一個 bug 會被拆成很多件；資料預設永久保存，磁碟會一直長。</dd>
+    <dt>最適合你的點子</dt><dd>把 macOS app 的當機報告收回自己的伺服器，見下面的<a href="#ideas">點子一</a>。</dd>
+  </dl>
+</section>
+
+<section class="wrap" data-section="how" id="how">
+  <div class="sec" aria-hidden="true"><i>02</i><em>How it Works</em></div>
+  <h2>先收下、立刻回覆，再到背後比指紋疊成一件</h2>
+  <figure class="mech">
+    <svg viewBox="0 0 440 600" role="img" aria-label="錯誤從 App 出發：Sentry 套件打包成信封寄到收件地址；Rustrak 先存檔並立刻回覆；背景再算指紋，指紋一樣的疊成同一件，存進資料庫；最後同一支程式把看板網頁給你看。" id="mechSvg">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+      <g class="st" data-s="1">
+        <rect class="nd you" x="110" y="12" width="220" height="56" rx="10"/><text class="v" x="220" y="38" text-anchor="middle">你的 App 出錯</text><text class="sub" x="220" y="60" text-anchor="middle">除以 0、找不到資料…</text>
+        <rect class="nd key" x="90" y="524" width="260" height="62" rx="10"/><text class="v" x="220" y="552" text-anchor="middle">你看到：哪裡壞</text><text class="sub" x="220" y="575" text-anchor="middle">壞了幾次、從哪一行</text>
+      </g>
+      <g data-only="1"><text class="v" x="220" y="290" text-anchor="middle" style="font-size:40px">？</text><text class="sub" x="220" y="330" text-anchor="middle">中間先當成黑盒子</text></g>
+      <g class="st" data-s="2">
+        <path class="e" d="M220,68V104" marker-end="url(#ah)"/><text class="lbl" x="232" y="92">打包</text>
+        <rect class="nd pkt" x="120" y="108" width="200" height="50" rx="6"/><path d="M120,108L220,136L320,108" fill="none" stroke="currentColor" stroke-width="1.2"/><text class="v" x="220" y="152" text-anchor="middle" style="font-size:16px">信封 41 KB</text>
+        <path class="e hero" d="M220,158V196" marker-end="url(#ah)"/><text class="lbl" x="232" y="184">寄到收件地址</text>
+      </g>
+      <g class="st" data-s="3">
+        <rect class="nd" x="60" y="200" width="320" height="56" rx="10"/><text class="v" x="220" y="226" text-anchor="middle">Rustrak：先存檔</text><text class="sub" x="220" y="248" text-anchor="middle">立刻回「收到了」</text>
+        <path class="e" d="M60,228H40V40H106" marker-end="url(#ah)"/><text class="lbl" x="22" y="140" transform="rotate(-90 22 140)" text-anchor="middle">回覆：收到了</text>
+      </g>
+      <g class="st" data-s="4">
+        <path class="e" d="M220,256V292" marker-end="url(#ah)"/><text class="lbl" x="232" y="282">交給背景</text>
+        <rect class="nd" x="60" y="296" width="320" height="86" rx="10"/><text class="v" x="220" y="320" text-anchor="middle">背景：算指紋</text>
+        <text class="sub" x="220" y="346" text-anchor="middle">錯誤種類＋訊息＋網址</text><text class="sub" x="220" y="370" text-anchor="middle">數字先換成 ＜數字＞</text>
+      </g>
+      <g class="st" data-s="5">
+        <path class="e" d="M220,382V418" marker-end="url(#ah)"/><text class="lbl" x="232" y="408">比對指紋</text>
+        <rect class="nd db" x="60" y="422" width="320" height="56" rx="10"/><text class="v" x="220" y="448" text-anchor="middle">指紋一樣＝同一件</text><text class="sub" x="220" y="470" text-anchor="middle">次數 +1，存進一個資料庫檔</text>
+        <path class="e hero" d="M220,478V520" marker-end="url(#ah)"/><text class="lbl" x="232" y="506">給你看板</text>
+      </g>
+    </svg>
+    <div class="stepper">
+      <ol class="caps" id="mCaps">
+        <li data-n="1" data-of="5"><b class="h">改一行網址，就把錯誤報告收回自己的機器</b>中間發生什麼，下一步打開。</li>
+        <li data-n="2" data-of="5"><b class="h">App 裡的 Sentry 套件把錯誤裝進信封</b>信封裡有錯誤種類、訊息、哪一行，還有從網站程式的入口一路呼叫到出錯那行的 25 層記錄，約 41 KB（4 萬個字元）。收件地址叫 <dfn>DSN</dfn><span class="gloss">（一串網址，換掉它就換了收件人）</span>。</li>
+        <li data-n="3" data-of="5"><b class="h">Rustrak 先把信封存起來，馬上回覆</b>不等整理完才回，所以錯誤暴增時，App 那邊排隊要寄的信封不容易塞滿而被丟掉。</li>
+        <li data-n="4" data-of="5"><b class="h">回覆之後，Rustrak 自己再算「指紋」</b>指紋＝錯誤種類＋第一行訊息＋哪支網址。訊息裡的數字會先換成同一個記號，所以「會員 5」「會員 6」算同一種。</li>
+        <li data-n="5" data-of="5"><b class="h">指紋一樣就疊成同一件，次數加一</b>全部存在一個 <dfn>SQLite</dfn><span class="gloss">（存成單一檔案的資料庫，不用另外架）</span>檔裡。</li>
+      </ol>
+      <div class="ctrl"><button type="button" id="mPrev">上一步</button><span class="pos" id="mPos" aria-live="polite"></span><button type="button" id="mNext">下一步</button></div>
+    </div>
+    <figcaption>收件和整理分兩段做：App 只等「存檔」那一下，疊成一件的工作在回覆之後才做。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <div class="sec" aria-hidden="true"><i>03</i><em>Findings</em></div>
+  <h2>文字會拆件、資源很省、月費變成磁碟</h2>
+  <div class="finding">
+    <figure>
+      <div class="fx-pile" role="img" aria-label="同樣 180 則錯誤：預設分組變成 32 件，其中 30 件是打錯的商品名各自一件；加 3 行修正後變成 3 件">
+        <div class="p"><p class="ph">預設分組</p><ul>
+          <li><span>找不到會員 ×100</span><span class="k">1 件</span></li>
+          <li><span>除以 0 ×50</span><span class="k">1 件</span></li>
+          <li class="split"><span>商品名打錯 ×30</span><span class="k">30 件</span></li></ul>
+          <p class="tot"><b>32</b> 件</p></div>
+        <div class="p"><p class="ph">加 3 行修正</p><ul>
+          <li class="ok"><span>找不到會員</span><span class="k">1 件</span></li>
+          <li class="ok"><span>除以 0</span><span class="k">1 件</span></li>
+          <li class="ok"><span>商品名打錯</span><span class="k">1 件</span></li></ul>
+          <p class="tot"><b>3</b> 件</p></div>
+      </div>
+      <figcaption>訊息裡的數字會被換掉（100 個會員編號疊成 1 件），文字不會：30 個商品名變成 30 件。</figcaption>
+    </figure>
+    <div><h3>同一個 bug 的訊息裡夾著商品名，就被拆成 30 件；在 App 這邊加 3 行就疊回 1 件</h3></div>
+  </div>
+  <div class="finding">
+    <figure>
+      <div class="bars" role="img" aria-label="灌入 2 萬則真實錯誤：伺服器記憶體從 62.6 MB 長到約 83 MB（長條滿格＝100 MB）">
+        <span>灌之前</span><span class="t"><i class="base" style="width:62.6%"></i></span><span class="v">63 MB</span>
+        <span>灌完</span><span class="t"><i style="width:83%"></i></span><span class="v">83 MB</span>
+      </div>
+      <figcaption>灌 2 萬則（滿格 100 MB），伺服器記憶體只多約 20 MB。</figcaption>
+    </figure>
+    <div><h3>2 萬則錯誤灌進去，記憶體只多約 20 MB，55 秒收完也整理完</h3></div>
+  </div>
+  <div class="finding">
+    <figure class="fx-cost">
+      <label for="fxN">每月錯誤數：<b id="fxNv">50 萬</b> 則</label>
+      <input type="range" id="fxN" min="0" max="9" step="1" value="5" aria-describedby="fxOut">
+      <div class="bars" id="fxBars" role="img" aria-label="每月費用：Sentry Team 隨錯誤數量變貴，Rustrak 沒有授權費">
+        <span>Sentry Team</span><span class="t"><i class="base" id="fxS" style="width:13.2%"></i></span><span class="v" id="fxSv">$132</span>
+        <span>Rustrak</span><span class="t"><i style="width:0%"></i></span><span class="v">$0</span>
+      </div>
+      <p class="out" id="fxOut">Rustrak 不收授權費，代價是每月多約 <b id="fxD">4.1 GB</b> 磁碟（實測每則 8.6 KB），加上一台主機和自己維護。</p>
+      <figcaption>每月 50 萬則：<dfn>Sentry Team</dfn><span class="gloss">（Sentry 的團隊付費方案）</span>約 US$132，Rustrak 月費 $0、換成每月 4.1 GB 磁碟。</figcaption>
+    </figure>
+    <div><h3>每月 50 萬則錯誤，Sentry Team 約 US$132／月；自架換成每月約 4.1 GB 磁碟</h3></div>
+  </div>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <div class="sec" aria-hidden="true"><i>04</i><em>Ideas</em></div>
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>macOS app 的當機報告收回自己家<span class="effort">一個週末</span></h3><p>App 裝 Sentry 官方的 Apple 套件，網址指到自己的 Rustrak，當機資料不經第三方。</p></div>
+  <div class="idea"><h3>接案標配：每個客戶一台錯誤看板<span class="effort">一個週末</span></h3><p>用 FastAPI（Python 寫網站後端的框架）做的案子交付時附一個 Rustrak，客戶看得到「上線後壞了幾次」，維護合約更好談。</p></div>
+  <div class="idea"><h3>FastAPI 指紋小套件<span class="effort">一個週末</span></h3><p>把發現一的 3 行做成套件：用「錯誤種類＋網址」當指紋，Sentry 和 Rustrak 都適用。</p></div>
+  <div class="idea"><h3>台灣中小企業的代管錯誤收件匣<span class="effort">一個月</span></h3><p>幫客戶在台灣機房代管、中文介面說明、按台數收費；AGPL 要求你改過的程式碼也要公開。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <div class="sec" aria-hidden="true"><i>05</i><em>Deep Dive</em></div>
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>自己編譯、兩種分組、2 萬則壓力測試和看板截圖</span></summary><div class="body">
+    <p>2026-12-01 在雲端工作區（4 核、15.7 GB 記憶體）實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-006-rustrak/lab">lab/ 資料夾</a>，<code>run_all.sh</code> 一次重跑全部。</p>
+    <ol>
+      <li><b>安裝</b>：工作區沒有 Docker，所以從原始碼編譯 Rustrak v0.36.1（commit 7dec59e）：<code>cargo build --release</code> 花 12 分 58 秒，產生 50 MB 的單一執行檔；看板網頁另外用 pnpm 建好，交給同一支程式提供。</li>
+      <li><b>App</b>：<code>lab/app.py</code> 是 FastAPI 0.165 小網店，<code>sentry-sdk</code> 3.0.2 只多了 <code>import</code>、<code>init</code> 和 DSN 網址。</li>
+      <li><b>流量</b>：<code>traffic.py</code> 打 280 個請求（50＋100＋30 個會出錯、100 個正常），180 則錯誤全部進到 Rustrak（<code>traffic_A.json</code>）。</li>
+      <li><b>修正</b>：環境變數 <code>GROUP_BY_PLACE=1</code> 讓 App 在送出前寫指紋＝錯誤種類＋網址，同樣流量變成 3 件（<code>traffic_B.json</code>）。</li>
+      <li><b>壓力測試</b>：<code>bench.py</code> 用存下來的真實事件改編號，32 條連線同時送 20,000 則，每 50 毫秒量一次伺服器記憶體（<code>bench.json</code>）。</li>
+    </ol>
+    <div class="scroll"><table class="stack"><thead><tr><th>項目</th><th>數字</th><th>原始輸出</th></tr></thead><tbody>
+      <tr><td>預設分組</td><td>180 則 → 32 件</td><td>traffic_A.json</td></tr>
+      <tr><td>加 3 行修正</td><td>180 則 → 3 件</td><td>traffic_B.json</td></tr>
+      <tr><td>一則錯誤的大小</td><td>約 41 KB（25 層呼叫，只有 1 層是 app.py）</td><td>events_A.jsonl</td></tr>
+      <tr><td>2 萬則收件時間</td><td>54.7 秒（每秒 366 則；推測主要卡在我們的 Python 送件程式，沒有另外量）</td><td>bench.json</td></tr>
+      <tr><td>全部整理完</td><td>54.8 秒（收完時幾乎同時整理完）</td><td>bench.json</td></tr>
+      <tr><td>伺服器記憶體</td><td>62.6 → 取樣最高 82.2、灌完 83.0 MB</td><td>bench.json</td></tr>
+      <tr><td>資料庫大小</td><td>6.7 → 174.6 MB（每則約 8.6 KB、每萬則約 84 MB）</td><td>bench.json</td></tr>
+    </tbody></table></div>
+    <figure class="fx-shot"><img src="rustrak-issues.jpg" width="1280" height="860" loading="lazy" alt="Rustrak 看板的 issue 列表：32 件，前面幾列都是 KeyError 加上不同商品名，每件只有 1 次"><figcaption>實測的看板截圖（預設分組）：上面整排都是同一個 bug，只因為商品名不同就各自一件。</figcaption></figure>
+    <p>Rustrak 官方 README 說 4 核機器、SQLite 下約每秒 5 千則、記憶體峰值 60 MB 內；我們量到的比官方高約 20 MB（我們每則事件 41 KB，官方沒說事件多大），速度因送件程式不同沒有對比意義。截圖來自另一次只跑流量、沒灌壓力測試的執行（<code>run_all.sh</code> 已改成壓測前截圖）。</p>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>官方的 Docker 架法，和 Python 這邊要改的一行</span></summary><div class="body">
+    <p>官方 README 的架法（我們的工作區沒有 Docker，這段沒有實測；實測用的是同版本自己編譯）：</p>
+    <div class="codehead"><span>架起來（官方 README）</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">export SESSION_SECRET_KEY=$(openssl rand -hex 32)
+export CREATE_SUPERUSER=admin@example.com:changeme123
+docker compose up -d   # 用 repo 裡的 docker-compose.yml</pre>
+    <div class="codehead"><span>FastAPI 這邊（實測過，lab/app.py）</span><button type="button" class="copybtn" data-copy="c2">複製</button></div>
+<pre id="c2">import sentry_sdk
+sentry_sdk.init(
+    dsn="http://&lt;key&gt;@你的主機:8080/1",  # 原本是 Sentry 給的網址，換成 Rustrak 專案的
+    release="shop-api@1.4.2",
+)</pre>
+    <div class="codehead"><span>發現一的 3 行修正（實測過）</span><button type="button" class="copybtn" data-copy="c3">複製</button></div>
+<pre id="c3">def before_send(event, hint):
+    if "exception" in event:
+        exc = event["exception"]["values"][-1]
+        event["fingerprint"] = [exc["type"], event.get("transaction", "")]
+    return event
+# sentry_sdk.init(..., before_send=before_send)</pre>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>AGPL 對商用的意思、預設不刪資料、和三個替代品比一比</span></summary><div class="body">
+    <ul>
+      <li><b>授權</b>：Rustrak 是 AGPL-3.0-only（LICENSING.md 寫只有 <code>packages/client</code> 是 MIT；以它為準）。自己公司內部架來用、不改程式，沒有額外義務；如果改了程式又讓別人透過網路使用（例如做成代管服務賣），就要把改過的原始碼提供給使用者。另外貢獻程式要簽 CLA。</li>
+      <li><b>預設永久保存</b>：官方文件寫明「設定保存期限之前全部永遠保留」，要到看板的 Storage 頁設 7–365 天。</li>
+      <li><b>3 行修正的取捨</b>：用「錯誤種類＋網址」當指紋，同一支網址上兩個不同的 KeyError 會被合成一件。</li>
+      <li><b>分組規則跟 Sentry 不一樣</b>：README 說指紋＝錯誤種類＋第一行訊息＋網址；Sentry 主要看呼叫路徑。訊息裡夾文字變數的 App，搬家後件數可能暴增（發現一）。</li>
+      <li><b>年輕</b>：2026 年 1 月才建立，到 2026-12-01 已發到 v0.36.1，改版很快，升級前要看 changelog。</li>
+      <li><b>Sentry 價錢的出處</b>：超量單價來自 Sentry 官方文件（GitHub 上的 sentry-docs；Team 隨用隨付 0.0003625／預先買 0.00029 美元起）；基本月費 US$26（年繳）官網從這裡連不到，取自第三方整理，請以官網為準。計算方式：年繳月費 US$26（含 5 萬則）＋隨用隨付單價，級距累進是我們的假設；先買量（Reserved）會便宜，50 萬則約 US$110。自架也要算主機與維護時間。</li>
+    </ul>
+    <div class="scroll"><table class="stack"><thead><tr><th>方案</th><th>授權（讀 LICENSE 原文）</th><th>星數（2026-12-01）</th><th>適合</th></tr></thead><tbody>
+      <tr><td>Rustrak</td><td>AGPL-3.0</td><td>2.0k</td><td>一台小機器、SQLite 就夠</td></tr>
+      <tr><td>Sentry 自架版</td><td>FSL-1.1（兩年後轉 Apache-2.0；不能拿來做跟 Sentry 競爭的服務）</td><td>45.9k</td><td>功能最完整，但要架一整套服務</td></tr>
+      <tr><td>Bugsink</td><td>PolyForm Shield 1.0（不能做競爭產品）</td><td>2.2k</td><td>同樣吃 Sentry 格式的輕量版</td></tr>
+      <tr><td>Sentry 雲端</td><td>付費服務</td><td>—</td><td>不想自己維護機器</td></tr>
+    </tbody></table></div>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>Apple 套件、看板資料再分析、跟前幾集怎麼搭</span></summary><div class="body">
+    <ul>
+      <li><a href="https://github.com/getsentry/sentry-cocoa">getsentry/sentry-cocoa</a>（MIT）：macOS／iOS 的 Sentry 套件，同樣只要換 DSN 就能寄到 Rustrak（官方說任何 Sentry 套件都可以；這個我們沒實測）。當機位置要上傳 dSYM（把位址翻回程式行號的對照檔）才看得懂，Rustrak 有支援（官方文件 usage/debug-files）。</li>
+      <li><a href="https://github.com/getsentry/sentry-python">getsentry/sentry-python</a>（MIT，2.2k ★）：本集實測用的 Python 套件。</li>
+      <li>跟<a href="../ep-005-mosaic/">第 005 集 Mosaic</a> 搭：Rustrak 的資料在一個 SQLite 檔裡，可以匯出後丟進瀏覽器裡的 DuckDB，拖一拖看「哪個版本、哪個時段最常壞」。</li>
+      <li>跟<a href="../ep-004-ruff/">第 004 集 Ruff</a> 搭：Ruff 在上線前抓問題，Rustrak 在上線後抓問題。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>9 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/rustrak/rustrak">rustrak/rustrak</a>：README、LICENSE、LICENSING.md、v0.36.1（2026-12-01 clone，commit 7dec59e；星數 2,013、AGPL-3.0，GitHub 搜尋 API 2026-12-01）</li>
+    <li><a href="https://rustrak.dev/">rustrak.dev 官方文件</a>：bootstrap-file、storage（保存期限）、environment（repo 內 apps/docs，2026-12-01）</li>
+    <li><a href="https://github.com/rustrak/rustrak/blob/main/apps/server/src/services/grouping.rs">grouping.rs</a>：分組指紋的原始碼（2026-12-01）</li>
+    <li><a href="https://github.com/getsentry/sentry-docs/blob/master/docs/pricing/index.mdx">Sentry 官方定價文件</a>：每月含 5 萬則、超量單價（2026-12-01，commit a9efba3）</li>
+    <li><a href="https://www.withorb.com/pricing-atlas/sentry">Orb Pricing Atlas：Sentry</a>、<a href="https://last9.io/blog/sentry-pricing/">Last9：Sentry Pricing</a>：Team 方案 US$26／月（年繳），第三方整理（2026-12-01 查詢）</li>
+    <li><a href="https://github.com/getsentry/sentry-python">getsentry/sentry-python</a>：MIT，2,220 ★（2026-12-01）</li>
+    <li><a href="https://github.com/getsentry/sentry">getsentry/sentry</a>：LICENSE.md 為 FSL-1.1-Apache-2.0，45.9k ★（2026-12-01）</li>
+    <li><a href="https://github.com/bugsink/bugsink">bugsink/bugsink</a>：LICENSE 為 PolyForm Shield 1.0.0，2.2k ★（2026-12-01）</li>
+    <li>配色：參考 <a href="https://slidehelper.com">SlideHelper</a> 配色第 108 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>006</i>開源探索誌｜Rustrak</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-01。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script>
+{
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+{const $=id=>document.getElementById(id),groups=[...document.querySelectorAll("#mechSvg .st")],caps=[...document.querySelectorAll("#mCaps li")],N=caps.length;let step=1;
+ const go=k=>{step=Math.max(1,Math.min(N,k));groups.forEach(g=>{const s=+g.dataset.s;g.classList.toggle("off",s>step);g.classList.toggle("now",s===step&&step<N)});caps.forEach(li=>li.classList.toggle("on",+li.dataset.n===step));document.querySelectorAll("#mechSvg [data-only]").forEach(g=>g.style.display=+g.dataset.only===step?"":"none");$("mPos").textContent=`${step} / ${N}`;$("mPrev").disabled=step===1;$("mNext").disabled=step===N};
+ if(N){$("mPrev").addEventListener("click",()=>go(step-1));$("mNext").addEventListener("click",()=>go(step+1));go(1);window.__mech={go,get step(){return step}}}}
+
+// ── 發現三：Sentry Team 月費（官方超量單價表）vs 自架磁碟（實測每則約 8.6 KiB）
+{const $=id=>document.getElementById(id);
+ const TIERS=[[5e4,0],[1e5,.0003625],[5e5,.0002188],[1e7,.0001875],[2e7,.0001625],[1e12,.00015]];
+ const sentry=n=>{let c=26,prev=0;for(const[top,r]of TIERS){if(n>prev)c+=(Math.min(n,top)-prev)*r;prev=top}return c};
+ const KB_PER_EVENT=(174.59-6.71)*1024/20000; // bench.json：disk_after_mb − disk_before_mb（MiB）→ 每則約 8.6 KiB
+ const STEPS=[1e4,2e4,5e4,1e5,2e5,5e5,1e6,2e6,5e6,1e7],toN=v=>STEPS[v]; // 1 萬 ~ 1000 萬
+ const fmt=n=>n>=1e4?(n/1e4).toLocaleString("zh-TW",{maximumFractionDigits:1})+" 萬":n.toLocaleString("zh-TW");
+ const upd=()=>{const n=toN(+$("fxN").value),c=sentry(n),gb=n*KB_PER_EVENT/1024/1024;
+   $("fxNv").textContent=fmt(n);$("fxSv").textContent="$"+Math.round(c).toLocaleString("en-US");
+   $("fxS").style.width=Math.min(100,c/1000*100).toFixed(1)+"%";$("fxD").textContent=gb<1?Math.round(gb*1024)+" MB":gb.toFixed(1)+" GB"};
+ $("fxN").addEventListener("input",upd);upd();window.__cost={sentry,toN}}
+
+// ── Demo：回放實測的 180 則錯誤（demo-data.json 由 lab/prepare_demo.py 從原始輸出整理）
+{const $=id=>document.getElementById(id);let DATA=null,mode="A",counts=[],seen=0,busy=false,shown=new Set();
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const bugs=[...document.querySelectorAll("#demo .demo-bug")];
+ const render=(hit)=>{const iss=DATA[mode].issues;const rows=iss.map((x,i)=>({x,i,c:counts[i]})).filter(r=>r.c>0).sort((a,b)=>b.c-a.c||a.i-b.i);
+   $("demoEv").textContent=seen;$("demoIs").textContent=rows.length;$("demoEmpty").hidden=rows.length>0;
+   const perApi={};rows.forEach(r=>perApi[r.x.api]=(perApi[r.x.api]||0)+1);
+   $("demoList").innerHTML=rows.map(r=>`<li class="${perApi[r.x.api]>1?"demo-dup":""} ${r.i===hit?"demo-hit":""}"><span class="demo-t">${esc(r.x.title)}</span><span class="demo-c">${r.c}</span><span class="demo-api">${esc(r.x.api)}</span></li>`).join("");
+   $("demoLegend").hidden=!Object.values(perApi).some(v=>v>1)};
+ const showEnv=bug=>{const s=DATA.sample[bug];$("demoEnv").hidden=false;
+   $("demoEnv").innerHTML=`<b>其中一封信封裡寫著</b>（實測 ${(s.bytes/1024).toFixed(0)} KB，約 4 萬個字元；從框架一路呼叫到你的程式共記了 ${s.frames} 層，只有 ${s.inApp} 層是你寫的）<pre>${esc(s.type+": "+s.value)}\n網址：${esc(s.api)}\n${esc(s.frame.file)} 第 ${s.frame.line} 行，${esc(s.frame.fn)}()\n  ${esc(s.frame.code)}</pre>`};
+ const send=async list=>{if(!DATA||busy)return;busy=true;bugs.forEach(b=>b.disabled=true);
+   for(const bug of list){const evs=DATA[mode].events.filter(e=>e.bug===bug);
+     if(shown.has(bug))for(const e of evs){counts[e.issue]--;seen--} // 同一批再按一次＝重新回放，不會重複計數
+     shown.add(bug);showEnv(bug);
+     const step=reduce?evs.length:Math.max(1,Math.ceil(evs.length/20));
+     for(let i=0;i<evs.length;i+=step){for(const e of evs.slice(i,i+step)){counts[e.issue]++;seen++}render(evs[Math.min(i+step,evs.length)-1].issue);if(!reduce)await new Promise(r=>setTimeout(r,40))}}
+   busy=false;bugs.forEach(b=>b.disabled=false);window.__demoState={mode,seen,issues:+$("demoIs").textContent}};
+ const reset=()=>{counts=DATA?DATA[mode].issues.map(()=>0):[];seen=0;shown=new Set();$("demoEnv").hidden=true;render(-1);window.__demoState={mode,seen:0,issues:0}};
+ bugs.forEach(b=>b.addEventListener("click",()=>send([b.dataset.bug])));
+ $("demoAll").addEventListener("click",()=>send(["bug1","bug2","bug3"]));
+ $("demoReset").addEventListener("click",()=>{if(!busy)reset()});
+ document.querySelectorAll("#demo .demo-mode button").forEach(b=>b.addEventListener("click",()=>{if(busy)return;
+   const prev=[...shown];mode=b.dataset.mode;document.querySelectorAll("#demo .demo-mode button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+   reset();if(prev.length)send(prev)}));
+ window.__qaReady=fetch("demo-data.json").then(r=>r.json()).then(d=>{DATA=d;reset();return send(["bug1","bug2","bug3"])}).catch(e=>{$("demoEmpty").textContent="讀不到實測資料（demo-data.json）："+e.message})}
+}
+</script>
+</body>
+</html>

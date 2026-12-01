@@ -53,3 +53,5 @@
 - 2026-11-30：Mosaic 0.35.1 指定的 duckdb-wasm（1.33.1-dev114.0）讀 Parquet 要在執行期從 extensions.duckdb.org 下載擴充套件（工作區 403）。改成 DuckDB 內建可讀的 Arrow IPC（pyarrow 轉檔、gzip 後瀏覽器用 DecompressionStream 解壓），引擎放 vendor/duckdb-wasm-1.33.1-dev114.0/（34.6 MB，單執行緒、不需 COOP/COEP）。python3 -I 讀不到 ~/.local 的套件，要 pip install --target /usr/local/lib/python3.11/dist-packages。
 - 2026-11-30：Demo 要載入數秒時，頁面設 window.__qaReady（Promise），qa／live 會等它再截圖與做縮圖（oss.py 已支援）。另外 series.css 改成手機版主角卡隱藏「搭配」與「為什麼是現在」（design.md 原本就規定手機只留名字、它是什麼、星數、授權），手機第一屏才看得到 Demo。
 - 2026-11-30：量互動延遲不要『每個查詢回來就記一筆』：Mosaic 一次篩選會發好幾個查詢，要等沒有待處理查詢再記（內容審查員抓到中間值把 117 ms 記成 92 ms）。Mosaic 的圖每次更新都重建 svg，Playwright 要定位外層 .plot 容器、等 svg 數量到齊再操作。
+- 2026-12-01：工作區有 docker CLI 但沒有 daemon，自架服務的 Docker 映像跑不起來；Rust 專案改用 cargo build --release（rustup 會自動裝 rust-toolchain.toml 指定的版本，crates.io 連得到），Rustrak（wasmtime＋sqlx）4 核約 13 分鐘，要放背景先做別的。sentry.io／docs.sentry.io 連不到，Sentry 定價改讀 GitHub 上的 getsentry/sentry-docs（docs/pricing/index.mdx）。
+- 2026-12-01：uvicorn 回 500 後會關掉連線，httpx 重用連線會 Connection reset；壓測 App 時每個請求加 Connection: close。另外 h1 是 keep-all 斷行，標題裡『2萬則…20MB』這種沒空格的長串會在 360px 溢出；手機版的 Demo 覆寫 CSS 要放在基本規則之後（同權重後寫的才生效）。
