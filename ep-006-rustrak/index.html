@@ -401,7 +401,7 @@ addEventListener("hashchange",openHash);openHash();
    $("demoList").innerHTML=rows.map(r=>`<li class="${perApi[r.x.api]>1?"demo-dup":""} ${r.i===hit?"demo-hit":""}"><span class="demo-t">${esc(r.x.title)}</span><span class="demo-c">${r.c}</span><span class="demo-api">${esc(r.x.api)}</span></li>`).join("");
    $("demoLegend").hidden=!Object.values(perApi).some(v=>v>1)};
  const showEnv=bug=>{const s=DATA.sample[bug];$("demoEnv").hidden=false;
-   $("demoEnv").innerHTML=`<b>其中一封信封裡寫著</b>（實測 ${(s.bytes/1024).toFixed(0)} KB，約 4 萬個字元；從框架一路呼叫到你的程式共記了 ${s.frames} 層，只有 ${s.inApp} 層是你寫的）<pre>${esc(s.type+": "+s.value)}\n網址：${esc(s.api)}\n${esc(s.frame.file)} 第 ${s.frame.line} 行，${esc(s.frame.fn)}()\n  ${esc(s.frame.code)}</pre>`};
+   $("demoEnv").innerHTML=`<b>其中一封信封裡寫著</b>（實測 ${(s.bytes/1024).toFixed(0)} KB，約 4 萬個字元；從網站程式的入口一路呼叫到出錯那行共記了 ${s.frames} 層，只有 ${s.inApp} 層是你寫的）<pre>${esc(s.type+": "+s.value)}\n網址：${esc(s.api)}\n${esc(s.frame.file)} 第 ${s.frame.line} 行，${esc(s.frame.fn)}()\n  ${esc(s.frame.code)}</pre>`};
  const send=async list=>{if(!DATA||busy)return;busy=true;bugs.forEach(b=>b.disabled=true);
    for(const bug of list){const evs=DATA[mode].events.filter(e=>e.bug===bug);
      if(shown.has(bug))for(const e of evs){counts[e.issue]--;seen--} // 同一批再按一次＝重新回放，不會重複計數
