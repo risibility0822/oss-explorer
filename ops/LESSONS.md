@@ -55,3 +55,5 @@
 - 2026-11-30：量互動延遲不要『每個查詢回來就記一筆』：Mosaic 一次篩選會發好幾個查詢，要等沒有待處理查詢再記（內容審查員抓到中間值把 117 ms 記成 92 ms）。Mosaic 的圖每次更新都重建 svg，Playwright 要定位外層 .plot 容器、等 svg 數量到齊再操作。
 - 2026-12-01：工作區有 docker CLI 但沒有 daemon，自架服務的 Docker 映像跑不起來；Rust 專案改用 cargo build --release（rustup 會自動裝 rust-toolchain.toml 指定的版本，crates.io 連得到），Rustrak（wasmtime＋sqlx）4 核約 13 分鐘，要放背景先做別的。sentry.io／docs.sentry.io 連不到，Sentry 定價改讀 GitHub 上的 getsentry/sentry-docs（docs/pricing/index.mdx）。
 - 2026-12-01：uvicorn 回 500 後會關掉連線，httpx 重用連線會 Connection reset；壓測 App 時每個請求加 Connection: close。另外 h1 是 keep-all 斷行，標題裡『2萬則…20MB』這種沒空格的長串會在 360px 溢出；手機版的 Demo 覆寫 CSS 要放在基本規則之後（同權重後寫的才生效）。
+- 2026-12-02：data.gov.tw 資料集的原始下載網址常在連不到的機關網域（例如 service.taipower.com.tw），但平臺自己的鏡像 https://quality.data.gov.tw/dq_download_csv.php?nid=<資料集號>&md5_url=<原始網址的 MD5> 從 shell 拿得到同一份 CSV。政府 CSV 要逐列驗算衍生欄位（台電備轉容量率有 6 天少了小數點：20.02 寫成 202）。
+- 2026-12-02：「每天一筆」的資料只是一天裡的某一刻：台電供需表 2025-09-17 寫 10.61%，但當天傍晚其實亮了橘燈。寫『從沒發生過』之前先用新聞查一次真實世界，內容審查員抓到這個錯。等審查員時不要結束回合（Stop hook 會擋 4 次），用有上限的前景迴圈等待。
