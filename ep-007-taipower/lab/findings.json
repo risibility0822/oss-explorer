@@ -1,0 +1,468 @@
+{
+ "source": "power_raw.csv",
+ "rows": 669,
+ "first": "20250101",
+ "last": "20261031",
+ "unitColumns": 64,
+ "kinds": {
+  "nuclear": [
+   "核一#1(萬瓩)",
+   "核一#2(萬瓩)",
+   "核二#1(萬瓩)",
+   "核二#2(萬瓩)",
+   "核三#1(萬瓩)",
+   "核三#2(萬瓩)"
+  ],
+  "coal": [
+   "林口#1(萬瓩)",
+   "林口#2(萬瓩)",
+   "林口#3(萬瓩)",
+   "台中#1(萬瓩)",
+   "台中#2(萬瓩)",
+   "台中#3(萬瓩)",
+   "台中#4(萬瓩)",
+   "台中#5(萬瓩)",
+   "台中#6(萬瓩)",
+   "台中#7(萬瓩)",
+   "台中#8(萬瓩)",
+   "台中#9(萬瓩)",
+   "台中#10(萬瓩)",
+   "興達#1(萬瓩)",
+   "興達#2(萬瓩)",
+   "興達#3(萬瓩)",
+   "興達#4(萬瓩)",
+   "大林#1(萬瓩)",
+   "大林#2(萬瓩)",
+   "和平#1(萬瓩)",
+   "和平#2(萬瓩)",
+   "麥寮#1(萬瓩)",
+   "麥寮#2(萬瓩)",
+   "麥寮#3(萬瓩)"
+  ],
+  "gas": [
+   "大潭(#1-#6)(萬瓩)",
+   "通霄(#1-#6、GT#9)(萬瓩)",
+   "興達 (#1-#5)(萬瓩)",
+   "南部 (#1-#4)(萬瓩)",
+   "大林(#5-#6)(萬瓩)",
+   "海湖 (#1-#2)(萬瓩)",
+   "國光 #1(萬瓩)",
+   "新桃#1(萬瓩)",
+   "星彰#1(萬瓩)",
+   "星元#1(萬瓩)",
+   "嘉惠#1(萬瓩)",
+   "豐德(#1-#2)(萬瓩)"
+  ],
+  "cogen": [
+   "汽電共生(萬瓩)"
+  ],
+  "oil": [
+   "協和 (#1-#4)(萬瓩)",
+   "氣渦輪(萬瓩)",
+   "離島(萬瓩)"
+  ],
+  "hydro": [
+   "德基(萬瓩)",
+   "青山(萬瓩)",
+   "谷關(萬瓩)",
+   "天輪(萬瓩)",
+   "馬鞍(萬瓩)",
+   "萬大(萬瓩)",
+   "大觀(萬瓩)",
+   "鉅工(萬瓩)",
+   "碧海(萬瓩)",
+   "立霧(萬瓩)",
+   "龍澗(萬瓩)",
+   "卓蘭(萬瓩)",
+   "水里(萬瓩)",
+   "其他小水力(萬瓩)"
+  ],
+  "pumped": [
+   "大觀二(萬瓩)",
+   "明潭(萬瓩)"
+  ],
+  "wind": [
+   "風力發電(萬瓩)"
+  ],
+  "solar": [
+   "太陽能發電(萬瓩)"
+  ]
+ },
+ "lastNuclearDay": {
+  "date": "20250517",
+  "nuclear": 77.7
+ },
+ "nuclearDays": 137,
+ "lights": {
+  "green": 634,
+  "yellow": 35
+ },
+ "lowestPct": [
+  {
+   "date": "20250923",
+   "pct": 6.08,
+   "res": 217.4,
+   "load": 3576.5,
+   "cap": 3793.9
+  },
+  {
+   "date": "20250918",
+   "pct": 6.11,
+   "res": 238.3,
+   "load": 3899.8,
+   "cap": 4138.1
+  },
+  {
+   "date": "20250928",
+   "pct": 6.74,
+   "res": 220.1,
+   "load": 3267.0,
+   "cap": 3487.1
+  },
+  {
+   "date": "20250504",
+   "pct": 6.84,
+   "res": 204.5,
+   "load": 2989.4,
+   "cap": 3193.9
+  },
+  {
+   "date": "20250914",
+   "pct": 7.64,
+   "res": 256.6,
+   "load": 3357.6,
+   "cap": 3614.2
+  }
+ ],
+ "maxLoad": {
+  "date": "20260528",
+  "load": 4143.1,
+  "pct": 20.76,
+  "res": 860.2,
+  "mix": {
+   "nuclear": 0.0,
+   "coal": 874.8,
+   "gas": 1620.8,
+   "cogen": 182.5,
+   "oil": 44.3,
+   "hydro": 26.3,
+   "pumped": 16.2,
+   "wind": 185.4,
+   "solar": 854.7
+  }
+ },
+ "zeroSolarPeakDays": 149,
+ "zeroSolarShare": 0.223,
+ "solarByMonth": {
+  "202501": {
+   "avg_solar_at_peak": 60.4,
+   "zero_solar_days": 26,
+   "days": 31,
+   "avg_load": 2795.3,
+   "avg_pct": 20.97
+  },
+  "202502": {
+   "avg_solar_at_peak": 163.7,
+   "zero_solar_days": 14,
+   "days": 28,
+   "avg_load": 2890.6,
+   "avg_pct": 22.22
+  },
+  "202503": {
+   "avg_solar_at_peak": 299.4,
+   "zero_solar_days": 5,
+   "days": 31,
+   "avg_load": 2990.0,
+   "avg_pct": 21.96
+  },
+  "202504": {
+   "avg_solar_at_peak": 329.5,
+   "zero_solar_days": 4,
+   "days": 30,
+   "avg_load": 3128.6,
+   "avg_pct": 19.78
+  },
+  "202505": {
+   "avg_solar_at_peak": 525.1,
+   "zero_solar_days": 7,
+   "days": 31,
+   "avg_load": 3388.4,
+   "avg_pct": 22.21
+  },
+  "202506": {
+   "avg_solar_at_peak": 568.0,
+   "zero_solar_days": 4,
+   "days": 30,
+   "avg_load": 3686.3,
+   "avg_pct": 16.88
+  },
+  "202507": {
+   "avg_solar_at_peak": 426.7,
+   "zero_solar_days": 6,
+   "days": 31,
+   "avg_load": 3642.3,
+   "avg_pct": 19.69
+  },
+  "202508": {
+   "avg_solar_at_peak": 570.1,
+   "zero_solar_days": 4,
+   "days": 31,
+   "avg_load": 3729.3,
+   "avg_pct": 19.73
+  },
+  "202509": {
+   "avg_solar_at_peak": 562.6,
+   "zero_solar_days": 3,
+   "days": 30,
+   "avg_load": 3752.6,
+   "avg_pct": 14.73
+  },
+  "202510": {
+   "avg_solar_at_peak": 529.7,
+   "zero_solar_days": 5,
+   "days": 31,
+   "avg_load": 3500.1,
+   "avg_pct": 17.94
+  },
+  "202511": {
+   "avg_solar_at_peak": 300.4,
+   "zero_solar_days": 5,
+   "days": 30,
+   "avg_load": 3069.5,
+   "avg_pct": 19.3
+  },
+  "202512": {
+   "avg_solar_at_peak": 274.0,
+   "zero_solar_days": 6,
+   "days": 31,
+   "avg_load": 2954.3,
+   "avg_pct": 22.4
+  },
+  "202601": {
+   "avg_solar_at_peak": 136.9,
+   "zero_solar_days": 18,
+   "days": 31,
+   "avg_load": 2944.1,
+   "avg_pct": 17.36
+  },
+  "202602": {
+   "avg_solar_at_peak": 196.7,
+   "zero_solar_days": 8,
+   "days": 28,
+   "avg_load": 2827.7,
+   "avg_pct": 21.01
+  },
+  "202603": {
+   "avg_solar_at_peak": 308.5,
+   "zero_solar_days": 5,
+   "days": 31,
+   "avg_load": 3057.4,
+   "avg_pct": 19.23
+  },
+  "202604": {
+   "avg_solar_at_peak": 362.5,
+   "zero_solar_days": 5,
+   "days": 30,
+   "avg_load": 3288.3,
+   "avg_pct": 17.71
+  },
+  "202605": {
+   "avg_solar_at_peak": 556.1,
+   "zero_solar_days": 5,
+   "days": 31,
+   "avg_load": 3462.9,
+   "avg_pct": 22.07
+  },
+  "202606": {
+   "avg_solar_at_peak": 484.0,
+   "zero_solar_days": 3,
+   "days": 30,
+   "avg_load": 3614.2,
+   "avg_pct": 20.99
+  },
+  "202607": {
+   "avg_solar_at_peak": 613.2,
+   "zero_solar_days": 4,
+   "days": 31,
+   "avg_load": 3865.1,
+   "avg_pct": 20.92
+  },
+  "202608": {
+   "avg_solar_at_peak": 495.1,
+   "zero_solar_days": 5,
+   "days": 31,
+   "avg_load": 3774.9,
+   "avg_pct": 20.44
+  },
+  "202609": {
+   "avg_solar_at_peak": 628.5,
+   "zero_solar_days": 3,
+   "days": 30,
+   "avg_load": 3604.7,
+   "avg_pct": 25.61
+  },
+  "202610": {
+   "avg_solar_at_peak": 548.5,
+   "zero_solar_days": 4,
+   "days": 31,
+   "avg_load": 3448.0,
+   "avg_pct": 23.77
+  }
+ },
+ "summer2025": {
+  "nuclear": 0.0,
+  "coal": 987.7,
+  "gas": 1673.0,
+  "cogen": 141.9,
+  "oil": 50.8,
+  "hydro": 87.5,
+  "pumped": 37.9,
+  "wind": 65.1,
+  "solar": 531.3,
+  "other": 127.1,
+  "load": 3702.3,
+  "pct": 17.79,
+  "n": 122
+ },
+ "summer2026": {
+  "nuclear": 0.0,
+  "coal": 823.2,
+  "gas": 1570.8,
+  "cogen": 156.4,
+  "oil": 38.7,
+  "hydro": 74.0,
+  "pumped": 26.2,
+  "wind": 129.6,
+  "solar": 555.2,
+  "other": 342.3,
+  "load": 3716.4,
+  "pct": 21.97,
+  "n": 122
+ },
+ "otherShare": {
+  "min": -141.3,
+  "max": 593.1,
+  "avg": 176.0
+ },
+ "pctFixed": [
+  {
+   "date": "20250329",
+   "raw": 202.0,
+   "fixed": 20.02
+  },
+  {
+   "date": "20250427",
+   "raw": 104.0,
+   "fixed": 10.04
+  },
+  {
+   "date": "20251020",
+   "raw": 209.0,
+   "fixed": 20.09
+  },
+  {
+   "date": "20251025",
+   "raw": 101.0,
+   "fixed": 10.01
+  },
+  {
+   "date": "20260405",
+   "raw": 105.0,
+   "fixed": 10.05
+  },
+  {
+   "date": "20260417",
+   "raw": 203.0,
+   "fixed": 20.03
+  }
+ ],
+ "summerZeroSolar": {
+  "days": 44,
+  "sundays": 37,
+  "saturdays": 5
+ },
+ "sep2025": [
+  {
+   "date": "20250914",
+   "pct": 7.64,
+   "res": 256.6,
+   "load": 3357.6,
+   "cap": 3614.2
+  },
+  {
+   "date": "20250915",
+   "pct": 12.4,
+   "res": 491.1,
+   "load": 3961.8,
+   "cap": 4452.9
+  },
+  {
+   "date": "20250916",
+   "pct": 8.48,
+   "res": 336.9,
+   "load": 3971.4,
+   "cap": 4308.3
+  },
+  {
+   "date": "20250917",
+   "pct": 10.61,
+   "res": 423.3,
+   "load": 3987.9,
+   "cap": 4411.2
+  },
+  {
+   "date": "20250918",
+   "pct": 6.11,
+   "res": 238.3,
+   "load": 3899.8,
+   "cap": 4138.1
+  },
+  {
+   "date": "20250919",
+   "pct": 10.5,
+   "res": 414.7,
+   "load": 3949.5,
+   "cap": 4364.2
+  },
+  {
+   "date": "20250920",
+   "pct": 24.37,
+   "res": 857.8,
+   "load": 3519.5,
+   "cap": 4377.3
+  },
+  {
+   "date": "20250921",
+   "pct": 8.78,
+   "res": 292.5,
+   "load": 3332.1,
+   "cap": 3624.6
+  },
+  {
+   "date": "20250922",
+   "pct": 14.73,
+   "res": 567.3,
+   "load": 3851.9,
+   "cap": 4419.2
+  },
+  {
+   "date": "20250923",
+   "pct": 6.08,
+   "res": 217.4,
+   "load": 3576.5,
+   "cap": 3793.9
+  },
+  {
+   "date": "20250924",
+   "pct": 9.43,
+   "res": 354.8,
+   "load": 3760.5,
+   "cap": 4115.3
+  }
+ ],
+ "maxSolarAtPeak": {
+  "date": "20260721",
+  "solar": 915.2,
+  "load": 4065.3
+ }
+}

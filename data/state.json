@@ -1,20 +1,21 @@
 {
- "episodeCount": 6,
+ "episodeCount": 7,
  "domainCounts": {
   "AI 模型與推論": 1,
   "好玩・怪奇・創意程式・藝術": 1,
   "AI 應用與 Agent 框架": 1,
   "開發者工具": 1,
   "資料庫與後端基礎設施": 1,
-  "自架服務 self-hosted": 1
+  "自架服務 self-hosted": 1,
+  "開放資料集": 1
  },
  "recentDomains": [
-  "AI 模型與推論",
   "好玩・怪奇・創意程式・藝術",
   "AI 應用與 Agent 框架",
   "開發者工具",
   "資料庫與後端基礎設施",
-  "自架服務 self-hosted"
+  "自架服務 self-hosted",
+  "開放資料集"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -22,7 +23,8 @@
   "https://github.com/headroomlabs-ai/headroom",
   "https://github.com/astral-sh/ruff",
   "https://github.com/uwdata/mosaic",
-  "https://github.com/rustrak/rustrak"
+  "https://github.com/rustrak/rustrak",
+  "https://data.gov.tw/dataset/19995"
  ],
  "pool": [
   {
@@ -162,11 +164,23 @@
    "url": "https://github.com/goposta/posta",
    "domain": "自架服務 self-hosted",
    "why": "自架寄信 API（取代 SendGrid 類服務），AGPL-3.0，652★（2026-12-01）"
+  },
+  {
+   "name": "TaiwanCalendar",
+   "url": "https://github.com/ruyut/TaiwanCalendar",
+   "domain": "開放資料集",
+   "why": "人事行政總處行事曆整理成 JSON（補班、連假），台灣開發者天天用"
+  },
+  {
+   "name": "Ember electricity data",
+   "url": "https://ember-energy.org/data/",
+   "domain": "開放資料集",
+   "why": "各國每月發電組成（CC BY 4.0），可做台灣與鄰國比較"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-01T08:16:01+08:00",
- "nextHint": "第 007 集：開放資料集，找一份台灣人每天會用到、但很少人畫成圖的公開資料",
+ "lastRunAt": "2026-12-02T08:03:40+08:00",
+ "nextHint": "第 008 集：前端・設計，找一套台灣人做的開源中文字型或圖示，看它怎麼在網頁上變小變快",
  "feedback": {},
  "starNotes": []
 }

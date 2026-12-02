@@ -1,0 +1,108 @@
+{
+ "no": 7,
+ "id": "ep-007",
+ "slug": "ep-007-taipower",
+ "date": "2026-12-02",
+ "title": "沒有核電的第一年，尖峰靠誰撐？669 天拆給你看（台電電力供需表）",
+ "oneliner": "台電每天公開尖峰那一刻每座電廠發多少電。拖一下就拆開任何一天：核電 2025/5/17 歸零後誰補上，以及這張表看不到的夜間橘燈。",
+ "domain": "開放資料集",
+ "format": "單品",
+ "tier": "巨星",
+ "lens": "厲害",
+ "resources": [
+  {
+   "name": "台灣電力公司過去電力供需資訊（data.gov.tw 19995）",
+   "url": "https://data.gov.tw/dataset/19995",
+   "license": "政府資料開放授權條款第1版",
+   "stars": "—（政府開放資料，非 GitHub）",
+   "lang": "CSV",
+   "role": "main",
+   "title": "台電電力供需表",
+   "what": "每天尖峰一刻、每座電廠發多少電的表",
+   "commercial": "可免費商用，要標示出處"
+  }
+ ],
+ "demo": "拖曳 669 根日柱或點「最緊的一天」等按鈕，把那天尖峰拆成核能、燃煤、燃氣、太陽能…並亮出當天燈號。",
+ "highlights": [
+  "核三 2025/5/17 最後一天發 77.7 萬瓩，之後 532 天尖峰都沒有核電",
+  "尖峰那刻太陽能是 0 的日子：2025 年 1 月 26 天；5–9 月 44 天裡 37 天是週日",
+  "表上 669 天沒低於 6%，但 2025/9/17 傍晚亮過橘燈：這張表只記一刻"
+ ],
+ "tags": [
+  "開放資料",
+  "台電",
+  "電力",
+  "備轉容量率",
+  "data.gov.tw",
+  "資料視覺化"
+ ],
+ "ideas": [
+  {
+   "title": "macOS 選單列的「今天電緊不緊」",
+   "pitch": "選單列用台電即時資料亮燈號，黃燈時提醒你把轉檔、編譯這類耗電工作排到半夜用電少的時候；點開看到「去年同一天」的拆解。",
+   "effort": "一個週末",
+   "value": "小而實用的付費 macOS 工具，也能當作品集"
+  },
+  {
+   "title": "給小工廠的黃燈日排程提醒（FastAPI）",
+   "pitch": "每天抓台電「未來一週電力供需預測」，再用這份表的歷史當基準，推播「後天可能偏緊」，讓空壓機、冷凍庫錯開尖峰，可以按月收費。",
+   "effort": "一個月",
+   "value": "B2B 月費訂閱，客戶是中小型工廠與冷鏈業者"
+  },
+  {
+   "title": "家用儲能的「晚上尖峰」試算",
+   "pitch": "用「冬天尖峰時太陽能是 0」這件事，算給屋主看：電池白天充、晚上放，剛好頂在哪幾天的尖峰。",
+   "effort": "一個月",
+   "value": "給太陽能與儲能安裝商的銷售工具"
+  }
+ ],
+ "sources": [
+  "https://data.gov.tw/dataset/19995",
+  "https://data.gov.tw/api/v2/rest/dataset/19995",
+  "https://data.gov.tw/license",
+  "https://www.cna.com.tw/news/afe/202505170134.aspx",
+  "https://www.cna.com.tw/news/afe/202509150253.aspx",
+  "https://money.udn.com/SSI/topic/2022/taiwan_power/index.html",
+  "https://ember-energy.org/data/",
+  "https://www.cna.com.tw/news/afe/202509170336.aspx",
+  "https://udn.com/news/story/7238/9012254"
+ ],
+ "poolAdd": [
+  {
+   "name": "TaiwanCalendar",
+   "url": "https://github.com/ruyut/TaiwanCalendar",
+   "domain": "開放資料集",
+   "why": "人事行政總處行事曆整理成 JSON（補班、連假），台灣開發者天天用"
+  },
+  {
+   "name": "Ember electricity data",
+   "url": "https://ember-energy.org/data/",
+   "domain": "開放資料集",
+   "why": "各國每月發電組成（CC BY 4.0），可做台灣與鄰國比較"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 008 集：前端・設計，找一套台灣人做的開源中文字型或圖示，看它怎麼在網頁上變小變快",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 15,
+  "accent": 3,
+  "stage": 5,
+  "colors": [
+   "#ef476f",
+   "#ffd166",
+   "#06d6a0",
+   "#118ab2",
+   "#073b4c"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "綠＝綠燈與備轉，黃＝太陽能，紅＝核能，藍＝燃氣，深藍＝燃煤與夜晚",
+  "url": "https://slidehelper.com"
+ }
+}
