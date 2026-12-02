@@ -22,19 +22,26 @@ python3 ops/bin/oss.py plan         # 解析 feedback.md，決定本集編號／
 
 ## 1. 發掘與選題 ⏱ 15 分
 
-**先跑趨勢雷達**：`python3 ops/bin/oss.py radar`（約 1 分鐘）。它抓 Google Trends 台灣與美國的每日熱搜、Bluesky 公開的熱門話題（大眾＋社群）、GitHub 近 30 天新專案與主題標籤、Hacker News 首頁、Hugging Face 熱門模型（開發者圈），寫進 `data/trends.json`，首頁「趨勢雷達」會顯示。shell 連不到 Google Trends 時，用 WebFetch 讀 `https://trends.google.com/trending/rss?geo=TW&v=<runId>`，把結果存成每行「關鍵字 | 搜尋量 | 日期」的檔案，再跑 `oss.py radar --gtrends-tw <檔案>`（美國用 `--gtrends-us`）；還是不行就照常選題，最後訊息加 ⚠️。
+**選題方向（主人 2026-12-02 指定）：世界範圍、新穎。**主角必須是「新的」，而且是全世界的開發者或大眾正在關注的東西：
+- **新**：近 120 天內誕生的專案（`new-project`），或近 45 天內發了重大版本（`major-release`，例如 1.0、大改版），或近 60 天內發布的模型（`new-model`）／資料（`new-data`）。已經出名很久、沒有新消息的工具（例如 ruff、rembg 這種）不選。
+- **世界範圍**：題目要是國際上在討論的（GitHub 全球新專案、HN、Hugging Face、國際科技媒體）。只跟某個國家有關的題目（例如單一國家的政府資料）不當主角，除非它本身就是國際新聞。
+- **不以主人個人需求為中心**：不用刻意找 macOS／獨立開發者題材；點子區照常寫，但選題以「新、全球、好玩、做得出 Demo」為準。
+- meta.json 的 `novelty` 必填：`{"kind": "new-project|major-release|new-model|new-data", "date": "YYYY-MM-DD", "evidence": "證據網址（repo 建立日的 API、release 頁、公告）", "why": "一句話（≤60 字）寫新在哪", "version": "（選填）"}`。check 會擋太舊的。卡片會多一行「新在哪」。
+- 上次的「預告」（nextHint）只是參考，有更新、更全球的題目就換。
+
+**先跑趨勢雷達**：`python3 ops/bin/oss.py radar`（約 1 分鐘）。它抓 GitHub 近 30 天新專案與主題標籤、Hacker News 首頁、Hugging Face 熱門模型（開發者圈，選題主要看這三個），以及 Google Trends 美國／台灣、Bluesky 熱門話題（大眾，只當參考），寫進 `data/trends.json`。首頁「趨勢雷達」只顯示開發者圈。shell 連不到 Google Trends 時，用 WebFetch 讀 `https://trends.google.com/trending/rss?geo=TW&v=<runId>`，把結果存成每行「關鍵字 | 搜尋量 | 日期」的檔案，再跑 `oss.py radar --gtrends-tw <檔案>`（美國用 `--gtrends-us`）；還是不行就照常選題，最後訊息加 ⚠️。
 
 **熱門話題日（plan 印出 `trendDay: true`，每週一、四，或許願提到熱門／趨勢）**：主題一定要接上雷達，meta.json 的 `trend` 必填（kind、topic、source、url、date、traffic、why）：
-- **大眾話題**（kind=public）：從 Google Trends 台灣的熱搜挑一個（台股代號除外；台灣沒有合適的才用美國或 Bluesky 熱門話題），找一個能幫人看懂、查詢或處理這件事的開源工具或開放資料。例：颱風 → 氣象資料或災害地圖工具；演唱會搶票 → 排隊或爬蟲防護；選舉 → 開票資料視覺化。`why` 用一句白話寫「為什麼這集跟這個熱門話題有關」（≤60 字），例如「颱風假熱搜第一：用開源氣象資料看風雨怎麼走」。
-- **開發者圈**（kind=dev）：雷達上的主題標籤或星數漲最快的新專案。
+- **開發者圈優先**（kind=dev）：雷達上星數漲最快的新專案、HN 首頁的新發布、Hugging Face 熱門的新模型。
+- **大眾話題**（kind=public）：只用國際性的話題（Google Trends 美國、全球科技新聞；不要用只在台灣熱的話題），而且要找得到「新的」開源工具或資料能幫人看懂這件事。把熱搜換掉後這集還成立，就代表沒有真的接上，改選開發者圈。例：颱風 → 氣象資料或災害地圖工具；演唱會搶票 → 排隊或爬蟲防護；選舉 → 開票資料視覺化。`why` 用一句白話寫「為什麼這集跟這個熱門話題有關」（≤60 字），例如「颱風假熱搜第一：用開源氣象資料看風雨怎麼走」。
 - 兩種都找不到能做 Demo 的題目，就回到一般選題，在 meta 的 trend 寫 kind=dev 並在 why 寫明「本週熱門話題找不到能在這台機器跑的 Demo，改選…」。
 **其他天**：雷達上的熱門關鍵字只當加分（同分時優先），不用填 trend；有接上的話也可以填，卡片會多一行「為什麼是現在」。
 
 
 **規則（依序套用）**
 1. **許願優先**：`wishFirst` 不是 null 就做它。做不到（需要 GPU、資料拿不到）時，在 meta.json 的 `wishUpdates` 填 `{"id":…, "status":"blocked", "reply":"原因＋替代方案"}`，然後照一般規則選題；替代方案夠接近就直接做替代方案（meta.json 的 `wish` 填它）。
-2. **領域**：從 `domainTop` 的第一個開始，找不到好題目才換下一個。
-3. **格式／層級／主鏡頭**：照 plan 給的。巨星＝>10k ★ 或該領域代表作；寶石＝<3k ★ 但品質好、活躍、點子獨特；新星＝近 12 個月誕生或爆紅。組合技＝2–5 個資源真的串起來（A 的輸出餵給 B）。
+2. **領域**：只用來避開最近 3 集同領域（`domainTop` 是可選的領域），不用照順序輪。
+3. **格式／主鏡頭**：照 plan 給的（層級一律是「新星」，見上面「新」的定義）。組合技＝2–5 個資源真的串起來（A 的輸出餵給 B）。
 4. **不重複**：`covered` 裡的不能當主角（可當組合技配角，註明「第 NNN 集介紹過」）。
 
 **來源**（每集至少 3 個不同來源、5–10 個候選）。**資料新鮮度很重要：WebFetch 會給舊快取。**
@@ -44,7 +51,7 @@ python3 ops/bin/oss.py plan         # 解析 feedback.md，決定本集編號／
 - **不要用** `github.com/trending` 的 WebFetch 結果（實測會拿到好幾年前的快取）。
 - 其他網址加 `?v=<runId>` 避開快取。
 
-**每個候選都要驗證**：`git ls-remote` 或 `git clone --filter=blob:none --depth=50` 確認最近 commit 日期；讀 LICENSE 原文。把候選寫進 `.run/candidates.json`：`[{name,url,domain,stars,lastCommit,license,demoPlan,score:{wow,fun,biz,ownerFit,demoFeasible},why}]`。
+**每個候選都要驗證**：`git ls-remote` 或 `git clone --filter=blob:none --depth=50` 確認最近 commit 日期；讀 LICENSE 原文。把候選寫進 `.run/candidates.json`：`[{name,url,domain,stars,created,latestRelease,lastCommit,license,demoPlan,score:{novelty,global,wow,fun,demoFeasible},why}]`；星數在很短時間暴增的（例如建立不到一年就破萬）順手看一下貢獻者人數與 issue 活動，避免刷星專案。
 
 **Demo 可行性是硬門檻**。排程跑在專屬雲端環境 `oss-explorer`，網路允許：
 - GitHub（clone、Releases 下載、raw、api.github.com）、PyPI、npm 等套件管理工具。
@@ -86,7 +93,7 @@ clone 到 `/home/claude/work/<id>/src/<name>/`（新的空目錄）。收集：
 **先讀四份設計文件**：`.claude/skills/frontend-design/SKILL.md`（品味）、`.claude/skills/visual-explainer/SKILL.md` 與它的 `references/`（怎麼用圖解釋）、`.claude/skills/eli5-method/`（怎麼對完全外行的人解釋）、同資料夾的 `design.md`（版型與系列骨架 `assets/series.css`）。工具部分都不用，見各自的 NOTICE.md。在 `<style>` 開頭寫五行設計計畫，對照 AI 預設特徵檢查過再動工。
 
 **內容**（版型照骨架，細節見 design.md）
-- **主線**（讀者 2 分鐘看完，可見文字 ≤ 1500 字，Demo 不計）：`header` 標題寫結論 → `demo` 第一屏 → `tldr` 30 秒看懂（四句話）→ `how` 一張機制圖（畫機制不畫名詞，流程用步驟圖）→ `findings` 實測後的三個發現（每個是一張 figure，圖說寫結論）→ `ideas` 3–5 個點子（一句話＋工作量；至少一個貼近主人背景：macOS app、Python/FastAPI、台灣市場；主人有收藏的點子時，至少一個延伸那個方向）。
+- **主線**（讀者 2 分鐘看完，可見文字 ≤ 1500 字，Demo 不計）：`header` 標題寫結論 → `demo` 第一屏 → `tldr` 30 秒看懂（四句話）→ `how` 一張機制圖（畫機制不畫名詞，流程用步驟圖）→ `findings` 實測後的三個發現（每個是一張 figure，圖說寫結論）→ `ideas` 3–5 個點子（一句話＋工作量；主人有收藏的點子時，至少一個延伸那個方向）。
 - **深入**（全部收在 `<details>`，預設收合）：`run` 實測紀錄與 lab 連結、`start` 實測過的最小程式碼、`limits` 授權陷阱與替代品比較表、`more` 延伸資源與跨集組合（第 2 集起至少一個 `../ep-XXX-slug/`）、`sources` 至少 5 個來源。
 - 寫完把每一句主線讀一遍：拿掉它，Jack 會少知道什麼？答不出來就刪。
 
@@ -111,7 +118,7 @@ python3 ops/bin/oss.py qa        # 真實 Chromium：桌機／手機／深色、
 3. **獨立審查**：用 Agent 工具啟動 `oss-reviewer` subagent（沒有的話用 general-purpose，並把 `.claude/agents/oss-reviewer.md` 的內容當作指示），告訴它本集資料夾名稱。它不會改檔案，會回傳 JSON 判定。
 4. **設計審查**（跟第 3 步同時啟動，兩個 subagent 平行跑）：用 Agent 工具啟動 `oss-design-reviewer`（沒有的話用 general-purpose，並把 `.claude/agents/oss-design-reviewer.md` 的內容當作指示）。它只看讀起來與看起來怎樣：3 秒抓重點、主線是不是太長、像不像模板、手機好不好用。
 5. 兩份審查的 `must_fix` 全部修掉，重跑 check／qa；`verdict` 是 `revise` 時修完再審一次，最多兩輪。第二輪還沒過，就把剩下的問題寫進頁面的 limits 區，並在最後訊息加 ⚠️。
-6. 把兩份審查的摘要分別用 `finish --review "…" --design "…"` 記錄。
+6. **把兩份審查的 JSON 存進 repo**：審查員的回覆存成暫存檔，跑 `oss.py review content <檔>`、`oss.py review design <檔>`（寫進 `lab/review.json`，每一輪都留）；修完 must_fix 後用 `--fixed "修了什麼" …` 再存一次（或存第二輪的 JSON）。`finish` 會讀這個檔，沒有就擋。
 
 ## 6. 發布與線上檢查 ⏱ 20 分
 
@@ -120,7 +127,7 @@ python3 ops/bin/oss.py qa        # 真實 Chromium：桌機／手機／深色、
 ```bash
 python3 ops/bin/oss.py register                   # meta.json → data/*.json（可重複執行）
 python3 ops/bin/oss.py build                      # feed.xml、sitemap、README 總覽表
-python3 ops/bin/oss.py finish --review "內容審查：pass，正確性 5／Demo 4…" --design "設計審查：pass，一眼抓重點 4／…"
+python3 ops/bin/oss.py finish        # 讀 lab/review.json；--review/--design 可加一句摘要（選填）
 python3 ops/bin/oss.py publish                    # commit + push（自動 rebase、重試，失敗推到 wip 分支）
 ```
 

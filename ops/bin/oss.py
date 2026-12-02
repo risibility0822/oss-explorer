@@ -39,6 +39,8 @@ DOMAINS = ["AI 模型與推論", "AI 應用與 Agent 框架", "開發者工具",
            "隱私・安全・網路", "硬體・IoT・嵌入式・機器人", "生產力・知識管理・桌面 App", "好玩・怪奇・創意程式・藝術"]
 FORMATS, TIERS, LENSES = ["單品", "組合技"], ["巨星", "寶石", "新星"], ["厲害", "好玩", "商業潛力"]
 PALETTE_SINCE = "2026-11-27"   # 這天以後的集數，主題色一定要來自 SlideHelper 精選配色（oss.py palette）
+NOVELTY_SINCE = "2026-12-03"  # 主人 2026-12-02 指定：選題要「世界範圍、新穎」；這天以後每集都要填 meta.novelty
+NOVELTY_DAYS = {"new-project": 120, "major-release": 45, "new-model": 60, "new-data": 60}
 TREND_DAYS = (0, 3)   # 週一、週四是熱門話題日（主人 2026-11-26 指定：每週兩天、分散）
 # 版型：主線（30 秒卡 → Demo → 三個發現 → 點子）一眼看完；其餘全部收在 <details> 裡，想深入再展開
 SECTIONS = ["header", "demo", "tldr", "how", "findings", "ideas", "run", "start", "limits", "sources"]
@@ -215,14 +217,15 @@ def domain_ranking(episodes, state):
     for d in DOMAINS:
         avg = sum(ratings.get(d, [])) / len(ratings[d]) if ratings.get(d) else None
         liked = (avg is not None and avg >= 4) or d in deeper
-        eligible = d not in (recent3 if liked else recent)
+        eligible = d not in recent3          # 領域只用來避開最近 3 集，不再強迫輪完 14 個（2026-12-02）
         score = counts[d] * 10 + (5 if avg is not None and avg <= 2 else 0) - (3 if liked else 0)
         why = []
         if not eligible: why.append("最近才去過")
         if liked: why.append("你評價高／想深入")
         if avg is not None and avg <= 2: why.append("評分偏低，往後排")
         rows.append({"domain": d, "count": counts[d], "eligible": eligible, "score": score, "avgRating": avg, "note": "、".join(why)})
-    rows.sort(key=lambda r: (not r["eligible"], r["score"], DOMAINS.index(r["domain"])))
+    last = {d: max([e["no"] for e in episodes if e["domain"] == d], default=0) for d in DOMAINS}
+    rows.sort(key=lambda r: (not r["eligible"], last[r["domain"]], DOMAINS.index(r["domain"])))
     return rows
 
 def cmd_plan(a):
@@ -245,7 +248,7 @@ def cmd_plan(a):
     if redo: state = {**state, "covered": [u for u in state.get("covered", []) if u not in redo["resources"]]}
     n = int(a.redo) if redo else max([e["no"] for e in episodes], default=0) + 1
     fmt = "組合技" if n % 3 == 0 else "單品"
-    tier = {1: "巨星", 2: "寶石", 0: "新星"}[n % 3]
+    tier = "新星"   # 2026-12-02 起一律選「新」的：近期誕生、剛發重大版本、新模型或新資料
     lens = {1: "厲害", 2: "好玩", 0: "商業潛力"}[n % 3]
     ranking = domain_ranking(episodes, state)
     wishes = [w for w in state.get("wishes", []) if w["status"] == "open"]
@@ -454,7 +457,8 @@ def subject_card(meta) -> str:
             + (f"<a class=\"open\" href=\"{e(url)}\">{btn}</a>" if url.startswith("https://") else "") + "\n"
             + (f"        <p class=\"what\">{e(main['what'])}</p>\n" if main.get("what") else "")
             + f"        <p class=\"facts\">{''.join(facts)}</p>\n"            + f"        <p class=\"src\">{e(main.get('name'))}{f'（星數 {e(day)} 查）' if day else ''}</p>\n"
-            + (f"        <p class=\"also\">搭配：{'、'.join(also)}</p>\n" if also else "")            + (f"        <p class=\"why\"><b>為什麼是現在</b>{e(meta['trend']['why'])}（{e(meta['trend']['source'])}，{e(meta['trend']['date'])}）</p>\n" if meta.get("trend") else "")
+            + (f"        <p class=\"also\">搭配：{'、'.join(also)}</p>\n" if also else "")            + (f"        <p class=\"why\"><b>為什麼是現在</b>{e(meta['trend']['why'])}（{e(meta['trend']['source'])}，{e(meta['trend']['date'])}）</p>\n" if meta.get("trend")
+               else f"        <p class=\"why\"><b>新在哪</b>{e(meta['novelty']['why'])}（{e(meta['novelty']['date'])}）</p>\n" if meta.get("novelty") else "")
             + "      </aside>\n      <!-- subject:end -->")
 
 def cmd_card(a):
@@ -662,6 +666,32 @@ def cmd_check(a):
             nm_ = (mainr.get("title") or str(mainr.get("name", "")).rsplit("/", 1)[-1]).lower()
             if nm_ and nm_ not in str(meta.get("title", "")).lower(): errs.append(f"meta.title 要有主角的名字（例如結尾加「（{mainr.get('title') or nm_}）」）：首頁、推播、分享預覽都只看得到標題")
             if not mainr.get("what"): warns.append("meta.resources 主角缺 what（一句白話：它是什麼），卡片會少一行說明")
+        # 發現區：figcaption 寫怎麼量的／出處／但書，h3 寫結論，不要說同一句話（2026-12-02）
+        fsec = re.search(r'data-section="findings".*?</section>', text, re.S)
+        if fsec:
+            plain = lambda x: re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", x))
+            bi = lambda x: {x[i:i + 2] for i in range(len(x) - 1)}
+            caps = re.findall(r"<figcaption[^>]*>(.*?)</figcaption>", fsec.group(0), re.S)
+            h3s = re.findall(r"<h3[^>]*>(.*?)</h3>", fsec.group(0), re.S)
+            for i, (cp, hh) in enumerate(zip(caps, h3s), 1):
+                bc, bh = bi(plain(cp)), bi(plain(hh))
+                nums = lambda x: set(re.findall(r"\d+(?:\.\d+)?", plain(x).replace(",", "")))
+                same = nums(cp) & nums(hh)
+                if (bh and len(bc & bh) / len(bh) > 0.6) or len(same) >= 2:
+                    warns.append(f"發現 {i}：圖說和 h3 在講同一件事（同樣的數字 {'、'.join(sorted(same)) or '—'}）。h3 寫結論，圖說改寫怎麼量的、出處、但書")
+        # 新穎：近期誕生、剛發重大版本、新模型或新資料（世界範圍）
+        nov = meta.get("novelty")
+        if not nov and str(meta.get("date", "")) >= NOVELTY_SINCE:
+            errs.append("meta.novelty 必填（kind: new-project|major-release|new-model|new-data、date、evidence、why）：主角要是「新」的")
+        if nov:
+            k = nov.get("kind"); lim = NOVELTY_DAYS.get(k)
+            if not lim: errs.append(f"meta.novelty.kind 要是 {', '.join(NOVELTY_DAYS)}")
+            try:
+                age = (dt.date.fromisoformat(str(meta.get("date"))) - dt.date.fromisoformat(str(nov.get("date")))).days
+                if lim and not (0 <= age <= lim): errs.append(f"meta.novelty：{k} 要在 {lim} 天內（現在是 {age} 天前），不夠新就換題")
+            except ValueError: errs.append("meta.novelty.date 要是 YYYY-MM-DD")
+            if not str(nov.get("evidence", "")).startswith("http"): errs.append("meta.novelty.evidence 要放證據網址（release 頁、repo 建立日的 API、公告）")
+            if len(nov.get("why", "")) > 60 or not nov.get("why"): errs.append("meta.novelty.why 要用一句話（≤60 字）寫新在哪")
         if c.get("trendDay") and meta.get("id") == c.get("id") and not meta.get("trend"):
             errs.append("今天是熱門話題日：meta.json 要填 trend（kind、topic、source、date、why），說明這集接上哪個熱門話題")
         # 本集主角卡：名字、連結、星數、授權一定要在第一屏，內容必須跟 meta.json 一致
@@ -1030,6 +1060,7 @@ def cmd_register(a):
             ok(f"重做：已移除舊的 {redo['path']}/（仍保留在 git 歷史中）")
     entry = {k: meta[k] for k in ("no", "id", "date", "title", "oneliner", "domain", "format", "tier", "lens", "resources", "demo", "highlights", "tags")}
     if meta.get("trend"): entry["trend"] = meta["trend"]
+    if meta.get("novelty"): entry["novelty"] = meta["novelty"]
     entry.update(path=f"{ep.name}/", lab=f"{ep.name}/lab", thumb=f"{ep.name}/og.jpg" if (ep / "og.jpg").exists() else None,
                  createdAt=meta.get("createdAt") or (None if (redo and redo["id"] == meta["id"]) else next((x.get("createdAt") for x in episodes if x["id"] == meta["id"]), None)) or iso())   # 重新登錄不改原本的時間；重做才更新
     episodes = [x for x in episodes if x["id"] != meta["id"]] + [entry]; episodes.sort(key=lambda x: x["no"])
@@ -1122,11 +1153,45 @@ def cmd_build(a):
 
 
 # ───────────────────────── runs / publish / gate ─────────────────────────
+# ───────────────────────── review ─────────────────────────
+def _review_path(c=None):
+    c = c or cur()
+    return ROOT / c["slug"] / "lab" / "review.json" if c.get("slug") else None
+
+def cmd_review(a):
+    """把審查員回傳的 JSON 存進 ep/lab/review.json（每一輪都留），finish 會讀它。"""
+    c = cur(); p = _review_path(c)
+    if not p: die("還沒有本集資料夾（先 `oss.py new`）")
+    raw = Path(a.file).read_text("utf-8") if a.file != "-" else sys.stdin.read()
+    m = re.search(r"\{.*\}", raw, re.S)
+    if not m: die("檔案裡找不到 JSON")
+    try: rep_ = json.loads(m.group(0))
+    except json.JSONDecodeError as ex: die(f"JSON 解析失敗：{ex}")
+    if rep_.get("verdict") not in ("pass", "revise") or not isinstance(rep_.get("scores"), dict): die("審查 JSON 要有 verdict（pass/revise）和 scores")
+    data = load(p, {}) or {}
+    rounds = data.setdefault(a.kind, [])
+    rounds.append({"round": len(rounds) + 1, "at": iso(), "verdict": rep_["verdict"], "scores": rep_["scores"],
+                   "must_fix": rep_.get("must_fix", []), "should_fix": rep_.get("should_fix", []), "fixed": a.fixed or []})
+    p.parent.mkdir(parents=True, exist_ok=True); save(p, data)
+    ok(f"已存 {p.relative_to(ROOT)}：{a.kind} 第 {len(rounds)} 輪 {rep_['verdict']}（{'、'.join(f'{k} {v}' for k, v in rep_['scores'].items())}）")
+    if (rep_["verdict"] == "revise" or rep_.get("must_fix")) and not a.fixed: print("修完 must_fix 後：`oss.py review " + a.kind + " <同一份 JSON> --fixed \"修了什麼\" …`，或再審一輪後存新的 JSON")
+
+def _review_summary(c):
+    p = _review_path(c); d = load(p, {}) if p and p.exists() else {}
+    out = {}
+    for k in ("content", "design"):
+        if d.get(k):
+            last = d[k][-1]; out[k] = {"verdict": last["verdict"], "scores": last["scores"], "rounds": len(d[k]),
+                                       "mustFix": sum(len(r.get("must_fix", [])) for r in d[k]), "fixed": len(last.get("fixed", []))}
+    return out
+
 def record_run(status, note=""):
     runs = load(DATA / "runs.json", []); c = cur()
     rec = {"runId": c.get("runId") or now().strftime("%Y%m%d-%H%M"), "startedAt": c.get("startedAt") or iso(), "endedAt": iso(),
            "status": status, "episode": c.get("id") if status == "ok" else None, "note": note[:300],
            "steps": {k: v.get("status") for k, v in (c.get("steps") or {}).items()}}
+    rv = _review_summary(c) if c.get("slug") else {}
+    if rv: rec["review"] = rv
     runs = [r for r in runs if r["runId"] != rec["runId"]] + [rec]
     save(DATA / "runs.json", runs[-60:])
     return rec
@@ -1134,10 +1199,13 @@ def record_run(status, note=""):
 def cmd_finish(a):
     c = cur(); need = ["check", "qa", "register", "build"]
     missing = [s for s in need if (c.get("steps") or {}).get(s, {}).get("status") != "pass"]
-    if a.review: step("review", "pass", note=a.review[:200])
-    if (c.get("steps") or {}).get("review", {}).get("status") != "pass" and not a.review: missing.append("review（審查員通過後用 --review \"摘要\" 記錄）")
-    if a.design: step("design", "pass", note=a.design[:200])
-    if (c.get("steps") or {}).get("design", {}).get("status") != "pass" and not a.design: missing.append("design（設計審查員通過後用 --design \"摘要\" 記錄）")
+    # 審查結果要存在 lab/review.json（oss.py review），不能只有一段摘要（2026-12-02 起）
+    rv = _review_summary(c)
+    for k, label in (("content", "內容審查"), ("design", "設計審查")):
+        r = rv.get(k)
+        if not r: missing.append(f"{label}（把審查員的 JSON 存進來：`oss.py review {k} <檔案>`）"); continue
+        if r["verdict"] == "revise" and not r["fixed"]: missing.append(f"{label}是 revise：修完 must_fix 後用 `oss.py review {k} <檔案> --fixed \"…\"` 記錄修了什麼（或再審一輪）")
+        step("review" if k == "content" else "design", "pass", note=(a.review if k == "content" else a.design or "")[:200] or json.dumps(r, ensure_ascii=False)[:200])
     if missing and not a.force: die("還有步驟沒通過：" + "、".join(missing))
     record_run("ok", a.note or ""); set_cur(phase="finished"); ok("已寫入 data/runs.json。下一步：`oss.py publish`")
 
@@ -1262,6 +1330,7 @@ def main():
     for name, fn in (("check", cmd_check), ("qa", cmd_qa), ("register", cmd_register)):
         p = sp.add_parser(name); p.add_argument("ep", nargs="?"); p.set_defaults(f=fn)
     sp.add_parser("build").set_defaults(f=cmd_build)
+    p = sp.add_parser("review", help="把審查員回傳的 JSON 存進 lab/review.json"); p.add_argument("kind", choices=["content", "design"]); p.add_argument("file", help="JSON 檔（- 代表 stdin）"); p.add_argument("--fixed", nargs="*", help="修了哪些 must_fix"); p.set_defaults(f=cmd_review)
     p = sp.add_parser("finish"); p.add_argument("--note"); p.add_argument("--review"); p.add_argument("--design", help="設計審查員（oss-design-reviewer）通過的摘要"); p.add_argument("--force", action="store_true"); p.set_defaults(f=cmd_finish)
     p = sp.add_parser("publish"); p.add_argument("--force", action="store_true"); p.set_defaults(f=cmd_publish)
     p = sp.add_parser("abort"); p.add_argument("--reason", required=True); p.set_defaults(f=cmd_abort)

@@ -58,6 +58,10 @@
 .home-stats span{font-size:14px;color:var(--mute)}
 @media(max-width:600px){.home-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}}
 .home-note{max-width:none;font-size:15px;margin:14px 0 0}
+.home-pitch{max-width:40ch;font-family:var(--head);font-size:clamp(19px,2.3vw,24px);line-height:1.45;font-weight:700;margin:14px 0 4px}
+.home-start{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:10px 0 0;font-size:15px}
+.home-start b{font-size:14px;color:var(--mute)}
+.home-start a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
 .home-note strong{color:var(--accent-ink)}
 .home-run{max-width:none;font-size:14px;color:var(--mute);margin:6px 0 0}.home-run.fail{color:var(--risk);font-weight:600}
 .home-status{font-size:14px;color:var(--mute);margin:6px 0 0;min-height:1.4em}
@@ -106,7 +110,7 @@
 .edit{display:inline-block;font-weight:600;color:var(--accent-ink);text-decoration-thickness:2px;padding-top:6px;padding-bottom:6px}
 .empty-state{border:1px dashed var(--mute);border-radius:8px;padding:20px;color:var(--mute);margin-top:12px}
 /* 06 趨勢雷達 */
-.radar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);row-gap:28px}
+.radar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);row-gap:28px}
 @media(max-width:760px){.radar{grid-template-columns:minmax(0,1fr)}}
 .radar h3{font-size:20px;margin:0}
 .radar .rh{font-size:15px;font-weight:700;margin:18px 0 6px;color:var(--mute)}
@@ -124,12 +128,14 @@
 <body>
 <header class="wrap mast-wrap home-hero" data-section="header">
   <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
-  <div class="mast"><p class="logo"><small>開源探索誌</small>OSS <br>EXPLORER</p><p class="no" id="mNo">–</p><p class="meta">每週一到週五　<br>早上 7:23（台北）出刊</p></div>
+  <div class="mast"><p class="logo"><small>開源探索誌</small>OSS <br>EXPLORER</p><p class="no" id="mNo">–</p><p class="meta">每週一到週五　<br>早上出刊（台北）</p></div>
+  <p class="home-pitch">每個工作日打開一個全世界正在討論的新開源專案：真的跑過、2 分鐘看完、可以直接玩。</p>
+  <p class="home-start" id="start" hidden><b>第一次來？先看這 3 集</b></p>
   <div class="cover">
     <div class="home-lead">
       <p class="label">Latest Issue</p>
       <h1 id="leadTitle">開源探索誌</h1>
-      <p class="dek" id="leadDek">每集由 Claude 自己選題、讀原始碼、在雲端實際跑起來、做一個能玩的 Demo，再寫成一頁給外行人也看得懂的介紹。</p>
+      <p class="dek" id="leadDek">每集由 Claude 自己選題、讀原始碼、在雲端實際跑起來、做一個能玩的 Demo，再寫成一頁好讀的介紹。</p>
       <a class="home-thumb" id="leadPic" href="#episodes" hidden tabindex="-1" aria-hidden="true"></a>
     </div>
     <nav class="toc" aria-label="首頁目錄"><p class="t">目錄</p><ol>
@@ -138,7 +144,7 @@
       <li><a href="#ideas"><i>03</i><span>點子庫</span></a></li>
       <li><a href="#wishes"><i>04</i><span>許願與回饋</span></a></li>
       <li><a href="#how"><i>05</i><span>怎麼運作</span></a></li>
-      <li><a href="#trends"><i>06</i><span>趨勢雷達</span></a></li>
+      <li><a href="#trends"><i>06</i><span>開發者雷達</span></a></li>
     </ol></nav>
   </div>
   <div class="home-stats">
@@ -151,7 +157,7 @@
   <p class="home-run" id="runline"></p>
   <p class="home-run">新一集出刊時會推播到你的手機；也可以用 RSS 閱讀器訂閱 <a href="feed.xml">feed.xml</a>。</p>
   <p class="home-status" id="status">載入中…</p>
-  <nav class="home-jump" aria-label="區段"><a href="#map">領域地圖</a><a href="#episodes">各集</a><a href="#ideas">點子庫</a><a href="#wishes">許願池</a><a href="#how">怎麼運作</a><a href="#trends">趨勢雷達</a></nav>
+  <nav class="home-jump" aria-label="區段"><a href="#map">領域地圖</a><a href="#episodes">各集</a><a href="#ideas">點子庫</a><a href="#wishes">許願池</a><a href="#how">怎麼運作</a><a href="#trends">開發者雷達</a></nav>
 </header>
 
 <section class="wrap" id="map">
@@ -193,9 +199,9 @@
   <div class="sec" aria-hidden="true"><i>05</i><em>How it Works</em></div>
   <h2>怎麼運作</h2>
   <ol class="how-list">
-    <li><b>讀狀態</b>：每次出刊先讀 repo 裡的 data/（過去各集、點子、輪替狀態）與 feedback.md（你的許願、評分、收藏）。</li>
-    <li><b>選題</b>：許願優先；否則在 14 個領域中挑最久沒去、你評價高的方向；「巨星 → 隱藏寶石 → 新星＋組合技」三集一輪；主鏡頭在「厲害／好玩／商業潛力」間輪替。</li>
-    <li><b>發掘與研究</b>：從 GitHub Trending、Show HN、awesome 清單、開放資料目錄等至少三個來源找候選，clone 原始碼拿真實的活躍度與授權資訊。</li>
+    <li><b>讀狀態</b>：每次出刊先讀 repo 裡的 data/（過去各集、點子）與 feedback.md（許願、評分、收藏）。</li>
+    <li><b>選題</b>：許願優先；否則挑全世界正在討論、而且是「新」的東西：近幾個月誕生的專案、剛發布的重大版本、新模型或新資料，並避開最近 3 集去過的領域。</li>
+    <li><b>發掘與研究</b>：從 GitHub 近期新專案、Hacker News、Hugging Face 等至少三個來源找候選，clone 原始碼確認真實的活躍度、建立日期與授權。</li>
     <li><b>實際跑起來</b>：在雲端工作區安裝執行，結果全部是真的輸出；能在瀏覽器跑的就做成可互動 Demo。</li>
     <li><b>審查與發布</b>：內容審查員查事實、設計審查員用外行人的眼睛看頁面，通過後推到 GitHub，網站自動更新；再到線上版親手玩一次，並推播通知你。</li>
   </ol>
@@ -203,28 +209,22 @@
 
 <section class="wrap" id="trends">
   <div class="sec" aria-hidden="true"><i>06</i><em>Trend Radar</em></div>
-  <h2>最近大家在搜尋、開發者在追什麼</h2>
-  <p>每次出刊前自動更新：Google 熱搜、Bluesky 熱門話題、GitHub、Hacker News、Hugging Face。每週一、四的那集會從這裡挑主題，其他天熱門關鍵字只當加分。<span id="trUpd"></span></p>
+  <h2>全世界的開發者最近在追什麼</h2>
+  <p>每次出刊前自動更新：GitHub 近 30 天的新專案、Hacker News 首頁、Hugging Face 熱門模型。選題會從這裡找「新、而且大家在討論」的題目。<span id="trUpd"></span></p>
   <div class="radar">
     <div>
-      <h3>大眾話題</h3>
-      <p class="src" id="trTWsrc">Google Trends 台灣每日熱搜</p>
-      <div class="bars" id="trTW" role="img" aria-label="Google Trends 台灣每日熱搜"></div>
-      <p class="stocks" id="trStock"></p>
-      <p class="rh">美國</p>
-      <div class="bars" id="trUS" role="img" aria-label="Google Trends 美國每日熱搜"></div>
-      <p class="rh" id="trBSh" hidden>社群：Bluesky 熱門話題</p>
-      <ol id="trBS"></ol>
-    </div>
-    <div>
-      <h3>開發者圈</h3>
+      <h3>GitHub 新專案</h3>
       <p class="src" id="trGHsrc">GitHub 近 30 天新專案的主題標籤</p>
       <div class="bars" id="trTopics" role="img" aria-label="GitHub 近 30 天新專案最常見的主題標籤"></div>
       <p class="rh">新專案星數最多</p>
       <ol id="trRepos"></ol>
-      <p class="rh" id="trHNh" hidden>Hacker News 首頁</p>
+    </div>
+    <div>
+      <h3 id="trHNh" hidden>Hacker News 首頁</h3>
       <ol id="trHN"></ol>
-      <p class="rh" id="trHFh" hidden>Hugging Face 熱門模型</p>
+    </div>
+    <div>
+      <h3 id="trHFh" hidden>Hugging Face 熱門模型</h3>
       <ol id="trHF"></ol>
     </div>
   </div>
@@ -252,7 +252,9 @@ function renderStats(){
   $("sEp").textContent=S.eps.length;$("sDom").textContent=doms.size;
   $("sIdea").textContent=S.ideas.length;$("sStar").textContent=S.ideas.filter(i=>i.starred).length;
   const h=S.state&&S.state.nextHint;
-  $("next").innerHTML=h?`<strong>下一集預告</strong>　${esc(h)}`:"";
+  $("next").innerHTML=h?`<strong>下一集可能的方向</strong>　${esc(h)}`:"";
+  const ST=["ep-007","ep-001","ep-004"].map(id=>S.eps.find(e=>e.id===id)).filter(Boolean);
+  if(ST.length){$("start").hidden=false;$("start").innerHTML=`<b>第一次來？先看這 ${ST.length} 集</b>`+ST.map(e=>`<a href="${esc(e.path.replace(/^\//,""))}">#${String(e.no).padStart(3,"0")} ${esc(e.title.replace(/（[^）]*）$/,""))}</a>`).join("")}
   const L=[...S.eps].sort((a,b)=>b.no-a.no)[0];
   if(L){const u=L.path?L.path:safeUrl(L.url);$("mNo").textContent=pad(L.no);$("fNo").textContent=pad(L.no);
     $("leadTitle").innerHTML=u?`<a href="${esc(u)}">${esc(L.title)}</a>`:esc(L.title);$("leadDek").textContent=L.oneliner||"";
@@ -309,22 +311,10 @@ function bars(list,max,lab,val){return list.map(x=>`<span>${esc(lab(x))}</span><
 function renderTrends(){
   const T=S.trends;if(!T){$("trends").hidden=true;return}
   $("trends").hidden=false;$("trUpd").textContent=T.updatedAt?`（${String(T.updatedAt).replace("T"," ").slice(0,16)} 更新）`:"";
-  const pub=g=>((T.public||{})[g]||{}), tw=pub("TW"), us=pub("US");
-  const src=(el,s0,fallback)=>{if(s0&&s0.source){$(el).innerHTML=`<a href="${esc(safeUrl(s0.source.url))}">${esc(s0.source.name)}</a>`+(s0.source.error?"（這次連不到）":"")}else $(el).textContent=fallback};
-  src("trTWsrc",tw,"Google Trends 台灣每日熱搜");
-  const twI=(tw.items||[]).filter(x=>!x.stock).slice(0,10).map(x=>({...x,_v:x.n||0}));
-  const stocks=(tw.items||[]).filter(x=>x.stock);
-  $("trTW").innerHTML=twI.length?bars(twI,Math.max(...twI.map(x=>x._v),1),x=>x.title,x=>x.traffic):"";
-  if(!twI.length)$("trTW").outerHTML=`<p class="stocks" id="trTW">這次沒有抓到資料。</p>`;
-  $("trStock").textContent=stocks.length?`另有 ${stocks.length} 個是台股代號（${stocks.slice(0,4).map(x=>x.title).join("、")}），代表當天有人在查股票。`:"";
-  const usI=(us.items||[]).slice(0,8).map(x=>({...x,_v:x.n||0}));
-  $("trUS").innerHTML=usI.length?bars(usI,Math.max(...usI.map(x=>x._v),1),x=>x.title,x=>x.traffic):"";
   const gh=(T.dev||{}).github||{}; if(gh.source)$("trGHsrc").innerHTML=`<a href="${esc(safeUrl(gh.source.url))}">${esc(gh.source.name)}</a>`;
   const tp=(gh.topics||[]).slice(0,10).map(x=>({...x,_v:x.count}));
   $("trTopics").innerHTML=tp.length?bars(tp,Math.max(...tp.map(x=>x._v),1),x=>x.name,x=>x.count+" 個"):"";
   $("trRepos").innerHTML=(gh.repos||[]).slice(0,6).map(r=>`<li><a href="${esc(safeUrl(r.url))}">${esc(r.name)}</a> <small>★ ${fmtN(r.stars)}${r.delta7!=null?`（7 天 +${fmtN(r.delta7)}）`:""}，${esc(r.created)} 建立${r.desc?`：${esc(r.desc)}`:""}</small></li>`).join("");
-  const bs=(((T.social||{}).bluesky||{}).items)||[]; $("trBSh").hidden=!bs.length;
-  $("trBS").innerHTML=bs.slice(0,6).map(x=>`<li>${x.url?`<a href="${esc(safeUrl(x.url))}">${esc(x.title)}</a>`:esc(x.title)}</li>`).join("");
   const hn=(((T.dev||{}).hn||{}).items)||[]; $("trHNh").hidden=!hn.length;
   $("trHN").innerHTML=hn.slice(0,5).map(x=>`<li><a href="${esc(safeUrl(x.url))}">${esc(x.title)}</a> <small>${x.score||0} 分、${x.comments||0} 則留言</small></li>`).join("");
   const hf=((T.dev||{}).hf||{}).models||[]; $("trHFh").hidden=!hf.length;

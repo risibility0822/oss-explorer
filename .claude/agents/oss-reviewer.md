@@ -32,8 +32,8 @@ tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 {
   "episode": "ep-NNN-slug",
   "verdict": "pass 或 revise",
-  "scores": {"正確性": 5, "Demo 真實可玩": 4, "深度與洞見": 4, "對主人的價值": 3, "原創與有趣": 3},
-  "reasons": {"正確性": "…", "Demo 真實可玩": "…", "深度與洞見": "…", "對主人的價值": "…", "原創與有趣": "…"},
+  "scores": {"正確性": 5, "Demo 真實可玩": 4, "深度與洞見": 4, "新穎與價值": 3, "原創與有趣": 3},
+  "reasons": {"正確性": "…", "Demo 真實可玩": "…", "深度與洞見": "…", "新穎與價值": "…", "原創與有趣": "…"},
   "facts_checked": [{"claim": "…", "source": "…", "ok": true}],
   "must_fix": ["具體問題＋在哪裡＋怎麼修"],
   "should_fix": ["…"],

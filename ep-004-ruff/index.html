@@ -238,7 +238,7 @@
         <span>flake8</span><span class="t"><i class="base" style="width:100%"></i></span><span class="v">4.16 秒</span>
         <span>Ruff</span><span class="t"><i style="width:1.5%"></i></span><span class="v">0.063 秒</span>
       </div>
-      <figcaption>同樣檢查 909 個檔，它花的時間不到 flake8 的 2%。</figcaption>
+      <figcaption>各跑 3 次取中位數（lab/bench.json）。但兩邊的預設規則不一樣：flake8 一行上限 79 字、Ruff 88 字，找到的問題數也差很多（4,394 行對 5 行），所以這張圖只比速度。</figcaption>
     </figure>
     <div><h3>檢查整個 Django：flake8 要 4 秒，Ruff 0.06 秒，快 66 倍</h3></div>
   </div>
@@ -249,7 +249,7 @@
         <span>flake8</span><span class="t"><i class="base" style="width:4.5%"></i></span><span class="v">1.48 秒</span>
         <span>Ruff 全開</span><span class="t"><i style="width:0.26%"></i></span><span class="v">0.084 秒</span>
       </div>
-      <figcaption>Django 裡管資料庫的那一包（123 個檔）：Ruff 規則開最多，反而比只開預設的 flake8 還快 18 倍。</figcaption>
+      <figcaption>Django 裡管資料庫的那一包（123 個檔），各跑 3 次取中位數。pylint 跑的是它自己的規則，跟 Ruff 的 813 條不是同一份清單；倍數代表的是「規則開很多時」的速度差，不是同一件工作的比較。</figcaption>
     </figure>
     <div><h3>813 條正式規則（不含試用中的）全開也只要 0.08 秒，規則最多的老工具 pylint 要 33 秒</h3></div>
   </div>
@@ -261,7 +261,7 @@
       </div>
       <div class="fx-stack" role="img" aria-label="909 個檔案中，868 個兩邊排出來一字不差，41 個不同"><i class="same" style="width:95.5%"></i><i class="diff" style="width:4.5%"></i></div>
       <div class="fx-key"><span><b>868</b> 個檔一字不差</span><span><b>41</b> 個有差（哪裡換行、很長的一段文字怎麼拆不同）</span></div>
-      <figcaption>換成 Ruff 排版，幾乎不會在專案裡製造新的改動：只有 4.5% 的檔案跟 Black 排得不一樣。</figcaption>
+      <figcaption>兩個工具各排一次整個 Django（909 個檔）再逐檔比對；不一樣的 41 個檔主要是換行判斷不同，例子在下面的實測紀錄。</figcaption>
     </figure>
     <div><h3>排版比最常用的排版工具 Black 快 92 倍，95% 的檔案排得一字不差</h3></div>
   </div>
