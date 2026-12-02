@@ -75,6 +75,7 @@
 .demo-lamp[data-l=green]{background:var(--pal-3)}.demo-lamp[data-l=yellow]{background:var(--pal-2);border-style:dashed}
 .demo-date{font-family:var(--disp);font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;margin:0}
 .demo-light{margin:0;font-size:15px}
+#demo [hidden]{display:none!important}.demo-flag{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:var(--warn);font-weight:600}
 .demo-pct{grid-column:1/-1;margin:8px 0 0;font-size:15px;color:var(--mute)}
 .demo-pct b{font-family:var(--disp);font-size:44px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:6px}
 .demo-nums{grid-column:1/-1;margin:0;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -126,6 +127,7 @@
       <div class="demo-lamp" id="dLamp" data-l="green" aria-hidden="true"></div>
       <p class="demo-date" id="dDate">—</p>
       <p class="demo-light" id="dLight">—</p>
+      <p class="demo-flag" id="dFlag" hidden>表上是綠燈；但新聞報導這天傍晚起亮橘燈、一度約 4%，這張表只記一刻，沒記到。</p>
       <p class="demo-pct">備轉容量率（還剩幾 % 備用）<br><b id="dPct">—</b>%</p>
       <p class="demo-nums">尖峰負載 <b id="dLoad">—</b> 萬瓩｜供電能力 <b id="dCap">—</b> 萬瓩</p>
     </div>
@@ -292,7 +294,7 @@ print(f"最低：{low['日期']} {low[pct]}%")</pre>
 <pre>20250101–20261031，共 669 天
 備轉容量率低於 10% 的天數：35
 最低：20250923 6.08%</pre>
-    <p>md5_url 是原始下載網址的 MD5；台電每月更新後網址不變，重跑就會拿到新資料。</p></div></details>
+    <p>md5_url 是原始下載網址的 MD5。原始網址的檔名是固定的（d006005/001.csv），所以每月更新後重跑應該會拿到新資料（本集沒有跨月實測）。</p></div></details>
   <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>可以商用但要標出處；一天只有一個時間點</span></summary><div class="body">
     <p><b>授權：</b>政府資料開放授權條款第 1 版。不限目的、可商用、可做衍生產品，但一定要依附件格式標示出處（機關、年份、資料名稱、條款網址），沒標示就視為沒取得授權。條款明訂與 CC BY 4.0 相容。</p>
     <p><b>限制：</b></p>
@@ -369,7 +371,7 @@ function show(i){
   $("dDate").textContent=`${ds}（${wd}）`;
   const res=d.cap-d.load,l=res<50?"black":res<90?"red":d.pct<=6?"orange":d.pct<10?"yellow":"green";
   const ln={green:"綠燈：供電充裕（≥10%）",yellow:"黃燈：供電吃緊（6–10%）",orange:"橘燈：供電警戒",red:"紅燈：限電警戒",black:"黑燈：限電準備"}[l];
-  $("dLamp").dataset.l=l;$("dLamp").textContent=ln.slice(0,1);$("dLight").textContent=ln;
+  $("dFlag").hidden=d.date!=="20250917";$("dLamp").dataset.l=l;$("dLamp").textContent=ln.slice(0,1);$("dLight").textContent=ln;
   $("dPct").textContent=d.pct.toFixed(2);$("dLoad").textContent=fmt(d.load);$("dCap").textContent=fmt(d.cap);
   const top=4500;let bar="";for(const g of G){const v=val(d,g);if(v>0)bar+=`<span style="width:${(v/top*100).toFixed(2)}%;background:var(--c-${g[0]})" title="${esc(g[2])} ${fmt(v)} 萬瓩"></span>`}
   bar+=`<span class="demo-res" style="width:${(Math.max(0,res)/top*100).toFixed(2)}%" title="備轉 ${fmt(res)} 萬瓩"></span>`;
