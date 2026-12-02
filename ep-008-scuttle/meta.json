@@ -1,0 +1,147 @@
+{
+ "no": 8,
+ "id": "ep-008",
+ "slug": "ep-008-scuttle",
+ "date": "2026-12-03",
+ "title": "資料庫被偷也只拿到亂碼：後量子加密 log 實測（scuttle）",
+ "oneliner": "NSA 喊立刻換後量子加密的這週，把 9 月才誕生的 scuttle 編進瀏覽器：封一筆 AI 對話 log，再親手當一次偷資料庫的人。",
+ "domain": "隱私・安全・網路",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "好玩",
+ "resources": [
+  {
+   "name": "Continuum-AI-Corp/scuttle",
+   "url": "https://github.com/Continuum-AI-Corp/scuttle",
+   "license": "Apache-2.0",
+   "stars": "617（2026-12-03）",
+   "lang": "Go",
+   "role": "main",
+   "title": "scuttle",
+   "what": "伺服器只能鎖、不能開的後量子 log 加密",
+   "commercial": "可免費商用（v0 未經審計）"
+  },
+  {
+   "name": "golang/go crypto/hpke（Go 1.26）",
+   "url": "https://github.com/golang/go/tree/go1.26.1/src/crypto/hpke",
+   "license": "BSD-3-Clause",
+   "stars": "—（Go 標準庫）",
+   "lang": "Go",
+   "role": "support",
+   "title": "Go crypto/hpke",
+   "what": "scuttle 底下真正做後量子加密的標準庫"
+  }
+ ],
+ "demo": "scuttle 原封不動編成 WebAssembly：在瀏覽器裡用公開金鑰封存 log，再用公開金鑰、別人的種子、偷改 1 byte、改客戶編號、真正的種子去開，看哪個打得開。",
+ "highlights": [
+  "後量子讓鑰匙變胖：公開金鑰 32→1,216 bytes，每把鑰匙的封套 80→1,168 bytes",
+  "但幾乎不慢：本機封一次 0.103 毫秒，只比傳統 X25519 多 0.03 毫秒",
+  "短 log 撐大 27 倍；長對話（60 輪）壓縮後連封套只剩原文 28%"
+ ],
+ "tags": [
+  "後量子密碼",
+  "ML-KEM",
+  "加密",
+  "Go",
+  "WebAssembly",
+  "資安"
+ ],
+ "ideas": [
+  {
+   "title": "FastAPI 的 AI 對話 log 改存密文",
+   "pitch": "把 scuttle 包成一支小小的 Go 服務，FastAPI 只把 log 丟給它封存；資料庫、備份、筆電上的副本全都只剩亂碼，要看時才到另一台機器開。",
+   "effort": "一個週末",
+   "value": "客戶問「你們存不存我問 AI 的內容」時，有一個做得到的答案"
+  },
+  {
+   "title": "App 的回饋與當機報告只帶公開金鑰",
+   "pitch": "macOS app 只內建公開金鑰，使用者回饋與診斷檔在本機就封好再上傳；伺服器被入侵也讀不到，只有你的電腦能開。Swift 端要先驗證 CryptoKit 的 X-Wing 跟 Go 的格式相容。",
+   "effort": "一個月",
+   "value": "隱私當賣點，上架頁可以寫清楚誰讀得到"
+  },
+  {
+   "title": "後量子體檢小工具",
+   "pitch": "一支指令檢查自家伺服器的連線加密有沒有換成後量子版（mlkem768x25519），列出還沒換的主機。",
+   "effort": "一個週末",
+   "value": "NSA 公告後客戶會問，先準備好答案"
+  },
+  {
+   "title": "寫給未來的信（瀏覽器版）",
+   "pitch": "直接用本集放進瀏覽器的 scuttle：在網頁上用收件人的公開金鑰封一封信，伺服器只存亂碼，只有收件人的種子打得開。",
+   "effort": "一個週末",
+   "value": "好玩的展示品，也是解釋後量子最直觀的方法"
+  }
+ ],
+ "sources": [
+  "https://github.com/Continuum-AI-Corp/scuttle",
+  "https://github.com/Continuum-AI-Corp/scuttle/blob/main/SPEC.md",
+  "https://github.com/Continuum-AI-Corp/scuttle/blob/main/ATTACK.md",
+  "https://api.github.com/search/repositories?q=repo:Continuum-AI-Corp/scuttle",
+  "https://news.ycombinator.com/item?id=50730738",
+  "https://news.ycombinator.com/item?id=50736464",
+  "https://github.com/golang/go/tree/go1.26.1/src/crypto/hpke",
+  "https://csrc.nist.gov/pubs/fips/203/final",
+  "https://github.com/openssh/openssh-portable/blob/master/myproposal.h",
+  "https://github.com/FiloSottile/age/blob/main/pq.go"
+ ],
+ "poolAdd": [
+  {
+   "name": "age",
+   "url": "https://github.com/FiloSottile/age",
+   "domain": "隱私・安全・網路",
+   "why": "老牌檔案加密工具，v1.3 起內建 ML-KEM 混合收件人"
+  },
+  {
+   "name": "mlkem-native",
+   "url": "https://github.com/pq-code-package/mlkem-native",
+   "domain": "隱私・安全・網路",
+   "why": "形式化驗證的 ML-KEM C 實作，2026-11-26 發 v2.1.0"
+  },
+  {
+   "name": "Rosenpass",
+   "url": "https://github.com/rosenpass/rosenpass",
+   "domain": "隱私・安全・網路",
+   "why": "幫 WireGuard 加上後量子金鑰交換"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 009 集：多媒體或地圖，找一個這個月剛誕生、能在瀏覽器裡玩的全球新專案",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 124,
+  "accent": 5,
+  "stage": 1,
+  "colors": [
+   "#26547c",
+   "#ef476f",
+   "#ffd166",
+   "#06d6a0",
+   "#8b7097"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "紫＝後量子那半（PQC 徽章色）、藍＝傳統 X25519、黃＝公開金鑰、粉紅＝偷資料庫的人",
+  "url": "https://slidehelper.com"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "NSA 建議立刻改用後量子密碼",
+  "source": "Hacker News 首頁",
+  "url": "https://news.ycombinator.com/item?id=50730738",
+  "date": "2026-12-03",
+  "traffic": "1,451 分、812 則留言（2026-12-03 早上）",
+  "why": "HN 首頁被後量子洗版：用一個新專案看換成後量子到底多花什麼"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-09-23",
+  "evidence": "https://api.github.com/search/repositories?q=repo:Continuum-AI-Corp/scuttle（created_at 2026-09-23）",
+  "why": "2026-09-23 才開源，靠 Go 1.26 新加的標準庫做混合後量子加密",
+  "version": "v0（commit 44b5d16）"
+ }
+}

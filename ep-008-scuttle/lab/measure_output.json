@@ -1,0 +1,62 @@
+{
+  "binding": {
+    "RequestID 換掉": "error: scuttle: ciphertext will not open",
+    "WorkspaceID 42→43": "error: scuttle: ciphertext will not open",
+    "原樣": "ok: secret",
+    "把公開金鑰當種子": "scuttle: invalid configuration: capture key 0 is 1216 bytes, want exactly 32",
+    "用別把私鑰開 sealed leaf": "scuttle: ciphertext will not open: leaf \"leaf-A\" was sealed under capture key \"a8f428f393a18956\", which this keyring does not hold"
+  },
+  "cpus": 4,
+  "date": "2026-12-02T23:28:23Z",
+  "go": "go1.26.1",
+  "goos": "linux/amd64",
+  "scuttleCommit": "44b5d16",
+  "sizes_keys": {
+    "capturePublicKey": 1216,
+    "captureSeed": 32
+  },
+  "sizes_rows": [
+    {
+      "Name": "短句 prompt",
+      "Plain": 46,
+      "CtZstd": 87,
+      "CtRaw": 86,
+      "Leaf": 1168
+    },
+    {
+      "Name": "2 輪對話",
+      "Plain": 685,
+      "CtZstd": 409,
+      "CtRaw": 725,
+      "Leaf": 1168
+    },
+    {
+      "Name": "10 輪對話",
+      "Plain": 3137,
+      "CtZstd": 962,
+      "CtRaw": 3177,
+      "Leaf": 1168
+    },
+    {
+      "Name": "60 輪對話",
+      "Plain": 18812,
+      "CtZstd": 4075,
+      "CtRaw": 18852,
+      "Leaf": 1168
+    }
+  ],
+  "sizes_wrap": {
+    "classic_X25519_only": 80,
+    "scuttle_MLKEM768_X25519": 1168,
+    "x25519PublicKey": 32
+  },
+  "timing_ms_median": {
+    "bodyBytes": 3137,
+    "classic_X25519_seal": 0.070701,
+    "envelopeOpen_10turn": 0.009556,
+    "envelopeSeal_10turn": 0.022882,
+    "n": 300,
+    "newLeaf_MLKEM768X25519": 0.103105,
+    "openLeaf": 0.085569
+  }
+}

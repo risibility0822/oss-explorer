@@ -268,5 +268,45 @@
   "effort": "一個月",
   "value": "給太陽能與儲能安裝商的銷售工具",
   "starred": false
+ },
+ {
+  "id": "ep-008-1",
+  "episode": "ep-008",
+  "no": 8,
+  "title": "FastAPI 的 AI 對話 log 改存密文",
+  "pitch": "把 scuttle 包成一支小小的 Go 服務，FastAPI 只把 log 丟給它封存；資料庫、備份、筆電上的副本全都只剩亂碼，要看時才到另一台機器開。",
+  "effort": "一個週末",
+  "value": "客戶問「你們存不存我問 AI 的內容」時，有一個做得到的答案",
+  "starred": false
+ },
+ {
+  "id": "ep-008-2",
+  "episode": "ep-008",
+  "no": 8,
+  "title": "App 的回饋與當機報告只帶公開金鑰",
+  "pitch": "macOS app 只內建公開金鑰，使用者回饋與診斷檔在本機就封好再上傳；伺服器被入侵也讀不到，只有你的電腦能開。Swift 端要先驗證 CryptoKit 的 X-Wing 跟 Go 的格式相容。",
+  "effort": "一個月",
+  "value": "隱私當賣點，上架頁可以寫清楚誰讀得到",
+  "starred": false
+ },
+ {
+  "id": "ep-008-3",
+  "episode": "ep-008",
+  "no": 8,
+  "title": "後量子體檢小工具",
+  "pitch": "一支指令檢查自家伺服器的連線加密有沒有換成後量子版（mlkem768x25519），列出還沒換的主機。",
+  "effort": "一個週末",
+  "value": "NSA 公告後客戶會問，先準備好答案",
+  "starred": false
+ },
+ {
+  "id": "ep-008-4",
+  "episode": "ep-008",
+  "no": 8,
+  "title": "寫給未來的信（瀏覽器版）",
+  "pitch": "直接用本集放進瀏覽器的 scuttle：在網頁上用收件人的公開金鑰封一封信，伺服器只存亂碼，只有收件人的種子打得開。",
+  "effort": "一個週末",
+  "value": "好玩的展示品，也是解釋後量子最直觀的方法",
+  "starred": false
  }
 ]

@@ -1,5 +1,5 @@
 {
- "episodeCount": 7,
+ "episodeCount": 8,
  "domainCounts": {
   "AI 模型與推論": 1,
   "好玩・怪奇・創意程式・藝術": 1,
@@ -7,15 +7,16 @@
   "開發者工具": 1,
   "資料庫與後端基礎設施": 1,
   "自架服務 self-hosted": 1,
-  "開放資料集": 1
+  "開放資料集": 1,
+  "隱私・安全・網路": 1
  },
  "recentDomains": [
-  "好玩・怪奇・創意程式・藝術",
   "AI 應用與 Agent 框架",
   "開發者工具",
   "資料庫與後端基礎設施",
   "自架服務 self-hosted",
-  "開放資料集"
+  "開放資料集",
+  "隱私・安全・網路"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -24,7 +25,8 @@
   "https://github.com/astral-sh/ruff",
   "https://github.com/uwdata/mosaic",
   "https://github.com/rustrak/rustrak",
-  "https://data.gov.tw/dataset/19995"
+  "https://data.gov.tw/dataset/19995",
+  "https://github.com/Continuum-AI-Corp/scuttle"
  ],
  "pool": [
   {
@@ -176,11 +178,29 @@
    "url": "https://ember-energy.org/data/",
    "domain": "開放資料集",
    "why": "各國每月發電組成（CC BY 4.0），可做台灣與鄰國比較"
+  },
+  {
+   "name": "age",
+   "url": "https://github.com/FiloSottile/age",
+   "domain": "隱私・安全・網路",
+   "why": "老牌檔案加密工具，v1.3 起內建 ML-KEM 混合收件人"
+  },
+  {
+   "name": "mlkem-native",
+   "url": "https://github.com/pq-code-package/mlkem-native",
+   "domain": "隱私・安全・網路",
+   "why": "形式化驗證的 ML-KEM C 實作，2026-11-26 發 v2.1.0"
+  },
+  {
+   "name": "Rosenpass",
+   "url": "https://github.com/rosenpass/rosenpass",
+   "domain": "隱私・安全・網路",
+   "why": "幫 WireGuard 加上後量子金鑰交換"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-02T08:03:40+08:00",
- "nextHint": "第 008 集：前端・設計，找一套台灣人做的開源中文字型或圖示，看它怎麼在網頁上變小變快",
+ "lastRunAt": "2026-12-03T07:58:01+08:00",
+ "nextHint": "第 009 集：多媒體或地圖，找一個這個月剛誕生、能在瀏覽器裡玩的全球新專案",
  "feedback": {},
  "starNotes": []
 }

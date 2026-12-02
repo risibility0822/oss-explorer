@@ -1205,7 +1205,7 @@ def cmd_finish(a):
         r = rv.get(k)
         if not r: missing.append(f"{label}（把審查員的 JSON 存進來：`oss.py review {k} <檔案>`）"); continue
         if r["verdict"] == "revise" and not r["fixed"]: missing.append(f"{label}是 revise：修完 must_fix 後用 `oss.py review {k} <檔案> --fixed \"…\"` 記錄修了什麼（或再審一輪）")
-        step("review" if k == "content" else "design", "pass", note=(a.review if k == "content" else a.design or "")[:200] or json.dumps(r, ensure_ascii=False)[:200])
+        step("review" if k == "content" else "design", "pass", note=((a.review if k == "content" else a.design) or "")[:200] or json.dumps(r, ensure_ascii=False)[:200])
     if missing and not a.force: die("還有步驟沒通過：" + "、".join(missing))
     record_run("ok", a.note or ""); set_cur(phase="finished"); ok("已寫入 data/runs.json。下一步：`oss.py publish`")
 

@@ -1,0 +1,26 @@
+{
+  "rounds": [
+    {
+      "ok": true,
+      "seal": 0.599808,
+      "open": 0.399872,
+      "n": 30
+    },
+    {
+      "seal": 0.499968,
+      "open": 0.399872,
+      "n": 30,
+      "ok": true
+    },
+    {
+      "ok": true,
+      "seal": 0.499968,
+      "open": 0.399872,
+      "n": 30
+    }
+  ],
+  "browser": "159.0.8154.6",
+  "machine": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+  "median_seal_ms": 0.499968,
+  "median_open_ms": 0.399872
+}

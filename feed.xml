@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-02T07:35:38+08:00</updated>
+  <updated>2026-12-03T07:58:01+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#008｜資料庫被偷也只拿到亂碼：後量子加密 log 實測（scuttle）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-008-scuttle/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-008-scuttle/</id>
+    <updated>2026-12-03T07:58:01+08:00</updated>
+    <category term="隱私・安全・網路"/>
+    <summary>NSA 喊立刻換後量子加密的這週，把 9 月才誕生的 scuttle 編進瀏覽器：封一筆 AI 對話 log，再親手當一次偷資料庫的人。</summary>
+  </entry>
   <entry>
     <title>#007｜沒有核電的第一年，尖峰靠誰撐？669 天拆給你看（台電電力供需表）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-007-taipower/"/>
