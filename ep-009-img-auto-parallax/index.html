@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #009｜照片換成一個標籤就會立體，讀者不用下載模型（img-auto-parallax）</title>
+<meta name="description" content="Anthony Fu 4 天前開源的網頁元件：建置時先算好照片的深度圖，讀者只下載 166 KB 就能看到隨游標、手機傾斜移動的立體照片。">
+<meta property="og:title" content="開源探索誌 #009｜照片換成一個標籤就會立體，讀者不用下載模型（img-auto-parallax）">
+<meta property="og:description" content="Anthony Fu 4 天前開源的網頁元件：建置時先算好照片的深度圖，讀者只下載 166 KB 就能看到隨游標、手機傾斜移動的立體照片。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-009-img-auto-parallax/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-009-img-auto-parallax/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 106 組：色1 #3b3b3b、色2 #e84d5b、色3 #2bacb5、色4 #b4ccb9、色5 #f5ecd9。重點色＝第 2 色、舞台＝第 3 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#d2374a,#e94d5b);
+  --accent-ink:light-dark(#c2253e,#fd5f6b);
+  --accent-soft:light-dark(#ffe4e3,#3f2222);
+  --stage:light-dark(#def2f3,#182d2f);
+  --pal-1:light-dark(#3b3b3b,#737272);
+  --pal-1-ink:light-dark(#3b3b3b,#929291);
+  --pal-1-soft:light-dark(#ebebeb,#2b2b2b);
+  --pal-1-mark:light-dark(#e4e4e4,#3b3b3b);
+  --pal-2:light-dark(#e84d5b,#e84d5b);
+  --pal-2-ink:light-dark(#c62940,#f95c68);
+  --pal-2-soft:light-dark(#ffe4e3,#3f2222);
+  --pal-2-mark:light-dark(#ffdada,#763639);
+  --pal-3:light-dark(#0098a1,#2bacb5);
+  --pal-3-ink:light-dark(#00747b,#2bacb5);
+  --pal-3-soft:light-dark(#d1f3f5,#073235);
+  --pal-3-mark:light-dark(#a3f5fb,#00585e);
+  --pal-4:light-dark(#788f7d,#b4ccb9);
+  --pal-4-ink:light-dark(#586d5d,#b4ccb9);
+  --pal-4-soft:light-dark(#e5eee7,#252e27);
+  --pal-4-mark:light-dark(#d8eadc,#3e5343);
+  --pal-5:light-dark(#918877,#f5ecd9);
+  --pal-5-ink:light-dark(#6f6857,#f5ecd9);
+  --pal-5-soft:light-dark(#eeebe4,#2e2b25);
+  --pal-5-mark:light-dark(#f3ecde,#544c3c);
+}
+/* palette:end */
+/* ===== 本集設計（讀過 frontend-design、visual-explainer、eli5-method 與 oss-episode/design.md）=====
+   SUBJECT: 照片和它的「深度圖」：一張灰階的影子照片，亮＝近、暗＝遠；老派的紅藍 3D 眼鏡、立體卡片。
+   COLOR:   SlideHelper 第 106 組。紅（第 2 色）＝近的、往前浮，也是全頁重點色；青（第 3 色）＝遠的、往後退，也是 Demo 舞台；深灰（第 1 色）＝深度圖。
+   TYPE:    系列字型不變；Demo 的檔案大小用大數字字體，因為「只要這麼小」就是重點。
+   LAYOUT:  主線照雜誌骨架；唯一大膽的地方是 Demo：一張會跟著游標或手機傾斜動的大照片，旁邊並排它真正下載的兩個檔案（照片＋灰階深度圖）。
+   CHECKED: 沒有卡片牆、沒有漸層、沒有全大寫小標、沒有「→」連結；深色模式用系列中性色；只有照片本身在動（元件自己處理 reduced-motion），其他地方不加動畫。
+   ===== */
+#demo [hidden]{display:none!important}
+#demo .demo-stage{background:var(--stage);border-radius:14px;padding-top:16px;padding-bottom:16px;padding-left:16px;padding-right:16px}
+#demo .demo-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(12px,2vw,24px);align-items:start}
+#demo .demo-view{position:relative;border-radius:10px;overflow:hidden;background:var(--pal-1);aspect-ratio:3/2;touch-action:pan-y}
+#demo img-auto-parallax{display:block;width:100%;height:100%;object-fit:cover;cursor:move}
+#demo .demo-badge{position:absolute;left:10px;bottom:10px;background:var(--bg);color:var(--ink);font-size:13px;border-radius:6px;padding-top:3px;padding-bottom:3px;padding-left:8px;padding-right:8px;pointer-events:none}
+#demo .demo-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#demo button{min-height:44px;padding-left:14px;padding-right:14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+#demo button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+#demo .demo-side{display:flex;flex-direction:column;gap:12px}
+#demo .demo-files{background:var(--bg);border-radius:10px;padding-top:12px;padding-bottom:12px;padding-left:12px;padding-right:12px;border:1px solid var(--line)}
+#demo .demo-h{font-size:16px;font-weight:700;margin-top:0;margin-bottom:8px}
+#demo .demo-file{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
+#demo .demo-file img{width:64px;height:48px;object-fit:cover;border-radius:4px;display:block}
+#demo .demo-file b{font-family:"Bricolage Grotesque",var(--font);font-size:22px;font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+#demo .demo-file span{font-size:13px;color:var(--mute)}
+#demo .demo-not{font-size:14px;color:var(--mute);margin-top:4px;margin-bottom:0;border-top:1px dashed var(--line);padding-top:8px}
+#demo .demo-not s{color:var(--pal-1-ink)}
+#demo .demo-ctl{display:grid;gap:10px}
+#demo .demo-ctl label{display:grid;gap:2px;font-size:14px}
+#demo input[type=range]{box-sizing:border-box;margin-left:0;margin-right:0;width:100%;min-height:32px;accent-color:var(--accent)}
+#demo .demo-seg{display:flex;gap:6px;flex-wrap:wrap}
+#demo .demo-seg button{flex:1 1 auto;font-size:14px;padding-left:10px;padding-right:10px}
+#demo .demo-stat{font-size:13px;color:var(--mute);margin-top:6px;margin-bottom:0}
+#demo .demo-mini{display:none;font-size:15px;font-weight:700;margin-top:8px;margin-bottom:0}
+#demo .demo-hint{font-size:14px;color:var(--ink);margin-top:8px;margin-bottom:0}
+@media(max-width:760px){#demo .demo-grid{grid-template-columns:minmax(0,1fr)}#demo .demo-files{display:none}#demo .demo-mini{display:block}#demo .demo-stage{padding-left:10px;padding-right:10px}}
+/* 機制圖的小細節：近＝紅、遠＝青 */
+#mechSvg .near{fill:var(--pal-2-soft);stroke:var(--pal-2);stroke-width:2}
+#mechSvg .far{fill:var(--pal-3-soft);stroke:var(--pal-3);stroke-width:2}
+#mechSvg .dep{fill:var(--pal-1);stroke:none}
+#mechSvg .box-black{fill:var(--ink)}
+#mechSvg .box-black-t{fill:var(--bg);font-size:20px;font-weight:700}
+#mechSvg .bnd{fill:none;stroke:var(--mute);stroke-dasharray:6 5;stroke-width:1.2}
+#mechSvg .x{stroke:var(--risk);stroke-width:4;stroke-linecap:round}
+/* 發現圖 */
+.fx-bars{grid-template-columns:minmax(0,8.4em) minmax(0,1fr) 4.6em}
+.fx-bars .t i.live{background:var(--pal-1)}
+.fx-bars .t i.pre{background:var(--accent)}
+.fx-bars .t i.fd{background:var(--pal-1)}
+.fx-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:0;margin-bottom:0;padding-left:0;list-style:none}
+.fx-quad li{margin:0}
+.fx-quad img{width:100%;height:auto;aspect-ratio:741/500;object-fit:fill;display:block;border-radius:6px;background:var(--pal-1)}
+.fx-quad span{display:block;font-size:14px;margin-top:3px}
+.fx-quad b{font-variant-numeric:tabular-nums}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">009</p><p class="meta">2026-12-04　<br>前端・設計・UI　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>照片換成一個標籤<wbr>就會立體，讀者<wbr>不用下載模型</h1>
+    <p class="dek">網頁裡放照片的那一行換掉，照片就跟著游標立體晃動，讀者不必下載 AI 模型。</p>
+      </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>img-auto-parallax</p><a class="open" href="https://github.com/antfu/img-auto-parallax">看原始碼</a>
+        <p class="what">把 img 換成它，照片就會依深度跟著游標錯開</p>
+        <p class="facts"><span><b>★ 834</b> GitHub 星</span><span>MIT：可免費商用（換大型號模型就不行）</span></p>
+        <p class="src">antfu/img-auto-parallax（星數 2026-12-04 查）</p>
+        <p class="also">搭配：<a href="https://www.npmjs.com/package/img-auto-parallax-build">img-auto-parallax-build</a>（建置時先把每張照片的深度圖算好的 CLI）、<a href="https://huggingface.co/depth-anything/Depth-Anything-V2-Small">Depth-Anything-V2-Small</a>（看一張照片就猜出遠近的 AI 模型）、<a href="https://github.com/dwofk/fast-depth">fast-depth</a>（較小、較快的深度模型，拿來對照準度）</p>
+        <p class="why"><b>新在哪</b>Anthony Fu 11 月 30 日開源，4 天發了 11 個版本，附建置期深度圖工具（2026-11-30）</p>
+      </aside>
+      <!-- subject:end -->
+    <nav class="toc" aria-label="本集目錄"><p class="t">本集</p><ol><li><a href="#tldr"><i>01</i><span>30 秒看懂</span></a></li><li><a href="#how"><i>02</i><span>先猜每一點有多遠，再讓近的移多、遠的移少</span></a></li><li><a href="#findings"><i>03</i><span>小 149 倍、94% 判斷對、一張 1.6 秒</span></a></li><li><a href="#ideas"><i>04</i><span>你可以拿它做什麼</span></a></li><li><a href="#deep"><i>05</i><span>想深入再展開</span></a></li></ol></nav>
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="Demo：會動的立體照片">
+  <div class="demo-stage">
+    <div class="demo-grid">
+      <div>
+        <div class="demo-view" id="demoView">
+          <img-auto-parallax id="demoPic" src="img/chelsea.jpg" src-depth="img/chelsea.da.png" alt="範例照片：貓" strength="0.06" trigger="hover gyro" idle="sway"></img-auto-parallax>
+          <span class="demo-badge" id="demoBadge" aria-live="polite">載入中…</span>
+        </div>
+        <p class="demo-mini" id="demoMini"></p>
+        <p class="demo-hint" id="demoHint">把游標移到照片上左右晃（手機：傾斜手機，或拖下面的「視角」）。</p>
+        <div class="demo-chips" role="group" aria-label="換照片">
+          <button type="button" data-pic="chelsea" aria-pressed="true">貓</button>
+          <button type="button" data-pic="astronaut" aria-pressed="false">太空人</button>
+          <button type="button" data-pic="motorcycle" aria-pressed="false">機車</button>
+          <button type="button" data-pic="coffee" aria-pressed="false">咖啡</button>
+          <button type="button" data-pic="rocket" aria-pressed="false">火箭</button>
+        </div>
+      </div>
+      <div class="demo-side">
+        <div class="demo-ctl">
+          <div><p class="demo-stat" style="margin-top:0">看什麼</p>
+            <div class="demo-seg" role="group" aria-label="看照片或深度圖"><button type="button" data-view="image" aria-pressed="true">立體照片</button><button type="button" data-view="depth" aria-pressed="false">深度圖</button></div></div>
+          <div><p class="demo-stat" style="margin-top:0">深度是誰猜的</p>
+            <div class="demo-seg" role="group" aria-label="深度模型"><button type="button" data-model="da" aria-pressed="true">預設模型</button><button type="button" data-model="fd" aria-pressed="false">輕量模型</button></div></div>
+          <div><p class="demo-stat" style="margin-top:0">視角（手機用，左右拖）</p><input type="range" id="demoTilt" min="-1" max="1" step="0.05" value="0" aria-label="視角：左右"></div>
+          <div><p class="demo-stat" style="margin-top:0">錯開幅度 <output id="demoStrOut" for="demoStr">6%</output></p><input type="range" id="demoStr" min="0" max="0.15" step="0.01" value="0.06" aria-label="錯開幅度"></div>
+        </div>
+        <div class="demo-files">
+          <p class="demo-h">讀者下載的只有這兩個</p>
+          <div class="demo-file"><img id="fPhoto" src="img/chelsea.jpg" alt=""><div><b id="fPhotoKB">35 KB</b><span>原本的照片</span></div></div>
+          <div class="demo-file"><img id="fDepth" src="img/chelsea.da.png" alt=""><div><b id="fDepthKB">24 KB</b><span>深度圖（亮＝近）</span></div></div>
+          <p class="demo-not">不用下載：<s>深度模型 19 MB</s>、<s>跑模型的程式 29 MB</s></p>
+        </div>
+        <p class="demo-stat" id="demoStat"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap tldr" data-section="tldr" id="tldr">
+  <div class="sec" aria-hidden="true"><i>01</i><em>Briefing</em></div>
+  <h2>30 秒看懂</h2>
+  <dl>
+    <dt>先說背景</dt><dd>網頁上的「立體照片」通常要設計師手工把前景、背景切成好幾層，或在讀者手機上跑一個幾十 MB 的 AI 模型。</dd>
+    <dt>它是什麼</dt><dd>前端名人 Anthony Fu 11 月 30 日開源的網頁零件：把網頁裡放照片的 &lt;img&gt; 換成它，照片就會依遠近錯開，可免費商用。</dd>
+    <dt>為什麼值得看</dt><dd>它附了<dfn>建置</dfn><span class="gloss">（發布網站前，在自己電腦整理檔案的那一步）</span>工具：遠近先在你的電腦算好，讀者只多下載約 26 KB 的灰階圖和 141 KB 的程式。</dd>
+    <dt>要注意</dt><dd>要在讀者那邊現場算遠近，得用較新的瀏覽器；換成同系列更大型號的模型就不能商用。</dd>
+    <dt>最適合你的點子</dt><dd><a href="#ideas">電商商品照批次變立體</a>，一個週末做得出原型。</dd>
+  </dl>
+</section>
+
+<section class="wrap" data-section="how" id="how">
+  <div class="sec" aria-hidden="true"><i>02</i><em>How it Works</em></div>
+  <h2>先猜每一點有多遠，再讓近的移多、遠的移少</h2>
+  <figure class="mech">
+    <svg viewBox="0 0 440 600" role="img" aria-label="機制圖：建置時，深度模型讀照片，畫出一張灰階深度圖（亮的是近的），約 26 KB。讀者打開網頁只下載照片和深度圖，不下載 19 MB 的模型。游標或手機一動，瀏覽器把每一點照深度搬動：近的移多、遠的移少，看起來就立體。" id="mechSvg">
+      <defs><marker id="mA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="currentColor"/></marker></defs>
+      <g class="st" data-s="1">
+        <rect class="nd you" x="20" y="14" width="180" height="64" rx="10"/>
+        <text x="110" y="42" text-anchor="middle" class="v">一張普通照片</text>
+        <text x="110" y="66" text-anchor="middle" class="lbl">平的</text>
+        <rect class="nd" x="20" y="500" width="400" height="84" rx="12"/>
+        <text x="40" y="532" class="v">讀者看到的照片</text>
+        <text x="40" y="562" class="lbl">動一下，前後錯開</text>
+      </g>
+      <g class="st" data-s="1" data-only="1">
+        <rect class="box-black" x="60" y="130" width="320" height="300" rx="12"/>
+        <text x="220" y="272" text-anchor="middle" class="box-black-t">img-auto-parallax</text>
+        <text x="220" y="302" text-anchor="middle" class="box-black-t" style="font-size:17px;font-weight:400">（先當它是黑盒子）</text>
+        <path class="e" d="M110 78V128" marker-end="url(#mA)"/><path class="e" d="M220 430V498" marker-end="url(#mA)"/>
+      </g>
+      <g class="st" data-s="2">
+        <rect class="bnd" x="10" y="96" width="420" height="150" rx="10"/>
+        <text x="420" y="118" text-anchor="end" class="lbl" style="font-size:17px">你的電腦，建置網站時</text>
+        <rect class="nd" x="30" y="134" width="170" height="96" rx="8"/>
+        <text x="115" y="166" text-anchor="middle" class="v">深度模型</text>
+        <text x="115" y="192" text-anchor="middle" class="lbl" style="font-size:17px">猜每一點多遠</text>
+        <text x="115" y="216" text-anchor="middle" class="lbl" style="font-size:17px">一張 1.6 秒</text>
+        <path class="e" d="M110 78V132" marker-end="url(#mA)"/>
+        <rect class="dep" x="250" y="134" width="160" height="96" rx="8"/>
+        <circle cx="330" cy="190" r="30" fill="var(--bg)" opacity=".9"/>
+        <text x="330" y="160" text-anchor="middle" style="fill:var(--bg);font-size:17px">深度圖 26 KB</text>
+        <text x="330" y="196" text-anchor="middle" style="font-size:16px;fill:var(--ink)">亮＝近</text>
+        <path class="e hero" d="M200 182H246" marker-end="url(#mA)"/>
+      </g>
+      <g class="st" data-s="3">
+        <rect class="bnd" x="10" y="270" width="420" height="196" rx="10"/>
+        <text x="420" y="296" text-anchor="end" class="lbl" style="font-size:17px">讀者的瀏覽器</text>
+        <rect class="nd" x="30" y="306" width="170" height="56" rx="8"/>
+        <text x="115" y="340" text-anchor="middle" class="v">照片＋深度圖</text>
+        <path class="e" d="M60 230V304" marker-end="url(#mA)"/>
+        <path class="e hero" d="M330 230V282H170V304" marker-end="url(#mA)"/>
+        <text x="214" y="264" style="font-size:16px">只下載這兩個</text>
+        <rect class="nd" x="230" y="314" width="186" height="48" rx="6"/>
+        <text x="323" y="344" text-anchor="middle" style="font-size:16px;fill:var(--mute)"><tspan style="text-decoration:line-through">模型 19 MB</tspan> 不用下載</text>
+      </g>
+      <g class="st" data-s="4">
+        <rect class="near" x="30" y="394" width="180" height="62" rx="8"/>
+        <text x="120" y="420" text-anchor="middle" class="v" style="font-size:17px">亮（近）：移多</text>
+        <path class="e" d="M70 442H170" marker-end="url(#mA)" style="stroke-width:3"/>
+        <rect class="far" x="230" y="394" width="186" height="62" rx="8"/>
+        <text x="323" y="420" text-anchor="middle" class="v" style="font-size:17px">暗（遠）：移少</text>
+        <path class="e" d="M303 442H343" marker-end="url(#mA)" style="stroke-width:3"/>
+        <path class="e" d="M115 362V392" marker-end="url(#mA)"/>
+        <path class="e hero" d="M220 456V498" marker-end="url(#mA)"/>
+        <text x="232" y="489" style="font-size:16px">游標、傾斜一動就重畫</text>
+      </g>
+    </svg>
+    <div class="stepper">
+      <ol class="caps" id="mCaps">
+        <li data-n="1" data-of="4"><b class="h">一張平的照片進去，會前後錯開的照片出來</b>上面是你原本的照片，下面是讀者看到的效果，中間先當黑盒子。</li>
+        <li data-n="2" data-of="4"><b class="h">建置時，模型先猜出每一點離鏡頭多遠</b><dfn>深度模型</dfn><span class="gloss">（看一張照片就猜出遠近的 AI，這裡用 Depth Anything V2 Small）</span>把結果畫成灰階圖：越亮越近。這一步只在你的電腦做一次。</li>
+        <li data-n="3" data-of="4"><b class="h">讀者只下載照片和深度圖</b>模型留在你的電腦，讀者的手機不用下載 19 MB 的模型、也不用自己算。</li>
+        <li data-n="4" data-of="4"><b class="h">游標或手機一動，近的移多、遠的移少</b>瀏覽器照深度圖把每一點挪一點點，貓鼻子跟背景錯開，眼睛就覺得有前後。</li>
+      </ol>
+      <div class="ctrl"><button type="button" id="mPrev">上一步</button><span class="pos" id="mPos" aria-live="polite"></span><button type="button" id="mNext">下一步</button></div>
+    </div>
+    <figcaption>貴的一步（猜深度）搬到建置時做一次，讀者那邊只剩便宜的一步（照深度挪動每一點），所以一般手機也跑得動。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <div class="sec" aria-hidden="true"><i>03</i><em>Findings</em></div>
+  <h2>小 149 倍、94% 判斷對、一張 1.6 秒</h2>
+  <div class="finding"><figure>
+    <div class="bars fx-bars" role="img" aria-label="讀者要下載的大小（壓縮後）：現場跑模型 24.8 MB，其中模型 17.5 MB、跑模型的程式 7.1 MB；先算好深度圖只要 166 KB">
+      <span>現場跑模型</span><span class="t"><i class="live" style="width:100%"></i></span><span class="v">24.8 MB</span>
+      <span>　模型</span><span class="t"><i class="live" style="width:70.8%"></i></span><span class="v">17.5</span>
+      <span>　跑模型的程式</span><span class="t"><i class="live" style="width:28.7%"></i></span><span class="v">7.1</span>
+      <span>先算好深度圖</span><span class="t"><i class="pre" style="width:0.67%"></i></span><span class="v">166 KB</span>
+    </div>
+    <figcaption>都算網路傳輸時的壓縮後大小（1 KB＝1000 bytes），照片本身兩邊一樣所以不算。「先算好」＝元件程式 141 KB＋深度圖平均 25 KB。第二次造訪瀏覽器會留著舊檔，差距會變小。</figcaption></figure>
+    <div><h3>讀者只要下載 166 KB，比在讀者手機上跑模型少 149 倍</h3></div></div>
+  <div class="finding"><figure>
+    <ul class="fx-quad" aria-label="同一台機車的四張圖：照片、雙鏡頭量到的真實深度、預設模型猜的、輕量模型猜的">
+      <li><img src="img/moto-photo.webp" alt="機車照片" width="370" height="250" loading="lazy"><span>照片</span></li>
+      <li><img src="img/moto-gt.webp" alt="雙鏡頭量到的真實深度：機車輪廓清楚" width="370" height="250" loading="lazy"><span>真實深度（雙鏡頭量的）</span></li>
+      <li><img src="img/moto-da.webp" alt="預設模型猜的深度：機車輪廓清楚" width="370" height="250" loading="lazy"><span>預設模型 <b>94%</b></span></li>
+      <li><img src="img/moto-fd.webp" alt="輕量模型猜的深度：一團模糊" width="370" height="296" loading="lazy"><span>輕量模型 <b>83%</b></span></li>
+    </ul>
+    <figcaption>「真實深度」是美國 Middlebury 學院用兩台相機實際量出來的。從 34 萬個有答案的點隨機抽 20 萬對，看模型猜「誰比較近」對不對。只有這一張照片，不代表所有場景。</figcaption></figure>
+    <div><h3>預設模型分前後 94% 對；輕量模型只有 83%，輪廓糊掉</h3></div></div>
+  <div class="finding"><figure>
+    <div class="bars fx-bars" role="img" aria-label="建置時平均一張照片的時間：預設模型 1.6 秒，輕量模型 0.2 秒">
+      <span>預設模型</span><span class="t"><i class="pre" style="width:100%"></i></span><span class="v">1.6 秒</span>
+      <span>輕量模型</span><span class="t"><i class="fd" style="width:13%"></i></span><span class="v">0.2 秒</span>
+    </div>
+    <figcaption>5 張照片（最大 741×500）一次處理的總時間除以 5，含啟動；2 核 CPU、沒有顯示卡，各跑 3 次取中位數（7.85 秒／1.02 秒）。</figcaption></figure>
+    <div><h3>建置時一張照片約 1.6 秒；輕量模型快 7.7 倍，但不值得拿準度去換</h3></div></div>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <div class="sec" aria-hidden="true"><i>04</i><em>Ideas</em></div>
+  <h2>你可以拿它做什麼</h2>
+  <div class="idea"><h3>電商商品照批次變立體<span class="effort">一個週末</span></h3><p>做成 Shopify 或 WooCommerce 外掛：上架時自動跑深度圖，商品頁的主圖會跟著手機傾斜，按店家月費收。</p></div>
+  <div class="idea"><h3>民宿、房仲的「會動的封面」<span class="effort">一個週末</span></h3><p>房間照片一傾斜就有景深，訂房頁比平面照片更有臨場感；賣成一頁式網站模板。</p></div>
+  <div class="idea"><h3>靜態網站一行設定<span class="effort">一個週末</span></h3><p>它已經有 Vite 外掛；替 Astro、Hugo 做一樣的整合，部落格的封面照全站自動立體。</p></div>
+  <div class="idea"><h3>Mac 上的立體桌布產生器<span class="effort">一個月</span></h3><p>把同樣的深度圖拿去做 macOS 動態桌布：選一張旅行照，滑鼠一動背景就有前後層次，可以上架賣。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <div class="sec" aria-hidden="true"><i>05</i><em>Deep Dive</em></div>
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>建置工具跑了哪些照片、怎麼量準度和大小</span></summary><div class="body">
+    <p>2026-12-04 在雲端工作區實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-009-img-auto-parallax/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    <ul>
+      <li>版本：<code>img-auto-parallax@0.3.2</code>、<code>img-auto-parallax-build@0.3.2</code>（npm，2026-12-03 發布）、Node 22.23、ONNX Runtime Web 1.31.1（隨套件安裝）。</li>
+      <li>照片：scikit-image 0.25.2 內建的 5 張（<code>lab/get_photos.py</code>）。機車那張附有 Middlebury 2014 用雙鏡頭量到的真實視差。</li>
+      <li>深度圖：<code>lab/precompute.sh</code> 對每個模型跑官方 CLI <code>img-auto-parallax-build precompute "*.jpg" --model …</code> 3 次。原始時間在 <code>lab/out/precompute-times.txt</code>。</li>
+      <li>準度：<code>lab/accuracy.py</code>，結果 <code>lab/out/accuracy.json</code>。大小：<code>lab/bytes.py</code>，結果 <code>lab/out/bytes.json</code>。</li>
+      <li>Demo：<code>lab/entry.js</code> 只有一行 <code>import 'img-auto-parallax/define'</code>，用 esbuild 打包成 <code>parallax.bundle.js</code>（476 KB，壓縮後 141 KB）。頁面上的深度圖都是 CLI 直接產生的檔案，沒有重寫任何前後處理。</li>
+    </ul>
+    <div class="scroll"><table class="stack"><thead><tr><th>項目</th><th>預設模型（Depth Anything V2 Small）</th><th>輕量模型（FastDepth）</th></tr></thead><tbody>
+      <tr><td>模型檔</td><td>19.1 MB（q4f16 量化）</td><td>5.4 MB</td></tr>
+      <tr><td>5 張照片建置時間</td><td>8.10／7.41／7.85 秒</td><td>1.02／1.14／0.92 秒</td></tr>
+      <tr><td>深度圖尺寸、平均大小</td><td>長邊 518 px，25.8 KB</td><td>320×256，6.6 KB</td></tr>
+      <tr><td>機車：前後判斷正確率</td><td>94.4%（17.9 萬對）</td><td>82.8%</td></tr>
+      <tr><td>機車：排序相關係數</td><td>0.944</td><td>0.791</td></tr>
+    </tbody></table></div>
+    <p>大小一律用十進位（1 KB＝1000 bytes）。「一張 1.6 秒」是 5 張批次總時間除以 5，含 npx 啟動與載入模型，單張推論本身更短。MiDaS（第三個內建選項）要從 <code>vgpu.sh</code> 下載，工作區回 <code>ENOTFOUND vgpu.sh</code>，原始錯誤在 <code>lab/out/log-midas-1.txt</code>。headless Chromium 沒有 WebGPU，元件自動退回 WebGL，用預先算好的深度圖照常顯示（Demo 底下會寫目前用哪一種）。</p>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>兩行安裝、一行建置、一個標籤</span></summary><div class="body">
+    <p>下面的指令本集實際跑過（Node 22 以上）。</p>
+    <div class="codehead"><span>建置時先算好深度圖</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">npm install img-auto-parallax
+npm install -D img-auto-parallax-build
+npx img-auto-parallax-build precompute "public/images/*.jpg"
+# 每張 photo.jpg 旁邊多一張 photo.depth.png</pre>
+    <div class="codehead"><span>頁面上換掉 &lt;img&gt;</span><button type="button" class="copybtn" data-copy="c2">複製</button></div>
+<pre id="c2">&lt;script type="module"&gt;import 'img-auto-parallax/define'&lt;/script&gt;
+&lt;img-auto-parallax src="/images/cat.jpg" src-depth="/images/cat.depth.png"
+  alt="貓" trigger="hover gyro" idle="sway" strength="0.06"&gt;&lt;/img-auto-parallax&gt;</pre>
+    <p>用 esbuild 打包成單一檔案時，要把 <code>import.meta.url</code> 換成 script 自己的網址，不然載入時會丟 <code>Invalid URL</code>（本集踩到）：<code>--banner:js="var __u=document.currentScript.src;" --define:import.meta.url=__u</code>。</p>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>程式 MIT、預設模型 Apache-2.0；換更大型號就不能商用</span></summary><div class="body">
+    <ul>
+      <li><b>授權</b>：程式 MIT（repo 的 LICENSE.md 原文）。內附模型：Depth Anything V2 <b>Small</b> 是 Apache-2.0、FastDepth 是 MIT，都能商用。同一系列的 <b>Base、Large 是 CC-BY-NC-4.0，不能商用</b>：想換更準的模型時要特別注意（Hugging Face 模型頁 2026-12-04 查詢）。</li>
+      <li><b>現場算深度要 WebGPU</b>：沒有 WebGPU 的瀏覽器（本集測試用的 headless Chromium 就沒有）一定要給 <code>src-depth</code>，才會用 WebGL 顯示；景深模糊和前景／背景分層只有 WebGPU 能用。所以本集沒有做「上傳自己的照片」：不支援 WebGPU 的裝置上跑不起來，想試可以去官方 Playground。</li>
+      <li><b>要 HTTPS</b>：一般 http 網址會退回普通的 &lt;img&gt;；iPhone 要使用者點一下才給陀螺儀權限。</li>
+      <li><b>成熟度</b>：v0.3.2，誕生 4 天、50 個 commit，幾乎都是作者本人；屬性名稱還在改（<code>defocus</code> 已改名 <code>focus-blur</code>）。</li>
+      <li><b>單張深度圖的極限</b>：只有一張照片，被前景擋住的背景是用猜的補，錯開幅度開太大（Demo 拉到 15%）邊緣會拉扯變形。</li>
+    </ul>
+    <div class="scroll"><table class="stack"><thead><tr><th>選擇</th><th>怎麼做</th><th>讀者要下載</th><th>授權</th></tr></thead><tbody>
+      <tr><td>img-auto-parallax</td><td>一個標籤；可預先算深度</td><td>元件＋深度圖</td><td>MIT</td></tr>
+      <tr><td>手工分層（CSS／GSAP）</td><td>設計師在 Photoshop 切圖</td><td>好幾張去背圖</td><td>看工具</td></tr>
+      <tr><td>Transformers.js 自己串</td><td>瀏覽器跑深度模型，自己寫著色器</td><td>模型＋引擎</td><td>Apache-2.0</td></tr>
+      <tr><td>Immersity AI（前身 LeiaPix）</td><td>上傳照片到雲端轉成 3D 動畫</td><td>影片或 GIF</td><td>商業服務</td></tr>
+      <tr><td>Facebook 3D 照片（2018）</td><td>平台內建，只能在 Facebook 看</td><td>—</td><td>平台功能</td></tr>
+      <tr><td>手機「人像模式」照片</td><td>相機用雙鏡頭存深度</td><td>要自己讀出深度</td><td>—</td></tr>
+    </tbody></table></div>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>它站在誰的肩膀上，以及跟第 1 集怎麼接</span></summary><div class="body">
+    <ul>
+      <li><a href="https://img-auto-parallax.vercel.app">官方 Playground</a>：有 WebGPU 的電腦可以上傳自己的照片、開景深模糊。</li>
+      <li><a href="https://github.com/vercel-labs/vgpu">vercel-labs/vgpu</a>：Vercel 的 WebGPU 工具層，img-auto-parallax 用它跑模型和著色器（MIT，2.8k 星）。</li>
+      <li><a href="https://huggingface.co/depth-anything/Depth-Anything-V2-Small">Depth Anything V2</a>：香港大學與 TikTok 團隊的單張照片深度模型（2024 年 6 月）。</li>
+      <li><a href="../ep-001-rembg/">第 001 集 rembg</a>：先用 rembg 把主角去背，再把去背圖當前景層、這集的深度圖當背景層，就是手機鎖屏那種「主角擋住時鐘」的效果。</li>
+      <li><a href="../ep-005-mosaic/">第 005 集 Mosaic</a>：同樣是「貴的計算挪到別處、瀏覽器只做便宜的事」的思路。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>9 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/antfu/img-auto-parallax">antfu/img-auto-parallax</a>：README、LICENSE.md、models/NOTICE.md（commit 2026-12-03 的 v0.3.2，2026-12-04 讀取）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:antfu/img-auto-parallax">GitHub API</a>：834 星、30 fork、建立於 2026-11-30（2026-12-04 查詢）</li>
+    <li><a href="https://www.npmjs.com/package/img-auto-parallax">npm：img-auto-parallax</a>：首次發布 2026-11-30，0.3.2（2026-12-04 查詢）</li>
+    <li><a href="https://www.npmjs.com/package/img-auto-parallax-build">npm：img-auto-parallax-build</a>：建置期 CLI 與 Vite 外掛</li>
+    <li><a href="https://huggingface.co/depth-anything/Depth-Anything-V2-Small">Hugging Face：Depth-Anything-V2-Small</a>（apache-2.0）；<a href="https://huggingface.co/depth-anything/Depth-Anything-V2-Large">Large</a>（cc-by-nc-4.0），2026-12-04 查詢</li>
+    <li><a href="https://arxiv.org/abs/2406.09414">Yang et al., Depth Anything V2（arXiv 2406.09414）</a></li>
+    <li><a href="https://github.com/dwofk/fast-depth">dwofk/fast-depth</a>：FastDepth（MIT）</li>
+    <li><a href="https://vision.middlebury.edu/stereo/data/scenes2014/">Middlebury 2014 Stereo Datasets</a>：機車照片與真實視差（經 <a href="https://scikit-image.org/docs/stable/api/skimage.data.html">scikit-image</a> 收錄、縮小 4 倍）；其餘照片：貓 CC0（Stefan van der Walt）、太空人 NASA 公眾領域、咖啡 CC0（Rachel Michetti）、火箭 SpaceX 公眾領域</li>
+    <li><a href="https://github.com/vercel-labs/vgpu">vercel-labs/vgpu</a>：MIT，2,827 星（2026-12-04 查詢）</li>
+    <li>配色：參考 SlideHelper 配色第 106 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>009</i>開源探索誌｜img-auto-parallax</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-04。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script src="parallax.bundle.js"></script>
+<script>
+{
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+{const $=id=>document.getElementById(id),groups=[...document.querySelectorAll("#mechSvg .st")],caps=[...document.querySelectorAll("#mCaps li")],N=caps.length;let step=1;
+ const go=k=>{step=Math.max(1,Math.min(N,k));groups.forEach(g=>{const s=+g.dataset.s;g.classList.toggle("off",!!(s>step||(g.dataset.only&&s!==step)));g.classList.toggle("now",s===step&&step<N)});caps.forEach(li=>li.classList.toggle("on",+li.dataset.n===step));$("mPos").textContent=`${step} / ${N}`;$("mPrev").disabled=step===1;$("mNext").disabled=step===N};
+ if(N){$("mPrev").addEventListener("click",()=>go(step-1));$("mNext").addEventListener("click",()=>go(step+1));go(1);window.__mech={go,get step(){return step}}}}
+// ↓ 本集的 Demo：照片與深度圖都是 img-auto-parallax-build 0.3.2 的 CLI 實際產生的檔案（lab/precompute.sh）
+{
+const $=id=>document.getElementById(id);
+const PICS={ // 檔案大小（bytes）：與 img/ 裡的檔案一致
+  chelsea:{name:"貓",jpg:35042,da:24459,fd:6069},
+  astronaut:{name:"太空人",jpg:68052,da:27989,fd:6919},
+  motorcycle:{name:"機車",jpg:118818,da:28768,fd:7063},
+  coffee:{name:"咖啡",jpg:72326,da:20203,fd:6200},
+  rocket:{name:"火箭",jpg:51929,da:27729,fd:6838}};
+const MODEL={da:"預設模型 Depth Anything V2 Small",fd:"輕量模型 FastDepth"};
+const pic=$("demoPic"),st={pic:"chelsea",model:"da",view:"image"};
+const kb=b=>`${Math.round(b/1000)} KB`;
+const press=(sel,attr,val)=>document.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[attr]===val)));
+let readyResolve;window.__qaReady=new Promise(r=>readyResolve=r);
+const stat=()=>{
+  const s=pic.stats||{};const r=s.renderer||pic.dataset.renderer||"";
+  const st8=pic.state||pic.dataset.state||"";
+  if(st8==="ready"){$("demoBadge").textContent=st.view==="depth"?"深度圖：越亮越近":`${PICS[st.pic].name}，${st.model==="da"?"預設模型":"輕量模型"}猜的遠近`;readyResolve&&readyResolve()}
+  else if(st8==="unsupported"||st8==="error"){$("demoBadge").textContent="這個瀏覽器只能顯示普通照片";$("demoHint").textContent="你的瀏覽器沒有 WebGL 或不是 HTTPS 網址，元件自動退回普通照片。";readyResolve&&readyResolve()}
+  else $("demoBadge").textContent="載入中…";
+  $("demoStat").textContent=`深度圖由${MODEL[st.model]}預先算好。`;$("demoMini").textContent=`讀者只下載：照片 ${kb(PICS[st.pic].jpg)}＋深度圖 ${kb(PICS[st.pic][st.model])}`;
+  window.__demo={state:st8,renderer:r,src:pic.getAttribute("src"),depth:pic.getAttribute("src-depth"),view:pic.getAttribute("view")||"image",strength:+pic.getAttribute("strength"),frames:s.frames||0};
+};
+const apply=()=>{
+  const p=PICS[st.pic];
+  pic.setAttribute("src",`img/${st.pic}.jpg`);
+  pic.setAttribute("src-depth",`img/${st.pic}.${st.model}.png`);
+  pic.setAttribute("alt",`範例照片：${p.name}`);
+  pic.setAttribute("view",st.view);
+  $("fPhoto").src=`img/${st.pic}.jpg`;$("fDepth").src=`img/${st.pic}.${st.model}.png`;
+  $("fPhotoKB").textContent=kb(p.jpg);$("fDepthKB").textContent=kb(p[st.model]);
+  press("#demo [data-pic]","pic",st.pic);press("#demo [data-model]","model",st.model);press("#demo [data-view]","view",st.view);
+  stat();
+};
+document.querySelectorAll("#demo [data-pic]").forEach(b=>b.addEventListener("click",()=>{st.pic=b.dataset.pic;apply()}));
+document.querySelectorAll("#demo [data-model]").forEach(b=>b.addEventListener("click",()=>{st.model=b.dataset.model;apply()}));
+document.querySelectorAll("#demo [data-view]").forEach(b=>b.addEventListener("click",()=>{st.view=b.dataset.view;apply()}));
+$("demoStr").addEventListener("input",e=>{pic.setAttribute("strength",e.target.value);$("demoStrOut").textContent=`${Math.round(e.target.value*100)}%`;stat()});
+$("demoTilt").addEventListener("input",e=>{if(typeof pic.setPointer==="function")pic.setPointer(+e.target.value,0)});
+$("demoTilt").addEventListener("change",e=>{if(+e.target.value===0&&typeof pic.setPointer==="function")pic.setPointer(null)});
+pic.addEventListener("pointerdown",()=>{if(typeof pic.setPointer==="function"){pic.setPointer(null);$("demoTilt").value=0}});
+new MutationObserver(stat).observe(pic,{attributes:true,attributeFilter:["data-state","data-renderer"]});
+setTimeout(()=>{stat();readyResolve&&readyResolve()},8000);
+apply();
+}
+}
+</script>
+</body>
+</html>

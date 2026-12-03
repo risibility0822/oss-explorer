@@ -1,0 +1,6 @@
+[1/5] generated /home/claude/work/ep-009/run/out-depth-anything/astronaut.depth.png
+[2/5] generated /home/claude/work/ep-009/run/out-depth-anything/chelsea.depth.png
+[3/5] generated /home/claude/work/ep-009/run/out-depth-anything/coffee.depth.png
+[4/5] generated /home/claude/work/ep-009/run/out-depth-anything/motorcycle.depth.png
+[5/5] generated /home/claude/work/ep-009/run/out-depth-anything/rocket.depth.png
+5 generated, 0 up to date, in 7.8s

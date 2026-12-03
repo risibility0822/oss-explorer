@@ -1,0 +1,55 @@
+{
+ "onnxruntimeWeb": "1.31.1",
+ "live": [
+  {
+   "file": "node_modules/img-auto-parallax/models/depth-anything-v2-small-q4f16.onnx",
+   "raw": 19126267,
+   "gzip": 17532132
+  },
+  {
+   "file": "node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.wasm",
+   "raw": 28747738,
+   "gzip": 7101248
+  },
+  {
+   "file": "parallax.bundle.js",
+   "raw": 475894,
+   "gzip": 141218
+  }
+ ],
+ "precompiled": [
+  {
+   "file": "parallax.bundle.js",
+   "raw": 475894,
+   "gzip": 141218
+  },
+  {
+   "file": "out-depth-anything/astronaut.depth.png",
+   "raw": 27989,
+   "gzip": 26905
+  },
+  {
+   "file": "out-depth-anything/chelsea.depth.png",
+   "raw": 24459,
+   "gzip": 22801
+  },
+  {
+   "file": "out-depth-anything/coffee.depth.png",
+   "raw": 20203,
+   "gzip": 18986
+  },
+  {
+   "file": "out-depth-anything/motorcycle.depth.png",
+   "raw": 28768,
+   "gzip": 28270
+  },
+  {
+   "file": "out-depth-anything/rocket.depth.png",
+   "raw": 27729,
+   "gzip": 27755
+  }
+ ],
+ "liveTotalGzip": 24774598,
+ "precompiledOneImageGzip": 166161,
+ "depthPngAvgRaw": 25830
+}

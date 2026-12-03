@@ -1,0 +1,9 @@
+{
+  "name": "ep-009-lab",
+  "private": true,
+  "dependencies": {
+    "esbuild": "0.25.0",
+    "img-auto-parallax": "0.3.2",
+    "img-auto-parallax-build": "0.3.2"
+  }
+}

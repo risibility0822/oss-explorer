@@ -1,0 +1,27 @@
+{
+ "groundTruth": "Middlebury 2014 Motorcycle（scikit-image 0.25.2 stereo_motorcycle，縮小 4 倍）",
+ "validPixels": 343274,
+ "totalPixels": 370500,
+ "models": {
+  "depth-anything": {
+   "mapSize": [
+    518,
+    350
+   ],
+   "spearman": 0.9435,
+   "pairOrderAgree": 0.944,
+   "pairTies": 0.0046,
+   "pairsCompared": 179095
+  },
+  "fastdepth": {
+   "mapSize": [
+    320,
+    256
+   ],
+   "spearman": 0.7911,
+   "pairOrderAgree": 0.8284,
+   "pairTies": 0.0067,
+   "pairsCompared": 179053
+  }
+ }
+}

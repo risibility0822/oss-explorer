@@ -308,5 +308,45 @@
   "effort": "一個週末",
   "value": "好玩的展示品，也是解釋後量子最直觀的方法",
   "starred": false
+ },
+ {
+  "id": "ep-009-1",
+  "episode": "ep-009",
+  "no": 9,
+  "title": "電商商品照批次變立體",
+  "pitch": "做成 Shopify 或 WooCommerce 外掛：上架時自動跑深度圖，商品頁主圖跟著手機傾斜。",
+  "effort": "一個週末",
+  "value": "按店家月費收",
+  "starred": false
+ },
+ {
+  "id": "ep-009-2",
+  "episode": "ep-009",
+  "no": 9,
+  "title": "民宿、房仲的「會動的封面」",
+  "pitch": "房間照片一傾斜就有景深，訂房頁比平面照片更有臨場感。",
+  "effort": "一個週末",
+  "value": "賣一頁式網站模板",
+  "starred": false
+ },
+ {
+  "id": "ep-009-3",
+  "episode": "ep-009",
+  "no": 9,
+  "title": "靜態網站一行設定",
+  "pitch": "替 Astro、Hugo 做跟 Vite 外掛一樣的整合，部落格封面照全站自動立體。",
+  "effort": "一個週末",
+  "value": "開源累積名聲，接客製案",
+  "starred": false
+ },
+ {
+  "id": "ep-009-4",
+  "episode": "ep-009",
+  "no": 9,
+  "title": "Mac 上的立體桌布產生器",
+  "pitch": "把深度圖拿去做 macOS 動態桌布：滑鼠一動背景就有前後層次。",
+  "effort": "一個月",
+  "value": "上架 Mac App Store 收費",
+  "starred": false
  }
 ]

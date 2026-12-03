@@ -1,5 +1,5 @@
 {
- "episodeCount": 8,
+ "episodeCount": 9,
  "domainCounts": {
   "AI 模型與推論": 1,
   "好玩・怪奇・創意程式・藝術": 1,
@@ -8,15 +8,16 @@
   "資料庫與後端基礎設施": 1,
   "自架服務 self-hosted": 1,
   "開放資料集": 1,
-  "隱私・安全・網路": 1
+  "隱私・安全・網路": 1,
+  "前端・設計・UI・字體・圖示": 1
  },
  "recentDomains": [
-  "AI 應用與 Agent 框架",
   "開發者工具",
   "資料庫與後端基礎設施",
   "自架服務 self-hosted",
   "開放資料集",
-  "隱私・安全・網路"
+  "隱私・安全・網路",
+  "前端・設計・UI・字體・圖示"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -26,7 +27,8 @@
   "https://github.com/uwdata/mosaic",
   "https://github.com/rustrak/rustrak",
   "https://data.gov.tw/dataset/19995",
-  "https://github.com/Continuum-AI-Corp/scuttle"
+  "https://github.com/Continuum-AI-Corp/scuttle",
+  "https://github.com/antfu/img-auto-parallax"
  ],
  "pool": [
   {
@@ -196,11 +198,29 @@
    "url": "https://github.com/rosenpass/rosenpass",
    "domain": "隱私・安全・網路",
    "why": "幫 WireGuard 加上後量子金鑰交換"
+  },
+  {
+   "name": "renderlint",
+   "url": "https://github.com/ngocanhnckh/renderlint",
+   "domain": "前端・設計・UI・字體・圖示",
+   "why": "檢查渲染後的 UI（溢出、對比、重疊），2026-10 誕生（MIT，817 ★）"
+  },
+  {
+   "name": "VectorCraft",
+   "url": "https://github.com/storytold/vectorcraft",
+   "domain": "前端・設計・UI・字體・圖示",
+   "why": "純 Rust 向量繪圖工具（Apache-2.0，12k ★），fork 數異常要先查"
+  },
+  {
+   "name": "vgpu",
+   "url": "https://github.com/vercel-labs/vgpu",
+   "domain": "AI 模型與推論",
+   "why": "Vercel 的 WebGPU 推論與著色器工具層（MIT，2.8k ★）"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-03T07:58:01+08:00",
- "nextHint": "第 009 集：多媒體或地圖，找一個這個月剛誕生、能在瀏覽器裡玩的全球新專案",
+ "lastRunAt": "2026-12-04T07:48:38+08:00",
+ "nextHint": "第 010 集：多媒體或地圖，找一個這個月剛誕生、能在瀏覽器裡玩的全球新專案",
  "feedback": {},
  "starNotes": []
 }

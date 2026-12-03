@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-03T07:58:01+08:00</updated>
+  <updated>2026-12-04T07:48:38+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#009｜照片換成一個標籤就會立體，讀者不用下載模型（img-auto-parallax）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-009-img-auto-parallax/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-009-img-auto-parallax/</id>
+    <updated>2026-12-04T07:48:38+08:00</updated>
+    <category term="前端・設計・UI・字體・圖示"/>
+    <summary>Anthony Fu 4 天前開源的網頁元件：建置時先算好照片的深度圖，讀者只下載 166 KB 就能看到隨游標、手機傾斜移動的立體照片。</summary>
+  </entry>
   <entry>
     <title>#008｜資料庫被偷也只拿到亂碼：後量子加密 log 實測（scuttle）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-008-scuttle/"/>

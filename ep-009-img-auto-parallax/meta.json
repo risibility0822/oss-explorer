@@ -1,0 +1,155 @@
+{
+ "no": 9,
+ "id": "ep-009",
+ "slug": "ep-009-img-auto-parallax",
+ "date": "2026-12-04",
+ "title": "照片換成一個標籤就會立體，讀者不用下載模型（img-auto-parallax）",
+ "oneliner": "Anthony Fu 4 天前開源的網頁元件：建置時先算好照片的深度圖，讀者只下載 166 KB 就能看到隨游標、手機傾斜移動的立體照片。",
+ "domain": "前端・設計・UI・字體・圖示",
+ "format": "組合技",
+ "tier": "新星",
+ "lens": "商業潛力",
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-11-30",
+  "evidence": "https://api.github.com/search/repositories?q=repo:antfu/img-auto-parallax",
+  "why": "Anthony Fu 11 月 30 日開源，4 天發了 11 個版本，附建置期深度圖工具",
+  "version": "0.3.2"
+ },
+ "resources": [
+  {
+   "name": "antfu/img-auto-parallax",
+   "url": "https://github.com/antfu/img-auto-parallax",
+   "license": "MIT（內附模型 Apache-2.0／MIT）",
+   "stars": "834（2026-12-04）",
+   "lang": "TypeScript",
+   "role": "main",
+   "title": "img-auto-parallax",
+   "what": "把 img 換成它，照片就會依深度跟著游標錯開",
+   "commercial": "可免費商用（換大型號模型就不行）"
+  },
+  {
+   "name": "img-auto-parallax-build",
+   "url": "https://www.npmjs.com/package/img-auto-parallax-build",
+   "license": "MIT",
+   "role": "support",
+   "what": "建置時先把每張照片的深度圖算好的 CLI",
+   "lang": "TypeScript",
+   "stars": "同 repo 834（2026-12-04）"
+  },
+  {
+   "name": "depth-anything/Depth-Anything-V2-Small",
+   "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small",
+   "license": "Apache-2.0",
+   "role": "support",
+   "what": "看一張照片就猜出遠近的 AI 模型",
+   "lang": "ONNX 模型",
+   "stars": "Hugging Face 88 讚（2026-12-04）"
+  },
+  {
+   "name": "dwofk/fast-depth",
+   "url": "https://github.com/dwofk/fast-depth",
+   "license": "MIT",
+   "role": "support",
+   "what": "較小、較快的深度模型，拿來對照準度",
+   "lang": "Python",
+   "stars": "1.0k（2026-12-04）"
+  }
+ ],
+ "demo": "五張照片隨游標或手機傾斜前後錯開，可切換大／小模型的深度圖、看深度圖本身、調錯開幅度",
+ "highlights": [
+  "讀者只要下載 166 KB，比在讀者手機上跑模型少 149 倍",
+  "預設模型分前後 94% 對；輕量模型只有 83%",
+  "建置時一張照片約 1.6 秒；輕量模型快 7.7 倍但不值得"
+ ],
+ "tags": [
+  "web-component",
+  "depth-estimation",
+  "parallax",
+  "webgl",
+  "webgpu",
+  "onnx"
+ ],
+ "ideas": [
+  {
+   "title": "電商商品照批次變立體",
+   "pitch": "做成 Shopify 或 WooCommerce 外掛：上架時自動跑深度圖，商品頁主圖跟著手機傾斜。",
+   "effort": "一個週末",
+   "value": "按店家月費收"
+  },
+  {
+   "title": "民宿、房仲的「會動的封面」",
+   "pitch": "房間照片一傾斜就有景深，訂房頁比平面照片更有臨場感。",
+   "effort": "一個週末",
+   "value": "賣一頁式網站模板"
+  },
+  {
+   "title": "靜態網站一行設定",
+   "pitch": "替 Astro、Hugo 做跟 Vite 外掛一樣的整合，部落格封面照全站自動立體。",
+   "effort": "一個週末",
+   "value": "開源累積名聲，接客製案"
+  },
+  {
+   "title": "Mac 上的立體桌布產生器",
+   "pitch": "把深度圖拿去做 macOS 動態桌布：滑鼠一動背景就有前後層次。",
+   "effort": "一個月",
+   "value": "上架 Mac App Store 收費"
+  }
+ ],
+ "sources": [
+  "https://github.com/antfu/img-auto-parallax",
+  "https://api.github.com/search/repositories?q=repo:antfu/img-auto-parallax",
+  "https://www.npmjs.com/package/img-auto-parallax",
+  "https://www.npmjs.com/package/img-auto-parallax-build",
+  "https://huggingface.co/depth-anything/Depth-Anything-V2-Small",
+  "https://huggingface.co/depth-anything/Depth-Anything-V2-Large",
+  "https://arxiv.org/abs/2406.09414",
+  "https://github.com/dwofk/fast-depth",
+  "https://vision.middlebury.edu/stereo/data/scenes2014/",
+  "https://github.com/vercel-labs/vgpu"
+ ],
+ "poolAdd": [
+  {
+   "name": "renderlint",
+   "url": "https://github.com/ngocanhnckh/renderlint",
+   "domain": "前端・設計・UI・字體・圖示",
+   "why": "檢查渲染後的 UI（溢出、對比、重疊），2026-10 誕生（MIT，817 ★）"
+  },
+  {
+   "name": "VectorCraft",
+   "url": "https://github.com/storytold/vectorcraft",
+   "domain": "前端・設計・UI・字體・圖示",
+   "why": "純 Rust 向量繪圖工具（Apache-2.0，12k ★），fork 數異常要先查"
+  },
+  {
+   "name": "vgpu",
+   "url": "https://github.com/vercel-labs/vgpu",
+   "domain": "AI 模型與推論",
+   "why": "Vercel 的 WebGPU 推論與著色器工具層（MIT，2.8k ★）"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 010 集：多媒體或地圖，找一個這個月剛誕生、能在瀏覽器裡玩的全球新專案",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 106,
+  "accent": 2,
+  "stage": 3,
+  "colors": [
+   "#3b3b3b",
+   "#e84d5b",
+   "#2bacb5",
+   "#b4ccb9",
+   "#f5ecd9"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "紅青＝紅藍 3D 眼鏡的兩片鏡片：紅（第 2 色）標近的、青（第 3 色）標遠的；深灰＝深度圖",
+  "url": "https://slidehelper.com"
+ }
+}
