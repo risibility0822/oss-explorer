@@ -46,3 +46,5 @@
 - 發布後一定要親手玩線上版（自動測試只驗證你想到的事）。等審查員時不要結束回合（Stop hook 會擋），用有上限的前景迴圈等待。
 - 2026-12-03：palette 自動候選在上一集用了橘紅（32°）時會全部被擋（24 組裡大多是 9–43° 的紅橘當預設重點色）：直接 --pick 組號並用 --accent 指定遠離近三集色相的那一色。另外 finish 不帶 --review/--design 會 TypeError（已修）。
 - 2026-12-03：Go 專案要新版 Go：GOTOOLCHAIN=go1.26.1 會從 proxy.golang.org 自動下載（dl.google.com、go.dev 連不到）；GOOS=js GOARCH=wasm 編成 WASM 就能當瀏覽器 Demo，不必重寫密碼學。WASM 裡計時精度約 0.1 ms。Demo 輸出長文字的框要設 max-height。
+- 2026-12-04：用 esbuild 把用到 import.meta.url 的套件打包成 IIFE 時，載入會丟 Invalid URL；加 --banner:js="var __u=document.currentScript.src;" --define:import.meta.url=__u。headless Chromium 沒有 WebGPU，但 WebGL 可用，img-auto-parallax 給 src-depth 就能測。
+- 2026-12-04：機制圖 go() 裡 classList.toggle 的第二參數一定要是布林（!!），undefined 會變成切換，讓前幾步的群組忽隱忽現；qa_check 要檢查每一步 data-s<=step 的群組都沒有 off。vgpu.sh 連不到（MiDaS 模型下載失敗）。
