@@ -44,3 +44,5 @@
 - 配色：--pal-N 只保證 3:1（長條、圓點、邊框）；文字和實心按鈕底用 --pal-N-ink。axe 只抓畫面上有的元素，Demo 互動後的狀態要另外跑。
 - qa／live 的探索器在清單被重畫後點項目會 scroll_into_view 逾時，屬誤判；用自己的腳本每次重新定位元素確認。
 - 發布後一定要親手玩線上版（自動測試只驗證你想到的事）。等審查員時不要結束回合（Stop hook 會擋），用有上限的前景迴圈等待。
+- 2026-12-03：palette 自動候選在上一集用了橘紅（32°）時會全部被擋（24 組裡大多是 9–43° 的紅橘當預設重點色）：直接 --pick 組號並用 --accent 指定遠離近三集色相的那一色。另外 finish 不帶 --review/--design 會 TypeError（已修）。
+- 2026-12-03：Go 專案要新版 Go：GOTOOLCHAIN=go1.26.1 會從 proxy.golang.org 自動下載（dl.google.com、go.dev 連不到）；GOOS=js GOARCH=wasm 編成 WASM 就能當瀏覽器 Demo，不必重寫密碼學。WASM 裡計時精度約 0.1 ms。Demo 輸出長文字的框要設 max-height。
