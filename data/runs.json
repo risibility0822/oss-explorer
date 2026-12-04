@@ -329,14 +329,16 @@
   "endedAt": "2026-12-04T10:49:58+08:00",
   "status": "ok",
   "episode": "ep-009",
-  "note": "",
+  "note": "⚠️ 線上檢查降級為本機檢查",
   "steps": {
    "check": "pass",
    "qa": "pass",
    "register": "pass",
    "build": "pass",
    "review": "pass",
-   "design": "pass"
+   "design": "pass",
+   "live": "fallback",
+   "played": "pass"
   },
   "review": {
    "content": {
