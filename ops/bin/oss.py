@@ -1194,6 +1194,7 @@ def cmd_review(a):
     rounds = data.setdefault(a.kind, [])
     rounds.append({"round": len(rounds) + 1, "at": iso(), "verdict": rep_["verdict"], "scores": rep_["scores"],
                    "must_fix": rep_.get("must_fix", []), "should_fix": rep_.get("should_fix", []), "fixed": a.fixed or []})
+    if rep_.get("plan_check"): rounds[-1]["plan_check"] = rep_["plan_check"]
     p.parent.mkdir(parents=True, exist_ok=True); save(p, data)
     ok(f"已存 {p.relative_to(ROOT)}：{a.kind} 第 {len(rounds)} 輪 {rep_['verdict']}（{'、'.join(f'{k} {v}' for k, v in rep_['scores'].items())}）")
     if (rep_["verdict"] == "revise" or rep_.get("must_fix")) and not a.fixed: print("修完 must_fix 後：`oss.py review " + a.kind + " <同一份 JSON> --fixed \"修了什麼\" …`，或再審一輪後存新的 JSON")
