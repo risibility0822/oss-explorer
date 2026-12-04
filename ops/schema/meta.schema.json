@@ -434,6 +434,33 @@
      "type": "string"
     }
    }
+  },
+  "layout": {
+   "type": "object",
+   "description": "這期的版型（2026-12-04 起必填）：外框固定、內頁依內容設計",
+   "required": [
+    "kind",
+    "why"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "data-story",
+      "toy",
+      "comparison",
+      "explainer",
+      "timeline",
+      "visual",
+      "essay",
+      "custom"
+     ]
+    },
+    "why": {
+     "type": "string",
+     "maxLength": 60
+    }
+   }
   }
  },
  "allOf": [

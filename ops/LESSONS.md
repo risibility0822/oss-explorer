@@ -48,3 +48,4 @@
 - 2026-12-03：Go 專案要新版 Go：GOTOOLCHAIN=go1.26.1 會從 proxy.golang.org 自動下載（dl.google.com、go.dev 連不到）；GOOS=js GOARCH=wasm 編成 WASM 就能當瀏覽器 Demo，不必重寫密碼學。WASM 裡計時精度約 0.1 ms。Demo 輸出長文字的框要設 max-height。
 - 2026-12-04：用 esbuild 把用到 import.meta.url 的套件打包成 IIFE 時，載入會丟 Invalid URL；加 --banner:js="var __u=document.currentScript.src;" --define:import.meta.url=__u。headless Chromium 沒有 WebGPU，但 WebGL 可用，img-auto-parallax 給 src-depth 就能測。
 - 2026-12-04：機制圖 go() 裡 classList.toggle 的第二參數一定要是布林（!!），undefined 會變成切換，讓前幾步的群組忽隱忽現；qa_check 要檢查每一步 data-s<=step 的群組都沒有 off。vgpu.sh 連不到（MiDaS 模型下載失敗）。
+- 2026-12-04：2026-12-04 起「外框固定、內頁自由」：先問這期最強的是什麼、選 meta.layout（toy／data-story／comparison…），再排版。拿掉目錄時，主角卡要是 .cover 的直接子元素才會在右欄（oss.py card 已處理）；主角卡的配角 what 和 novelty.why 寫短，不然卡片太高會把 Demo 擠出第一屏（第 009 集重做時從 590px 拉到 514px）。

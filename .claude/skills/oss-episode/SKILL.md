@@ -92,12 +92,13 @@ clone 到 `/home/claude/work/<id>/src/<name>/`（新的空目錄）。收集：
 
 **先讀四份設計文件**：`.claude/skills/frontend-design/SKILL.md`（品味）、`.claude/skills/visual-explainer/SKILL.md` 與它的 `references/`（怎麼用圖解釋）、`.claude/skills/eli5-method/`（怎麼對完全外行的人解釋）、同資料夾的 `design.md`（版型與系列骨架 `assets/series.css`）。工具部分都不用，見各自的 NOTICE.md。在 `<style>` 開頭寫五行設計計畫，對照 AI 預設特徵檢查過再動工。
 
-**內容**（版型照骨架，細節見 design.md）
-- **主線**（讀者 2 分鐘看完，可見文字 ≤ 1500 字，Demo 不計）：`header` 標題寫結論 → `demo` 第一屏 → `tldr` 30 秒看懂（四句話）→ `how` 一張機制圖（畫機制不畫名詞，流程用步驟圖）→ `findings` 實測後的三個發現（每個是一張 figure，圖說寫結論）→ `ideas` 3–5 個點子（一句話＋工作量；主人有收藏的點子時，至少一個延伸那個方向）。
+**內容**（2026-12-04 起「外框固定、內頁自由」，細節見 design.md）
+- **先決定版型**：這期最強的東西是什麼？用什麼形式最能把它說清楚？從 design.md 的版型表選一個（data-story／toy／comparison／explainer／timeline／visual／essay／custom），寫進 meta.json 的 `layout`（kind＋why）。舊模板（`ops/templates/episode/index.html`）只是 explainer 型的起點。
+- **一定要有**：標題寫結論＋一句話答案、主角卡在 Demo 之前、可以玩的 Demo、主線上看得到「要注意」、收合的實測紀錄（`run`）與出處（`sources`）、主線至少 2 張有結論圖說的圖、主線可見文字 ≤ 1500 字（Demo 不計）。其他段落（30 秒看懂、機制圖、發現、點子）依內容決定要不要、放哪裡；點子有好的才放（1–3 個）。
 - **深入**（全部收在 `<details>`，預設收合）：`run` 實測紀錄與 lab 連結、`start` 實測過的最小程式碼、`limits` 授權陷阱與替代品比較表、`more` 延伸資源與跨集組合（第 2 集起至少一個 `../ep-XXX-slug/`）、`sources` 至少 5 個來源。
 - 寫完把每一句主線讀一遍：拿掉它，Jack 會少知道什麼？答不出來就刪。
 
-**設計**：每集的視覺從主題本身取材，不要長得一樣；第 001 集是版型的範例，不是視覺的範本。
+**設計**：每集的版面與視覺都從這期的內容取材，不要長得一樣；外框（刊頭、書背、頁尾、主角卡、字型、配色庫）全刊一致。
 
 **meta.json**：填完全部欄位（schema 在 `ops/schema/meta.schema.json`）。`ideas` 必須跟頁面一致；`nextHint` 寫下一集預告。`resources` 的主角（role 為 main）要寫完整的 owner/repo、網址、授權、星數（附查詢日期）、語言，再加三個給卡片用的欄位：`title`（顯示名，例如 Headroom）、`what`（一句白話：它是什麼，≤30 字）、`commercial`（能不能商用的結論，授權不單純時一定要填，例如「程式可免費商用，模型另計」）；配角也填 `what`（一句它做什麼）。`meta.title` 結尾要加上主角名（例如「…（Headroom）」），首頁、推播、分享預覽只看得到標題，check 會擋。
 
@@ -116,7 +117,7 @@ python3 ops/bin/oss.py qa        # 真實 Chromium：桌機／手機／深色、
 1. 修到兩個都通過。
 2. **用 Read 打開截圖親眼看**：`.run/qa/<slug>/desktop.png`、`mobile.png`、`mobile-dark.png`、`desktop-full.png`。看有沒有破版、字太小、對比不足、空白太多、內容重疊。
 3. **獨立審查**：用 Agent 工具啟動 `oss-reviewer` subagent（沒有的話用 general-purpose，並把 `.claude/agents/oss-reviewer.md` 的內容當作指示），告訴它本集資料夾名稱。它不會改檔案，會回傳 JSON 判定。
-4. **設計審查**（跟第 3 步同時啟動，兩個 subagent 平行跑）：用 Agent 工具啟動 `oss-design-reviewer`（沒有的話用 general-purpose，並把 `.claude/agents/oss-design-reviewer.md` 的內容當作指示）。它只看讀起來與看起來怎樣：3 秒抓重點、主線是不是太長、像不像模板、手機好不好用。
+4. **設計審查**（跟第 3 步同時啟動，兩個 subagent 平行跑）：用 Agent 工具啟動 `oss-design-reviewer`（沒有的話用 general-purpose，並把 `.claude/agents/oss-design-reviewer.md` 的內容當作指示）。它只看讀起來與看起來怎樣：3 秒抓重點、版型有沒有讓這期內容更清楚、主線是不是太長、像不像模板、手機好不好用。
 5. 兩份審查的 `must_fix` 全部修掉，重跑 check／qa；`verdict` 是 `revise` 時修完再審一次，最多兩輪。第二輪還沒過，就把剩下的問題寫進頁面的 limits 區，並在最後訊息加 ⚠️。
 6. **把兩份審查的 JSON 存進 repo**：審查員的回覆存成暫存檔，跑 `oss.py review content <檔>`、`oss.py review design <檔>`（寫進 `lab/review.json`，每一輪都留）；修完 must_fix 後用 `--fixed "修了什麼" …` 再存一次（或存第二輪的 JSON）。`finish` 會讀這個檔，沒有就擋。
 

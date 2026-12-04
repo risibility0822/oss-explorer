@@ -43,9 +43,12 @@ NOVELTY_SINCE = "2026-12-03"  # 主人 2026-12-02 指定：選題要「世界範
 NOVELTY_DAYS = {"new-project": 120, "major-release": 45, "new-model": 60, "new-data": 60}
 TREND_DAYS = (0, 3)   # 週一、週四是熱門話題日（主人 2026-11-26 指定：每週兩天、分散）
 # 版型：主線（30 秒卡 → Demo → 三個發現 → 點子）一眼看完；其餘全部收在 <details> 裡，想深入再展開
-SECTIONS = ["header", "demo", "tldr", "how", "findings", "ideas", "run", "start", "limits", "sources"]
-FOLDED = ["run", "start", "limits", "more", "cross", "sources"]   # 必須包在 <details> 裡（預設收合）；how 是主線的機制圖
-MIN_MAIN_FIGURES = 4   # 主線至少 4 張 <figure>（機制圖 1＋三個發現），每張都要有 <figcaption> 寫一句結論
+# 2026-12-04 起「外框固定、內頁自由」：只檢查一定要有的要素，段落順序與數量由每期自己決定
+SECTIONS = ["header", "demo", "run", "sources"]
+FOLDED = ["run", "sources"]   # 必須包在 <details> 裡（預設收合）
+MIN_MAIN_FIGURES = 2   # 主線至少 2 張 <figure>，每張都要有 <figcaption> 寫一句結論
+LAYOUT_SINCE = "2026-12-04"
+LAYOUT_KINDS = ["data-story", "toy", "comparison", "explainer", "timeline", "visual", "essay", "custom"]
 MAIN_TEXT_MAX = 1500   # 主線（<details> 與 Demo 以外）可見文字的上限（字元）
 MAX_EP_BYTES, MAX_FILE_BYTES = 20 * 1024 * 1024, 45 * 1024 * 1024
 
@@ -466,7 +469,9 @@ def cmd_card(a):
     text = CARD_RE.sub("", page.read_text("utf-8")); card = subject_card(meta)
     text = re.sub(r"\n[ \t]*\n([ \t]*<nav class=\"toc\")", r"\n\1", text)
     m = re.search(r'([ \t]*)<nav class="toc"', text)
+    mc = re.search(r'<div class="cover">\s*<div>(?:(?!<div).)*?</div>', text, re.S)   # 沒有目錄：放成封面的右欄（.cover 的直接子元素）
     if m: text = text[:m.start()] + "    " + card + "\n" + text[m.start():]
+    elif mc: text = text[:mc.end()] + "\n    " + card + text[mc.end():]
     else:
         m = re.search(r'(<p class="dek">.*?</p>)', text, re.S)
         if not m: die("找不到 <nav class=\"toc\"> 或 <p class=\"dek\">，不知道卡片要放哪裡（照模板的 header）")
@@ -597,19 +602,21 @@ def cmd_check(a):
         elif not (ep / u.split("?")[0]).exists(): errs.append(f"<{tag}> 指到不存在的檔案：{u}")
     # 雜誌骨架：刊頭、目錄（每列＝該區 h2 的結論）、章節頭
     if 'class="mast"' not in text: errs.append("缺少刊頭 .mast（照模板的 header）")
-    for sid in ("tldr", "how", "findings", "ideas", "deep"):
-        mt = re.search(r'<li><a href="#' + sid + r'"><i>\d+</i><span>(.*?)</span>', text)
-        if sid == "deep": mh = re.search(r'<section class="wrap deep"[^>]*>.*?<h2>(.*?)</h2>', text, re.S)
-        else: mh = re.search(r'data-section="' + sid + r'" id="' + sid + r'"[^>]*>.*?<h2>(.*?)</h2>', text, re.S)
-        strip = lambda x: re.sub(r"<[^>]+>", "", x).strip()
-        if not mt: errs.append(f"目錄缺少 #{sid} 這一列")
-        elif mh and strip(mt.group(1)) != strip(mh.group(1)): errs.append(f"目錄 #{sid} 寫「{strip(mt.group(1))}」，但該區 h2 是「{strip(mh.group(1))}」：目錄要照抄 h2")
+    # 目錄是選用的；有目錄的話，每一列要照抄目標區塊的 h2
+    strip = lambda x: re.sub(r"<[^>]+>", "", x).strip()
+    for sid, label in re.findall(r'<li><a href="#([\w-]+)"><i>\d+</i><span>(.*?)</span>', text):
+        mh = re.search(r'<(?:section|div|article)[^>]*\bid="' + re.escape(sid) + r'"[^>]*>.*?<h2[^>]*>(.*?)</h2>', text, re.S)
+        if not mh: errs.append(f"目錄的 #{sid} 找不到對應的區塊（或區塊裡沒有 h2）")
+        elif strip(label) != strip(mh.group(1)): errs.append(f"目錄 #{sid} 寫「{strip(label)}」，但該區 h2 是「{strip(mh.group(1))}」：目錄要照抄 h2")
     # 系列骨架：一定要引用 ../assets/series.css，而且本集的 <style> 不能覆寫骨架的版面與字型
     if not re.search(r'<link[^>]+href="\.\./assets/series\.css"', text): errs.append('沒有引用系列骨架 <link rel="stylesheet" href="../assets/series.css">')
     for css in re.findall(r"<style[^>]*>(.*?)</style>", text, re.S):
         css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-        bad_sel = sorted(set(m.group(2) for m in re.finditer(r"(^|[}\s,])(body|h1|h2|h3|section|footer|figcaption|\.wrap|\.kicker|\.dek|\.tldr|\.finding|\.idea|\.effort|\.deep|\.stepper|\.mech)(?=[\s{.:,\[>])[^{}]*\{", css)))
-        if bad_sel: errs.append(f"本集的 <style> 覆寫了系列骨架的樣式：{bad_sel}。每集只能改 :root 的 --accent／--accent-ink／--accent-soft／--stage、Demo 自己的元素，以及 2–3 個主題小細節")
+        # 外框元件不能改；字型家族不能換（內頁版面可以自由排）
+        bad_sel = sorted(set(m.group(2) for m in re.finditer(r"(^|[}\s,])(\.mast|\.spine|\.folio|\.subject)(?=[\s{.:,\[>])[^{}]*\{", css)))
+        if bad_sel: errs.append(f"本集的 <style> 改了外框元件 {bad_sel}：刊頭、書背、頁尾、主角卡全刊一致，不能改")
+        if re.search(r"font-family\s*:(?![^;}]*var\(--(font|head|disp|it|mast|mono)\))", re.sub(r"#demo[^{]*\{[^}]*\}|\.demo-[^{]*\{[^}]*\}", "", css)):
+            errs.append("本集的 <style> 在 Demo 以外換了字型家族：標題、內文、數字的字型全刊固定（用 var(--head) 等變數）")
     if "../" not in col.links: errs.append("缺「回到首頁」連結 href=\"../\"")
     if not any("feedback.md" in l for l in col.links): errs.append("缺 feedback.md 評分連結")
     if not any(f"/tree/main/{ep.name}/lab" in l for l in col.links): errs.append(f"Demo 區缺 lab/ 連結（{REPO_URL}/tree/main/{ep.name}/lab）")
@@ -679,6 +686,17 @@ def cmd_check(a):
                 same = nums(cp) & nums(hh)
                 if (bh and len(bc & bh) / len(bh) > 0.6) or len(same) >= 2:
                     warns.append(f"發現 {i}：圖說和 h3 在講同一件事（同樣的數字 {'、'.join(sorted(same)) or '—'}）。h3 寫結論，圖說改寫怎麼量的、出處、但書")
+        # 版型：每期依內容選（meta.layout），2026-12-04 起必填
+        lay = meta.get("layout")
+        if not lay and str(meta.get("date", "")) >= LAYOUT_SINCE:
+            errs.append(f"meta.layout 必填：{{\"kind\": \"{'|'.join(LAYOUT_KINDS)}\", \"why\": \"為什麼這期用這個版型（≤60 字）\"}}（見 design.md「外框固定、內頁自由」）")
+        if lay:
+            if lay.get("kind") not in LAYOUT_KINDS: errs.append(f"meta.layout.kind 要是 {', '.join(LAYOUT_KINDS)}")
+            if not lay.get("why") or len(lay["why"]) > 60: errs.append("meta.layout.why 要用一句話（≤60 字）寫為什麼用這個版型")
+        # 「要注意」要在主線看得到（不能只藏在收合區）
+        main_txt = re.sub(r"<details.*?</details>", "", text, flags=re.S)
+        if str(meta.get("date", "")) >= LAYOUT_SINCE and not re.search(r"要注意|限制|不公平|沒實測|做不到", re.sub(r"<[^>]+>", "", main_txt)):
+            errs.append("主線上看不到「要注意」：限制、不公平的地方、沒實測的部分至少寫一句在收合區外面")
         # 新穎：近期誕生、剛發重大版本、新模型或新資料（世界範圍）
         nov = meta.get("novelty")
         if not nov and str(meta.get("date", "")) >= NOVELTY_SINCE:
@@ -727,8 +745,8 @@ def cmd_check(a):
         mains = [r["url"] for r in meta.get("resources", []) if r.get("role") == "main"]
         dup = [u for u in mains if u in covered and not (load(DATA / "episodes.json", []) and any(e["id"] == meta.get("id") for e in load(DATA / "episodes.json", [])))]
         if dup: errs.append(f"主角已經介紹過：{dup}")
-        if len(re.findall(r'class="[^"]*\bidea\b', text)) < len(meta.get("ideas", [])):
-            warns.append("頁面上的點子數量比 meta.ideas 少")
+        miss_ideas = [i.get("title", "") for i in meta.get("ideas", []) if i.get("title") and i["title"] not in text]
+        if miss_ideas: warns.append(f"meta.ideas 有、頁面上找不到的點子：{miss_ideas}（兩邊要一致）")
     # 結果
     for w in warns: warn(w)
     for e in errs: bad(e)
@@ -811,7 +829,7 @@ def cmd_qa(a):
                       const figs = [...document.querySelectorAll('figure')].filter(f => !f.closest('details,[data-section=demo]') && !f.parentElement.closest('figure'));
                       const noCap = figs.filter(f => !(f.querySelector(':scope > figcaption')?.textContent.trim().length > 6)).map(f => (f.closest('[data-section]')?.dataset.section || '?') + ':' + (f.querySelector('img,svg')?.getAttribute('aria-label') || f.textContent.trim().slice(0, 20)));
                       const how = document.querySelector('[data-section=how]'); const howFig = !!(how && how.querySelector('figure svg, figure canvas, figure img'));
-                      return {mainChars: n, notFolded, openByDefault, mainFigures: figs.length, noCaption: noCap, howFigure: howFig};
+                      return {mainChars: n, notFolded, openByDefault, mainFigures: figs.length, noCaption: noCap, howFigure: howFig, hasHow: !!how};
                     }""", [FOLDED]); report["layout"] = lay
                     print(f"  主線文字：{lay['mainChars']} 字（上限 {MAIN_TEXT_MAX}）")
                     if lay["mainChars"] > MAIN_TEXT_MAX: errs.append(f"主線文字 {lay['mainChars']} 字，超過 {MAIN_TEXT_MAX}：把細節移進 <details>，或刪掉讀者會跳過的句子")
@@ -820,7 +838,8 @@ def cmd_qa(a):
                     print(f"  主線圖：{lay['mainFigures']} 張（至少 {MIN_MAIN_FIGURES}）")
                     if lay["mainFigures"] < MIN_MAIN_FIGURES: errs.append(f"主線只有 {lay['mainFigures']} 張 <figure>，至少 {MIN_MAIN_FIGURES} 張：用圖解釋，文字只當標籤（見 visual-explainer）")
                     if lay["noCaption"]: errs.append(f"這些圖沒有 <figcaption>（要用一句話寫出這張圖的結論）：{lay['noCaption'][:4]}")
-                    if not lay["howFigure"]: errs.append("「怎麼運作」區塊要有一張機制圖（<figure> 裡的 SVG／canvas／圖片），畫出機制而不是寫名詞")
+                    if document_has_how := lay.get("hasHow"):
+                        if not lay["howFigure"]: errs.append("「怎麼運作」區塊要有一張機制圖（<figure> 裡的 SVG／canvas／圖片），畫出機制而不是寫名詞")
                     pg.reload(wait_until="load"); pg.wait_for_timeout(1500)
                     elog, esus = explore(pg, label="[desktop] "); report["explore"] = elog
                     for s_ in esus: warns.append("可疑（qa 會在線上再檢查一次）：" + s_)
