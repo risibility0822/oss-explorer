@@ -333,16 +333,6 @@
   "id": "ep-009-3",
   "episode": "ep-009",
   "no": 9,
-  "title": "靜態網站一行設定",
-  "pitch": "替 Astro、Hugo 做跟 Vite 外掛一樣的整合，部落格封面照全站自動立體。",
-  "effort": "一個週末",
-  "value": "開源累積名聲，接客製案",
-  "starred": false
- },
- {
-  "id": "ep-009-4",
-  "episode": "ep-009",
-  "no": 9,
   "title": "Mac 上的立體桌布產生器",
   "pitch": "把深度圖拿去做 macOS 動態桌布：滑鼠一動背景就有前後層次。",
   "effort": "一個月",

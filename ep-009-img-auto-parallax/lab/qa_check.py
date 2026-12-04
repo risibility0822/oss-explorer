@@ -1,5 +1,5 @@
 """第 009 集互動測試：img-auto-parallax 真的用預先算好的深度圖畫出來、游標／視角滑桿會讓畫面錯開、
-換照片／換模型／看深度圖／調幅度都生效，機制圖步驟可以前後切換。"""
+換照片／換模型／看深度圖／調幅度都生效，主線的照片＋深度圖對照載得到。"""
 import hashlib
 
 
@@ -54,13 +54,13 @@ def check(page):
         page.wait_for_function(f"window.__demo.src==='img/{key}.jpg' && window.__demo.state==='ready'", timeout=15000)
         assert page.get_attribute(f"#demo [data-pic={key}]", "aria-pressed") == "true"
         assert page.evaluate("window.__demo.depth") == f"img/{key}.da.png"
-    assert "照片 35 KB" in page.text_content("#demoMini"), page.text_content("#demoMini")
+    assert "照片 35 KB" in page.text_content("#demoMini") and "深度圖 24 KB" in page.text_content("#demoMini"), page.text_content("#demoMini")
     log.append("5 張照片都能切換並就緒，下載大小跟著更新")
 
     # 換小模型
     page.click("#demo [data-model=fd]")
     page.wait_for_function("window.__demo.depth==='img/chelsea.fd.png' && window.__demo.state==='ready'", timeout=15000)
-    assert "KB" in page.text_content("#fDepthKB") and page.text_content("#fDepthKB").strip() == "6 KB"
+    assert "深度圖 6 KB" in page.text_content("#demoMini"), page.text_content("#demoMini")
     page.click("#demo [data-model=da]")
     page.wait_for_function("window.__demo.depth==='img/chelsea.da.png'", timeout=15000)
     log.append("大／小模型深度圖切換，檔案大小跟著變（小模型 6 KB）")
@@ -78,7 +78,7 @@ def check(page):
     # 幅度 0 時左右推不該動
     page.fill("#demoStr", "0")
     page.dispatch_event("#demoStr", "input")
-    assert page.text_content("#demoStrOut").strip() == "0%"
+    assert page.text_content("#demoStrOut").strip() == "照片高度的 0%", page.text_content("#demoStrOut")
     page.wait_for_timeout(600)
     assert not _diff(page), "幅度 0 時畫面不該錯開"
     page.fill("#demoStr", "0.06")
@@ -86,17 +86,8 @@ def check(page):
     log.append("幅度調到 0 時畫面不動，調回 6% 恢復")
     page.evaluate("document.getElementById('demoPic').setPointer(null)")
 
-    # 機制圖
-    page.evaluate("window.__mech.go(1)")
-    assert page.evaluate("document.querySelector('#mechSvg [data-only]').classList.contains('off')") is False
-    page.click("#mNext")
-    assert page.evaluate("window.__mech.step") == 2
-    assert page.evaluate("document.querySelector('#mechSvg [data-only]').classList.contains('off')") is True
-    for k in range(1, 5):
-        page.evaluate(f"window.__mech.go({k})")
-        hidden = page.evaluate(f"[...document.querySelectorAll('#mechSvg .st')].filter(g=>+g.dataset.s<={k}&&!g.dataset.only&&g.classList.contains('off')).length")
-        assert hidden == 0, f"第 {k} 步有 {hidden} 個該出現的群組被藏起來"
-    assert page.is_disabled("#mNext")
-    page.evaluate("window.__mech.go(1)")
-    log.append("機制圖 1→2 黑盒子消失；每一步之前的群組都還在，可走到第 4 步")
+    # 主線的「照片＋深度圖」圖：兩張圖都載得到
+    ok = page.evaluate("[...document.querySelectorAll('#files img')].every(i=>i.complete&&i.naturalWidth>0)")
+    assert ok, "「照片＋深度圖」的圖沒有載入"
+    log.append("主線的照片＋深度圖對照載入正常")
     return log

@@ -426,8 +426,8 @@
   "no": 9,
   "id": "ep-009",
   "date": "2026-12-04",
-  "title": "照片換成一個標籤就會立體，讀者不用下載模型（img-auto-parallax）",
-  "oneliner": "Anthony Fu 4 天前開源的網頁元件：建置時先算好照片的深度圖，讀者只下載 166 KB 就能看到隨游標、手機傾斜移動的立體照片。",
+  "title": "照片換一行程式就會立體，看網頁的人不用下載模型（img-auto-parallax）",
+  "oneliner": "Anthony Fu 4 天前開源的網頁元件：上線前先算好照片的深度圖，看網頁的人只多下載 166 KB，就能看到隨游標、手機傾斜移動的立體照片。",
   "domain": "前端・設計・UI・字體・圖示",
   "format": "組合技",
   "tier": "新星",
@@ -441,7 +441,7 @@
     "lang": "TypeScript",
     "role": "main",
     "title": "img-auto-parallax",
-    "what": "把 img 換成它，照片就會依深度跟著游標錯開",
+    "what": "讓網頁照片依遠近錯開的現成零件",
     "commercial": "可免費商用（換大型號模型就不行）"
    },
    {
@@ -449,7 +449,7 @@
     "url": "https://www.npmjs.com/package/img-auto-parallax-build",
     "license": "MIT",
     "role": "support",
-    "what": "建置時先把每張照片的深度圖算好的 CLI",
+    "what": "上線前在你電腦先算好深度圖的工具",
     "lang": "TypeScript",
     "stars": "同 repo 834（2026-12-04）"
    },
@@ -458,7 +458,7 @@
     "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small",
     "license": "Apache-2.0",
     "role": "support",
-    "what": "看一張照片就猜出遠近的 AI 模型",
+    "what": "猜遠近的 AI 模型",
     "lang": "ONNX 模型",
     "stars": "Hugging Face 88 讚（2026-12-04）"
    },
@@ -467,14 +467,14 @@
     "url": "https://github.com/dwofk/fast-depth",
     "license": "MIT",
     "role": "support",
-    "what": "較小、較快的深度模型，拿來對照準度",
+    "what": "對照用的輕量模型",
     "lang": "Python",
     "stars": "1.0k（2026-12-04）"
    }
   ],
   "demo": "五張照片隨游標或手機傾斜前後錯開，可切換大／小模型的深度圖、看深度圖本身、調錯開幅度",
   "highlights": [
-   "讀者只要下載 166 KB，比在讀者手機上跑模型少 149 倍",
+   "看網頁的人只要下載 166 KB，比在他手機上跑模型少 149 倍",
    "預設模型分前後 94% 對；輕量模型只有 83%",
    "建置時一張照片約 1.6 秒；輕量模型快 7.7 倍但不值得"
   ],
@@ -490,12 +490,12 @@
    "kind": "new-project",
    "date": "2026-11-30",
    "evidence": "https://api.github.com/search/repositories?q=repo:antfu/img-auto-parallax",
-   "why": "Anthony Fu 11 月 30 日開源，4 天發了 11 個版本，附建置期深度圖工具",
+   "why": "11 月 30 日開源，4 天發了 11 個版本，附先算好深度圖的工具",
    "version": "0.3.2"
   },
   "path": "ep-009-img-auto-parallax/",
   "lab": "ep-009-img-auto-parallax/lab",
   "thumb": "ep-009-img-auto-parallax/og.jpg",
-  "createdAt": "2026-12-04T07:48:38+08:00"
+  "createdAt": "2026-12-04T10:49:58+08:00"
  }
 ]
