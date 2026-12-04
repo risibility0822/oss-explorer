@@ -613,7 +613,10 @@ def cmd_check(a):
     for css in re.findall(r"<style[^>]*>(.*?)</style>", text, re.S):
         css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
         # 外框元件不能改；字型家族不能換（內頁版面可以自由排）
-        bad_sel = sorted(set(m.group(2) for m in re.finditer(r"(^|[}\s,])(\.mast|\.spine|\.folio|\.subject)(?=[\s{.:,\[>])[^{}]*\{", css)))
+        # 只能調整外框元件在版面裡的位置（grid-column、order…），不能改它們的樣式
+        PLACE = {"grid-column", "grid-row", "grid-area", "order", "align-self", "justify-self"}
+        bad_sel = sorted(set(m.group(2) for m in re.finditer(r"(^|[}\s,])(\.mast|\.spine|\.folio|\.subject)(?=[\s{.:,\[>])[^{}]*\{([^}]*)\}", css)
+                             if {d.split(":")[0].strip() for d in m.group(3).split(";") if ":" in d} - PLACE))
         if bad_sel: errs.append(f"本集的 <style> 改了外框元件 {bad_sel}：刊頭、書背、頁尾、主角卡全刊一致，不能改")
         if re.search(r"font-family\s*:(?![^;}]*var\(--(font|head|disp|it|mast|mono)\))", re.sub(r"#demo[^{]*\{[^}]*\}|\.demo-[^{]*\{[^}]*\}", "", css)):
             errs.append("本集的 <style> 在 Demo 以外換了字型家族：標題、內文、數字的字型全刊固定（用 var(--head) 等變數）")
