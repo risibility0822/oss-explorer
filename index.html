@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="repo" content="https://github.com/risibility0822/oss-explorer">
-<meta name="description" content="每週一到週五自動出刊：認識一個開源資源，附可以玩的 Demo 與實驗程式碼。">
+<meta name="description" content="每個工作日打開一個全世界正在討論的新開源專案：真的跑過，2 分鐘看完，可以直接玩。">
 <meta property="og:title" content="開源探索誌">
-<meta property="og:description" content="每週一到週五自動出刊：認識一個開源資源，附可以玩的 Demo 與實驗程式碼。">
+<meta property="og:description" content="每個工作日打開一個全世界正在討論的新開源專案：真的跑過，2 分鐘看完，可以直接玩。">
 <meta property="og:type" content="website">
 <link rel="alternate" type="application/atom+xml" title="開源探索誌" href="feed.xml">
 <title>開源探索誌</title>
@@ -45,298 +45,189 @@
   --pal-5-mark:light-dark(#ffdbd2,#763929);
 }
 /* palette:end */
-/* 首頁＝雜誌封面＋過刊目錄。只放首頁獨有的元件；字型、紙色、刊頭、章節頭都來自 series.css */
-.home-hero{padding-top:clamp(24px,4vw,48px)}
-.home-lead h1 a{color:inherit;text-decoration:none}
-.home-lead h1 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
-.home-lead .label{margin:0 0 6px;font-family:var(--it);font-style:italic;font-size:17px;color:var(--mute)}
-.home-thumb{display:block;margin-top:clamp(14px,2vw,20px);aspect-ratio:1200/630;overflow:hidden;border-radius:6px;max-width:640px}
-.home-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.home-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(20px,3vw,32px) 0 0;border-top:1px solid var(--ink)}
-.home-stats div{padding-top:10px;padding-bottom:4px;padding-right:12px}
-.home-stats b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1;font-variant-numeric:tabular-nums}
-.home-stats span{font-size:14px;color:var(--mute)}
-@media(max-width:600px){.home-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}}
-.home-note{max-width:none;font-size:15px;margin:14px 0 0}
-.home-pitch{max-width:40ch;font-family:var(--head);font-size:clamp(19px,2.3vw,24px);line-height:1.45;font-weight:700;margin:14px 0 4px}
-.home-start{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:10px 0 0;font-size:15px}
-.home-start b{font-size:14px;color:var(--mute)}
-.home-start a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
-.home-note strong{color:var(--accent-ink)}
-.home-run{max-width:none;font-size:14px;color:var(--mute);margin:6px 0 0}.home-run.fail{color:var(--risk);font-weight:600}
-.home-status{font-size:14px;color:var(--mute);margin:6px 0 0;min-height:1.4em}
-.home-jump{display:none}
-@media(max-width:860px){.home-jump{display:flex;gap:6px;overflow-x:auto;padding-top:4px;padding-bottom:4px}.home-jump a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px}}
-/* 01 領域地圖 */
-.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
-.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2em;align-items:center;gap:12px;padding-top:9px;padding-bottom:9px;border-bottom:1px solid var(--line)}
-.row .dn{font-size:15px}.row .ct{text-align:right;font-family:var(--it);font-size:20px}
-.row.zero .dn,.row.zero .ct{color:var(--mute)}
-.blocks{display:flex;flex-wrap:wrap;gap:4px}
-.blk{width:18px;height:18px;background:var(--accent);display:inline-block;border-radius:2px}
-.blk.empty{background:none;border:1px dashed var(--mute);opacity:.6}
-@media(max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2em}}
-/* 02 各集（過刊） */
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
-.tools input,.tools select{font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;padding:10px 12px;min-height:44px}
-.issue{display:grid;grid-template-columns:clamp(72px,11vw,128px) minmax(0,1fr) minmax(0,300px);column-gap:clamp(16px,3vw,32px);padding-top:22px;padding-bottom:24px;border-top:1px solid var(--line)}
-.issue .no{font-family:var(--it);font-size:clamp(40px,6vw,64px);line-height:.85;margin:0}
-.issue .date{font-size:13px;color:var(--mute);margin:8px 0 0}
-.issue h3{font-size:clamp(20px,2.4vw,26px);margin-bottom:6px}
-.issue h3 a{color:inherit;text-decoration:none}.issue h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
-.issue p{margin:4px 0 8px}
-.issue .dom{font-family:var(--it);font-style:italic;color:var(--mute);font-size:15px;margin:0 0 4px}
-.issue .hl{margin:6px 0 8px;padding-left:1.2em;font-size:15px}.issue .hl li{margin:2px 0}
-.issue .res{font-size:14px;color:var(--mute);margin:4px 0}
-.issue .res a,.issue .links a{color:var(--ink)}
-.issue .links{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600;margin-top:8px}
-.issue .links a{text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px;padding-top:6px;padding-bottom:6px}
-.issue .pic{display:block;aspect-ratio:1200/630;overflow:hidden;border-radius:6px;align-self:start}
-.issue .pic img{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:860px){.issue{grid-template-columns:clamp(64px,14vw,96px) minmax(0,1fr)}.issue .pic{grid-column:2;grid-row:1;margin-bottom:12px}}
-@media(max-width:600px){.issue{grid-template-columns:minmax(0,1fr)}.issue .pic{grid-column:1;grid-row:auto}.issue .no{font-size:44px}}
-/* 03 點子庫 */
-.idea-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;border-bottom:1px solid var(--line);padding-top:14px;padding-bottom:14px}
-.idea-row h3{font-size:18px;margin:0}.idea-row p{margin:2px 0}
-.idea-row .meta{font-size:13px;color:var(--mute)}
-.idea-row .meta i{font-family:var(--it);font-size:15px;color:var(--ink);margin-right:6px}
-.starred{font-size:13px;color:var(--accent-ink);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-/* 04 許願 */
-.wish{border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
-.wish .re{color:var(--mute);font-size:14px}
-.st{font-size:13px;white-space:nowrap}.st.open{color:var(--accent-ink)}
-.edit{display:inline-block;font-weight:600;color:var(--accent-ink);text-decoration-thickness:2px;padding-top:6px;padding-bottom:6px}
-.empty-state{border:1px dashed var(--mute);border-radius:8px;padding:20px;color:var(--mute);margin-top:12px}
-/* 06 趨勢雷達 */
-.radar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);row-gap:28px}
+
+/* 首頁＝書報架：只放各期封面（Demo 截圖）＋大期數。字型、紙色、刊頭、書背來自 series.css。
+   大膽只用在一個地方：疊在封面左下角的 Bodoni 斜體期數。其他都安靜。 */
+.home-top{padding-top:clamp(24px,4vw,48px)}
+.home-top .spine{white-space:nowrap}   /* 首頁的刊頭比較矮，書背文字不能被擠成兩欄 */
+.home-pitch{max-width:none;margin:0;font-size:clamp(16px,1.6vw,18px);line-height:1.6;color:var(--mute)}
+.home-pitch b{color:var(--ink);font-weight:700}
+.home-alert{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--risk)}
+.home-alert:empty,.home-status:empty{display:none}
+.home-status{margin:10px 0 0;font-size:14px;color:var(--mute)}
+
+/* 封面：圖＋疊在左下角的期數 */
+.cv{display:block;position:relative;color:inherit;text-decoration:none}
+.cv .pic{display:block;aspect-ratio:1200/630;overflow:hidden;border:1px solid var(--ink);background:var(--tint)}
+.cv .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.cv .no{position:absolute;left:-2px;bottom:0;transform:translateY(46%);margin:0;padding:0 .12em 0 0;background:var(--bg);
+  font-family:var(--it);font-style:italic;font-weight:400;line-height:.9;font-variant-numeric:lining-nums;color:var(--ink)}
+.cv:hover .pic,.cv:focus-visible .pic{outline:3px solid var(--accent);outline-offset:3px}
+.cv:focus-visible{outline:none}
+
+/* 本期 */
+.lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,4vw,56px);align-items:end;margin-top:clamp(28px,4vw,48px)}
+.lead .cv .no{font-size:clamp(84px,11vw,150px);color:var(--accent-ink)}
+.lead .txt{padding-bottom:4px}
+.who{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--mute);overflow-wrap:anywhere}
+.lead h1{margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.22;word-break:normal;line-break:strict;text-wrap:pretty}
+.lead h1 a{color:inherit;text-decoration:none}
+.lead h1 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+.lead .dek{margin:14px 0 0;font-size:16px;line-height:1.7;max-width:34em}
+.lead .date{margin:14px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:760px){
+  .lead{grid-template-columns:minmax(0,1fr)}
+  .lead .txt{padding-top:clamp(44px,12vw,64px)}
+  .lead .cv .no{font-size:clamp(72px,22vw,104px)}
+}
+
+/* 往期 */
+.rack{margin-top:clamp(72px,9vw,120px)}
+.rack-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin:0 0 clamp(20px,3vw,32px)}
+.rack-h h2{margin:0;font-size:clamp(20px,2.2vw,24px)}
+.rack-h span{font-size:14px;color:var(--mute)}
+.issues{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);row-gap:clamp(44px,5vw,64px)}
+.issues li{margin:0}
+.issues .cv .no{font-size:clamp(46px,5vw,64px)}
+.issues .txt{padding-top:clamp(30px,3.6vw,42px)}
+.issues h3{margin:0;font-size:clamp(17px,1.5vw,19px);line-height:1.45;word-break:normal;line-break:strict;text-wrap:pretty}
+.issues h3 a{color:inherit;text-decoration:none}
+.issues h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.issues .who{margin:6px 0 0;font-size:13px}
+@media(max-width:900px){.issues{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .issues{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .issues li{display:grid;grid-template-columns:42% minmax(0,1fr);column-gap:14px;align-items:start}
+  .issues .cv .no{font-size:40px;transform:translateY(40%)}
+  .issues .txt{padding-top:0}
+  .issues h3{font-size:16px}
+}
+
+/* 更多：預設收起來 */
+.more{margin-top:clamp(72px,9vw,112px);border-top:1px solid var(--ink)}
+.more details{border-bottom:1px solid var(--line)}
+.more summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;cursor:pointer;list-style:none;padding-top:16px;padding-bottom:16px;min-height:44px}
+.more summary::-webkit-details-marker{display:none}
+.more summary b{font-family:var(--head);font-size:clamp(18px,1.8vw,21px)}
+.more summary span{margin-left:auto;font-size:14px;color:var(--mute);text-align:right}
+.more summary::after{content:"＋";font-size:18px;color:var(--mute);margin-left:4px}
+.more details[open] summary::after{content:"－"}
+.more summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.more .in{padding-bottom:28px}
+.more .in>p{margin-top:0}
+.ideas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,48px)}
+.ideas li{border-top:1px solid var(--line);padding-top:12px;padding-bottom:12px}
+.ideas b{display:block;font-size:16px}
+.ideas span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+@media(max-width:700px){.ideas{grid-template-columns:minmax(0,1fr)}}
+.radar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,48px);row-gap:24px}
 @media(max-width:760px){.radar{grid-template-columns:minmax(0,1fr)}}
-.radar h3{font-size:20px;margin:0}
-.radar .rh{font-size:15px;font-weight:700;margin:18px 0 6px;color:var(--mute)}
-.radar .src{font-size:13px;color:var(--mute);margin:2px 0 10px}
-.radar .src a{color:var(--mute)}
-.radar .bars{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.6em}
-.radar .stocks{font-size:14px;color:var(--mute);margin:8px 0 0}
-.radar ol{margin:0;padding-left:1.4em;font-size:15px}.radar li{margin:4px 0}
+.radar h3{margin:0 0 8px;font-size:17px}
+.radar ol{margin:0;padding-left:1.4em;font-size:15px}.radar li{margin:5px 0}
 .radar li a{color:var(--ink)}.radar li small{color:var(--mute)}
-.home-why{font-size:14px;margin:4px 0}.home-why b{color:var(--accent-ink);margin-right:6px}
-/* 05 怎麼運作 */
-.how-list{padding-left:1.4em;max-width:72ch}.how-list li{margin:6px 0}
+.how-list{padding-left:1.4em;max-width:68ch;margin:0}.how-list li{margin:6px 0}
+.home-foot{margin-top:clamp(40px,6vw,64px)}
+.home-foot p{max-width:none;font-size:14px;color:var(--mute)}
+.home-foot a{color:var(--ink)}
 </style>
 </head>
 <body>
-<header class="wrap mast-wrap home-hero" data-section="header">
+<header class="wrap mast-wrap home-top" data-section="header">
   <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
   <div class="mast"><p class="logo"><small>開源探索誌</small>OSS <br>EXPLORER</p><p class="no" id="mNo">–</p><p class="meta">每週一到週五　<br>早上出刊（台北）</p></div>
-  <p class="home-pitch">每個工作日打開一個全世界正在討論的新開源專案：真的跑過、2 分鐘看完、可以直接玩。</p>
-  <p class="home-start" id="start" hidden><b>第一次來？先看這 3 集</b></p>
-  <div class="cover">
-    <div class="home-lead">
-      <p class="label">Latest Issue</p>
-      <h1 id="leadTitle">開源探索誌</h1>
-      <p class="dek" id="leadDek">每集由 Claude 自己選題、讀原始碼、在雲端實際跑起來、做一個能玩的 Demo，再寫成一頁好讀的介紹。</p>
-      <a class="home-thumb" id="leadPic" href="#episodes" hidden tabindex="-1" aria-hidden="true"></a>
-    </div>
-    <nav class="toc" aria-label="首頁目錄"><p class="t">目錄</p><ol>
-      <li><a href="#map"><i>01</i><span>領域地圖</span></a></li>
-      <li><a href="#episodes"><i>02</i><span>各集</span></a></li>
-      <li><a href="#ideas"><i>03</i><span>點子庫</span></a></li>
-      <li><a href="#wishes"><i>04</i><span>許願與回饋</span></a></li>
-      <li><a href="#how"><i>05</i><span>怎麼運作</span></a></li>
-      <li><a href="#trends"><i>06</i><span>開發者雷達</span></a></li>
-    </ol></nav>
-  </div>
-  <div class="home-stats">
-    <div><b id="sEp">–</b><span>已出刊集數</span></div>
-    <div><b id="sDom">–</b><span>領域覆蓋（共 14）</span></div>
-    <div><b id="sIdea">–</b><span>累積點子</span></div>
-    <div><b id="sStar">–</b><span>你收藏的點子</span></div>
-  </div>
-  <p class="home-note" id="next"></p>
-  <p class="home-run" id="runline"></p>
-  <p class="home-run">新一集出刊時會推播到你的手機；也可以用 RSS 閱讀器訂閱 <a href="feed.xml">feed.xml</a>。</p>
+  <p class="home-pitch">每個工作日，打開一個全世界正在討論的<b>新開源專案</b>：真的跑過，2 分鐘看完，可以直接玩。</p>
+  <p class="home-alert" id="alert"></p>
   <p class="home-status" id="status">載入中…</p>
-  <nav class="home-jump" aria-label="區段"><a href="#map">領域地圖</a><a href="#episodes">各集</a><a href="#ideas">點子庫</a><a href="#wishes">許願池</a><a href="#how">怎麼運作</a><a href="#trends">開發者雷達</a></nav>
 </header>
 
-<section class="wrap" id="map">
-  <div class="sec" aria-hidden="true"><i>01</i><em>Coverage Map</em></div>
-  <h2>領域地圖</h2>
-  <p>每個色塊是一集，虛線格是還沒探索過的領域，排程會優先往那裡走。點色塊可以直接跳到那一集。</p>
-  <div class="board" id="board"></div>
-</section>
+<main class="wrap">
+  <article class="lead" id="lead" hidden></article>
 
-<section class="wrap" id="episodes">
-  <div class="sec" aria-hidden="true"><i>02</i><em>Back Issues</em></div>
-  <h2>各集</h2>
-  <p>最新的在最上面。每集都附可以玩的 Demo 和可以直接執行的實驗程式碼。</p>
-  <div class="tools">
-    <input type="search" id="q" placeholder="搜尋標題、資源、標籤" aria-label="搜尋">
-    <select id="fDom" aria-label="領域"><option value="">全部領域</option></select>
-    <select id="fFmt" aria-label="格式"><option value="">單品＋組合技</option><option>單品</option><option>組合技</option></select>
-  </div>
-  <div id="epList"></div>
-</section>
+  <section class="rack" id="episodes" aria-labelledby="rackH" hidden>
+    <div class="rack-h"><h2 id="rackH">往期</h2><span id="rackN"></span></div>
+    <ol class="issues" id="issues" reversed></ol>
+  </section>
 
-<section class="wrap" id="ideas">
-  <div class="sec" aria-hidden="true"><i>03</i><em>Ideas</em></div>
-  <h2>點子庫</h2>
-  <p>每集都會留下 3–5 個「可以拿它做什麼」的點子。想收藏哪個，寫進下面的許願與回饋就好。</p>
-  <div class="tools"><button type="button" class="btn" id="onlyStar" aria-pressed="false">只看收藏</button></div>
-  <div id="ideaList"></div>
-</section>
+  <section class="more" aria-label="更多">
+    <details id="ideas">
+      <summary><b>點子庫</b><span id="ideaN">每集留下的「可以拿它做什麼」</span></summary>
+      <div class="in"><p>每集最後都會寫幾個用它做產品或工具的點子，這裡是最新的 8 個。完整清單在各集頁面裡。</p><ul class="ideas" id="ideaList"></ul></div>
+    </details>
+    <details id="trends">
+      <summary><b>開發者雷達</b><span id="trUpd">選題時參考的新專案與討論</span></summary>
+      <div class="in">
+        <div class="radar">
+          <div><h3>GitHub 近 30 天新專案</h3><ol id="trRepos"></ol></div>
+          <div><h3>Hacker News 首頁</h3><ol id="trHN"></ol></div>
+          <div><h3>Hugging Face 熱門模型</h3><ol id="trHF"></ol></div>
+        </div>
+      </div>
+    </details>
+    <details id="how">
+      <summary><b>怎麼做出來的</b><span>選題、實測、審查、發布</span></summary>
+      <div class="in"><ol class="how-list">
+        <li><b>選題</b>：挑全世界正在討論、而且是新的東西：近幾個月誕生的專案、剛發布的重大版本、新模型或新資料。</li>
+        <li><b>實際跑起來</b>：clone 原始碼，在雲端工作區安裝執行；頁面上的數字都是真的輸出，腳本和原始結果放在每集的 lab/。</li>
+        <li><b>做成能玩的 Demo</b>：能在瀏覽器跑的就直接放進頁面。</li>
+        <li><b>審查與發布</b>：一位審查員查事實，一位用第一次來的讀者的眼睛看頁面；通過後發布，再到線上親手玩一次。</li>
+      </ol></div>
+    </details>
+  </section>
+</main>
 
-<section class="wrap" id="wishes">
-  <div class="sec" aria-hidden="true"><i>04</i><em>Letters</em></div>
-  <h2>許願與回饋</h2>
-  <p>想看什麼主題、對哪一集打幾分、想收藏哪個點子，都寫在 repo 裡的 <b>feedback.md</b>。在手機或電腦打開下面的連結，點鉛筆圖示編輯、按 Commit 就完成。每次出刊前都會先讀這個檔案。</p>
-  <p><a class="edit" id="fbEdit" href="#">編輯 feedback.md</a></p>
-  <div id="wishList"></div>
-</section>
-
-<section class="wrap" id="how">
-  <div class="sec" aria-hidden="true"><i>05</i><em>How it Works</em></div>
-  <h2>怎麼運作</h2>
-  <ol class="how-list">
-    <li><b>讀狀態</b>：每次出刊先讀 repo 裡的 data/（過去各集、點子）與 feedback.md（許願、評分、收藏）。</li>
-    <li><b>選題</b>：許願優先；否則挑全世界正在討論、而且是「新」的東西：近幾個月誕生的專案、剛發布的重大版本、新模型或新資料，並避開最近 3 集去過的領域。</li>
-    <li><b>發掘與研究</b>：從 GitHub 近期新專案、Hacker News、Hugging Face 等至少三個來源找候選，clone 原始碼確認真實的活躍度、建立日期與授權。</li>
-    <li><b>實際跑起來</b>：在雲端工作區安裝執行，結果全部是真的輸出；能在瀏覽器跑的就做成可互動 Demo。</li>
-    <li><b>審查與發布</b>：內容審查員查事實、設計審查員用外行人的眼睛看頁面，通過後推到 GitHub，網站自動更新；再到線上版親手玩一次，並推播通知你。</li>
-  </ol>
-</section>
-
-<section class="wrap" id="trends">
-  <div class="sec" aria-hidden="true"><i>06</i><em>Trend Radar</em></div>
-  <h2>全世界的開發者最近在追什麼</h2>
-  <p>每次出刊前自動更新：GitHub 近 30 天的新專案、Hacker News 首頁、Hugging Face 熱門模型。選題會從這裡找「新、而且大家在討論」的題目。<span id="trUpd"></span></p>
-  <div class="radar">
-    <div>
-      <h3>GitHub 新專案</h3>
-      <p class="src" id="trGHsrc">GitHub 近 30 天新專案的主題標籤</p>
-      <div class="bars" id="trTopics" role="img" aria-label="GitHub 近 30 天新專案最常見的主題標籤"></div>
-      <p class="rh">新專案星數最多</p>
-      <ol id="trRepos"></ol>
-    </div>
-    <div>
-      <h3 id="trHNh" hidden>Hacker News 首頁</h3>
-      <ol id="trHN"></ol>
-    </div>
-    <div>
-      <h3 id="trHFh" hidden>Hugging Face 熱門模型</h3>
-      <ol id="trHF"></ol>
-    </div>
-  </div>
-  <p class="home-run" id="trProb"></p>
-</section>
-
-<footer class="wrap">
+<footer class="wrap home-foot">
   <p class="folio"><span><i id="fNo">–</i>開源探索誌</span><span>每集打開一個黑盒子</span></p>
-  <p>資料來自本 repo 的 data/episodes.json 與 data/ideas.json。數字以各集頁面標示的日期為準。</p>
+  <p>用 RSS 閱讀器訂閱：<a href="feed.xml">feed.xml</a>　想看什麼題目：<a id="fbEdit" href="#">寫在 feedback.md</a></p>
 </footer>
 <script>
 {
-const DOMAINS=["AI 模型與推論","AI 應用與 Agent 框架","開發者工具","資料庫與後端基礎設施","自架服務 self-hosted","開放資料集","前端・設計・UI・字體・圖示","多媒體","地圖與地理空間","科學・數學・生醫・氣候","隱私・安全・網路","硬體・IoT・嵌入式・機器人","生產力・知識管理・桌面 App","好玩・怪奇・創意程式・藝術"];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https:\/\//.test(String(u||""))?String(u):"";
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(3,"0");
-const dmatch=(d,name)=>{d=String(d||"").trim();return d===name||d.startsWith(name)};
-let S={eps:[],ideas:[],state:null,onlyStar:false};const REPO=document.querySelector('meta[name="repo"]').content;
+const REPO=document.querySelector('meta[name="repo"]').content;
+$("fbEdit").href=REPO+"/edit/main/feedback.md";
+// 標題結尾的「（主角名）」拆出來，放在標題上方的小字
+const split=t=>{const m=String(t||"").match(/^(.*)（([^（）]+)）$/);return m?{t:m[1],who:m[2]}:{t:String(t||""),who:""}};
+const href=e=>e.path?e.path:safeUrl(e.url);
+const cover=(e,cls,lazy)=>{const u=href(e);return `<a class="cv" href="${esc(u)}" tabindex="-1" aria-hidden="true"><span class="pic">${e.thumb?`<img src="${esc(e.thumb)}" alt="" width="1200" height="630"${lazy?' loading="lazy"':""}>`:""}</span><p class="no">${pad(e.no)}</p></a>`};
+function fmtN(n){return n>=10000?(n/10000).toLocaleString("en-US",{maximumFractionDigits:1})+" 萬":Number(n||0).toLocaleString("en-US")}
 
-$("fDom").innerHTML+=DOMAINS.map(d=>`<option>${esc(d)}</option>`).join("");
+function render(S){
+  const eps=[...S.eps].sort((a,b)=>b.no-a.no);
+  if(!eps.length){$("status").textContent="第一集出刊後會出現在這裡。";return}
+  const L=eps[0],T=split(L.title);
+  $("mNo").textContent=pad(L.no);$("fNo").textContent=pad(L.no);
+  $("lead").innerHTML=`${cover(L,"",false)}<div class="txt">${T.who?`<p class="who">${esc(T.who)}</p>`:""}<h1><a href="${esc(href(L))}">${esc(T.t)}</a></h1><p class="dek">${esc(L.oneliner||"")}</p><p class="date">第 ${pad(L.no)} 期・${esc(L.date||"")}</p></div>`;
+  $("lead").hidden=false;
+  const back=eps.slice(1);
+  $("issues").innerHTML=back.map(e=>{const t=split(e.title);return `<li id="ep-${pad(e.no)}">${cover(e,"",true)}<div class="txt"><h3><a href="${esc(href(e))}">${esc(t.t)}</a></h3>${t.who?`<p class="who">${esc(t.who)}・${esc(e.date||"")}</p>`:`<p class="who">${esc(e.date||"")}</p>`}</div></li>`}).join("");
+  $("rackN").textContent=back.length?`共 ${eps.length} 期`:"";$("episodes").hidden=!back.length;
 
-function renderStats(){
-  const doms=new Set(S.eps.map(e=>DOMAINS.find(d=>dmatch(e.domain,d))).filter(Boolean));
-  $("sEp").textContent=S.eps.length;$("sDom").textContent=doms.size;
-  $("sIdea").textContent=S.ideas.length;$("sStar").textContent=S.ideas.filter(i=>i.starred).length;
-  const h=S.state&&S.state.nextHint;
-  $("next").innerHTML=h?`<strong>下一集可能的方向</strong>　${esc(h)}`:"";
-  const ST=["ep-007","ep-001","ep-004"].map(id=>S.eps.find(e=>e.id===id)).filter(Boolean);
-  if(ST.length){$("start").hidden=false;$("start").innerHTML=`<b>第一次來？先看這 ${ST.length} 集</b>`+ST.map(e=>`<a href="${esc(e.path.replace(/^\//,""))}">#${String(e.no).padStart(3,"0")} ${esc(e.title.replace(/（[^）]*）$/,""))}</a>`).join("")}
-  const L=[...S.eps].sort((a,b)=>b.no-a.no)[0];
-  if(L){const u=L.path?L.path:safeUrl(L.url);$("mNo").textContent=pad(L.no);$("fNo").textContent=pad(L.no);
-    $("leadTitle").innerHTML=u?`<a href="${esc(u)}">${esc(L.title)}</a>`:esc(L.title);$("leadDek").textContent=L.oneliner||"";
-    if(L.thumb){$("leadPic").href=u||"#episodes";$("leadPic").innerHTML=`<img src="${esc(L.thumb)}" alt="" width="1200" height="630">`;$("leadPic").hidden=false}}
-}
-function renderBoard(){
-  $("board").innerHTML=DOMAINS.map(d=>{
-    const list=S.eps.filter(e=>dmatch(e.domain,d)).sort((a,b)=>a.no-b.no);
-    const blocks=list.length?list.map(e=>`<a class="blk" href="#ep-${pad(e.no)}" title="#${pad(e.no)} ${esc(e.title)}" aria-label="第 ${pad(e.no)} 集"></a>`).join(""):`<span class="blk empty" aria-hidden="true"></span>`;
-    return `<div class="row${list.length?"":" zero"}"><span class="dn">${esc(d)}</span><span class="blocks">${blocks}</span><span class="ct">${list.length}</span></div>`;
-  }).join("");
-}
-function epVisible(e){
-  const q=$("q").value.trim().toLowerCase(),fd=$("fDom").value,ff=$("fFmt").value;
-  if(fd&&!dmatch(e.domain,fd))return false;
-  if(ff&&e.format!==ff)return false;
-  if(q){const hay=[e.title,e.oneliner,(e.tags||[]).join(" "),(e.resources||[]).map(r=>r.name).join(" ")].join(" ").toLowerCase();if(!hay.includes(q))return false}
-  return true;
-}
-function renderEps(){
-  const list=S.eps.filter(epVisible).sort((a,b)=>b.no-a.no);
-  if(!S.eps.length){$("epList").innerHTML=`<div class="empty-state">還沒有任何一集。第一集出刊後會出現在這裡。</div>`;return}
-  if(!list.length){$("epList").innerHTML=`<div class="empty-state">沒有符合篩選條件的集數。</div>`;return}
-  $("epList").innerHTML=list.map(e=>{
-    const u=e.path?e.path:safeUrl(e.url);
-    const res=(e.resources||[]).map(x=>{const ru=safeUrl(x.url);return (ru?`<a href="${esc(ru)}">${esc(x.name)}</a>`:esc(x.name))+(x.license?`（${esc(x.license)}`+(x.stars&&/\d/.test(x.stars)?`，${esc(x.stars)} 顆星`:"")+"）":"")}).join("、");
-    const hl=(e.highlights||[]).length?`<ul class="hl">${e.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:"";
-    return `<article class="issue" id="ep-${pad(e.no)}">
-      <div><p class="no">${pad(e.no)}</p><p class="date">${esc(e.date)}</p></div>
-      <div><p class="dom">${esc(e.domain)}</p><h3>${u?`<a href="${esc(u)}">${esc(e.title)}</a>`:esc(e.title)}</h3><p>${esc(e.oneliner)}</p>${e.trend?`<p class="home-why"><b>為什麼是現在</b>${esc(e.trend.why)}（${esc(e.trend.source)}，${esc(e.trend.date)}）</p>`:""}${hl}
-      ${e.demo?`<p class="res"><b>Demo：</b>${esc(e.demo)}</p>`:""}
-      <p class="res">${res}</p>
-      <p class="links">${u?`<a href="${esc(u)}">閱讀本集</a>`:""}${e.lab?`<a href="${esc(REPO)}/tree/main/${esc(e.lab)}">實驗程式碼</a>`:""}</p></div>
-      ${e.thumb&&u?`<a class="pic" href="${esc(u)}" aria-hidden="true" tabindex="-1"><img src="${esc(e.thumb)}" alt="" loading="lazy" width="1200" height="630"></a>`:"<span></span>"}
-      </article>`;
-  }).join("");
-}
-function renderIdeas(){
-  const list=S.ideas.filter(i=>!S.onlyStar||i.starred).sort((a,b)=>(b.no||0)-(a.no||0)||String(a.id).localeCompare(String(b.id)));
-  if(!S.ideas.length){$("ideaList").innerHTML=`<div class="empty-state">點子會隨每集出刊累積在這裡。</div>`;return}
-  if(!list.length){$("ideaList").innerHTML=`<div class="empty-state">還沒有收藏的點子。</div>`;return}
-  $("ideaList").innerHTML=list.map(i=>`<div class="idea-row"><div><h3>${esc(i.title)}</h3><p>${esc(i.pitch)}</p>
-    <p class="meta"><i>${pad(i.no||0)}</i>工作量：${esc(i.effort||"—")}；價值：${esc(i.value||"—")}</p></div>
-    <div>${i.starred?'<span class="starred">已收藏</span>':""}</div></div>`).join("");
-}
-function renderWishes(){
-  $("fbEdit").href=REPO+"/edit/main/feedback.md";
-  const list=(S.state&&S.state.wishes)||[];const lbl={open:"排隊中",done:"已完成",blocked:"做不到"};
-  $("wishList").innerHTML=list.length?list.map(w=>`<div class="wish"><div>${esc(w.text)}${w.reply?`<div class="re">回覆：${esc(w.reply)}${w.doneIn?`（${esc(w.doneIn)}）`:""}</div>`:""}</div><span class="st ${esc(w.status)}">${esc(lbl[w.status]||w.status)}</span></div>`).join(""):`<div class="empty-state">目前沒有排隊中的許願。</div>`;
-}
+  const ideas=[...S.ideas].sort((a,b)=>(b.no||0)-(a.no||0)).slice(0,8);
+  $("ideaN").textContent=`${S.ideas.length} 個點子`;
+  $("ideaList").innerHTML=ideas.map(i=>`<li><b>${esc(i.title)}</b><span>${esc(i.pitch)}</span><span>第 ${pad(i.no||0)} 期・工作量 ${esc(i.effort||"—")}</span></li>`).join("");
 
-function fmtN(n){return n>=10000?(n/10000).toLocaleString("en-US",{maximumFractionDigits:1})+" 萬":n.toLocaleString("en-US")}
-function bars(list,max,lab,val){return list.map(x=>`<span>${esc(lab(x))}</span><span class="t"><i style="width:${Math.max(2,Math.round(x._v/max*100))}%"></i></span><span class="v">${esc(val(x))}</span>`).join("")}
-function renderTrends(){
-  const T=S.trends;if(!T){$("trends").hidden=true;return}
-  $("trends").hidden=false;$("trUpd").textContent=T.updatedAt?`（${String(T.updatedAt).replace("T"," ").slice(0,16)} 更新）`:"";
-  const gh=(T.dev||{}).github||{}; if(gh.source)$("trGHsrc").innerHTML=`<a href="${esc(safeUrl(gh.source.url))}">${esc(gh.source.name)}</a>`;
-  const tp=(gh.topics||[]).slice(0,10).map(x=>({...x,_v:x.count}));
-  $("trTopics").innerHTML=tp.length?bars(tp,Math.max(...tp.map(x=>x._v),1),x=>x.name,x=>x.count+" 個"):"";
-  $("trRepos").innerHTML=(gh.repos||[]).slice(0,6).map(r=>`<li><a href="${esc(safeUrl(r.url))}">${esc(r.name)}</a> <small>★ ${fmtN(r.stars)}${r.delta7!=null?`（7 天 +${fmtN(r.delta7)}）`:""}，${esc(r.created)} 建立${r.desc?`：${esc(r.desc)}`:""}</small></li>`).join("");
-  const hn=(((T.dev||{}).hn||{}).items)||[]; $("trHNh").hidden=!hn.length;
-  $("trHN").innerHTML=hn.slice(0,5).map(x=>`<li><a href="${esc(safeUrl(x.url))}">${esc(x.title)}</a> <small>${x.score||0} 分、${x.comments||0} 則留言</small></li>`).join("");
-  const hf=((T.dev||{}).hf||{}).models||[]; $("trHFh").hidden=!hf.length;
-  $("trHF").innerHTML=hf.slice(0,5).map(m=>`<li><a href="${esc(safeUrl(m.url))}">${esc(m.id)}</a> <small>${m.task?esc(m.task)+"，":""}${fmtN(m.likes||0)} 個讚</small></li>`).join("");
-  $("trProb").textContent=(T.problems||[]).length?`這次有 ${T.problems.length} 個來源連不到，資料可能不完整。`:"";
+  const R=S.trends;
+  if(!R){$("trends").hidden=true}else{
+    if(R.updatedAt)$("trUpd").textContent=`${String(R.updatedAt).slice(5,10).replace("-","/")} 更新`;
+    const gh=((R.dev||{}).github||{}).repos||[];
+    $("trRepos").innerHTML=gh.slice(0,5).map(r=>`<li><a href="${esc(safeUrl(r.url))}">${esc(r.name)}</a> <small>★ ${fmtN(r.stars)}</small></li>`).join("");
+    const hn=(((R.dev||{}).hn||{}).items)||[];
+    $("trHN").innerHTML=hn.slice(0,5).map(x=>`<li><a href="${esc(safeUrl(x.url))}">${esc(x.title)}</a> <small>${x.score||0} 分</small></li>`).join("");
+    const hf=((R.dev||{}).hf||{}).models||[];
+    $("trHF").innerHTML=hf.slice(0,5).map(m=>`<li><a href="${esc(safeUrl(m.url))}">${esc(m.id)}</a></li>`).join("");
+  }
+  const last=S.last;
+  if(last&&last.status&&last.status!=="ok"){const t=String(last.endedAt||"").replace("T"," ").slice(0,16);$("alert").textContent=`最近一次出刊沒有完成（${t}）：${last.note||"原因未記錄"}`}
+  $("status").textContent="";
 }
-function renderAll(){renderStats();renderBoard();renderEps();renderIdeas();renderWishes();renderTrends()}
-renderAll();
-
-["q","fDom","fFmt"].forEach(id=>$(id).addEventListener("input",renderEps));
-$("onlyStar").addEventListener("click",e=>{S.onlyStar=!S.onlyStar;e.currentTarget.classList.toggle("on",S.onlyStar);e.currentTarget.setAttribute("aria-pressed",S.onlyStar);renderIdeas()});
 
 (async()=>{
   const get=async p=>{const r=await fetch(p,{cache:"no-store"});if(!r.ok)throw new Error(p);return r.json()};
   try{
-    const [eps,ideas,state,runs,trends]=await Promise.all([get("data/episodes.json"),get("data/ideas.json"),get("data/state.json").catch(()=>null),get("data/runs.json").catch(()=>[]),get("data/trends.json").catch(()=>null)]);
-    S.eps=Array.isArray(eps)?eps:[];S.ideas=Array.isArray(ideas)?ideas:[];S.state=state;S.trends=trends;
-    const last=Array.isArray(runs)&&runs.length?runs[runs.length-1]:null;
-    if(last){const t=String(last.endedAt||"").replace("T"," ").slice(0,16),okr=last.status==="ok";
-      const rl=$("runline");rl.classList.toggle("fail",!okr);
-      rl.textContent=okr?`上次執行：${t}（成功${last.episode?"，出刊 "+last.episode:""}）`:`上次執行：${t} 失敗：${last.note||"原因未記錄"}`;}
-    $("status").textContent="";renderAll();
+    const [eps,ideas,runs,trends]=await Promise.all([get("data/episodes.json"),get("data/ideas.json").catch(()=>[]),get("data/runs.json").catch(()=>[]),get("data/trends.json").catch(()=>null)]);
+    render({eps:Array.isArray(eps)?eps:[],ideas:Array.isArray(ideas)?ideas:[],trends,last:Array.isArray(runs)&&runs.length?runs[runs.length-1]:null});
   }catch(e){$("status").textContent="資料讀取失敗，請重新整理。"}
 })();
 }
