@@ -1,5 +1,5 @@
 {
- "episodeCount": 9,
+ "episodeCount": 10,
  "domainCounts": {
   "AI 模型與推論": 1,
   "好玩・怪奇・創意程式・藝術": 1,
@@ -9,15 +9,16 @@
   "自架服務 self-hosted": 1,
   "開放資料集": 1,
   "隱私・安全・網路": 1,
-  "前端・設計・UI・字體・圖示": 1
+  "前端・設計・UI・字體・圖示": 1,
+  "多媒體": 1
  },
  "recentDomains": [
-  "開發者工具",
   "資料庫與後端基礎設施",
   "自架服務 self-hosted",
   "開放資料集",
   "隱私・安全・網路",
-  "前端・設計・UI・字體・圖示"
+  "前端・設計・UI・字體・圖示",
+  "多媒體"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -28,7 +29,8 @@
   "https://github.com/rustrak/rustrak",
   "https://data.gov.tw/dataset/19995",
   "https://github.com/Continuum-AI-Corp/scuttle",
-  "https://github.com/antfu/img-auto-parallax"
+  "https://github.com/antfu/img-auto-parallax",
+  "https://github.com/wrong-nebula/forma"
  ],
  "pool": [
   {
@@ -216,11 +218,29 @@
    "url": "https://github.com/vercel-labs/vgpu",
    "domain": "AI 模型與推論",
    "why": "Vercel 的 WebGPU 推論與著色器工具層（MIT，2.8k ★）"
+  },
+  {
+   "name": "unkernel",
+   "url": "https://github.com/pithings/unkernel",
+   "domain": "開發者工具",
+   "why": "Linux 核心編成 WebAssembly，瀏覽器裡不到一秒開機（GPL-2.0＋MIT，6.6k ★，2026-11 誕生）"
+  },
+  {
+   "name": "rust-anything",
+   "url": "https://github.com/erkamyaman/rust-anything",
+   "domain": "開發者工具",
+   "why": "一塊一塊把 App 改寫成 Rust 並逐步對照原版（14.7k ★，2026-11-16 誕生）"
+  },
+  {
+   "name": "Unlimited-SVG",
+   "url": "https://huggingface.co/baidu/Unlimited-SVG",
+   "domain": "AI 模型與推論",
+   "why": "百度的文字／圖片轉 SVG 模型，HF 熱門（需確認能否 CPU 跑）"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-04T10:49:58+08:00",
- "nextHint": "第 010 集：多媒體或地圖，找一個這個月剛誕生、能在瀏覽器裡玩的全球新專案",
+ "lastRunAt": "2026-12-07T07:47:17+08:00",
+ "nextHint": "第 011 集：地圖或科學，找一個這週誕生、能在瀏覽器裡玩的全球新專案",
  "feedback": {},
  "starNotes": []
 }

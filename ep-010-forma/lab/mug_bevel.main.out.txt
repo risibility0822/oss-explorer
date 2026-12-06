@@ -1,0 +1,6 @@
+OK [6.83ms] parts=1
+- mug: V=384 F=636 WT=ok NM=0 B=0 g=0 vol=0.137 bbox=[-0.40,-0.40,-0.50]..[0.40,0.40,0.50] size=[0.80,0.80,1.00]
+  tags: bevel(128) bool:cavity(190) bottom(124) side(256) top(128)
+diff: +mug (vol=0.137)
+WARN: bevel: width=0.02 clamped to 0.0060 to fit edge geometry
+exit=0

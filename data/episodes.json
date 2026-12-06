@@ -497,5 +497,81 @@
   "lab": "ep-009-img-auto-parallax/lab",
   "thumb": "ep-009-img-auto-parallax/og.jpg",
   "createdAt": "2026-12-04T10:49:58+08:00"
+ },
+ {
+  "no": 10,
+  "id": "ep-010",
+  "date": "2026-12-07",
+  "title": "打幾行字就做出 3D 零件，比 Blender 快 60 倍（Forma）",
+  "oneliner": "12 月 2 日開源、不到 5 天 1.1 萬星的純 Rust 3D 建模引擎：打幾行「拿板子、挖洞」就做出零件，瀏覽器版只有 1 MB；實測同一個零件比 Blender 快約 60 倍（多半是啟動快），弄壞會自動退回。",
+  "domain": "多媒體",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "厲害",
+  "resources": [
+   {
+    "name": "wrong-nebula/forma",
+    "url": "https://github.com/wrong-nebula/forma",
+    "license": "GPL-3.0",
+    "stars": "11.2k（2026-12-07）",
+    "lang": "Rust",
+    "role": "main",
+    "title": "Forma",
+    "what": "用文字一行一行寫出 3D 零件的引擎",
+    "commercial": "可商用；改了或放進網頁發布要公開原始碼"
+   },
+   {
+    "name": "forma-3d（npm）",
+    "url": "https://www.npmjs.com/package/forma-3d",
+    "license": "GPL-3.0-or-later（0.4.0–0.4.1 是 MIT）",
+    "stars": "同 repo 11.2k（2026-12-07）",
+    "lang": "WebAssembly",
+    "role": "support",
+    "what": "1 MB 的瀏覽器版"
+   },
+   {
+    "name": "Blender 5.3（bpy）",
+    "url": "https://pypi.org/project/bpy/",
+    "license": "GPL-2.0-or-later",
+    "stars": "PyPI bpy 5.3.0",
+    "lang": "C／Python",
+    "role": "support",
+    "what": "對照組：老牌 3D 軟體"
+   }
+  ],
+  "demo": "在瀏覽器裡改幾行文字就重畫 3D 零件（法蘭、杯子、齒輪、螺栓），可換視角、下載 STL，故意弄壞會自動復原",
+  "highlights": [
+   "同一個零件從開程式到存檔 13.6 ms，Blender 要 809.5 ms（約 60 倍，扣掉啟動約 20 倍）",
+   "瀏覽器版只有 1.05 MB；Blender 的 Python 套件 919 MB",
+   "把零件削光會被擋下並自動退回上一版"
+  ],
+  "tags": [
+   "3d",
+   "cad",
+   "webassembly",
+   "rust",
+   "mcp",
+   "ai-agents"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "wrong-nebula/forma：GitHub 近 30 天新專案星數第 2",
+   "source": "oss.py radar（GitHub 近 30 天新專案）",
+   "url": "https://github.com/wrong-nebula/forma",
+   "date": "2026-12-07",
+   "traffic": "★11,166（建立 5 天）",
+   "why": "本週 GitHub 漲最快的新專案之一：讓 AI 打字就能做 3D 模型"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-12-02",
+   "evidence": "https://api.github.com/search/repositories?q=repo:wrong-nebula/forma",
+   "why": "12 月 2 日開源，不到 5 天 1.1 萬星、發了 6 個版本，專為 AI 寫 3D 模型設計",
+   "version": "0.4.5"
+  },
+  "path": "ep-010-forma/",
+  "lab": "ep-010-forma/lab",
+  "thumb": "ep-010-forma/og.jpg",
+  "createdAt": "2026-12-07T07:47:17+08:00"
  }
 ]

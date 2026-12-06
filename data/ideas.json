@@ -338,5 +338,35 @@
   "effort": "一個月",
   "value": "上架 Mac App Store 收費",
   "starred": false
+ },
+ {
+  "id": "ep-010-1",
+  "episode": "ep-010",
+  "no": 10,
+  "title": "客製零件網頁報價器",
+  "pitch": "客人在網頁上調尺寸，瀏覽器直接出 3D 圖和 STL，接 3D 列印代工報價（網頁版送到客人瀏覽器，要照 GPL 開源）。",
+  "effort": "一個週末",
+  "value": "按件抽成或賣給列印工作室",
+  "starred": false
+ },
+ {
+  "id": "ep-010-2",
+  "episode": "ep-010",
+  "no": 10,
+  "title": "讓 AI 幫你畫收納盒",
+  "pitch": "把 Forma 的 MCP 接到 Claude，一句話描述抽屜尺寸就生出可列印的分隔盒。",
+  "effort": "一個週末",
+  "value": "做成付費模板站",
+  "starred": false
+ },
+ {
+  "id": "ep-010-3",
+  "episode": "ep-010",
+  "no": 10,
+  "title": "Mac 上的「改數字就變形」零件 App",
+  "pitch": "左邊打字、右邊即時 3D，存成 STL 給拓竹列印，全離線。",
+  "effort": "一個月",
+  "value": "上架 Mac App Store（注意 GPL）",
+  "starred": false
  }
 ]

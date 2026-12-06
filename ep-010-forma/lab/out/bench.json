@@ -1,0 +1,44 @@
+{
+ "forma_wasm_node": {
+  "runs_ms": [
+   263.9,
+   245.1,
+   247.9,
+   233.9,
+   211.9
+  ],
+  "median_ms": 245.1,
+  "peak_rss_mb_median": 100.6,
+  "stdout_last": "query: section(flange, z=0.000): loops=6 area=6.4393 perim=21.4096 xy=[-2.000,-1.000]..[2.000,1.000] size=[4.000,2.000]"
+ },
+ "forma_native": {
+  "runs_ms": [
+   13.6,
+   18.9,
+   13.4,
+   14.1,
+   13.3
+  ],
+  "median_ms": 13.6,
+  "peak_rss_mb_median": 14.2,
+  "stdout_last": "query: section(flange, z=0.000): loops=6 area=6.4393 perim=21.4096 xy=[-2.000,-1.000]..[2.000,1.000] size=[4.000,2.000]"
+ },
+ "blender_bpy": {
+  "runs_ms": [
+   767.7,
+   819.5,
+   809.5,
+   819.9,
+   788.4
+  ],
+  "median_ms": 809.5,
+  "peak_rss_mb_median": 369.9,
+  "stdout_last": "verts=342 faces=172 inner_ms=237.9"
+ },
+ "env": {
+  "date": "2026-12-06 23:26",
+  "cpu": 4,
+  "node": "v22.23.5",
+  "N": 5
+ }
+}

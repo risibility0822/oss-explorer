@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-04T10:49:58+08:00</updated>
+  <updated>2026-12-07T07:47:17+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#010｜打幾行字就做出 3D 零件，比 Blender 快 60 倍（Forma）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-010-forma/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-010-forma/</id>
+    <updated>2026-12-07T07:47:17+08:00</updated>
+    <category term="多媒體"/>
+    <summary>12 月 2 日開源、不到 5 天 1.1 萬星的純 Rust 3D 建模引擎：打幾行「拿板子、挖洞」就做出零件，瀏覽器版只有 1 MB；實測同一個零件比 Blender 快約 60 倍（多半是啟動快），弄壞會自動退回。</summary>
+  </entry>
   <entry>
     <title>#009｜照片換一行程式就會立體，看網頁的人不用下載模型（img-auto-parallax）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-009-img-auto-parallax/"/>

@@ -1,0 +1,150 @@
+{
+ "no": 10,
+ "id": "ep-010",
+ "slug": "ep-010-forma",
+ "date": "2026-12-07",
+ "title": "打幾行字就做出 3D 零件，比 Blender 快 60 倍（Forma）",
+ "oneliner": "12 月 2 日開源、不到 5 天 1.1 萬星的純 Rust 3D 建模引擎：打幾行「拿板子、挖洞」就做出零件，瀏覽器版只有 1 MB；實測同一個零件比 Blender 快約 60 倍（多半是啟動快），弄壞會自動退回。",
+ "domain": "多媒體",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "厲害",
+ "resources": [
+  {
+   "name": "wrong-nebula/forma",
+   "url": "https://github.com/wrong-nebula/forma",
+   "license": "GPL-3.0",
+   "stars": "11.2k（2026-12-07）",
+   "lang": "Rust",
+   "role": "main",
+   "title": "Forma",
+   "what": "用文字一行一行寫出 3D 零件的引擎",
+   "commercial": "可商用；改了或放進網頁發布要公開原始碼"
+  },
+  {
+   "name": "forma-3d（npm）",
+   "url": "https://www.npmjs.com/package/forma-3d",
+   "license": "GPL-3.0-or-later（0.4.0–0.4.1 是 MIT）",
+   "stars": "同 repo 11.2k（2026-12-07）",
+   "lang": "WebAssembly",
+   "role": "support",
+   "what": "1 MB 的瀏覽器版"
+  },
+  {
+   "name": "Blender 5.3（bpy）",
+   "url": "https://pypi.org/project/bpy/",
+   "license": "GPL-2.0-or-later",
+   "stars": "PyPI bpy 5.3.0",
+   "lang": "C／Python",
+   "role": "support",
+   "what": "對照組：老牌 3D 軟體"
+  }
+ ],
+ "demo": "在瀏覽器裡改幾行文字就重畫 3D 零件（法蘭、杯子、齒輪、螺栓），可換視角、下載 STL，故意弄壞會自動復原",
+ "highlights": [
+  "同一個零件從開程式到存檔 13.6 ms，Blender 要 809.5 ms（約 60 倍，扣掉啟動約 20 倍）",
+  "瀏覽器版只有 1.05 MB；Blender 的 Python 套件 919 MB",
+  "把零件削光會被擋下並自動退回上一版"
+ ],
+ "tags": [
+  "3d",
+  "cad",
+  "webassembly",
+  "rust",
+  "mcp",
+  "ai-agents"
+ ],
+ "ideas": [
+  {
+   "title": "客製零件網頁報價器",
+   "pitch": "客人在網頁上調尺寸，瀏覽器直接出 3D 圖和 STL，接 3D 列印代工報價（網頁版送到客人瀏覽器，要照 GPL 開源）。",
+   "effort": "一個週末",
+   "value": "按件抽成或賣給列印工作室"
+  },
+  {
+   "title": "讓 AI 幫你畫收納盒",
+   "pitch": "把 Forma 的 MCP 接到 Claude，一句話描述抽屜尺寸就生出可列印的分隔盒。",
+   "effort": "一個週末",
+   "value": "做成付費模板站"
+  },
+  {
+   "title": "Mac 上的「改數字就變形」零件 App",
+   "pitch": "左邊打字、右邊即時 3D，存成 STL 給拓竹列印，全離線。",
+   "effort": "一個月",
+   "value": "上架 Mac App Store（注意 GPL）"
+  }
+ ],
+ "sources": [
+  "https://github.com/wrong-nebula/forma",
+  "https://api.github.com/search/repositories?q=repo:wrong-nebula/forma",
+  "https://www.npmjs.com/package/forma-3d",
+  "https://pypi.org/project/bpy/",
+  "https://github.com/wrong-nebula/forma/blob/main/LICENSE",
+  "https://www.blender.org/about/license/",
+  "https://github.com/wrong-nebula/forma/commit/2d6fa78ad0f27eba6f03ef04ba0444c97ddd0a7c"
+ ],
+ "poolAdd": [
+  {
+   "name": "unkernel",
+   "url": "https://github.com/pithings/unkernel",
+   "domain": "開發者工具",
+   "why": "Linux 核心編成 WebAssembly，瀏覽器裡不到一秒開機（GPL-2.0＋MIT，6.6k ★，2026-11 誕生）"
+  },
+  {
+   "name": "rust-anything",
+   "url": "https://github.com/erkamyaman/rust-anything",
+   "domain": "開發者工具",
+   "why": "一塊一塊把 App 改寫成 Rust 並逐步對照原版（14.7k ★，2026-11-16 誕生）"
+  },
+  {
+   "name": "Unlimited-SVG",
+   "url": "https://huggingface.co/baidu/Unlimited-SVG",
+   "domain": "AI 模型與推論",
+   "why": "百度的文字／圖片轉 SVG 模型，HF 熱門（需確認能否 CPU 跑）"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 011 集：地圖或科學，找一個這週誕生、能在瀏覽器裡玩的全球新專案",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 33,
+  "accent": 1,
+  "stage": 1,
+  "colors": [
+   "#083d77",
+   "#ebebd3",
+   "#f4d35e",
+   "#ee964b",
+   "#f95738"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "工程藍圖：深藍＝藍圖底色（Forma 會畫尺寸藍圖）；黃＝標 Forma 的數字；橘紅＝出錯被復原",
+  "url": "https://slidehelper.com"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-12-02",
+  "evidence": "https://api.github.com/search/repositories?q=repo:wrong-nebula/forma",
+  "why": "12 月 2 日開源，不到 5 天 1.1 萬星、發了 6 個版本，專為 AI 寫 3D 模型設計",
+  "version": "0.4.5"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "wrong-nebula/forma：GitHub 近 30 天新專案星數第 2",
+  "source": "oss.py radar（GitHub 近 30 天新專案）",
+  "url": "https://github.com/wrong-nebula/forma",
+  "date": "2026-12-07",
+  "traffic": "★11,166（建立 5 天）",
+  "why": "本週 GitHub 漲最快的新專案之一：讓 AI 打字就能做 3D 模型"
+ },
+ "layout": {
+  "kind": "toy",
+  "why": "這期最強的是打字立刻出 3D 圖：編輯器＋渲染圖佔第一屏，後面用三張圖講快、小、會復原"
+ }
+}

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #010｜打幾行字就做出 3D 零件，比 Blender 快 60 倍（Forma）</title>
+<meta name="description" content="12 月 2 日開源、不到 5 天 1.1 萬星的純 Rust 3D 建模引擎：打幾行「拿板子、挖洞」就做出零件，瀏覽器版只有 1 MB；實測同一個零件比 Blender 快約 60 倍（多半是啟動快），弄壞會自動退回。">
+<meta property="og:title" content="開源探索誌 #010｜打幾行字就做出 3D 零件，比 Blender 快 60 倍（Forma）">
+<meta property="og:description" content="12 月 2 日開源、不到 5 天 1.1 萬星的純 Rust 3D 建模引擎：打幾行「拿板子、挖洞」就做出零件，瀏覽器版只有 1 MB；實測同一個零件比 Blender 快約 60 倍（多半是啟動快），弄壞會自動退回。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-010-forma/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-010-forma/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 33 組：色1 #083d77、色2 #ebebd3、色3 #f4d35e、色4 #ee964b、色5 #f95738。重點色＝第 1 色、舞台＝第 1 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#083d77,#5487c7);
+  --accent-ink:light-dark(#083d77,#6599db);
+  --accent-soft:light-dark(#dfedff,#1c2c41);
+  --stage:light-dark(#e4eefb,#202a37);
+  --pal-1:light-dark(#083d77,#4274b2);
+  --pal-1-ink:light-dark(#083d77,#6396d7);
+  --pal-1-soft:light-dark(#dfedff,#1c2c41);
+  --pal-1-mark:light-dark(#d4e6ff,#193e6c);
+  --pal-2:light-dark(#8a8a74,#ebebd3);
+  --pal-2-ink:light-dark(#6b6a55,#ebebd3);
+  --pal-2-soft:light-dark(#ecece3,#2c2c24);
+  --pal-2-mark:light-dark(#eaebd9,#4f4e3a);
+  --pal-3:light-dark(#a38600,#f4d35e);
+  --pal-3-ink:light-dark(#7f6700,#f4d35e);
+  --pal-3-soft:light-dark(#f3ebd1,#332b0e);
+  --pal-3-mark:light-dark(#fce492,#5d4b00);
+  --pal-4:light-dark(#c87322,#ee964b);
+  --pal-4-ink:light-dark(#a15600,#ee964b);
+  --pal-4-soft:light-dark(#fee6d5,#3c2513);
+  --pal-4-mark:light-dark(#ffddc4,#703f10);
+  --pal-5:light-dark(#f25032,#f95738);
+  --pal-5-ink:light-dark(#cb2800,#ff5c3d);
+  --pal-5-soft:light-dark(#ffe4de,#3f231d);
+  --pal-5-mark:light-dark(#ffdbd3,#76382c);
+}
+/* palette:end */
+/* ===== 本集設計（讀過 frontend-design、visual-explainer、eli5-method 與 oss-episode/design.md）=====
+   SUBJECT: 機械零件與工程藍圖：法蘭、螺栓、齒輪；描圖紙、尺寸線、四視圖（正面／側面／上面／斜看）；車床削掉一塊料。
+   COLOR:   SlideHelper 第 33 組。深藍（第 1 色）＝藍圖底，也是 Demo 舞台與全頁重點色；黃（第 3 色）＝螢光筆，只標 Forma 自己的數字；橘紅（第 5 色）＝被擋下、自動退回；灰（第 2 色）＝對照組 Blender。
+   TYPE:    系列字型不變；Demo 的編輯框用等寬字，因為那是真的程式（Forma 的「管線」寫法），不是裝飾標籤。
+   LAYOUT:  meta.layout＝toy，從草稿 A 改起：標題跨全寬，下面「主角卡｜Demo」並排；唯一大膽的地方是 Demo 的藍圖舞台（左邊打字、右邊立刻出圖）。後面三張圖：一行一步、快與小、壞了會退回。
+   CHECKED: 拿掉 30 秒看懂、機制步驟圖與章節編號；沒有卡片牆、漸層、全大寫小標、「·」資訊串、「→」連結；沒有進場動畫。
+   ===== */
+#demo [hidden]{display:none!important}
+#demo .demo-stage{background:var(--stage);border-radius:14px;padding-top:12px;padding-bottom:14px;padding-left:14px;padding-right:14px}
+#demo .demo-hint{font-size:15px;margin-top:0;margin-bottom:10px}
+#demo .demo-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#demo button{min-height:44px;padding-left:14px;padding-right:14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px;cursor:pointer}
+#demo button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+#demo button:disabled{opacity:.55;cursor:wait}
+#demo .demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.6vw,18px);align-items:start}
+#demo .demo-code label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+#demo textarea{box-sizing:border-box;width:100%;min-height:236px;resize:vertical;border:1px solid var(--accent);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.6;padding-top:10px;padding-bottom:10px;padding-left:12px;padding-right:12px;white-space:pre;overflow-x:auto}
+#demo .demo-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#demo .demo-view{position:relative;background:var(--bg);border-radius:10px;overflow:hidden;aspect-ratio:1/1}
+#demo .demo-view img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.07)}
+.nw{white-space:nowrap}
+.fx-two .h3b{margin-top:18px}
+.crop{display:block;overflow:hidden;border-radius:8px;background:var(--stage)}
+.crop img{transform:scale(1.08)}
+#demo .demo-badge{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:13px;border-radius:6px;padding-top:4px;padding-bottom:4px;padding-left:8px;padding-right:8px}
+#demo .demo-views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+#demo .demo-views button{padding-left:4px;padding-right:4px;font-size:14px}
+#demo .demo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;margin-bottom:0}
+#demo .demo-stats div{background:var(--bg);border-radius:8px;padding-top:6px;padding-bottom:8px;padding-left:10px;padding-right:10px}
+#demo .demo-stats dt{font-size:13px;color:var(--mute)}
+#demo .demo-stats dd{margin:0;font-family:var(--disp);font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+#demo .demo-stats dd.hl{background:var(--pal-3-mark);display:inline-block;padding-left:4px;padding-right:4px;border-radius:3px}
+#demo .demo-msg{margin-top:10px;margin-bottom:0;font-size:15px;line-height:1.6;border-radius:8px;padding-top:8px;padding-bottom:8px;padding-left:12px;padding-right:12px;background:var(--bg);overflow-wrap:anywhere}
+#demo .demo-msg.bad{background:var(--pal-5-soft);color:var(--ink)}
+#demo .demo-msg.bad b{color:var(--pal-5-ink)}
+#demo .demo-break{border-color:var(--pal-5)}
+@media(max-width:760px){#demo .demo-viewcol,#demo .demo-code{display:contents}#demo .demo-view{order:1;aspect-ratio:4/3}#demo .demo-code label{order:2;margin-top:4px}#demo textarea{order:3}#demo .demo-row{order:4}#demo .demo-msg{order:5}#demo .demo-views{order:6}#demo .demo-stats{order:7}#demo .demo-grid{gap:8px}#demo .demo-hint{font-size:14px}.toy-top>#demo{padding-top:4px}.toy-top .cover>div:first-child{margin-bottom:8px}#demo .demo-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#demo .demo-chips button{padding-left:4px;padding-right:4px;font-size:14px}#demo .demo-grid{grid-template-columns:minmax(0,1fr)}#demo .demo-stage{padding-left:10px;padding-right:10px}#demo textarea{min-height:150px}}
+
+/* toy 版型：標題跨全寬，下面一列「主角卡｜Demo」並排 */
+.toy-top{position:relative;padding-top:clamp(24px,4vw,48px)}
+.toy-top>header,.toy-top .cover{display:contents}
+.toy-top .cover>div:first-child{margin-bottom:12px}
+@media(min-width:861px){
+  .toy-top{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,2.7fr);column-gap:clamp(16px,2vw,24px);align-items:start}
+  .toy-top .mast,.toy-top .cover>div:first-child{grid-column:1/-1;grid-row:auto}
+  .toy-top .cover>aside{grid-column:1;grid-row:auto}
+  .toy-top>#demo{grid-column:2;padding-top:0;padding-bottom:0}
+  .toy-top h1{font-size:clamp(28px,3vw,38px);margin-top:0;margin-bottom:6px}
+  .toy-top .dek{margin-bottom:16px;max-width:42em}
+}
+/* 主線 */
+.ep-steps,.ep-speed,.ep-undo,.ep-note,.ep-ideas{padding-top:clamp(40px,6vw,72px)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,18px);margin:0;padding-left:0;list-style:none}
+.strip li{margin:0}
+.strip img{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:8px;background:var(--stage)}
+.strip code{display:block;margin-top:8px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;color:var(--accent-ink)}
+.strip span{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.strip li:last-child{grid-column:1/-1}}
+.fx-bars{grid-template-columns:minmax(0,9.6em) minmax(0,1fr) 5.6em}
+.fx-bars .t i.bl{background:var(--pal-2)}
+.fx-bars .t i.fm{background:var(--accent)}
+.fx-bars .v b{background:var(--pal-3-mark);padding-left:3px;padding-right:3px;border-radius:3px}
+@media(max-width:600px){.fx-bars{grid-template-columns:minmax(0,7.2em) minmax(0,1fr) 5em;font-size:14px}}
+.fx-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
+.fx-two h3{font-size:17px;margin-top:0;margin-bottom:8px}
+@media(max-width:760px){.fx-two{grid-template-columns:minmax(0,1fr)}}
+.undo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:clamp(8px,1.6vw,18px)}
+.undo img{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:8px;background:var(--stage)}
+.undo p{margin-top:6px;margin-bottom:0;font-size:15px;line-height:1.5}
+.undo .op{font-family:var(--disp);font-size:clamp(24px,3.4vw,38px);color:var(--mute);margin:0;line-height:1}
+.undo .cmd{border:2px dashed var(--pal-5);border-radius:8px;padding-top:12px;padding-bottom:12px;padding-left:12px;padding-right:12px}
+.undo .cmd code{display:block;font-size:14px;overflow-wrap:anywhere}
+.undo .cmd b{color:var(--pal-5-ink)}
+@media(max-width:700px){.undo{grid-template-columns:minmax(0,1fr);row-gap:10px}.undo .op{text-align:center}.undo img{max-width:240px}}
+.note-sum{font-weight:700;margin-top:0}
+.note-list{margin:0;padding-left:1.2em;max-width:44em}.note-list li{margin-top:8px;margin-bottom:8px}
+.ideas-mini{margin:0;padding-left:1.2em;max-width:44em}
+.ideas-mini li{margin-top:10px;margin-bottom:10px}
+.ideas-mini b{font-size:17px;margin-right:8px}
+.ideas-mini span{font-size:15px;color:var(--mute)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap toy-top">
+<header class="mast-wrap" data-section="header">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">010</p><p class="meta">2026-12-07　<br>多媒體　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>打幾行字<wbr>就做出 3D 零件，<wbr>比 Blender 快 60 倍</h1>
+    <p class="dek">Forma 讓你（或 AI）打幾行「先拿一塊板子、再挖個洞」就做出 3D 零件，比最常見的免費 3D 軟體 Blender 快得多。下面改個數字，圖馬上重畫。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>Forma</p><a class="open" href="https://github.com/wrong-nebula/forma">看原始碼</a>
+        <p class="what">用文字一行一行寫出 3D 零件的引擎</p>
+        <p class="facts"><span><b>★ 1.1 萬</b> GitHub 星</span><span>GPL-3.0：可商用；改了或放進網頁發布要公開原始碼</span></p>
+        <p class="src">wrong-nebula/forma（星數 2026-12-07 查）</p>
+        <p class="also">搭配：<a href="https://www.npmjs.com/package/forma-3d">forma-3d（npm）</a>（1 MB 的瀏覽器版）、<a href="https://pypi.org/project/bpy/">Blender 5.3（bpy）</a>（對照組：老牌 3D 軟體）</p>
+        <p class="why"><b>為什麼是現在</b>本週 GitHub 漲最快的新專案之一：讓 AI 打字就能做 3D 模型（oss.py radar（GitHub 近 30 天新專案），2026-12-07）</p>
+      </aside>
+      <!-- subject:end -->
+    
+    
+  </div>
+</header>
+
+<section data-section="demo" id="demo" aria-label="Demo：打字做 3D 零件">
+  <div class="demo-stage">
+    <p class="demo-hint">預設是一塊<dfn>法蘭</dfn><span class="gloss">（有孔、用螺絲鎖在管子或機器上的金屬板）</span>。把 <code>cyl(0.5, 1)</code> 的 0.5 改成 0.8 看看。</p>
+    <div class="demo-chips" role="group" aria-label="換零件">
+      <button type="button" data-ex="flange" aria-pressed="true">法蘭</button>
+      <button type="button" data-ex="mug" aria-pressed="false">杯子</button>
+      <button type="button" data-ex="gear" aria-pressed="false">齒輪</button>
+      <button type="button" data-ex="bolt" aria-pressed="false">螺栓</button>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-code">
+        <label for="demoCode">零件的寫法：每一行「|」接一道加工，可以直接改</label>
+        <textarea id="demoCode" spellcheck="false" autocomplete="off" autocapitalize="off" rows="9"></textarea>
+        <div class="demo-row">
+          <button type="button" id="demoRun">重畫</button>
+          <button type="button" id="demoBreak" class="demo-break">故意弄壞：把它整個削掉</button>
+          <button type="button" id="demoStl">下載 STL（3D 列印檔）</button>
+        </div>
+        <p class="demo-msg" id="demoMsg" aria-live="polite">載入中…</p>
+      </div>
+      <div class="demo-viewcol">
+        <div class="demo-view"><img id="demoImg" src="step3.png" alt="Forma 畫出來的零件" width="512" height="512"><span class="demo-badge" id="demoBadge" aria-live="polite">載入 1 MB 的引擎中…</span></div>
+        <div class="demo-views" role="group" aria-label="換視角">
+          <button type="button" data-view="iso" aria-pressed="true">斜看</button>
+          <button type="button" data-view="quad" aria-pressed="false">四視圖</button>
+          <button type="button" data-view="front" aria-pressed="false">正面</button>
+          <button type="button" data-view="top" aria-pressed="false">上面</button>
+        </div>
+        <dl class="demo-stats">
+          <div><dt>花了多久</dt><dd class="hl" id="demoMs">—</dd></div>
+          <div><dt>三角形</dt><dd id="demoTris">—</dd></div>
+          <div><dt>可列印</dt><dd id="demoWt">—</dd></div>
+        </dl>
+      </div>
+    </div>
+    </div>
+</section>
+</div>
+
+<section class="wrap ep-steps" id="steps">
+  <h2>每一行「|」就是一道加工：拿一塊板子，挖大洞，再挖四個小洞</h2>
+  <figure>
+    <ol class="strip" aria-label="同一個法蘭的三個階段">
+      <li><span class="crop"><img src="step1.png" alt="第一步：一塊長方形板子" width="400" height="400" loading="lazy"></span><code>box(4, 2, 0.4)</code><span>一塊板子：12 個三角形</span></li>
+      <li><span class="crop"><img src="step2.png" alt="第二步：板子中間多了一個大圓孔" width="400" height="400" loading="lazy"></span><code>| cut(cyl(0.5, 1))</code><span>挖掉中間：144 個三角形</span></li>
+      <li><span class="crop"><img src="step3.png" alt="第三步：四個角落再多四個小圓孔" width="400" height="400" loading="lazy"></span><code>| cut(cyl(0.25, 1), at=[四個角])</code><span>再挖四孔：676 個三角形</span></li>
+    </ol>
+    <figcaption>三張都是 Forma 自己畫的圖（<code>lab/step1–3.forma</code>）。「|」的意思是「把上一行做好的東西交給這一行加工」，像工廠的輸送帶；<dfn>cut</dfn><span class="gloss">（用一個形狀去挖掉另一個形狀）</span>就是車床削料。不用記第幾個點、第幾個面，所以 AI 比較不會寫錯。3D 零件的表面是用很多小三角形拼成的，三角形數越多、形狀越細。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-speed" id="speed">
+  <h2>同一個零件：Blender 要 <span class="nw">0.8 秒</span>，Forma 只要 <span class="nw">0.014 秒</span></h2>
+  <figure>
+    <div class="fx-two">
+      <div>
+        <h3>從開程式到存好 3D 檔</h3>
+        <div class="bars fx-bars" role="img" aria-label="從開程式到存好 3D 檔的時間：Blender 809.5 毫秒；Forma 網頁版 245.1 毫秒；Forma 電腦版 13.6 毫秒">
+          <span>Blender 5.3</span><span class="t"><i class="bl" style="width:100%"></i></span><span class="v">809.5 ms</span>
+          <span>Forma 網頁版</span><span class="t"><i class="fm" style="width:30.3%"></i></span><span class="v">245.1 ms</span>
+          <span>Forma 電腦版</span><span class="t"><i class="fm" style="width:1.7%"></i></span><span class="v"><b>13.6 ms</b></span>
+        </div>
+      </div>
+      <div>
+        <h3>要裝多大</h3>
+        <div class="bars fx-bars" role="img" aria-label="安裝大小：Blender 的 Python 套件 919 MB，Forma 電腦版 3.9 MB，網頁版 1.05 MB">
+          <span>Blender</span><span class="t"><i class="bl" style="width:100%"></i></span><span class="v">919 MB</span>
+          <span>Forma 電腦版</span><span class="t"><i class="fm" style="width:.42%"></i></span><span class="v">3.9 MB</span>
+          <span>Forma 網頁版</span><span class="t"><i class="fm" style="width:.11%"></i></span><span class="v"><b>1.05 MB</b></span>
+        </div>
+        <h3 class="h3b">跑起來吃多少記憶體</h3>
+        <div class="bars fx-bars" role="img" aria-label="峰值記憶體：Blender 370 MB，Forma 電腦版 14.2 MB">
+          <span>Blender</span><span class="t"><i class="bl" style="width:100%"></i></span><span class="v">370 MB</span>
+          <span>Forma 電腦版</span><span class="t"><i class="fm" style="width:3.8%"></i></span><span class="v">14.2 MB</span>
+        </div>
+      </div>
+    </div>
+    <figcaption>本集在 4 核雲端機器上實測（<code>lab/bench.py</code>）：同一個法蘭，各跑 5 次取中位數，計時包含開程式（1 ms＝千分之一秒），809.5 ÷ 13.6 ≈ 60 倍。<b>60 倍裡大部分是 Blender 開起來比較慢</b>：扣掉開程式，Blender 自己算約 234 ms、Forma 約 11 ms（Forma 這個數不含存檔），差約 20 倍。網頁版這裡用 Node（在電腦上跑網頁程式的工具）量，245 ms 大多是開 Node；頁面裡重算只要幾十 ms。記憶體每次會跳動。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-undo" id="undo">
+  <h2>弄壞了不會留下爛攤子：檢查不過就整步退回</h2>
+  <figure>
+    <div class="undo">
+      <div><span class="crop"><img src="step3.png" alt="做好的法蘭" width="400" height="400" loading="lazy"></span><p>做好的法蘭：676 個三角形</p></div>
+      <p class="op" aria-hidden="true">＋</p>
+      <div class="cmd"><code>| cut(box(9, 9, 9))</code><p><b>✖ 被擋下</b>：挖完什麼都不剩（empty result）</p></div>
+      <p class="op" aria-hidden="true">＝</p>
+      <div><span class="crop"><img src="step3.png" alt="還是原本那個法蘭" width="400" height="400" loading="lazy"></span><p>還是原本那個，676 個三角形</p></div>
+    </div>
+    <figcaption>前後兩張是同一張圖，因為零件真的沒變：Forma 預設的「嚴格模式」每一步都檢查結果：有沒有剩東西、表面有沒有自己穿過自己、是不是<dfn>密封</dfn><span class="gloss">（表面沒有破洞、可以 3D 列印）</span>，不合格就自動退回上一版（Demo 的「故意弄壞」按鈕）。AI 寫錯一步也不會毀掉整個零件。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-note" id="note">
+  <h2>要注意</h2>
+  <p class="note-sum">誕生不到 5 天，寫法每天在變；授權在第二天從 MIT 改成 GPL-3.0，拿去做付費 App 前要先想清楚。</p>
+  <ul class="note-list">
+    <li><b>GPL-3.0</b>：可以商用，但把 Forma 包進你的 App 發布，整個 App 也要用 GPL 公開原始碼；像本頁這樣把網頁版送到別人的瀏覽器也算發布。只在自己伺服器上跑就沒有這個義務。剛開源時是 MIT，12 月 3 日的 0.4.2 起改成 GPL。</li>
+    <li><b>只做「多面體」</b>（由很多平面拼成的形狀）：圓柱其實是 32 或 64 片平面，不是真正的曲面；精密機械零件還是要用專業機械繪圖軟體（例如 FreeCAD）。</li>
+  </ul>
+</section>
+
+<section class="wrap ep-ideas" data-section="ideas" id="ideas">
+  <h2>可以拿它做什麼</h2>
+  <ul class="ideas-mini">
+    <li><b>客製零件網頁報價器</b><span>客人在網頁上調尺寸，瀏覽器直接出 3D 圖和 STL，接 3D 列印代工報價（網頁版會送到客人瀏覽器，要照 GPL 開源）。一個週末。</span></li>
+    <li><b>讓 AI 幫你畫收納盒</b><span>把 Forma 接到 Claude，一句話描述抽屜尺寸就生出可列印的分隔盒。一個週末。</span></li>
+    <li><b>Mac 上的「改數字就變形」零件 App</b><span>左邊打字、右邊即時 3D，存成 STL 給 3D 印表機，全離線（要處理 GPL）。一個月。</span></li>
+  </ul>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>跟 Blender 怎麼比、瀏覽器 Demo 怎麼做的</span></summary><div class="body">
+    <p>2026-12-07 在雲端工作區（4 核、沒有顯示卡）實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-010-forma/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    <ul>
+      <li>版本：Forma 原生版從 main 分支 commit <code>089f2df</code>（2026-12-07）用 <code>cargo build --release -p forma-cli</code> 編譯，23.7 秒；網頁版是 npm 的 <code>forma-3d@0.4.5</code>（2026-12-04 發布）；Blender 是 PyPI 的 <code>bpy==5.3.0</code>（Python 3.13）；Node 22.23。</li>
+      <li>對照腳本：<code>lab/flange.forma</code>（Forma）與 <code>lab/blender_flange.py</code>（Blender：方塊縮放成 4×2×0.4，用 EXACT 布林減去 5 個 32 邊圓柱，匯出 GLB）。兩邊都存成 GLB（一種 3D 檔案格式）。</li>
+      <li><code>lab/bench.py</code> 每個跑 5 次，用 <code>os.wait4</code> 拿峰值記憶體。原始數字在 <code>lab/out/bench.json</code>。</li>
+      <li>Demo：<code>lab/entry.js</code> 只把官方的 <code>forma-3d/edge</code> 匯出給頁面，用 esbuild 打包成 <code>forma/forma.bundle.js</code>（8.5 KB）；<code>forma/forma.wasm</code> 是 npm 套件裡的原檔（1,053,118 bytes，sha256 開頭 a07b19d1）。沒有重寫任何運算。</li>
+    </ul>
+    <div class="scroll"><table class="stack"><thead><tr><th>項目</th><th>Blender 5.3</th><th>Forma 網頁版（Node）</th><th>Forma 原生版</th></tr></thead><tbody>
+      <tr><td>5 次（ms）</td><td>767.7／819.5／809.5／819.9／788.4</td><td>略（中位數 245.1）</td><td>13.6／18.9／13.4／14.1／13.3</td></tr>
+      <tr><td>中位數</td><td>809.5 ms</td><td>245.1 ms</td><td>13.6 ms</td></tr>
+      <tr><td>峰值記憶體</td><td>369.9 MB</td><td>100.6 MB</td><td>14.2 MB</td></tr>
+      <tr><td>輸出 GLB</td><td>37.5 KB（342 頂點）</td><td>21.0 KB（330 頂點）</td><td>21.0 KB（330 頂點）</td></tr>
+      <tr><td>安裝大小</td><td>bpy 套件 919 MB</td><td>wasm 1.05 MB</td><td>執行檔 3.9 MB</td></tr>
+    </tbody></table></div>
+    <p>扣掉開程式的時間：<code>lab/out/blender_inner.txt</code>（Blender 腳本內計時，含重設場景、5 次挖洞、存 GLB）5 次中位數 234.4 ms；<code>lab/out/native_eval_inner.txt</code>（Forma 自報的計算時間，不含存檔）中位數 11.05 ms。Blender 這邊用最準的挖洞算法（EXACT）。README 寫原生版約 1.7 MB、網頁版 0.8 MB，本集照預設設定編出來是 3.9 MB、npm 上的網頁版是 1.05 MB。</p>
+    <p>README 寫的是 Blender 1,306.8 ms 對 Forma 15.3 ms（77–89 倍）、Blender 記憶體 223 MB；本集量到的倍數小一點（約 60 倍），方向一致。另外，「杯子＋倒角」<code>cyl(0.4,1)|shell(0.05)|bevel(top_rim,0.02)</code> 在 npm 0.4.5 會被判「表面自己穿過自己」而退回（<code>lab/mug_bevel.npm.out.txt</code>），在 main 分支則自動把倒角縮小後通過（<code>lab/mug_bevel.main.out.txt</code>）：版本之間行為還在變。</p>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>一行 npx，或在網頁裡 import</span></summary><div class="body">
+    <p>下面兩段本集實際跑過（Node 22）。</p>
+    <div class="codehead"><span>命令列：寫一個零件、存成 STL 和預覽圖</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">npx -y forma-3d@0.4.5 eval --strict --out flange.stl --render flange.png &lt;&lt;'EOF'
+flange = box(4, 2, 0.4)
+  | cut(cyl(0.5, 1))
+  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])
+EOF</pre>
+    <div class="codehead"><span>網頁裡（本集 Demo 的做法）</span><button type="button" class="copybtn" data-copy="c2">複製</button></div>
+<pre id="c2">import { loadForma } from "forma-3d/edge";
+const engine = await loadForma(new URL("forma.wasm", location.href));
+const s = engine.createSession();
+s.eval("p = box(1, 1, 1) | cut(cyl(0.3, 2))");      // 失敗會丟錯誤並退回
+const png = s.exportViewPngBytes({ view: "iso", size: 512 });
+const stl = s.exportBytes("stl");</pre>
+    <p>想讓 AI 直接用：它附一個 <dfn>MCP</dfn><span class="gloss">（讓 Claude 這類 AI 呼叫外部工具的標準接法）</span>伺服器 <code>npx -y -p forma-3d forma-3d-mcp</code>，只有 4 個工具。本集沒有實測 AI 寫模型的成功率。</p>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>GPL-3.0；只做多面體；README 有一段要 AI 照做的指示</span></summary><div class="body">
+    <ul>
+      <li><b>授權</b>：repo 的 LICENSE 是 GPL-3.0 原文，npm 套件標 GPL-3.0-or-later。本頁的 <code>forma/forma.wasm</code> 照 GPL 附上 LICENSE，原始碼在 <a href="https://github.com/wrong-nebula/forma">wrong-nebula/forma</a>。</li>
+      <li><b>成熟度</b>：2026-12-02 建立，到 12-07 已有 167 個 commit、26 位作者、194 個 PR、107 個 issue（git log 與 GitHub 搜尋，2026-12-07）。一週 1.1 萬星成長很快，但有大量外部貢獻者與 issue，不像只靠刷星。</li>
+      <li><b>README 裡有一段「貼給 Claude Code，叫它 curl 這份文件並照做」</b>：本集當成資料、沒有照做。自己用之前先讀過那份文件。</li>
+      <li><b>沒實測的</b>：README 的 AI 省 token、通過率數字；STEP 檔（工業 CAD 格式）的品質；Blender 外掛橋接。</li>
+      <li><b>字型做 3D 字</b>：<code>text3d</code> 在本集試跑時字形像點陣字，不適合做招牌。</li>
+    </ul>
+    <div class="scroll"><table class="stack"><thead><tr><th>選擇</th><th>怎麼做零件</th><th>適合</th><th>授權</th></tr></thead><tbody>
+      <tr><td>Forma</td><td>管線文字，嚴格檢查</td><td>給 AI 寫、網頁即時預覽</td><td>GPL-3.0</td></tr>
+      <tr><td>OpenSCAD</td><td>老牌程式碼建模（2010 年起）</td><td>3D 列印社群，範例最多</td><td>GPL-2.0</td></tr>
+      <tr><td>CadQuery／build123d</td><td>Python，真正的曲面（OpenCascade 核心）</td><td>精密機械零件</td><td>Apache-2.0</td></tr>
+      <tr><td>Blender（bpy）</td><td>Python 操作完整 3D 軟體</td><td>動畫、材質、渲染</td><td>GPL-2.0+</td></tr>
+      <tr><td>Manifold</td><td>只做挖洞、合併的函式庫</td><td>自己寫工具的人</td><td>Apache-2.0</td></tr>
+    </tbody></table></div>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>官方說明書、前輩工具，以及跟以前哪幾集接得上</span></summary><div class="body">
+    <ul>
+      <li><a href="https://github.com/wrong-nebula/forma/blob/main/SKILL.md">SKILL.md</a>：給 AI 看的 Forma 說明書，想接到 Claude 先讀它。</li>
+      <li><a href="https://www.npmjs.com/package/forma-3d">forma-3d（npm）</a>：本集 Demo 用的網頁版，也能跑在 Cloudflare Workers 這類雲端函式。</li>
+      <li><a href="https://openscad.org/">OpenSCAD</a>：同樣是「寫程式做 3D」的前輩，可以比較兩邊的寫法。</li>
+      <li><a href="../ep-009-img-auto-parallax/">第 009 集 img-auto-parallax</a>：Forma 畫的零件圖丟進去，就能做出會跟著游標晃的立體商品圖。</li>
+      <li><a href="../ep-003-headroom/">第 003 集 Headroom</a>：同樣是「讓 AI 少讀一點、少出錯」的思路；Forma 的 4 個工具說明只要約 900 個 token。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>7 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/wrong-nebula/forma">wrong-nebula/forma</a>：README、LICENSE、git log（commit 089f2df，2026-12-07 讀取）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:wrong-nebula/forma">GitHub API</a>：11,166 星、898 fork、建立於 2026-12-02T18:09Z（2026-12-07 查詢）</li>
+    <li><a href="https://www.npmjs.com/package/forma-3d">npm：forma-3d</a>：0.4.0（2026-12-02）到 0.4.5（2026-12-04）；0.4.0–0.4.1 是 MIT，0.4.2 起 GPL-3.0-or-later（commit 2d6fa78，2026-12-07 查詢）</li>
+    <li><a href="https://pypi.org/project/bpy/">PyPI：bpy 5.3.0</a>（Blender 官方的 Python 模組）</li>
+    <li><a href="https://www.blender.org/about/license/">Blender 授權說明</a>：原始碼 GPL-2.0-or-later，官方發行版（含 PyPI bpy 5.3.0）因合併其他函式庫標為 GPL-3.0</li>
+    <li><a href="https://github.com/risibility0822/oss-explorer/blob/main/ep-010-forma/lab/out/bench.json">本集實測原始數字 bench.json</a>（2026-12-07）</li>
+    <li><a href="https://github.com/elalish/manifold">elalish/manifold</a>、<a href="https://github.com/CadQuery/cadquery">CadQuery</a>、<a href="https://openscad.org/">OpenSCAD</a>：替代品授權（各自 repo，2026-12-07 讀取）</li>
+    <li>配色：參考 SlideHelper 配色第 33 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>010</i>開源探索誌｜Forma</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-07。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script src="forma/forma.bundle.js"></script>
+<script>
+{
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+
+// ↓ 本集的 Demo：官方 forma-3d WebAssembly 引擎，在瀏覽器裡算與畫
+const EX={
+flange:`flange = box(4, 2, 0.4)
+  | color(0.55, 0.68, 0.85)
+  | cut(cyl(0.5, 1))
+  | cut(cyl(0.25, 1),
+      at=[(-1.4,-0.5,0), (-1.4,0.5,0),
+          (1.4,-0.5,0), (1.4,0.5,0)])`,
+mug:`body = cyl(0.4, 1, segs=64) | shell(0.05)
+handle = arc_tube(center=(0.42,0,0.5), rx=0.25, rz=0.3, start=-90, end=90, r=0.05)
+mug = body | add(handle) | color(0.85, 0.45, 0.3)`,
+gear:`g = gear(24, m=0.1, h=0.3, bore=0.3) | color(0.8, 0.7, 0.3)`,
+bolt:`head = cyl(0.5, 0.3, segs=6)
+shaft = thread(0.2, 0.25, 0.12, 10) | move(0, 0, -1.2)
+bolt = head | add(shaft) | color(0.6, 0.62, 0.65)`
+};
+const $=id=>document.getElementById(id);
+const code=$("demoCode"),img=$("demoImg"),badge=$("demoBadge"),msg=$("demoMsg");
+const st={state:"loading",ex:"flange",view:"iso",runs:0,last:null,lastMs:null,tris:null,error:null,rolledBack:false};
+window.__demo=st;
+let engine=null,sess=null,lastPart=null,url=null,timer=null,composing=false;
+const partName=src=>{const ms=[...src.matchAll(/^([A-Za-z_]\w*)\s*=(?!=)/gm)];return ms.length?ms[ms.length-1][1]:null};
+const setMsg=(html,bad)=>{msg.innerHTML=html;msg.classList.toggle("bad",!!bad)};
+function draw(){
+  const t=performance.now();
+  const png=sess.exportViewPngBytes({part:lastPart,view:st.view,size:512});
+  const ms=performance.now()-t;
+  if(url)URL.revokeObjectURL(url);
+  url=URL.createObjectURL(new Blob([png],{type:"image/png"}));
+  img.src=url;img.alt=`Forma 畫出來的零件：${lastPart}（${st.view}）`;
+  return ms;
+}
+function run(){
+  if(!engine)return;
+  const src=code.value;
+  const t=performance.now();
+  const s=engine.createSession();
+  try{
+    s.eval(src,{strict:true});
+  }catch(e){
+    s.free&&s.free();
+    st.error=String(e.message||e);st.rolledBack=false;
+    badge.textContent="畫面是上一次成功的結果";
+    setMsg(`<b>✖ 這次沒成功</b>：${esc(st.error.slice(0,220))}。右邊保留上一次成功的圖。`,true);
+    return false;
+  }
+  const evalMs=performance.now()-t;
+  if(sess&&sess.free)sess.free();
+  sess=s;lastPart=partName(src);
+  const drawMs=draw();
+  const inv=sess.invariants(lastPart);
+  st.runs++;st.error=null;st.rolledBack=false;st.last=lastPart;st.tris=inv.tris;st.lastMs=evalMs+drawMs;st.state="ready";
+  $("demoMs").textContent=`${(evalMs+drawMs).toFixed(0)} ms`;
+  $("demoTris").textContent=inv.tris.toLocaleString("en-US");
+  $("demoWt").textContent=inv.watertight?"✓ 是":"✗ 否";
+  badge.textContent=`算 ${evalMs.toFixed(1)} ms＋畫 ${drawMs.toFixed(1)} ms`;
+  setMsg(`畫好了：<b>${esc(lastPart)}</b>，${inv.tris.toLocaleString("en-US")} 個三角形。圖是 Forma 自己在你的瀏覽器裡畫的。`);
+  return true;
+}
+const later=()=>{clearTimeout(timer);timer=setTimeout(run,450)};
+code.addEventListener("compositionstart",()=>{composing=true});
+code.addEventListener("compositionend",()=>{composing=false;later()});
+code.addEventListener("input",()=>{if(!composing)later()});
+code.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter"&&!e.isComposing){e.preventDefault();clearTimeout(timer);run()}});
+$("demoRun").addEventListener("click",()=>{clearTimeout(timer);run()});
+document.querySelectorAll("#demo [data-ex]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#demo [data-ex]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  st.ex=b.dataset.ex;code.value=EX[st.ex];clearTimeout(timer);run();
+}));
+document.querySelectorAll("#demo [data-view]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#demo [data-view]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  st.view=b.dataset.view;
+  if(sess&&lastPart){const ms=draw();badge.textContent=`換視角：畫 ${ms.toFixed(1)} ms`}
+}));
+$("demoBreak").addEventListener("click",()=>{
+  if(!sess||!lastPart)return;
+  const before=sess.invariants(lastPart).tris;
+  try{
+    sess.eval(`${lastPart} = ${lastPart} | cut(box(9, 9, 9))`,{strict:true});
+    setMsg("咦，這次居然沒被擋下。",true);
+  }catch(e){
+    const after=sess.invariants(lastPart).tris;
+    st.rolledBack=after===before;st.error=String(e.message||e);
+    draw();
+    badge.textContent="被擋下，已退回上一版";
+    setMsg(`<b>✖ Forma 拒絕了</b>「<code>| cut(box(9, 9, 9))</code>」：${esc(st.error.slice(0,160))}。零件自動退回上一版：之前 ${before} 個三角形，現在還是 ${after} 個。`,true);
+  }
+});
+$("demoStl").addEventListener("click",()=>{
+  if(!sess||!lastPart)return;
+  const bytes=sess.exportBytes("stl",{part:lastPart});
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bytes],{type:"model/stl"}));a.download=`${lastPart}.stl`;
+  document.body.appendChild(a);a.click();a.remove();
+  st.stlBytes=bytes.length;badge.textContent=`STL ${Math.round(bytes.length/1000)} KB 已下載`;
+});
+code.value=EX.flange;
+window.__qaReady=(async()=>{
+  try{
+    const t=performance.now();
+    engine=await window.FormaLib.loadForma(new URL("forma/forma.wasm",location.href));
+    st.loadMs=Math.round(performance.now()-t);
+    run();
+  }catch(e){
+    st.state="error";badge.textContent="引擎載入失敗";
+    setMsg(`<b>引擎載入失敗</b>：${esc(String(e.message||e))}。你的瀏覽器可能不支援 WebAssembly。`,true);
+  }
+})();
+}
+</script>
+</body>
+</html>

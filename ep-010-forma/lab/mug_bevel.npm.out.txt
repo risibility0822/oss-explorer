@@ -1,0 +1,2 @@
+ERR: line 1: invariant violation on 'mug': self-intersecting surface (faces of one shell pass through each other) (auto-rolled back)
+exit=3

@@ -1,0 +1,5 @@
+ok true 27.83 [ 'flange' ] 28.147388999999997
+threw line 1: invariant violation on 'flange': empty result: no geometry is left (for cut/intersect the tool contains the part, the operands do not overlap, or what remains is thinner than the boolean toler
+{"verts":72,"edges":216,"faces":144,"tris":144,"euler":0,"genus":1,"watertight":true,"consistent_winding":true,"non_manifold_edges":0,"non_manifold_verts":0,"boundary_edges":0,"degenerate_faces":0,"nan_verts":0,"components":1,"signed_volume":2.887855484774191,"volume":2.887855484774191,"surface_area
+png 21059 19.688648
+stl 7284 glb 5292

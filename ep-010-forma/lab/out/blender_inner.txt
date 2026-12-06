@@ -1,0 +1,5 @@
+verts=342 faces=172 inner_ms=212.4
+verts=342 faces=172 inner_ms=234.4
+verts=342 faces=172 inner_ms=231.8
+verts=342 faces=172 inner_ms=256.0
+verts=342 faces=172 inner_ms=318.4
