@@ -50,3 +50,4 @@
 - 2026-12-04：機制圖 go() 裡 classList.toggle 的第二參數一定要是布林（!!），undefined 會變成切換，讓前幾步的群組忽隱忽現；qa_check 要檢查每一步 data-s<=step 的群組都沒有 off。vgpu.sh 連不到（MiDaS 模型下載失敗）。
 - 2026-12-04：2026-12-04 起「外框固定、內頁自由」：先問這期最強的是什麼、選 meta.layout（toy／data-story／comparison…），再排版。拿掉目錄時，主角卡要是 .cover 的直接子元素才會在右欄（oss.py card 已處理）；主角卡的配角 what 和 novelty.why 寫短，不然卡片太高會把 Demo 擠出第一屏（第 009 集重做時從 590px 拉到 514px）。
 - 2026-12-04：toy 版型讓主角卡和 Demo 並排：.toy-top 用 grid、header 與 .cover 設 display:contents，外框元件只改 grid 位置（check 允許 grid-column/row/order/align-self）。手機 360px 下 h2 是 keep-all，16 個字以上不帶標點的子句會撐破版面，h2 要短。
+- 2026-12-07：Demo 從程式碼找「最後一個零件名稱」時，只比對行首沒縮排的 name =（/^([A-Za-z_]\w*)\s*=(?!=)/gm）；縮排的續行參數（at=…）會被誤當零件名。另外 PyPI 有 bpy（Blender 5.3），uv 5 秒就裝好（約 1 GB），可以拿 Blender 當 3D 工具的實測對照組；比較時要分開量「含啟動」與「扣掉啟動」，倍數差很多（60 倍 vs 20 倍）。
