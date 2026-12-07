@@ -1,0 +1,156 @@
+{
+ "rustgis": "0.10.0",
+ "python": "3.13.18",
+ "machine": "4 CPU, Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+ "date": "2026-12-07 23:38:30 +0000",
+ "timing_ms": {
+  "session_sample": 3.7260149999838177,
+  "dissolve_africa": 0.9129390000452986,
+  "tissot": 1.3328219999948487
+ },
+ "render_ms": {
+  "mercator": 33.62176800010275,
+  "equirectangular": 35.541133999913654,
+  "robinson": 38.55728399992131,
+  "equalEarth": 39.63051300002007,
+  "mollweide": 37.402910999958294,
+  "winkelTripel": 40.27789799999937,
+  "globe": 45.219387999964056,
+  "northPolar": 27.801485000054527
+ },
+ "layers": {
+  "Cities": 243,
+  "Rivers": 13,
+  "Lakes": 24,
+  "Countries": 177
+ },
+ "geodesic": {
+  "Africa": {
+   "fields": [
+    "area_km2",
+    "count",
+    "perimeter_km"
+   ],
+   "props": [
+    {
+     "area_km2": 29946316.426582217,
+     "count": 51,
+     "perimeter_km": 31762.58280530706
+    }
+   ]
+  },
+  "Greenland": {
+   "fields": [
+    "area_km2",
+    "continent",
+    "economy",
+    "gdp_md",
+    "income_grp",
+    "iso_a3",
+    "name",
+    "perimeter_km",
+    "pop_est",
+    "region_un",
+    "subregion"
+   ],
+   "props": [
+    {
+     "area_km2": 2206662.456041976,
+     "continent": "North America",
+     "economy": "2. Developed region: nonG7",
+     "gdp_md": 3051,
+     "income_grp": "2. High income: nonOECD",
+     "iso_a3": "GRL",
+     "name": "Greenland",
+     "perimeter_km": 9382.301230978392,
+     "pop_est": 56225.0,
+     "region_un": "Americas",
+     "subregion": "Northern America"
+    }
+   ]
+  }
+ },
+ "tissot_count": 55,
+ "tissot_by_projection": {
+  "mercator": [
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -150.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -120.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -90.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -60.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -30.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 0.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 30.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+

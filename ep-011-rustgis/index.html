@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #011｜地圖上格陵蘭跟非洲一樣大，其實只有 7%</title>
+<meta name="description" content="RustGIS：兩個月前開源的純 Rust 免費 GIS。實測墨卡托把格陵蘭放大 14.7 倍；切換 7 種投影看地球怎麼被攤平。">
+<meta property="og:title" content="開源探索誌 #011｜地圖上格陵蘭跟非洲一樣大，其實只有 7%">
+<meta property="og:description" content="RustGIS：兩個月前開源的純 Rust 免費 GIS。實測墨卡托把格陵蘭放大 14.7 倍；切換 7 種投影看地球怎麼被攤平。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-011-rustgis/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-011-rustgis/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 6 組：色1 #264653、色2 #2a9d8f、色3 #e9c46a、色4 #f4a261、色5 #e76f51。重點色＝第 2 色、舞台＝第 3 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#008074,#2a9d8f);
+  --accent-ink:light-dark(#007469,#3aa99a);
+  --accent-soft:light-dark(#d3f3ed,#0a332d);
+  --stage:light-dark(#f3edde,#2f291a);
+  --pal-1:light-dark(#264653,#557785);
+  --pal-1-ink:light-dark(#264653,#789ba9);
+  --pal-1-soft:light-dark(#e1eef3,#212d33);
+  --pal-1-mark:light-dark(#cfeaf6,#264653);
+  --pal-2:light-dark(#23988b,#2a9d8f);
+  --pal-2-ink:light-dark(#00776c,#36a697);
+  --pal-2-soft:light-dark(#d3f3ed,#0a332d);
+  --pal-2-mark:light-dark(#abf6e9,#005951);
+  --pal-3:light-dark(#a88424,#e9c46a);
+  --pal-3-ink:light-dark(#856500,#e9c46a);
+  --pal-3-soft:light-dark(#f5ead1,#352a0e);
+  --pal-3-mark:light-dark(#fee2a1,#614900);
+  --pal-4:light-dark(#c47633,#f4a261);
+  --pal-4-ink:light-dark(#a25603,#f4a261);
+  --pal-4-soft:light-dark(#fee6d5,#3c2514);
+  --pal-4-mark:light-dark(#ffddc5,#713f11);
+  --pal-5:light-dark(#db6547,#e76f51);
+  --pal-5-ink:light-dark(#b74427,#ea7253);
+  --pal-5-soft:light-dark(#ffe4dd,#3f231c);
+  --pal-5-mark:light-dark(#ffdbd2,#763929);
+}
+/* palette:end */
+/* ===== 本集設計（讀過 frontend-design、visual-explainer、eli5-method 與 oss-episode/design.md）=====
+   SUBJECT: 地圖集與製圖桌：經緯線、投影名稱、Tissot 變形圓（地圖學課本那一排一樣大的圓）、比例尺；把橘子皮壓平。
+   COLOR:   SlideHelper 第 6 組（地圖集的海、海岸、沙地、橘紅）。海岸綠（第 2 色）＝非洲，也是全頁重點色；橘紅（第 5 色）＝格陵蘭；深藍綠（第 1 色）＝Tissot 圓；沙色（第 3 色）只當參考線「真實大小」。RustGIS 畫的圖用同一組色碼，圖和頁面講同一種顏色語言。
+   TYPE:    系列字型不變；投影名稱用原文（Mercator…）放在中文名後面，因為讀者以後查資料會用到。
+   LAYOUT:  meta.layout＝toy，從草稿 A 改起：標題跨全寬，下面「主角卡｜Demo」並排。唯一大膽的地方是 Demo 的大地圖與它下面那條「格陵蘭／非洲」比例尺（真實 7.4% 的沙色參考線）。後面三張圖：七種畫法的長條、對答案、一個多月的開發速度。
+   CHECKED: 沒有 30 秒看懂卡片、章節編號、漸層、全大寫小標、「·」資訊串、「→」連結、進場動畫；地圖不用裝飾外框，只用舞台底色。
+   ===== */
+#demo [hidden]{display:none!important}
+#demo .demo-stage{background:var(--stage);border-radius:14px;padding-top:12px;padding-bottom:14px;padding-left:14px;padding-right:14px}
+#demo .demo-hint{font-size:15px;margin-top:0;margin-bottom:10px;line-height:1.6}
+#demo button{min-height:44px;padding-left:12px;padding-right:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px;cursor:pointer}
+#demo button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+#demo .demo-proj{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:10px}
+#demo .demo-proj button{padding-left:4px;padding-right:4px;line-height:1.25;font-size:14px}
+#demo .demo-proj small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+#demo .demo-map{position:relative;border-radius:10px;overflow:hidden;background:var(--bg)}
+#demo .demo-map img{display:block;width:100%;height:auto;aspect-ratio:5/3}
+#demo .demo-tag{position:static;display:block;border:0;border-radius:0;font-size:14px;left:8px;bottom:8px;max-width:calc(100% - 16px);background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:13px;border-radius:6px;padding-top:4px;padding-bottom:4px;padding-left:8px;padding-right:8px}
+#demo .demo-ruler{margin-top:4px;margin-bottom:12px}
+#demo .demo-ruler p{margin-top:0;margin-bottom:6px;font-size:15px;line-height:1.5}
+#demo .demo-ruler .big{font-family:var(--disp);font-weight:800;font-size:clamp(26px,3.4vw,36px);font-variant-numeric:tabular-nums;color:var(--pal-5-ink);margin-right:6px}
+#demo .demo-track{position:relative;height:22px;background:var(--bg);border-radius:6px}
+#demo .demo-track i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--pal-5);transition:width .35s ease}
+#demo .demo-track b{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--pal-3);border-radius:2px}
+#demo .demo-track .af{position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--accent)}
+#demo .demo-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:6px}
+#demo .demo-legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+#demo .demo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;margin-bottom:0}
+#demo .demo-stats div{background:var(--bg);border-radius:8px;padding-top:6px;padding-bottom:8px;padding-left:10px;padding-right:10px}
+#demo .demo-stats dt{font-size:13px;color:var(--mute)}
+#demo .demo-stats dd{margin:0;font-family:var(--disp);font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+.demo-guess{margin-top:16px;background:var(--stage);border-radius:10px;padding-top:10px;padding-bottom:12px;padding-left:12px;padding-right:12px}
+.demo-guess label{display:block;font-size:15px;margin-bottom:6px}
+.demo-guess .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.demo-guess input[type=range]{flex:1 1 180px;min-height:44px;accent-color:var(--accent);cursor:ew-resize}
+.demo-guess output{font-family:var(--disp);font-weight:800;font-size:20px;min-width:3.2em;font-variant-numeric:tabular-nums}
+#demo .demo-ans{margin-top:8px;margin-bottom:0;font-size:15px;line-height:1.6}
+#demo .demo-ans b{color:var(--pal-5-ink)}
+@media(max-width:760px){#demo .demo-stage{display:flex;flex-direction:column}#demo .demo-hint{order:1}#demo .demo-proj{order:2}#demo .demo-map{order:3;aspect-ratio:auto}#demo .demo-map img{height:auto}#demo .demo-tag{position:static;display:block;border:0;border-radius:0;font-size:14px;padding-left:10px;padding-right:10px}#demo .demo-ruler{order:4;margin-top:10px;margin-bottom:0}#demo .demo-proj{display:flex;flex-wrap:wrap}#demo .demo-proj button{flex:1 1 auto;padding-left:10px;padding-right:10px}#demo .demo-proj small{display:none}.toy-top .dek{font-size:16px}#demo .demo-stage{padding-left:10px;padding-right:10px}#demo .demo-hint{font-size:14px}#demo .demo-stats dd{font-size:17px}.toy-top>#demo{padding-top:4px}.toy-top .cover>div:first-child{margin-bottom:8px}}
+
+/* toy 版型：標題跨全寬，下面一列「主角卡｜Demo」並排 */
+.toy-top{position:relative;padding-top:clamp(24px,4vw,48px)}
+.toy-top>header,.toy-top .cover{display:contents}
+.toy-top .cover>div:first-child{margin-bottom:12px}
+@media(min-width:861px){
+  .toy-top{display:grid;grid-template-rows:auto auto auto 1fr;grid-template-columns:minmax(280px,1fr) minmax(0,2.7fr);column-gap:clamp(16px,2vw,24px);align-items:start}
+  .toy-top .mast,.toy-top .cover>div:first-child{grid-column:1/-1;grid-row:auto}
+  .toy-top .cover>aside{grid-column:1;grid-row:auto}
+  .toy-top>#demo{grid-column:2;grid-row:span 2;padding-top:0;padding-bottom:0}
+  .toy-top>.demo-guess{grid-column:1;align-self:start}
+  .toy-top h1{font-size:clamp(28px,3vw,38px);margin-top:0;margin-bottom:6px}
+  .toy-top .dek{margin-bottom:16px;max-width:42em}
+}
+/* 主線 */
+.ep-bars,.ep-check,.ep-speed,.ep-note,.ep-ideas{padding-top:clamp(40px,6vw,72px)}
+.px-bars{grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.6em;font-size:15px}
+.px-bars .t i{background:var(--pal-5)}
+.px-bars .t i.eq{background:var(--accent)}
+.px-bars .v b{color:var(--pal-5-ink)}
+.px-bars[style*="--ref"] .t::after{background:var(--pal-3);width:3px}
+.px-bars small{display:block;font-size:13px;color:var(--mute)}
+.ref-note{font-size:14px;color:var(--mute);margin-top:8px;margin-bottom:0}
+.ref-note i{display:inline-block;width:3px;height:14px;background:var(--pal-3);vertical-align:-2px;margin-right:8px}
+@media(max-width:600px){.px-bars{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 4.2em;font-size:14px}}
+.pair{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.pair th,.pair td{text-align:left;padding-top:8px;padding-bottom:8px;padding-right:10px;border-bottom:1px solid var(--line)}
+.pair td.n{font-family:var(--disp);font-weight:800}
+.pair td .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--pal-1);vertical-align:0}
+.dots{display:grid;grid-template-columns:minmax(0,6.6em) minmax(0,1fr) 4.4em;gap:10px 12px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.dots .ax{position:relative;height:24px;border-bottom:1px solid var(--line)}
+.dots .ax i{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%}
+.dots .ax i.rg{background:var(--pal-1)}
+.dots .ax i.pp{border:3px solid var(--pal-5);background:transparent;width:16px;height:16px;top:4px;margin-left:-8px}
+.dots .v{text-align:right}
+.dots .scale{grid-column:2;position:relative;height:18px;font-size:13px;color:var(--mute)}
+.dots .scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.dots-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:10px}
+.dots-key b{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;background:var(--pal-1)}
+.dots-key b.pp{background:transparent;border:3px solid var(--pal-5)}
+.weeks{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end;height:180px;margin:0;padding-left:0;list-style:none}
+.weeks>div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;margin:0;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.weeks>div i{display:block;background:var(--pal-1);border-radius:4px 4px 0 0;margin-top:4px}
+.weeks>div.part i{background:var(--pal-1-soft);outline:1px dashed var(--pal-1)}
+.weeks>div.rel span::after{content:" ▼";color:var(--ink)}
+.weeks>div em{font-style:normal;font-weight:700;color:var(--ink)}
+.weeks-x{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+.crop-polar{display:block;overflow:hidden;border-radius:8px;aspect-ratio:2/1;max-width:560px}
+.crop-polar img{display:block;width:100%;height:auto;margin-top:-6%}
+.note-sum{font-weight:700;margin-top:0}
+.note-list{margin:0;padding-left:1.2em;max-width:44em}.note-list li{margin-top:8px;margin-bottom:8px}
+.ideas-mini{margin:0;padding-left:1.2em;max-width:44em}
+.ideas-mini li{margin-top:10px;margin-bottom:10px}
+.ideas-mini b{font-size:17px;margin-right:8px}
+.ideas-mini span{font-size:15px;color:var(--mute)}
+.nw{white-space:nowrap}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap toy-top">
+<header class="mast-wrap" data-section="header">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">011</p><p class="meta">2026-12-08　<br>地圖與地理空間　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>地圖上格陵蘭<wbr>跟非洲一樣大，<wbr>其實只有 7%</h1>
+    <p class="dek">把圓的地球攤成一張紙，一定有地方被拉大。RustGIS 是兩個月前開源的免費<dfn>GIS</dfn><span class="gloss">（畫地圖、算距離面積的軟體）</span>，下面 7 種攤法都是它畫的。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>RustGIS</p><a class="open" href="https://github.com/opengeos/RustGIS">看原始碼</a>
+        <p class="what">用 Rust 寫的免費地圖分析軟體</p>
+        <p class="facts"><span><b>★ 約 3,300</b> GitHub 星</span><span>Apache-2.0：可免費商用</span></p>
+        <p class="src">opengeos/RustGIS（星數 2026-12-08 查）</p>
+        <p class="also">搭配：<a href="https://github.com/pyproj4/pyproj">pyproj</a>（對答案用：老牌座標轉換套件）、<a href="https://www.naturalearthdata.com/">Natural Earth 1:110m</a>（RustGIS 內建的世界國界資料）</p>
+        <p class="why"><b>新在哪</b>58 天 2,698 個 commit、出了 10 個版本；10 月 10 日開源（2026-10-10）</p>
+      </aside>
+      <!-- subject:end -->
+    
+    
+    
+    
+  </div>
+</header>
+
+<section data-section="demo" id="demo" aria-label="Demo：切換 7 種地圖投影">
+  <div class="demo-stage">
+    <p class="demo-hint">橘紅＝格陵蘭、綠＝非洲；深色圓在地球上<b>全部一樣大</b>（半徑 800 公里）。圖都是 RustGIS 預先畫好的。</p>
+    <div class="demo-proj" role="group" aria-label="換一種攤平地球的方法（投影）">
+      <button type="button" data-p="0" aria-pressed="true">墨卡托<small>Mercator</small></button>
+      <button type="button" data-p="1" aria-pressed="false">經緯格<small>Plate Carrée</small></button>
+      <button type="button" data-p="2" aria-pressed="false">Robinson<small>各讓一點</small></button>
+      <button type="button" data-p="3" aria-pressed="false">Winkel<small>各讓一點</small></button>
+      <button type="button" data-p="4" aria-pressed="false">Equal Earth<small>等面積</small></button>
+      <button type="button" data-p="5" aria-pressed="false">Mollweide<small>等面積</small></button>
+      <button type="button" data-p="6" aria-pressed="false">地球儀<small>不攤平</small></button>
+    </div>
+    <div class="demo-ruler">
+      <p><span class="big" id="demoPct">108.1%</span><span id="demoSay">格陵蘭在這張圖上看起來是非洲的 108.1%，被吹大 14.7 倍</span><span class="nw">（真實 7.4%）</span></p>
+      <div class="demo-track" role="img" id="demoTrack" aria-label="格陵蘭在圖上相對非洲的大小"><i id="demoBar" style="width:98.3%"></i><b style="left:6.7%"></b><span class="af" style="left:auto"></span></div>
+      <div class="demo-legend"><span style="--c:var(--pal-5)">圖上格陵蘭的大小</span><span style="--c:var(--pal-3)">真實大小（7.4%）</span><span style="--c:var(--accent)">非洲（100%）</span></div>
+    </div>
+    <div class="demo-map"><img id="demoImg" src="maps/mercator.webp" alt="RustGIS 用墨卡托投影畫的世界地圖" width="1200" height="720"><span class="demo-tag" id="demoTag" aria-live="polite">墨卡托：網路地圖的平面攤法</span></div>
+  </div>
+</section>
+<div class="demo-guess">
+      <label for="demoGuess">先別看答案：你覺得格陵蘭真正的面積是非洲的幾 %？</label>
+      <div class="row"><input type="range" id="demoGuess" min="1" max="100" step="1" value="50"><output id="demoGuessOut" for="demoGuess">50%</output><button type="button" id="demoReveal">看答案</button></div>
+      <p class="demo-ans" id="demoAns" aria-live="polite" hidden></p>
+    </div>
+</div>
+
+<section class="wrap ep-bars" id="bars">
+  <h2>墨卡托把格陵蘭放大 <span class="nw">14.7 倍</span>，等面積的畫法幾乎剛好</h2>
+  <figure>
+    <div class="bars px-bars" role="img" style="--ref:6.7%" aria-label="六種投影上格陵蘭看起來是非洲的幾%：墨卡托 108.1%，經緯格 26.4%，Winkel 16.0%，Robinson 13.8%，Equal Earth 7.3%，Mollweide 7.3%；真實 7.4%">
+      <span>墨卡托<small>Mercator</small></span><span class="t"><i style="width:98.3%"></i></span><span class="v"><b>108.1%</b></span>
+      <span>經緯格<small>Plate Carrée</small></span><span class="t"><i style="width:24%"></i></span><span class="v">26.4%</span>
+      <span>Winkel<small>各讓一點</small></span><span class="t"><i style="width:14.5%"></i></span><span class="v">16.0%</span>
+      <span>Robinson<small>各讓一點</small></span><span class="t"><i style="width:12.5%"></i></span><span class="v">13.8%</span>
+      <span>Equal Earth<small>等面積</small></span><span class="t"><i class="eq" style="width:6.6%"></i></span><span class="v">7.3%</span>
+      <span>Mollweide<small>等面積</small></span><span class="t"><i class="eq" style="width:6.6%"></i></span><span class="v">7.3%</span>
+    </div>
+    <p class="ref-note"><i></i>沙色直線＝真實大小：格陵蘭是非洲的 7.4%</p>
+    <figcaption>長條＝圖上格陵蘭面積 ÷ 圖上非洲面積。輪廓由 RustGIS 匯出，再用 <dfn>pyproj</dfn><span class="gloss">（另一套專門把地球上的位置換算到平面的工具）</span>換算量面積。真實面積：格陵蘭 220.7 萬 km²、非洲 2,994.6 萬 km²。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-check" id="check">
+  <h2>RustGIS 自己會量變形，跟 pyproj 對答案多半差 1%，最多 2.1%</h2>
+  <figure>
+    <div class="dots" role="img" aria-label="北緯 60 度的圓被放大幾倍（相對赤道）：墨卡托 RustGIS 3.96、pyproj 4.00；經緯格 2.00 對 2.00；Robinson 1.50 對 1.47；Winkel 1.50 對 1.52；Equal Earth 1.00 對 1.00；Mollweide 0.99 對 1.00">
+      <span>墨卡托</span><span class="ax"><i class="pp" style="left:96.9%"></i><i class="rg" style="left:95.6%"></i></span><span class="v">差 1.0%</span>
+      <span>經緯格</span><span class="ax"><i class="pp" style="left:34.4%"></i><i class="rg" style="left:34.4%"></i></span><span class="v">差 0.3%</span>
+      <span>Robinson</span><span class="ax"><i class="pp" style="left:17.8%"></i><i class="rg" style="left:18.7%"></i></span><span class="v">差 2.1%</span>
+      <span>Winkel</span><span class="ax"><i class="pp" style="left:19.4%"></i><i class="rg" style="left:18.7%"></i></span><span class="v">差 1.0%</span>
+      <span>Equal Earth</span><span class="ax"><i class="pp" style="left:3.1%"></i><i class="rg" style="left:3.1%"></i></span><span class="v">差 0.0%</span>
+      <span>Mollweide</span><span class="ax"><i class="pp" style="left:3.1%"></i><i class="rg" style="left:2.8%"></i></span><span class="v">差 1.0%</span>
+      <span class="scale" aria-hidden="true"><span style="left:3.1%">1 倍</span><span style="left:34.4%">2 倍</span><span style="left:65.6%">3 倍</span><span style="left:96.9%">4 倍</span></span>
+    </div>
+    <p class="dots-key"><span><b></b>RustGIS 算的</span><span><b class="pp"></b>pyproj 算的</span></p>
+    <figcaption>每一列是「<span class="nw">北緯 60°</span>（挪威、阿拉斯加一帶）的圓比赤道的圓大幾倍」。RustGIS 的 <dfn>Tissot 圓</dfn><span class="gloss">（在地球上畫一排一樣大的圓，看地圖把它們變多大）</span>工具會在每個圓附上這個倍率；pyproj 在同一點算一次對答案。墨卡托理論上剛好 4 倍。唯一明顯的差異在 Robinson 的北緯 30°：RustGIS 說 0.97、pyproj 說 0.92，差 6%，原因沒查到（可能兩邊做 Robinson 查表的方法不同）。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-speed" id="speed">
+  <h2>誕生 58 天、<span class="nw">2,698 次</span>修改，最忙的一週是第一週的 1.5 倍</h2>
+  <figure>
+    <div class="weeks" role="img" aria-label="RustGIS 每週的修改次數，從 10 月 10 日起：272、297、252、225、318、371、398、412，最後一週只有 3 天 153">
+      <div class="rel"><span>272</span><i style="height:66%"></i></div>
+      <div><span>297</span><i style="height:72%"></i></div>
+      <div><span>252</span><i style="height:61%"></i></div>
+      <div class="rel"><span>225</span><i style="height:55%"></i></div>
+      <div><span>318</span><i style="height:77%"></i></div>
+      <div><span>371</span><i style="height:90%"></i></div>
+      <div><span>398</span><i style="height:97%"></i></div>
+      <div class="rel"><span>412</span><i style="height:100%"></i></div>
+      <div class="part"><span>153</span><i style="height:37%"></i></div>
+    </div>
+    <div class="weeks-x" aria-hidden="true"><span>10/10</span><span>10/17</span><span>10/24</span><span>10/31</span><span>11/7</span><span>11/14</span><span>11/21</span><span>11/28</span><span>12/5</span></div>
+    <figcaption>每根是一週的 <dfn>commit</dfn><span class="gloss">（一次存進版本紀錄的修改）</span>數，用 git 數的（<code>lab/repo_stats.sh</code>，到 12 月 7 日）。標 ▼ 的三週各發了 0.1、0.5、0.9；虛線那週只有 3 天，0.10 在 12 月 6 日發布。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-note" id="note">
+  <h2>要注意</h2>
+  <p class="note-sum">功能清單比成熟度跑得快：本集就踩到一個畫錯的地方。</p>
+  <figure>
+    <span class="crop-polar"><img src="maps/northPolar.webp" alt="RustGIS 用北極投影畫全世界：美國與加拿大被拉成尖角，赤道附近的圓變成碎片" width="1200" height="720" loading="lazy"></span>
+    <figcaption>用「從北極往下看」的攤法畫全世界時，跨到南半球的國家被拉成尖角、赤道附近的圓碎掉。這種攤法本來只該畫北半球，但軟體沒擋也沒警告。</figcaption>
+  </figure>
+  <ul class="note-list">
+    <li><b>Apache-2.0</b>：可免費商用、改了不用公開。內建 AI 助手會把資料送給你選的 AI 服務，敏感資料請用在自己電腦上跑的 AI。</li>
+    <li>要 <b>Python 3.12 以上</b>；改版很快，升級前先重跑你的腳本。</li>
+  </ul>
+</section>
+
+<section class="wrap ep-ideas" data-section="ideas" id="ideas">
+  <h2>可以拿它做什麼</h2>
+  <ul class="ideas-mini">
+    <li><b>地理課的「地圖說謊」教材</b><span>像上面的 Demo 讓學生切換、猜大小，圖用 RustGIS 預先畫好。一個週末。</span></li>
+    <li><b>新聞地圖出圖機器人</b><span>丟一份有座標的資料，伺服器自動挑等面積攤法、上色、出圖。一個月。</span></li>
+    <li><b>讓 AI 幫你查地圖資料</b><span>接上它內建的 <dfn>MCP</dfn><span class="gloss">（讓 AI 呼叫外部工具的接口）</span>，問「捷運站 500 公尺內有幾間咖啡店」就拿到圖和數字。一個週末。</span></li>
+  </ul>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>RustGIS 0.10.0 的 Python 套件，四支腳本、原始輸出都在 lab/</span></summary><div class="body">
+    <p>2026-12-08 在雲端工作區（4 核、Linux、Python 3.13.18）實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-011-rustgis/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    <ul>
+      <li><code>render.py</code>：開 RustGIS 內建的世界範例（243 個城市、177 個國家），選出非洲 51 國並用 <code>dissolve</code> 合併、選出格陵蘭，用 <code>calculateGeometry</code> 算測地面積，對 8 種投影各跑一次 <code>tissot</code> 並 <code>to_png</code> 出圖（每張 3 次取中位數）。輸出 <code>out/render_log.json</code>、8 張 PNG、3 個 GeoJSON。</li>
+      <li><code>measure.py</code>：用 pyproj 3.8.0 把 RustGIS 匯出的輪廓換算到 6 種投影量面積，並跟 RustGIS 的 <code>area_scale</code> 對答案（同一點的倍率，也存了整個圓量出來的值），輸出 <code>out/measure.json</code>。Winkel Tripel 要寫 <code>+proj=wintri +lat_1=50.467</code>，PROJ 預設的 lat_1=0 是另一種投影（第一版用錯，被審查抓到後修正）。地球儀與北極投影沒有量（一次只看得到半個地球）。</li>
+      <li><code>time_render.py</code>：整支 render.py（開專案、合併非洲、畫 8 張圖、算面積）跑 3 次，含啟動 Python：1.06／1.14／1.06 秒，中位數 1.06 秒，記憶體峰值約 119 MB。每張圖 28–45 毫秒（1 毫秒＝千分之一秒）。</li>
+      <li><code>repo_stats.sh</code>：用 git 數 commit、作者與版本日期，輸出 <code>out/repo_stats.txt</code>。</li>
+      <li><code>to_webp.py</code>：PNG 轉成頁面用的 WebP（每張約 28–54 KB）。</li>
+    </ul>
+    <div class="scroll"><table class="pair"><thead><tr><th>投影</th><th>圖上格陵蘭／非洲</th><th>被吹大</th><th>出圖（ms）</th></tr></thead><tbody>
+      <tr><td>墨卡托</td><td>108.1%</td><td>14.67 倍</td><td>33.6</td></tr>
+      <tr><td>經緯格</td><td>26.4%</td><td>3.59 倍</td><td>35.5</td></tr>
+      <tr><td>Robinson</td><td>13.8%</td><td>1.88 倍</td><td>38.6</td></tr>
+      <tr><td>Winkel Tripel</td><td>16.0%</td><td>2.17 倍</td><td>40.3</td></tr>
+      <tr><td>Equal Earth</td><td>7.3%</td><td>0.99 倍</td><td>39.6</td></tr>
+      <tr><td>Mollweide</td><td>7.3%</td><td>0.99 倍</td><td>37.4</td></tr>
+      <tr><td>地球儀</td><td>（沒量）</td><td>—</td><td>45.2</td></tr>
+      <tr><td>北極投影</td><td>（沒量，有破圖）</td><td>—</td><td>27.8</td></tr>
+    </tbody></table></div>
+    <p>世界地圖是內建的簡化版（Natural Earth 1:110m），省略小島，面積跟百科數字差幾 %。出圖範圍是南緯 58° 到北緯 84°（地球儀與北極投影除外）。墨卡托量面積時裁到南北緯 85° 以內（網路地圖也只畫到這裡）；格陵蘭最北約 83.6°，不受影響。</p>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>pip 裝好，五行畫出等面積世界地圖</span></summary><div class="body">
+    <div class="codehead"><span>Python 3.12 以上；本集實際跑過（只是把 render.py 精簡）</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">pip install rustgis==0.10.0
+
+import rustgis
+s = rustgis.Session(sample=True)                 # 內建世界範例
+s.run("map.projection", type="equalEarth")      # 換成等面積攤法
+s.run_tool("tissot", spacing=30, radius=800)     # 一排一樣大的圓
+s.zoom_to(s["Countries"])
+s.to_png("world.png", width=1200, height=720)</pre>
+    <p>也可以不裝：RustGIS 有網頁版（web.rustgis.app，編譯成 WebAssembly 在瀏覽器裡跑），以及 Windows、macOS、Linux 桌面版和手機版。本集只實測 Python 套件。</p>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>Apache-2.0 可商用；跟 QGIS、GeoPandas 比</span></summary><div class="body">
+    <ul>
+      <li><b>授權</b>：repo 的 LICENSE 原文是 Apache License 2.0（2026-12-08 讀）。內建範例資料 Natural Earth 是公有領域。網路底圖、AI 模型等外部服務各有自己的條款。</li>
+      <li><b>本集看到的問題</b>：北極投影畫全世界會破圖且沒有警告；<code>layer.style("single", color=…)</code> 的 color 參數不生效，要改用 <code>s.run("layer.color", …)</code>；Tissot 的 <code>area_scale</code> 是圓心的點值，不是整個圓的平均。</li>
+      <li><b>成熟度</b>：2026-12-07 23:38 UTC 有 192 個未關閉的 issue 與 PR；repo 裡有給 AI 寫程式用的 AGENTS.md，開發速度很快，介面可能還會變。</li>
+    </ul>
+    <div class="scroll"><table class="pair stack"><thead><tr><th>工具</th><th>授權</th><th>適合</th></tr></thead><tbody>
+      <tr><td>RustGIS</td><td>Apache-2.0</td><td>想要一個程式同時有桌面、網頁、Python、AI 接口；能接受新專案的變動</td></tr>
+      <tr><td>QGIS</td><td>GPL-2.0 以上</td><td>最成熟的免費桌面 GIS，外掛多；包進你的產品發布要開源</td></tr>
+      <tr><td>GeoPandas＋pyproj</td><td>BSD-3／MIT</td><td>只要在 Python 裡做分析與出圖，不需要介面</td></tr>
+    </tbody></table></div>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>作者的其他地圖工具，以及跟第 5 集搭配</span></summary><div class="body">
+    <ul>
+      <li><a href="https://github.com/opengeos">opengeos</a>：RustGIS 作者吳秋生（Qiusheng Wu）的組織，也做了 leafmap、geemap 這些 Python 地圖套件。</li>
+      <li><a href="https://github.com/opengeos/geolibre-rust">GeoLibre</a>：RustGIS 內建 1,000 多個地形、水文、光達分析工具的來源。</li>
+      <li><a href="../ep-005-mosaic/">第 5 集 Mosaic</a>：在瀏覽器裡一拖就重算 300 萬筆資料。RustGIS 能把地圖資料輸出成 GeoParquet，再交給 Mosaic 做可以拖拉篩選的圖表。</li>
+      <li><a href="../ep-010-forma/">第 10 集 Forma</a>：同樣是純 Rust、同樣能接 AI 的新工具；RustGIS 也能把地形輸出成 STL 3D 檔。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>10 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/opengeos/RustGIS">opengeos/RustGIS</a>（README、功能表；commit 6cc18cf，2026-12-07）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:opengeos/RustGIS">GitHub API</a>：3,274 星、488 fork、建立於 2026-10-10、Apache-2.0（2026-12-08 查）</li>
+    <li><a href="https://github.com/opengeos/RustGIS/blob/main/LICENSE">LICENSE 原文</a>（Apache License 2.0，2026-12-08 讀）</li>
+    <li><a href="https://pypi.org/project/rustgis/0.10.0/">PyPI rustgis 0.10.0</a>（Linux x64 wheel 43.7 MB，2026-12-08 查）</li>
+    <li><a href="https://github.com/opengeos/RustGIS/blob/main/docs/python.md">RustGIS Python 文件</a>（Session、run_tool、to_png 的用法）</li>
+    <li><a href="https://github.com/opengeos/RustGIS/blob/main/ATTRIBUTION.md">ATTRIBUTION.md</a>：範例資料是 Natural Earth 1:110m、公有領域</li>
+    <li><a href="https://github.com/opengeos/RustGIS/releases/tag/v0.10.0">v0.10.0</a>（tag 日期 2026-12-06，由 git 確認）</li>
+    <li><a href="https://pypi.org/project/pyproj/3.8.0/">pyproj 3.8.0</a>（對答案用）</li>
+    <li><a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth 使用條款</a>（公有領域）</li>
+    <li><a href="https://en.wikipedia.org/wiki/Tissot%27s_indicatrix">Tissot's indicatrix（維基百科）</a>：用一樣大的圓檢查地圖變形的方法</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 精選配色第 6 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>011</i>開源探索誌｜RustGIS</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-08。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script>
+{
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+// Demo：資料來自 lab/out/measure.json 與 render_log.json（2026-12-08 實跑）
+const REAL=7.4, MAX=110;
+const P=[
+ {f:"mercator",zh:"墨卡托",tag:"墨卡托：網路地圖的平面攤法，形狀對、越往南北越被吹大",r:108.1,x:14.67},
+ {f:"equirectangular",zh:"經緯格",tag:"經緯格：經度、緯度直接當橫、直座標，最簡單，南北被拉寬",r:26.4,x:3.59},
+ {f:"robinson",zh:"Robinson",tag:"Robinson：大小和形狀各錯一點，看起來最順眼",r:13.8,x:1.88},
+ {f:"winkelTripel",zh:"Winkel",tag:"Winkel Tripel：另一種折衷，把大小、形狀、距離的錯平均分攤",r:16.0,x:2.17},
+ {f:"equalEarth",zh:"Equal Earth",tag:"Equal Earth：等面積，大小都對，代價是邊緣的形狀被壓斜",r:7.3,x:0.99},
+ {f:"mollweide",zh:"Mollweide",tag:"Mollweide：等面積的橢圓世界地圖",r:7.3,x:0.99},
+ {f:"globe",zh:"地球儀",tag:"地球儀：沒有攤平就不會變形，但一次只看得到半個地球",r:null,x:null}
+];
+const $=id=>document.getElementById(id);
+const btns=[...document.querySelectorAll("#demo .demo-proj button")];
+const show=i=>{const p=P[i];btns.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));
+  $("demoImg").src=`maps/${p.f}.webp`;$("demoImg").alt=`RustGIS 用${p.zh}畫的世界地圖`;$("demoTag").textContent=p.tag;
+  if(p.r==null){$("demoPct").textContent="—";$("demoSay").textContent="地球儀沒有攤平，格陵蘭和非洲不在同一面，沒辦法並排比";$("demoBar").style.width="0%"}
+  else{$("demoPct").textContent=`${p.r.toFixed(1)}%`;$("demoSay").textContent=p.x<1.1?`格陵蘭在這張圖上看起來是非洲的 ${p.r.toFixed(1)}%，大小幾乎是對的`:`格陵蘭在這張圖上看起來是非洲的 ${p.r.toFixed(1)}%，被吹大 ${p.x.toFixed(1)} 倍`;$("demoBar").style.width=`${Math.min(100,p.r/MAX*100)}%`}
+  $("demoTrack").setAttribute("aria-label",p.r==null?"地球儀：不比較":`圖上格陵蘭是非洲的 ${p.r.toFixed(1)}%，真實 ${REAL}%`);
+  window.__demoState={i,f:p.f,r:p.r}};
+btns.forEach(b=>b.addEventListener("click",()=>show(+b.dataset.p)));
+document.querySelector("#demo .demo-track b").style.left=`${REAL/MAX*100}%`;
+document.querySelector("#demo .demo-track .af").style.left=`${100/MAX*100}%`;
+const g=$("demoGuess"),go=$("demoGuessOut");g.addEventListener("input",()=>{go.textContent=`${g.value}%`});
+$("demoReveal").addEventListener("click",()=>{const v=+g.value,a=$("demoAns");a.hidden=false;
+  const k=v/REAL;a.innerHTML=`真實是 <b>${REAL}%</b>：格陵蘭 220.7 萬 km²、非洲 2,994.6 萬 km²（RustGIS 把地球當橢圓球來算）。你猜 ${esc(v)}%，${k>=1.5?`是真實的 ${esc(k.toFixed(1))} 倍，多半是被墨卡托騙了`:k>=0.67?"很接近，你看的地圖應該不是墨卡托":"比真實還小"}。地圖已換成等面積的 Equal Earth。`;show(4)});
+show(0);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4629 @@
+{
+ "rustgis": "0.10.0",
+ "python": "3.13.18",
+ "machine": "4 CPU, Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+ "date": "2026-12-07 23:38:30 +0000",
+ "timing_ms": {
+  "session_sample": 3.7260149999838177,
+  "dissolve_africa": 0.9129390000452986,
+  "tissot": 1.3328219999948487
+ },
+ "render_ms": {
+  "mercator": 33.62176800010275,
+  "equirectangular": 35.541133999913654,
+  "robinson": 38.55728399992131,
+  "equalEarth": 39.63051300002007,
+  "mollweide": 37.402910999958294,
+  "winkelTripel": 40.27789799999937,
+  "globe": 45.219387999964056,
+  "northPolar": 27.801485000054527
+ },
+ "layers": {
+  "Cities": 243,
+  "Rivers": 13,
+  "Lakes": 24,
+  "Countries": 177
+ },
+ "geodesic": {
+  "Africa": {
+   "fields": [
+    "area_km2",
+    "count",
+    "perimeter_km"
+   ],
+   "props": [
+    {
+     "area_km2": 29946316.426582217,
+     "count": 51,
+     "perimeter_km": 31762.58280530706
+    }
+   ]
+  },
+  "Greenland": {
+   "fields": [
+    "area_km2",
+    "continent",
+    "economy",
+    "gdp_md",
+    "income_grp",
+    "iso_a3",
+    "name",
+    "perimeter_km",
+    "pop_est",
+    "region_un",
+    "subregion"
+   ],
+   "props": [
+    {
+     "area_km2": 2206662.456041976,
+     "continent": "North America",
+     "economy": "2. Developed region: nonG7",
+     "gdp_md": 3051,
+     "income_grp": "2. High income: nonOECD",
+     "iso_a3": "GRL",
+     "name": "Greenland",
+     "perimeter_km": 9382.301230978392,
+     "pop_est": 56225.0,
+     "region_un": "Americas",
+     "subregion": "Northern America"
+    }
+   ]
+  }
+ },
+ "tissot_count": 55,
+ "tissot_by_projection": {
+  "mercator": [
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -150.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -120.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -90.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -60.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -30.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 0.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 30.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 60.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 90.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 120.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 150.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": -150.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": -120.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": -90.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": -60.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": -30.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": 0.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": 30.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": 60.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": 90.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": 120.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": 150.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.0067,
+    "area_scale": 1.0067,
+    "b": 1.0,
+    "h": 1.0067,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": -150.0,
+    "max_angle": 0.3848,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.0067,
+    "area_scale": 1.0067,
+    "b": 1.0,
+    "h": 1.0067,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": -120.0,
+    "max_angle": 0.3848,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.0067,
+    "area_scale": 1.0067,
+    "b": 1.0,
+    "h": 1.0067,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": -90.0,
+    "max_angle": 0.3848,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.0067,
+    "area_scale": 1.0067,
+    "b": 1.0,
+    "h": 1.0067,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": -60.0,
+    "max_angle": 0.3848,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.0067,
+    "area_scale": 1.0067,
+    "b": 1.0,
+    "h": 1.0067,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": -30.0,
+    "max_angle": 0.3848,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.0067,
+    "area_scale": 1.0067,
+    "b": 1.0,
+    "h": 1.0067,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": 0.0,
+    "max_angle": 0.3848,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.0067,
+    "area_scale": 1.0067,
+    "b": 1.0,
+    "h": 1.0067,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": 30.0,
+    "max_angle": 0.3848,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.0067,
+    "area_scale": 1.0067,
+    "b": 1.0,
+    "h": 1.0067,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": 60.0,
+    "max_angle": 0.3848,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.0067,
+    "area_scale": 1.0067,
+    "b": 1.0,
+    "h": 1.0067,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": 90.0,
+    "max_angle": 0.3848,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.0067,
+    "area_scale": 1.0067,
+    "b": 1.0,
+    "h": 1.0067,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": 120.0,
+    "max_angle": 0.3848,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.0067,
+    "area_scale": 1.0067,
+    "b": 1.0,
+    "h": 1.0067,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": 150.0,
+    "max_angle": 0.3848,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": -150.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": -120.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": -90.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": -60.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": -30.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": 0.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": 30.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": 60.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": 90.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": 120.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.1596,
+    "area_scale": 1.3378,
+    "b": 1.1537,
+    "h": 1.1596,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": 150.0,
+    "max_angle": 0.2889,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": -150.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": -120.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": -90.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": -60.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": -30.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": 0.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": 30.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": 60.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": 90.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": 120.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   },
+   {
+    "a": 1.9983,
+    "area_scale": 3.9866,
+    "b": 1.995,
+    "h": 1.9983,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": 150.0,
+    "max_angle": 0.0965,
+    "projection": "Web Mercator"
+   }
+  ],
+  "equirectangular": [
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -150.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -120.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -90.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -60.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": -30.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 0.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 30.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 60.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 90.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 120.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": -60.0,
+    "lon": 150.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": -150.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": -120.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": -90.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": -60.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": -30.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": 0.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": 30.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": 60.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": 90.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": 120.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": -30.0,
+    "lon": 150.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.0,
+    "area_scale": 1.0,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": -150.0,
+    "max_angle": 0.0,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.0,
+    "area_scale": 1.0,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": -120.0,
+    "max_angle": 0.0,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.0,
+    "area_scale": 1.0,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": -90.0,
+    "max_angle": 0.0,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.0,
+    "area_scale": 1.0,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": -60.0,
+    "max_angle": 0.0,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.0,
+    "area_scale": 1.0,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": -30.0,
+    "max_angle": 0.0,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.0,
+    "area_scale": 1.0,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": 0.0,
+    "max_angle": 0.0,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.0,
+    "area_scale": 1.0,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": 30.0,
+    "max_angle": 0.0,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.0,
+    "area_scale": 1.0,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": 60.0,
+    "max_angle": 0.0,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.0,
+    "area_scale": 1.0,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": 90.0,
+    "max_angle": 0.0,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.0,
+    "area_scale": 1.0,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": 120.0,
+    "max_angle": 0.0,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.0,
+    "area_scale": 1.0,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.0,
+    "lat": 0.0,
+    "lon": 150.0,
+    "max_angle": 0.0,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": -150.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": -120.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": -90.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": -60.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": -30.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": 0.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": 30.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": 60.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": 90.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": 120.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.1537,
+    "area_scale": 1.1537,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.1537,
+    "lat": 30.0,
+    "lon": 150.0,
+    "max_angle": 8.1865,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": -150.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": -120.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": -90.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": -60.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": -30.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": 0.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": 30.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": 60.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": 90.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": 120.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   },
+   {
+    "a": 1.995,
+    "area_scale": 1.995,
+    "b": 1.0,
+    "h": 1.0,
+    "k": 1.995,
+    "lat": 60.0,
+    "lon": 150.0,
+    "max_angle": 38.8065,
+    "projection": "Equirectangular (Plate Carrée)"
+   }
+  ],
+  "robinson": [
+   {
+    "a": 1.7371,
+    "area_scale": 1.2338,
+    "b": 0.7102,
+    "h": 1.3014,
+    "k": 1.3521,
+    "lat": -60.0,
+    "lon": -150.0,
+    "max_angle": 49.6158,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.623,
+    "area_scale": 1.2338,
+    "b": 0.7602,
+    "h": 1.1763,
+    "k": 1.3521,
+    "lat": -60.0,
+    "lon": -120.0,
+    "max_angle": 42.451,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.5207,
+    "area_scale": 1.2338,
+    "b": 0.8113,
+    "h": 1.0689,
+    "k": 1.3521,
+    "lat": -60.0,
+    "lon": -90.0,
+    "max_angle": 35.4225,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.4351,
+    "area_scale": 1.2338,
+    "b": 0.8597,
+    "h": 0.9851,
+    "k": 1.3521,
+    "lat": -60.0,
+    "lon": -60.0,
+    "max_angle": 29.0434,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.3747,
+    "area_scale": 1.2338,
+    "b": 0.8975,
+    "h": 0.9311,
+    "k": 1.3521,
+    "lat": -60.0,
+    "lon": -30.0,
+    "max_angle": 24.2497,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.3521,
+    "area_scale": 1.2338,
+    "b": 0.9124,
+    "h": 0.9124,
+    "k": 1.3521,
+    "lat": -60.0,
+    "lon": 0.0,
+    "max_angle": 22.3912,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.3747,
+    "area_scale": 1.2338,
+    "b": 0.8975,
+    "h": 0.9311,
+    "k": 1.3521,
+    "lat": -60.0,
+    "lon": 30.0,
+    "max_angle": 24.2497,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.4351,
+    "area_scale": 1.2338,
+    "b": 0.8597,
+    "h": 0.9851,
+    "k": 1.3521,
+    "lat": -60.0,
+    "lon": 60.0,
+    "max_angle": 29.0434,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.5207,
+    "area_scale": 1.2338,
+    "b": 0.8113,
+    "h": 1.0689,
+    "k": 1.3521,
+    "lat": -60.0,
+    "lon": 90.0,
+    "max_angle": 35.4225,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.623,
+    "area_scale": 1.2338,
+    "b": 0.7602,
+    "h": 1.1763,
+    "k": 1.3521,
+    "lat": -60.0,
+    "lon": 120.0,
+    "max_angle": 42.451,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.7371,
+    "area_scale": 1.2338,
+    "b": 0.7102,
+    "h": 1.3014,
+    "k": 1.3521,
+    "lat": -60.0,
+    "lon": 150.0,
+    "max_angle": 49.6158,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.2171,
+    "area_scale": 0.9729,
+    "b": 0.7993,
+    "h": 1.1121,
+    "k": 0.94,
+    "lat": -30.0,
+    "lon": -150.0,
+    "max_angle": 23.9172,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.1704,
+    "area_scale": 0.9729,
+    "b": 0.8313,
+    "h": 1.085,
+    "k": 0.94,
+    "lat": -30.0,
+    "lon": -120.0,
+    "max_angle": 19.506,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.126,
+    "area_scale": 0.9729,
+    "b": 0.864,
+    "h": 1.0634,
+    "k": 0.94,
+    "lat": -30.0,
+    "lon": -90.0,
+    "max_angle": 15.128,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.0851,
+    "area_scale": 0.9729,
+    "b": 0.8966,
+    "h": 1.0477,
+    "k": 0.94,
+    "lat": -30.0,
+    "lon": -60.0,
+    "max_angle": 10.9129,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.0509,
+    "area_scale": 0.9729,
+    "b": 0.9258,
+    "h": 1.0382,
+    "k": 0.94,
+    "lat": -30.0,
+    "lon": -30.0,
+    "max_angle": 7.2553,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.035,
+    "area_scale": 0.9729,
+    "b": 0.94,
+    "h": 1.035,
+    "k": 0.94,
+    "lat": -30.0,
+    "lon": 0.0,
+    "max_angle": 5.5126,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.0509,
+    "area_scale": 0.9729,
+    "b": 0.9258,
+    "h": 1.0382,
+    "k": 0.94,
+    "lat": -30.0,
+    "lon": 30.0,
+    "max_angle": 7.2553,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.0851,
+    "area_scale": 0.9729,
+    "b": 0.8966,
+    "h": 1.0477,
+    "k": 0.94,
+    "lat": -30.0,
+    "lon": 60.0,
+    "max_angle": 10.9129,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.126,
+    "area_scale": 0.9729,
+    "b": 0.864,
+    "h": 1.0634,
+    "k": 0.94,
+    "lat": -30.0,
+    "lon": 90.0,
+    "max_angle": 15.128,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.1704,
+    "area_scale": 0.9729,
+    "b": 0.8313,
+    "h": 1.085,
+    "k": 0.94,
+    "lat": -30.0,
+    "lon": 120.0,
+    "max_angle": 19.506,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.2171,
+    "area_scale": 0.9729,
+    "b": 0.7993,
+    "h": 1.1121,
+    "k": 0.94,
+    "lat": -30.0,
+    "lon": 150.0,
+    "max_angle": 23.9172,
+    "projection": "Robinson"
+   },
+   {
+    "a": 0.9672,
+    "area_scale": 0.8209,
+    "b": 0.8487,
+    "h": 0.9672,
+    "k": 0.8487,
+    "lat": 0.0,
+    "lon": -150.0,
+    "max_angle": 7.4856,
+    "projection": "Robinson"
+   },
+   {
+    "a": 0.9672,
+    "area_scale": 0.8209,
+    "b": 0.8487,
+    "h": 0.9672,
+    "k": 0.8487,
+    "lat": 0.0,
+    "lon": -120.0,
+    "max_angle": 7.4856,
+    "projection": "Robinson"
+   },
+   {
+    "a": 0.9672,
+    "area_scale": 0.8209,
+    "b": 0.8487,
+    "h": 0.9672,
+    "k": 0.8487,
+    "lat": 0.0,
+    "lon": -90.0,
+    "max_angle": 7.4856,
+    "projection": "Robinson"
+   },
+   {
+    "a": 0.9672,
+    "area_scale": 0.8209,
+    "b": 0.8487,
+    "h": 0.9672,
+    "k": 0.8487,
+    "lat": 0.0,
+    "lon": -60.0,
+    "max_angle": 7.4856,
+    "projection": "Robinson"
+   },
+   {
+    "a": 0.9672,
+    "area_scale": 0.8209,
+    "b": 0.8487,
+    "h": 0.9672,
+    "k": 0.8487,
+    "lat": 0.0,
+    "lon": -30.0,
+    "max_angle": 7.4856,
+    "projection": "Robinson"
+   },
+   {
+    "a": 0.9672,
+    "area_scale": 0.8209,
+    "b": 0.8487,
+    "h": 0.9672,
+    "k": 0.8487,
+    "lat": 0.0,
+    "lon": 0.0,
+    "max_angle": 7.4856,
+    "projection": "Robinson"
+   },
+   {
+    "a": 0.9672,
+    "area_scale": 0.8209,
+    "b": 0.8487,
+    "h": 0.9672,
+    "k": 0.8487,
+    "lat": 0.0,
+    "lon": 30.0,
+    "max_angle": 7.4856,
+    "projection": "Robinson"
+   },
+   {
+    "a": 0.9672,
+    "area_scale": 0.8209,
+    "b": 0.8487,
+    "h": 0.9672,
+    "k": 0.8487,
+    "lat": 0.0,
+    "lon": 60.0,
+    "max_angle": 7.4856,
+    "projection": "Robinson"
+   },
+   {
+    "a": 0.9672,
+    "area_scale": 0.8209,
+    "b": 0.8487,
+    "h": 0.9672,
+    "k": 0.8487,
+    "lat": 0.0,
+    "lon": 90.0,
+    "max_angle": 7.4856,
+    "projection": "Robinson"
+   },
+   {
+    "a": 0.9672,
+    "area_scale": 0.8209,
+    "b": 0.8487,
+    "h": 0.9672,
+    "k": 0.8487,
+    "lat": 0.0,
+    "lon": 120.0,
+    "max_angle": 7.4856,
+    "projection": "Robinson"
+   },
+   {
+    "a": 0.9672,
+    "area_scale": 0.8209,
+    "b": 0.8487,
+    "h": 0.9672,
+    "k": 0.8487,
+    "lat": 0.0,
+    "lon": 150.0,
+    "max_angle": 7.4856,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.2171,
+    "area_scale": 0.9729,
+    "b": 0.7993,
+    "h": 1.1121,
+    "k": 0.94,
+    "lat": 30.0,
+    "lon": -150.0,
+    "max_angle": 23.9172,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.1704,
+    "area_scale": 0.9729,
+    "b": 0.8313,
+    "h": 1.085,
+    "k": 0.94,
+    "lat": 30.0,
+    "lon": -120.0,
+    "max_angle": 19.506,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.126,
+    "area_scale": 0.9729,
+    "b": 0.864,
+    "h": 1.0634,
+    "k": 0.94,
+    "lat": 30.0,
+    "lon": -90.0,
+    "max_angle": 15.128,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.0851,
+    "area_scale": 0.9729,
+    "b": 0.8966,
+    "h": 1.0477,
+    "k": 0.94,
+    "lat": 30.0,
+    "lon": -60.0,
+    "max_angle": 10.9129,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.0509,
+    "area_scale": 0.9729,
+    "b": 0.9258,
+    "h": 1.0382,
+    "k": 0.94,
+    "lat": 30.0,
+    "lon": -30.0,
+    "max_angle": 7.2553,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.035,
+    "area_scale": 0.9729,
+    "b": 0.94,
+    "h": 1.035,
+    "k": 0.94,
+    "lat": 30.0,
+    "lon": 0.0,
+    "max_angle": 5.5126,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.0509,
+    "area_scale": 0.9729,
+    "b": 0.9258,
+    "h": 1.0382,
+    "k": 0.94,
+    "lat": 30.0,
+    "lon": 30.0,
+    "max_angle": 7.2553,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.0851,
+    "area_scale": 0.9729,
+    "b": 0.8966,
+    "h": 1.0477,
+    "k": 0.94,
+    "lat": 30.0,
+    "lon": 60.0,
+    "max_angle": 10.9129,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.126,
+    "area_scale": 0.9729,
+    "b": 0.864,
+    "h": 1.0634,
+    "k": 0.94,
+    "lat": 30.0,
+    "lon": 90.0,
+    "max_angle": 15.128,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.1704,
+    "area_scale": 0.9729,
+    "b": 0.8313,
+    "h": 1.085,
+    "k": 0.94,
+    "lat": 30.0,
+    "lon": 120.0,
+    "max_angle": 19.506,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.2171,
+    "area_scale": 0.9729,
+    "b": 0.7993,
+    "h": 1.1121,
+    "k": 0.94,
+    "lat": 30.0,
+    "lon": 150.0,
+    "max_angle": 23.9172,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.7371,
+    "area_scale": 1.2338,
+    "b": 0.7102,
+    "h": 1.3014,
+    "k": 1.3521,
+    "lat": 60.0,
+    "lon": -150.0,
+    "max_angle": 49.6158,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.623,
+    "area_scale": 1.2338,
+    "b": 0.7602,
+    "h": 1.1763,
+    "k": 1.3521,
+    "lat": 60.0,
+    "lon": -120.0,
+    "max_angle": 42.451,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.5207,
+    "area_scale": 1.2338,
+    "b": 0.8113,
+    "h": 1.0689,
+    "k": 1.3521,
+    "lat": 60.0,
+    "lon": -90.0,
+    "max_angle": 35.4225,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.4351,
+    "area_scale": 1.2338,
+    "b": 0.8597,
+    "h": 0.9851,
+    "k": 1.3521,
+    "lat": 60.0,
+    "lon": -60.0,
+    "max_angle": 29.0434,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.3747,
+    "area_scale": 1.2338,
+    "b": 0.8975,
+    "h": 0.9311,
+    "k": 1.3521,
+    "lat": 60.0,
+    "lon": -30.0,
+    "max_angle": 24.2497,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.3521,
+    "area_scale": 1.2338,
+    "b": 0.9124,
+    "h": 0.9124,
+    "k": 1.3521,
+    "lat": 60.0,
+    "lon": 0.0,
+    "max_angle": 22.3912,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.3747,
+    "area_scale": 1.2338,
+    "b": 0.8975,
+    "h": 0.9311,
+    "k": 1.3521,
+    "lat": 60.0,
+    "lon": 30.0,
+    "max_angle": 24.2497,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.4351,
+    "area_scale": 1.2338,
+    "b": 0.8597,
+    "h": 0.9851,
+    "k": 1.3521,
+    "lat": 60.0,
+    "lon": 60.0,
+    "max_angle": 29.0434,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.5207,
+    "area_scale": 1.2338,
+    "b": 0.8113,
+    "h": 1.0689,
+    "k": 1.3521,
+    "lat": 60.0,
+    "lon": 90.0,
+    "max_angle": 35.4225,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.623,
+    "area_scale": 1.2338,
+    "b": 0.7602,
+    "h": 1.1763,
+    "k": 1.3521,
+    "lat": 60.0,
+    "lon": 120.0,
+    "max_angle": 42.451,
+    "projection": "Robinson"
+   },
+   {
+    "a": 1.7371,
+    "area_scale": 1.2338,
+    "b": 0.7102,
+    "h": 1.3014,
+    "k": 1.3521,
+    "lat": 60.0,
+    "lon": 150.0,
+    "max_angle": 49.6158,
+    "projection": "Robinson"
+   }
+  ],
+  "equalEarth": [
+   {
+    "a": 1.6913,
+    "area_scale": 1.0,
+    "b": 0.5913,
+    "h": 1.2383,
+    "k": 1.2948,
+    "lat": -60.0,
+    "lon": -150.0,
+    "max_angle": 57.6207,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.5708,
+    "area_scale": 1.0,
+    "b": 0.6366,
+    "h": 1.0937,
+    "k": 1.2948,
+    "lat": -60.0,
+    "lon": -120.0,
+    "max_angle": 50.0728,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.4642,
+    "area_scale": 1.0,
+    "b": 0.683,
+    "h": 0.9663,
+    "k": 1.2948,
+    "lat": -60.0,
+    "lon": -90.0,
+    "max_angle": 42.6728,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.3767,
+    "area_scale": 1.0,
+    "b": 0.7264,
+    "h": 0.8639,
+    "k": 1.2948,
+    "lat": -60.0,
+    "lon": -60.0,
+    "max_angle": 36.0257,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.3167,
+    "area_scale": 1.0,
+    "b": 0.7595,
+    "h": 0.7962,
+    "k": 1.2948,
+    "lat": -60.0,
+    "lon": -30.0,
+    "max_angle": 31.1373,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.2948,
+    "area_scale": 1.0,
+    "b": 0.7723,
+    "h": 0.7723,
+    "k": 1.2948,
+    "lat": -60.0,
+    "lon": 0.0,
+    "max_angle": 29.2837,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.3167,
+    "area_scale": 1.0,
+    "b": 0.7595,
+    "h": 0.7962,
+    "k": 1.2948,
+    "lat": -60.0,
+    "lon": 30.0,
+    "max_angle": 31.1373,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.3767,
+    "area_scale": 1.0,
+    "b": 0.7264,
+    "h": 0.8639,
+    "k": 1.2948,
+    "lat": -60.0,
+    "lon": 60.0,
+    "max_angle": 36.0257,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.4642,
+    "area_scale": 1.0,
+    "b": 0.683,
+    "h": 0.9663,
+    "k": 1.2948,
+    "lat": -60.0,
+    "lon": 90.0,
+    "max_angle": 42.6728,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.5708,
+    "area_scale": 1.0,
+    "b": 0.6366,
+    "h": 1.0937,
+    "k": 1.2948,
+    "lat": -60.0,
+    "lon": 120.0,
+    "max_angle": 50.0728,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.6913,
+    "area_scale": 1.0,
+    "b": 0.5913,
+    "h": 1.2383,
+    "k": 1.2948,
+    "lat": -60.0,
+    "lon": 150.0,
+    "max_angle": 57.6207,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.3231,
+    "area_scale": 1.0,
+    "b": 0.7558,
+    "h": 1.2076,
+    "k": 0.9292,
+    "lat": -30.0,
+    "lon": -150.0,
+    "max_angle": 31.67,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.2575,
+    "area_scale": 1.0,
+    "b": 0.7952,
+    "h": 1.162,
+    "k": 0.9292,
+    "lat": -30.0,
+    "lon": -120.0,
+    "max_angle": 26.0309,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.1961,
+    "area_scale": 1.0,
+    "b": 0.836,
+    "h": 1.1253,
+    "k": 0.9292,
+    "lat": -30.0,
+    "lon": -90.0,
+    "max_angle": 20.414,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.1406,
+    "area_scale": 1.0,
+    "b": 0.8767,
+    "h": 1.0983,
+    "k": 0.9292,
+    "lat": -30.0,
+    "lon": -60.0,
+    "max_angle": 15.0337,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.0959,
+    "area_scale": 1.0,
+    "b": 0.9125,
+    "h": 1.0818,
+    "k": 0.9292,
+    "lat": -30.0,
+    "lon": -30.0,
+    "max_angle": 10.4771,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.0762,
+    "area_scale": 1.0,
+    "b": 0.9292,
+    "h": 1.0762,
+    "k": 0.9292,
+    "lat": -30.0,
+    "lon": 0.0,
+    "max_angle": 8.4092,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.0959,
+    "area_scale": 1.0,
+    "b": 0.9125,
+    "h": 1.0818,
+    "k": 0.9292,
+    "lat": -30.0,
+    "lon": 30.0,
+    "max_angle": 10.4771,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.1406,
+    "area_scale": 1.0,
+    "b": 0.8767,
+    "h": 1.0983,
+    "k": 0.9292,
+    "lat": -30.0,
+    "lon": 60.0,
+    "max_angle": 15.0337,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.1961,
+    "area_scale": 1.0,
+    "b": 0.836,
+    "h": 1.1253,
+    "k": 0.9292,
+    "lat": -30.0,
+    "lon": 90.0,
+    "max_angle": 20.414,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.2575,
+    "area_scale": 1.0,
+    "b": 0.7952,
+    "h": 1.162,
+    "k": 0.9292,
+    "lat": -30.0,
+    "lon": 120.0,
+    "max_angle": 26.0309,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.3231,
+    "area_scale": 1.0,
+    "b": 0.7558,
+    "h": 1.2076,
+    "k": 0.9292,
+    "lat": -30.0,
+    "lon": 150.0,
+    "max_angle": 31.67,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.162,
+    "area_scale": 1.0,
+    "b": 0.8606,
+    "h": 1.162,
+    "k": 0.8606,
+    "lat": 0.0,
+    "lon": -150.0,
+    "max_angle": 17.141,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.162,
+    "area_scale": 1.0,
+    "b": 0.8606,
+    "h": 1.162,
+    "k": 0.8606,
+    "lat": 0.0,
+    "lon": -120.0,
+    "max_angle": 17.141,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.162,
+    "area_scale": 1.0,
+    "b": 0.8606,
+    "h": 1.162,
+    "k": 0.8606,
+    "lat": 0.0,
+    "lon": -90.0,
+    "max_angle": 17.141,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.162,
+    "area_scale": 1.0,
+    "b": 0.8606,
+    "h": 1.162,
+    "k": 0.8606,
+    "lat": 0.0,
+    "lon": -60.0,
+    "max_angle": 17.141,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.162,
+    "area_scale": 1.0,
+    "b": 0.8606,
+    "h": 1.162,
+    "k": 0.8606,
+    "lat": 0.0,
+    "lon": -30.0,
+    "max_angle": 17.141,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.162,
+    "area_scale": 1.0,
+    "b": 0.8606,
+    "h": 1.162,
+    "k": 0.8606,
+    "lat": 0.0,
+    "lon": 0.0,
+    "max_angle": 17.141,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.162,
+    "area_scale": 1.0,
+    "b": 0.8606,
+    "h": 1.162,
+    "k": 0.8606,
+    "lat": 0.0,
+    "lon": 30.0,
+    "max_angle": 17.141,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.162,
+    "area_scale": 1.0,
+    "b": 0.8606,
+    "h": 1.162,
+    "k": 0.8606,
+    "lat": 0.0,
+    "lon": 60.0,
+    "max_angle": 17.141,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.162,
+    "area_scale": 1.0,
+    "b": 0.8606,
+    "h": 1.162,
+    "k": 0.8606,
+    "lat": 0.0,
+    "lon": 90.0,
+    "max_angle": 17.141,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.162,
+    "area_scale": 1.0,
+    "b": 0.8606,
+    "h": 1.162,
+    "k": 0.8606,
+    "lat": 0.0,
+    "lon": 120.0,
+    "max_angle": 17.141,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.162,
+    "area_scale": 1.0,
+    "b": 0.8606,
+    "h": 1.162,
+    "k": 0.8606,
+    "lat": 0.0,
+    "lon": 150.0,
+    "max_angle": 17.141,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.3231,
+    "area_scale": 1.0,
+    "b": 0.7558,
+    "h": 1.2076,
+    "k": 0.9292,
+    "lat": 30.0,
+    "lon": -150.0,
+    "max_angle": 31.67,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.2575,
+    "area_scale": 1.0,
+    "b": 0.7952,
+    "h": 1.162,
+    "k": 0.9292,
+    "lat": 30.0,
+    "lon": -120.0,
+    "max_angle": 26.0309,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.1961,
+    "area_scale": 1.0,
+    "b": 0.836,
+    "h": 1.1253,
+    "k": 0.9292,
+    "lat": 30.0,
+    "lon": -90.0,
+    "max_angle": 20.414,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.1406,
+    "area_scale": 1.0,
+    "b": 0.8767,
+    "h": 1.0983,
+    "k": 0.9292,
+    "lat": 30.0,
+    "lon": -60.0,
+    "max_angle": 15.0337,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.0959,
+    "area_scale": 1.0,
+    "b": 0.9125,
+    "h": 1.0818,
+    "k": 0.9292,
+    "lat": 30.0,
+    "lon": -30.0,
+    "max_angle": 10.4771,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.0762,
+    "area_scale": 1.0,
+    "b": 0.9292,
+    "h": 1.0762,
+    "k": 0.9292,
+    "lat": 30.0,
+    "lon": 0.0,
+    "max_angle": 8.4092,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.0959,
+    "area_scale": 1.0,
+    "b": 0.9125,
+    "h": 1.0818,
+    "k": 0.9292,
+    "lat": 30.0,
+    "lon": 30.0,
+    "max_angle": 10.4771,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.1406,
+    "area_scale": 1.0,
+    "b": 0.8767,
+    "h": 1.0983,
+    "k": 0.9292,
+    "lat": 30.0,
+    "lon": 60.0,
+    "max_angle": 15.0337,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.1961,
+    "area_scale": 1.0,
+    "b": 0.836,
+    "h": 1.1253,
+    "k": 0.9292,
+    "lat": 30.0,
+    "lon": 90.0,
+    "max_angle": 20.414,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.2575,
+    "area_scale": 1.0,
+    "b": 0.7952,
+    "h": 1.162,
+    "k": 0.9292,
+    "lat": 30.0,
+    "lon": 120.0,
+    "max_angle": 26.0309,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.3231,
+    "area_scale": 1.0,
+    "b": 0.7558,
+    "h": 1.2076,
+    "k": 0.9292,
+    "lat": 30.0,
+    "lon": 150.0,
+    "max_angle": 31.67,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.6913,
+    "area_scale": 1.0,
+    "b": 0.5913,
+    "h": 1.2383,
+    "k": 1.2948,
+    "lat": 60.0,
+    "lon": -150.0,
+    "max_angle": 57.6207,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.5708,
+    "area_scale": 1.0,
+    "b": 0.6366,
+    "h": 1.0937,
+    "k": 1.2948,
+    "lat": 60.0,
+    "lon": -120.0,
+    "max_angle": 50.0728,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.4642,
+    "area_scale": 1.0,
+    "b": 0.683,
+    "h": 0.9663,
+    "k": 1.2948,
+    "lat": 60.0,
+    "lon": -90.0,
+    "max_angle": 42.6728,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.3767,
+    "area_scale": 1.0,
+    "b": 0.7264,
+    "h": 0.8639,
+    "k": 1.2948,
+    "lat": 60.0,
+    "lon": -60.0,
+    "max_angle": 36.0257,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.3167,
+    "area_scale": 1.0,
+    "b": 0.7595,
+    "h": 0.7962,
+    "k": 1.2948,
+    "lat": 60.0,
+    "lon": -30.0,
+    "max_angle": 31.1373,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.2948,
+    "area_scale": 1.0,
+    "b": 0.7723,
+    "h": 0.7723,
+    "k": 1.2948,
+    "lat": 60.0,
+    "lon": 0.0,
+    "max_angle": 29.2837,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.3167,
+    "area_scale": 1.0,
+    "b": 0.7595,
+    "h": 0.7962,
+    "k": 1.2948,
+    "lat": 60.0,
+    "lon": 30.0,
+    "max_angle": 31.1373,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.3767,
+    "area_scale": 1.0,
+    "b": 0.7264,
+    "h": 0.8639,
+    "k": 1.2948,
+    "lat": 60.0,
+    "lon": 60.0,
+    "max_angle": 36.0257,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.4642,
+    "area_scale": 1.0,
+    "b": 0.683,
+    "h": 0.9663,
+    "k": 1.2948,
+    "lat": 60.0,
+    "lon": 90.0,
+    "max_angle": 42.6728,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.5708,
+    "area_scale": 1.0,
+    "b": 0.6366,
+    "h": 1.0937,
+    "k": 1.2948,
+    "lat": 60.0,
+    "lon": 120.0,
+    "max_angle": 50.0728,
+    "projection": "Equal Earth"
+   },
+   {
+    "a": 1.6913,
+    "area_scale": 1.0,
+    "b": 0.5913,
+    "h": 1.2383,
+    "k": 1.2948,
+    "lat": 60.0,
+    "lon": 150.0,
+    "max_angle": 57.6207,
+    "projection": "Equal Earth"
+   }
+  ],
+  "mollweide": [
+   {
+    "a": 2.1703,
+    "area_scale": 0.9967,
+    "b": 0.4592,
+    "h": 1.8895,
+    "k": 1.1623,
+    "lat": -60.0,
+    "lon": -150.0,
+    "max_angle": 81.191,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.9044,
+    "area_scale": 0.9967,
+    "b": 0.5234,
+    "h": 1.5967,
+    "k": 1.1623,
+    "lat": -60.0,
+    "lon": -120.0,
+    "max_angle": 69.3406,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.6568,
+    "area_scale": 0.9967,
+    "b": 0.6016,
+    "h": 1.3251,
+    "k": 1.1623,
+    "lat": -60.0,
+    "lon": -90.0,
+    "max_angle": 55.7116,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.4342,
+    "area_scale": 0.9967,
+    "b": 0.6949,
+    "h": 1.0903,
+    "k": 1.1623,
+    "lat": -60.0,
+    "lon": -60.0,
+    "max_angle": 40.6335,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.2509,
+    "area_scale": 0.9967,
+    "b": 0.7967,
+    "h": 0.9212,
+    "k": 1.1623,
+    "lat": -60.0,
+    "lon": -30.0,
+    "max_angle": 25.6317,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1623,
+    "area_scale": 0.9967,
+    "b": 0.8575,
+    "h": 0.8575,
+    "k": 1.1623,
+    "lat": -60.0,
+    "lon": 0.0,
+    "max_angle": 17.3599,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.2509,
+    "area_scale": 0.9967,
+    "b": 0.7967,
+    "h": 0.9212,
+    "k": 1.1623,
+    "lat": -60.0,
+    "lon": 30.0,
+    "max_angle": 25.6317,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.4342,
+    "area_scale": 0.9967,
+    "b": 0.6949,
+    "h": 1.0903,
+    "k": 1.1623,
+    "lat": -60.0,
+    "lon": 60.0,
+    "max_angle": 40.6335,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.6568,
+    "area_scale": 0.9967,
+    "b": 0.6016,
+    "h": 1.3251,
+    "k": 1.1623,
+    "lat": -60.0,
+    "lon": 90.0,
+    "max_angle": 55.7116,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.9044,
+    "area_scale": 0.9967,
+    "b": 0.5234,
+    "h": 1.5967,
+    "k": 1.1623,
+    "lat": -60.0,
+    "lon": 120.0,
+    "max_angle": 69.3406,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 2.1703,
+    "area_scale": 0.9967,
+    "b": 0.4592,
+    "h": 1.8895,
+    "k": 1.1623,
+    "lat": -60.0,
+    "lon": 150.0,
+    "max_angle": 81.191,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.4679,
+    "area_scale": 1.0034,
+    "b": 0.6835,
+    "h": 1.3111,
+    "k": 0.9502,
+    "lat": -30.0,
+    "lon": -150.0,
+    "max_angle": 42.7633,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.3655,
+    "area_scale": 1.0034,
+    "b": 0.7348,
+    "h": 1.2254,
+    "k": 0.9502,
+    "lat": -30.0,
+    "lon": -120.0,
+    "max_angle": 34.95,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.2689,
+    "area_scale": 1.0034,
+    "b": 0.7907,
+    "h": 1.1543,
+    "k": 0.9502,
+    "lat": -30.0,
+    "lon": -90.0,
+    "max_angle": 26.8487,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1792,
+    "area_scale": 1.0034,
+    "b": 0.8509,
+    "h": 1.1008,
+    "k": 0.9502,
+    "lat": -30.0,
+    "lon": -60.0,
+    "max_angle": 18.6177,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1001,
+    "area_scale": 1.0034,
+    "b": 0.9121,
+    "h": 1.0673,
+    "k": 0.9502,
+    "lat": -30.0,
+    "lon": -30.0,
+    "max_angle": 10.7228,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.056,
+    "area_scale": 1.0034,
+    "b": 0.9502,
+    "h": 1.056,
+    "k": 0.9502,
+    "lat": -30.0,
+    "lon": 0.0,
+    "max_angle": 6.0443,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1001,
+    "area_scale": 1.0034,
+    "b": 0.9121,
+    "h": 1.0673,
+    "k": 0.9502,
+    "lat": -30.0,
+    "lon": 30.0,
+    "max_angle": 10.7228,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1792,
+    "area_scale": 1.0034,
+    "b": 0.8509,
+    "h": 1.1008,
+    "k": 0.9502,
+    "lat": -30.0,
+    "lon": 60.0,
+    "max_angle": 18.6177,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.2689,
+    "area_scale": 1.0034,
+    "b": 0.7907,
+    "h": 1.1543,
+    "k": 0.9502,
+    "lat": -30.0,
+    "lon": 90.0,
+    "max_angle": 26.8487,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.3655,
+    "area_scale": 1.0034,
+    "b": 0.7348,
+    "h": 1.2254,
+    "k": 0.9502,
+    "lat": -30.0,
+    "lon": 120.0,
+    "max_angle": 34.95,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.4679,
+    "area_scale": 1.0034,
+    "b": 0.6835,
+    "h": 1.3111,
+    "k": 0.9502,
+    "lat": -30.0,
+    "lon": 150.0,
+    "max_angle": 42.7633,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1182,
+    "area_scale": 1.0067,
+    "b": 0.9003,
+    "h": 1.1182,
+    "k": 0.9003,
+    "lat": 0.0,
+    "lon": -150.0,
+    "max_angle": 12.3938,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1182,
+    "area_scale": 1.0067,
+    "b": 0.9003,
+    "h": 1.1182,
+    "k": 0.9003,
+    "lat": 0.0,
+    "lon": -120.0,
+    "max_angle": 12.3938,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1182,
+    "area_scale": 1.0067,
+    "b": 0.9003,
+    "h": 1.1182,
+    "k": 0.9003,
+    "lat": 0.0,
+    "lon": -90.0,
+    "max_angle": 12.3938,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1182,
+    "area_scale": 1.0067,
+    "b": 0.9003,
+    "h": 1.1182,
+    "k": 0.9003,
+    "lat": 0.0,
+    "lon": -60.0,
+    "max_angle": 12.3938,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1182,
+    "area_scale": 1.0067,
+    "b": 0.9003,
+    "h": 1.1182,
+    "k": 0.9003,
+    "lat": 0.0,
+    "lon": -30.0,
+    "max_angle": 12.3938,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1182,
+    "area_scale": 1.0067,
+    "b": 0.9003,
+    "h": 1.1182,
+    "k": 0.9003,
+    "lat": 0.0,
+    "lon": 0.0,
+    "max_angle": 12.3938,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1182,
+    "area_scale": 1.0067,
+    "b": 0.9003,
+    "h": 1.1182,
+    "k": 0.9003,
+    "lat": 0.0,
+    "lon": 30.0,
+    "max_angle": 12.3938,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1182,
+    "area_scale": 1.0067,
+    "b": 0.9003,
+    "h": 1.1182,
+    "k": 0.9003,
+    "lat": 0.0,
+    "lon": 60.0,
+    "max_angle": 12.3938,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1182,
+    "area_scale": 1.0067,
+    "b": 0.9003,
+    "h": 1.1182,
+    "k": 0.9003,
+    "lat": 0.0,
+    "lon": 90.0,
+    "max_angle": 12.3938,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1182,
+    "area_scale": 1.0067,
+    "b": 0.9003,
+    "h": 1.1182,
+    "k": 0.9003,
+    "lat": 0.0,
+    "lon": 120.0,
+    "max_angle": 12.3938,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1182,
+    "area_scale": 1.0067,
+    "b": 0.9003,
+    "h": 1.1182,
+    "k": 0.9003,
+    "lat": 0.0,
+    "lon": 150.0,
+    "max_angle": 12.3938,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.4679,
+    "area_scale": 1.0034,
+    "b": 0.6835,
+    "h": 1.3111,
+    "k": 0.9502,
+    "lat": 30.0,
+    "lon": -150.0,
+    "max_angle": 42.7633,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.3655,
+    "area_scale": 1.0034,
+    "b": 0.7348,
+    "h": 1.2254,
+    "k": 0.9502,
+    "lat": 30.0,
+    "lon": -120.0,
+    "max_angle": 34.95,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.2689,
+    "area_scale": 1.0034,
+    "b": 0.7907,
+    "h": 1.1543,
+    "k": 0.9502,
+    "lat": 30.0,
+    "lon": -90.0,
+    "max_angle": 26.8487,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1792,
+    "area_scale": 1.0034,
+    "b": 0.8509,
+    "h": 1.1008,
+    "k": 0.9502,
+    "lat": 30.0,
+    "lon": -60.0,
+    "max_angle": 18.6177,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1001,
+    "area_scale": 1.0034,
+    "b": 0.9121,
+    "h": 1.0673,
+    "k": 0.9502,
+    "lat": 30.0,
+    "lon": -30.0,
+    "max_angle": 10.7228,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.056,
+    "area_scale": 1.0034,
+    "b": 0.9502,
+    "h": 1.056,
+    "k": 0.9502,
+    "lat": 30.0,
+    "lon": 0.0,
+    "max_angle": 6.0443,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1001,
+    "area_scale": 1.0034,
+    "b": 0.9121,
+    "h": 1.0673,
+    "k": 0.9502,
+    "lat": 30.0,
+    "lon": 30.0,
+    "max_angle": 10.7228,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1792,
+    "area_scale": 1.0034,
+    "b": 0.8509,
+    "h": 1.1008,
+    "k": 0.9502,
+    "lat": 30.0,
+    "lon": 60.0,
+    "max_angle": 18.6177,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.2689,
+    "area_scale": 1.0034,
+    "b": 0.7907,
+    "h": 1.1543,
+    "k": 0.9502,
+    "lat": 30.0,
+    "lon": 90.0,
+    "max_angle": 26.8487,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.3655,
+    "area_scale": 1.0034,
+    "b": 0.7348,
+    "h": 1.2254,
+    "k": 0.9502,
+    "lat": 30.0,
+    "lon": 120.0,
+    "max_angle": 34.95,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.4679,
+    "area_scale": 1.0034,
+    "b": 0.6835,
+    "h": 1.3111,
+    "k": 0.9502,
+    "lat": 30.0,
+    "lon": 150.0,
+    "max_angle": 42.7633,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 2.1703,
+    "area_scale": 0.9967,
+    "b": 0.4592,
+    "h": 1.8895,
+    "k": 1.1623,
+    "lat": 60.0,
+    "lon": -150.0,
+    "max_angle": 81.191,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.9044,
+    "area_scale": 0.9967,
+    "b": 0.5234,
+    "h": 1.5967,
+    "k": 1.1623,
+    "lat": 60.0,
+    "lon": -120.0,
+    "max_angle": 69.3406,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.6568,
+    "area_scale": 0.9967,
+    "b": 0.6016,
+    "h": 1.3251,
+    "k": 1.1623,
+    "lat": 60.0,
+    "lon": -90.0,
+    "max_angle": 55.7116,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.4342,
+    "area_scale": 0.9967,
+    "b": 0.6949,
+    "h": 1.0903,
+    "k": 1.1623,
+    "lat": 60.0,
+    "lon": -60.0,
+    "max_angle": 40.6335,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.2509,
+    "area_scale": 0.9967,
+    "b": 0.7967,
+    "h": 0.9212,
+    "k": 1.1623,
+    "lat": 60.0,
+    "lon": -30.0,
+    "max_angle": 25.6317,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.1623,
+    "area_scale": 0.9967,
+    "b": 0.8575,
+    "h": 0.8575,
+    "k": 1.1623,
+    "lat": 60.0,
+    "lon": 0.0,
+    "max_angle": 17.3599,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.2509,
+    "area_scale": 0.9967,
+    "b": 0.7967,
+    "h": 0.9212,
+    "k": 1.1623,
+    "lat": 60.0,
+    "lon": 30.0,
+    "max_angle": 25.6317,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.4342,
+    "area_scale": 0.9967,
+    "b": 0.6949,
+    "h": 1.0903,
+    "k": 1.1623,
+    "lat": 60.0,
+    "lon": 60.0,
+    "max_angle": 40.6335,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.6568,
+    "area_scale": 0.9967,
+    "b": 0.6016,
+    "h": 1.3251,
+    "k": 1.1623,
+    "lat": 60.0,
+    "lon": 90.0,
+    "max_angle": 55.7116,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 1.9044,
+    "area_scale": 0.9967,
+    "b": 0.5234,
+    "h": 1.5967,
+    "k": 1.1623,
+    "lat": 60.0,
+    "lon": 120.0,
+    "max_angle": 69.3406,
+    "projection": "Mollweide (equal-area world)"
+   },
+   {
+    "a": 2.1703,
+    "area_scale": 0.9967,
+    "b": 0.4592,
+    "h": 1.8895,
+    "k": 1.1623,
+    "lat": 60.0,
+    "lon": 150.0,
+    "max_angle": 81.191,
+    "projection": "Mollweide (equal-area world)"
+   }
+  ],
+  "winkelTripel": [
+   {
+    "a": 1.6521,
+    "area_scale": 1.1504,
+    "b": 0.6963,
+    "h": 1.468,
+    "k": 1.0293,
+    "lat": -60.0,
+    "lon": -150.0,
+    "max_angle": 48.0319,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.5415,
+    "area_scale": 1.1914,
+    "b": 0.7729,
+    "h": 1.3164,
+    "k": 1.1139,
+    "lat": -60.0,
+    "lon": -120.0,
+    "max_angle": 38.7926,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.4366,
+    "area_scale": 1.2153,
+    "b": 0.8459,
+    "h": 1.1855,
+    "k": 1.1722,
+    "lat": -60.0,
+    "lon": -90.0,
+    "max_angle": 29.9955,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.3433,
+    "area_scale": 1.2286,
+    "b": 0.9146,
+    "h": 1.0848,
+    "k": 1.21,
+    "lat": -60.0,
+    "lon": -60.0,
+    "max_angle": 21.8901,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.2698,
+    "area_scale": 1.2351,
+    "b": 0.9727,
+    "h": 1.021,
+    "k": 1.2313,
+    "lat": -60.0,
+    "lon": -30.0,
+    "max_angle": 15.2281,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.2381,
+    "area_scale": 1.2371,
+    "b": 0.9992,
+    "h": 0.9992,
+    "k": 1.2381,
+    "lat": -60.0,
+    "lon": 0.0,
+    "max_angle": 12.2614,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.2698,
+    "area_scale": 1.2351,
+    "b": 0.9727,
+    "h": 1.021,
+    "k": 1.2313,
+    "lat": -60.0,
+    "lon": 30.0,
+    "max_angle": 15.2281,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.3433,
+    "area_scale": 1.2286,
+    "b": 0.9146,
+    "h": 1.0848,
+    "k": 1.21,
+    "lat": -60.0,
+    "lon": 60.0,
+    "max_angle": 21.8901,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.4366,
+    "area_scale": 1.2153,
+    "b": 0.8459,
+    "h": 1.1855,
+    "k": 1.1722,
+    "lat": -60.0,
+    "lon": 90.0,
+    "max_angle": 29.9955,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.5415,
+    "area_scale": 1.1914,
+    "b": 0.7729,
+    "h": 1.3164,
+    "k": 1.1139,
+    "lat": -60.0,
+    "lon": 120.0,
+    "max_angle": 38.7926,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.6521,
+    "area_scale": 1.1504,
+    "b": 0.6963,
+    "h": 1.468,
+    "k": 1.0293,
+    "lat": -60.0,
+    "lon": 150.0,
+    "max_angle": 48.0319,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.3285,
+    "area_scale": 0.9965,
+    "b": 0.7501,
+    "h": 1.2711,
+    "k": 0.8438,
+    "lat": -30.0,
+    "lon": -150.0,
+    "max_angle": 32.3116,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.2182,
+    "area_scale": 0.9575,
+    "b": 0.786,
+    "h": 1.1638,
+    "k": 0.8645,
+    "lat": -30.0,
+    "lon": -120.0,
+    "max_angle": 24.904,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.134,
+    "area_scale": 0.9288,
+    "b": 0.819,
+    "h": 1.0895,
+    "k": 0.8773,
+    "lat": -30.0,
+    "lon": -90.0,
+    "max_angle": 18.5592,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0695,
+    "area_scale": 0.9092,
+    "b": 0.8502,
+    "h": 1.0408,
+    "k": 0.885,
+    "lat": -30.0,
+    "lon": -60.0,
+    "max_angle": 13.1204,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0233,
+    "area_scale": 0.8979,
+    "b": 0.8774,
+    "h": 1.0132,
+    "k": 0.8891,
+    "lat": -30.0,
+    "lon": -30.0,
+    "max_angle": 8.8082,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0042,
+    "area_scale": 0.8942,
+    "b": 0.8904,
+    "h": 1.0042,
+    "k": 0.8904,
+    "lat": -30.0,
+    "lon": 0.0,
+    "max_angle": 6.8875,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0233,
+    "area_scale": 0.8979,
+    "b": 0.8774,
+    "h": 1.0132,
+    "k": 0.8891,
+    "lat": -30.0,
+    "lon": 30.0,
+    "max_angle": 8.8082,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0695,
+    "area_scale": 0.9092,
+    "b": 0.8502,
+    "h": 1.0408,
+    "k": 0.885,
+    "lat": -30.0,
+    "lon": 60.0,
+    "max_angle": 13.1204,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.134,
+    "area_scale": 0.9288,
+    "b": 0.819,
+    "h": 1.0895,
+    "k": 0.8773,
+    "lat": -30.0,
+    "lon": 90.0,
+    "max_angle": 18.5592,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.2182,
+    "area_scale": 0.9575,
+    "b": 0.786,
+    "h": 1.1638,
+    "k": 0.8645,
+    "lat": -30.0,
+    "lon": 120.0,
+    "max_angle": 24.904,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.3285,
+    "area_scale": 0.9965,
+    "b": 0.7501,
+    "h": 1.2711,
+    "k": 0.8438,
+    "lat": -30.0,
+    "lon": 150.0,
+    "max_angle": 32.3116,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.1855,
+    "area_scale": 0.9701,
+    "b": 0.8183,
+    "h": 1.1855,
+    "k": 0.8183,
+    "lat": 0.0,
+    "lon": -150.0,
+    "max_angle": 21.1189,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.112,
+    "area_scale": 0.91,
+    "b": 0.8183,
+    "h": 1.112,
+    "k": 0.8183,
+    "lat": 0.0,
+    "lon": -120.0,
+    "max_angle": 17.5049,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0625,
+    "area_scale": 0.8694,
+    "b": 0.8183,
+    "h": 1.0625,
+    "k": 0.8183,
+    "lat": 0.0,
+    "lon": -90.0,
+    "max_angle": 14.9184,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0305,
+    "area_scale": 0.8433,
+    "b": 0.8183,
+    "h": 1.0305,
+    "k": 0.8183,
+    "lat": 0.0,
+    "lon": -60.0,
+    "max_angle": 13.1807,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0125,
+    "area_scale": 0.8286,
+    "b": 0.8183,
+    "h": 1.0125,
+    "k": 0.8183,
+    "lat": 0.0,
+    "lon": -30.0,
+    "max_angle": 12.1794,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0067,
+    "area_scale": 0.8238,
+    "b": 0.8183,
+    "h": 1.0067,
+    "k": 0.8183,
+    "lat": 0.0,
+    "lon": 0.0,
+    "max_angle": 11.8523,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0125,
+    "area_scale": 0.8286,
+    "b": 0.8183,
+    "h": 1.0125,
+    "k": 0.8183,
+    "lat": 0.0,
+    "lon": 30.0,
+    "max_angle": 12.1794,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0305,
+    "area_scale": 0.8433,
+    "b": 0.8183,
+    "h": 1.0305,
+    "k": 0.8183,
+    "lat": 0.0,
+    "lon": 60.0,
+    "max_angle": 13.1807,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0625,
+    "area_scale": 0.8694,
+    "b": 0.8183,
+    "h": 1.0625,
+    "k": 0.8183,
+    "lat": 0.0,
+    "lon": 90.0,
+    "max_angle": 14.9184,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.112,
+    "area_scale": 0.91,
+    "b": 0.8183,
+    "h": 1.112,
+    "k": 0.8183,
+    "lat": 0.0,
+    "lon": 120.0,
+    "max_angle": 17.5049,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.1855,
+    "area_scale": 0.9701,
+    "b": 0.8183,
+    "h": 1.1855,
+    "k": 0.8183,
+    "lat": 0.0,
+    "lon": 150.0,
+    "max_angle": 21.1189,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.3285,
+    "area_scale": 0.9965,
+    "b": 0.7501,
+    "h": 1.2711,
+    "k": 0.8438,
+    "lat": 30.0,
+    "lon": -150.0,
+    "max_angle": 32.3116,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.2182,
+    "area_scale": 0.9575,
+    "b": 0.786,
+    "h": 1.1638,
+    "k": 0.8645,
+    "lat": 30.0,
+    "lon": -120.0,
+    "max_angle": 24.904,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.134,
+    "area_scale": 0.9288,
+    "b": 0.819,
+    "h": 1.0895,
+    "k": 0.8773,
+    "lat": 30.0,
+    "lon": -90.0,
+    "max_angle": 18.5592,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0695,
+    "area_scale": 0.9092,
+    "b": 0.8502,
+    "h": 1.0408,
+    "k": 0.885,
+    "lat": 30.0,
+    "lon": -60.0,
+    "max_angle": 13.1204,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0233,
+    "area_scale": 0.8979,
+    "b": 0.8774,
+    "h": 1.0132,
+    "k": 0.8891,
+    "lat": 30.0,
+    "lon": -30.0,
+    "max_angle": 8.8082,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0042,
+    "area_scale": 0.8942,
+    "b": 0.8904,
+    "h": 1.0042,
+    "k": 0.8904,
+    "lat": 30.0,
+    "lon": 0.0,
+    "max_angle": 6.8875,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0233,
+    "area_scale": 0.8979,
+    "b": 0.8774,
+    "h": 1.0132,
+    "k": 0.8891,
+    "lat": 30.0,
+    "lon": 30.0,
+    "max_angle": 8.8082,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.0695,
+    "area_scale": 0.9092,
+    "b": 0.8502,
+    "h": 1.0408,
+    "k": 0.885,
+    "lat": 30.0,
+    "lon": 60.0,
+    "max_angle": 13.1204,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.134,
+    "area_scale": 0.9288,
+    "b": 0.819,
+    "h": 1.0895,
+    "k": 0.8773,
+    "lat": 30.0,
+    "lon": 90.0,
+    "max_angle": 18.5592,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.2182,
+    "area_scale": 0.9575,
+    "b": 0.786,
+    "h": 1.1638,
+    "k": 0.8645,
+    "lat": 30.0,
+    "lon": 120.0,
+    "max_angle": 24.904,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.3285,
+    "area_scale": 0.9965,
+    "b": 0.7501,
+    "h": 1.2711,
+    "k": 0.8438,
+    "lat": 30.0,
+    "lon": 150.0,
+    "max_angle": 32.3116,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.6521,
+    "area_scale": 1.1504,
+    "b": 0.6963,
+    "h": 1.468,
+    "k": 1.0293,
+    "lat": 60.0,
+    "lon": -150.0,
+    "max_angle": 48.0319,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.5415,
+    "area_scale": 1.1914,
+    "b": 0.7729,
+    "h": 1.3164,
+    "k": 1.1139,
+    "lat": 60.0,
+    "lon": -120.0,
+    "max_angle": 38.7926,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.4366,
+    "area_scale": 1.2153,
+    "b": 0.8459,
+    "h": 1.1855,
+    "k": 1.1722,
+    "lat": 60.0,
+    "lon": -90.0,
+    "max_angle": 29.9955,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.3433,
+    "area_scale": 1.2286,
+    "b": 0.9146,
+    "h": 1.0848,
+    "k": 1.21,
+    "lat": 60.0,
+    "lon": -60.0,
+    "max_angle": 21.8901,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.2698,
+    "area_scale": 1.2351,
+    "b": 0.9727,
+    "h": 1.021,
+    "k": 1.2313,
+    "lat": 60.0,
+    "lon": -30.0,
+    "max_angle": 15.2281,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.2381,
+    "area_scale": 1.2371,
+    "b": 0.9992,
+    "h": 0.9992,
+    "k": 1.2381,
+    "lat": 60.0,
+    "lon": 0.0,
+    "max_angle": 12.2614,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.2698,
+    "area_scale": 1.2351,
+    "b": 0.9727,
+    "h": 1.021,
+    "k": 1.2313,
+    "lat": 60.0,
+    "lon": 30.0,
+    "max_angle": 15.2281,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.3433,
+    "area_scale": 1.2286,
+    "b": 0.9146,
+    "h": 1.0848,
+    "k": 1.21,
+    "lat": 60.0,
+    "lon": 60.0,
+    "max_angle": 21.8901,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.4366,
+    "area_scale": 1.2153,
+    "b": 0.8459,
+    "h": 1.1855,
+    "k": 1.1722,
+    "lat": 60.0,
+    "lon": 90.0,
+    "max_angle": 29.9955,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.5415,
+    "area_scale": 1.1914,
+    "b": 0.7729,
+    "h": 1.3164,
+    "k": 1.1139,
+    "lat": 60.0,
+    "lon": 120.0,
+    "max_angle": 38.7926,
+    "projection": "Winkel Tripel"
+   },
+   {
+    "a": 1.6521,
+    "area_scale": 1.1504,
+    "b": 0.6963,
+    "h": 1.468,
+    "k": 1.0293,
+    "lat": 60.0,
+    "lon": 150.0,
+    "max_angle": 48.0319,
+    "projection": "Winkel Tripel"
+   }
+  ],
+  "globe": [
+   {
+    "lat": -60.0,
+    "lon": -150.0
+   },
+   {
+    "lat": -60.0,
+    "lon": -120.0
+   },
+   {
+    "lat": -60.0,
+    "lon": -90.0
+   },
+   {
+    "lat": -60.0,
+    "lon": -60.0
+   },
+   {
+    "lat": -60.0,
+    "lon": -30.0
+   },
+   {
+    "lat": -60.0,
+    "lon": 0.0
+   },
+   {
+    "lat": -60.0,
+    "lon": 30.0
+   },
+   {
+    "lat": -60.0,
+    "lon": 60.0
+   },
+   {
+    "lat": -60.0,
+    "lon": 90.0
+   },
+   {
+    "lat": -60.0,
+    "lon": 120.0
+   },
+   {
+    "lat": -60.0,
+    "lon": 150.0
+   },
+   {
+    "lat": -30.0,
+    "lon": -150.0
+   },
+   {
+    "lat": -30.0,
+    "lon": -120.0
+   },
+   {
+    "lat": -30.0,
+    "lon": -90.0
+   },
+   {
+    "lat": -30.0,
+    "lon": -60.0
+   },
+   {
+    "lat": -30.0,
+    "lon": -30.0
+   },
+   {
+    "lat": -30.0,
+    "lon": 0.0
+   },
+   {
+    "lat": -30.0,
+    "lon": 30.0
+   },
+   {
+    "lat": -30.0,
+    "lon": 60.0
+   },
+   {
+    "lat": -30.0,
+    "lon": 90.0
+   },
+   {
+    "lat": -30.0,
+    "lon": 120.0
+   },
+   {
+    "lat": -30.0,
+    "lon": 150.0
+   },
+   {
+    "lat": 0.0,
+    "lon": -150.0
+   },
+   {
+    "lat": 0.0,
+    "lon": -120.0
+   },
+   {
+    "lat": 0.0,
+    "lon": -90.0
+   },
+   {
+    "lat": 0.0,
+    "lon": -60.0
+   },
+   {
+    "lat": 0.0,
+    "lon": -30.0
+   },
+   {
+    "lat": 0.0,
+    "lon": 0.0
+   },
+   {
+    "lat": 0.0,
+    "lon": 30.0
+   },
+   {
+    "lat": 0.0,
+    "lon": 60.0
+   },
+   {
+    "lat": 0.0,
+    "lon": 90.0
+   },
+   {
+    "lat": 0.0,
+    "lon": 120.0
+   },
+   {
+    "lat": 0.0,
+    "lon": 150.0
+   },
+   {
+    "lat": 30.0,
+    "lon": -150.0
+   },
+   {
+    "lat": 30.0,
+    "lon": -120.0
+   },
+   {
+    "lat": 30.0,
+    "lon": -90.0
+   },
+   {
+    "lat": 30.0,
+    "lon": -60.0
+   },
+   {
+    "lat": 30.0,
+    "lon": -30.0
+   },
+   {
+    "lat": 30.0,
+    "lon": 0.0
+   },
+   {
+    "lat": 30.0,
+    "lon": 30.0
+   },
+   {
+    "lat": 30.0,
+    "lon": 60.0
+   },
+   {
+    "lat": 30.0,
+    "lon": 90.0
+   },
+   {
+    "lat": 30.0,
+    "lon": 120.0
+   },
+   {
+    "lat": 30.0,
+    "lon": 150.0
+   },
+   {
+    "lat": 60.0,
+    "lon": -150.0
+   },
+   {
+    "lat": 60.0,
+    "lon": -120.0
+   },
+   {
+    "lat": 60.0,
+    "lon": -90.0
+   },
+   {
+    "lat": 60.0,
+    "lon": -60.0
+   },
+   {
+    "lat": 60.0,
+    "lon": -30.0
+   },
+   {
+    "lat": 60.0,
+    "lon": 0.0
+   },
+   {
+    "lat": 60.0,
+    "lon": 30.0
+   },
+   {
+    "lat": 60.0,
+    "lon": 60.0
+   },
+   {
+    "lat": 60.0,
+    "lon": 90.0
+   },
+   {
+    "lat": 60.0,
+    "lon": 120.0
+   },
+   {
+    "lat": 60.0,
+    "lon": 150.0
+   }
+  ],
+  "northPolar": [
+   {
+    "a": 14.3102,
+    "area_scale": 204.7816,
+    "b": 14.3102,
+    "h": 14.3102,
+    "k": 14.3102,
+    "lat": -60.0,
+    "lon": -150.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 14.3102,
+    "area_scale": 204.7816,
+    "b": 14.3102,
+    "h": 14.3102,
+    "k": 14.3102,
+    "lat": -60.0,
+    "lon": -120.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": null,
+    "area_scale": null,
+    "b": null,
+    "h": null,
+    "k": null,
+    "lat": -60.0,
+    "lon": -90.0,
+    "max_angle": null,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 14.3102,
+    "area_scale": 204.7816,
+    "b": 14.3102,
+    "h": 14.3102,
+    "k": 14.3102,
+    "lat": -60.0,
+    "lon": -60.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 14.3102,
+    "area_scale": 204.7816,
+    "b": 14.3102,
+    "h": 14.3102,
+    "k": 14.3102,
+    "lat": -60.0,
+    "lon": -30.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": null,
+    "area_scale": null,
+    "b": null,
+    "h": null,
+    "k": null,
+    "lat": -60.0,
+    "lon": 0.0,
+    "max_angle": null,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 14.3102,
+    "area_scale": 204.7816,
+    "b": 14.3102,
+    "h": 14.3102,
+    "k": 14.3102,
+    "lat": -60.0,
+    "lon": 30.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 14.3102,
+    "area_scale": 204.7816,
+    "b": 14.3102,
+    "h": 14.3102,
+    "k": 14.3102,
+    "lat": -60.0,
+    "lon": 60.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": null,
+    "area_scale": null,
+    "b": null,
+    "h": null,
+    "k": null,
+    "lat": -60.0,
+    "lon": 90.0,
+    "max_angle": null,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 14.3102,
+    "area_scale": 204.7816,
+    "b": 14.3102,
+    "h": 14.3102,
+    "k": 14.3102,
+    "lat": -60.0,
+    "lon": 120.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 14.3102,
+    "area_scale": 204.7816,
+    "b": 14.3102,
+    "h": 14.3102,
+    "k": 14.3102,
+    "lat": -60.0,
+    "lon": 150.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 3.8503,
+    "area_scale": 14.8248,
+    "b": 3.8503,
+    "h": 3.8503,
+    "k": 3.8503,
+    "lat": -30.0,
+    "lon": -150.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 3.8503,
+    "area_scale": 14.8248,
+    "b": 3.8503,
+    "h": 3.8503,
+    "k": 3.8503,
+    "lat": -30.0,
+    "lon": -120.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 3.8503,
+    "area_scale": 14.8248,
+    "b": 3.8503,
+    "h": 3.8503,
+    "k": 3.8503,
+    "lat": -30.0,
+    "lon": -90.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 3.8503,
+    "area_scale": 14.8248,
+    "b": 3.8503,
+    "h": 3.8503,
+    "k": 3.8503,
+    "lat": -30.0,
+    "lon": -60.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 3.8503,
+    "area_scale": 14.8248,
+    "b": 3.8503,
+    "h": 3.8503,
+    "k": 3.8503,
+    "lat": -30.0,
+    "lon": -30.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 3.8503,
+    "area_scale": 14.8248,
+    "b": 3.8503,
+    "h": 3.8503,
+    "k": 3.8503,
+    "lat": -30.0,
+    "lon": 0.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 3.8503,
+    "area_scale": 14.8248,
+    "b": 3.8503,
+    "h": 3.8503,
+    "k": 3.8503,
+    "lat": -30.0,
+    "lon": 30.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 3.8503,
+    "area_scale": 14.8248,
+    "b": 3.8503,
+    "h": 3.8503,
+    "k": 3.8503,
+    "lat": -30.0,
+    "lon": 60.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 3.8503,
+    "area_scale": 14.8248,
+    "b": 3.8503,
+    "h": 3.8503,
+    "k": 3.8503,
+    "lat": -30.0,
+    "lon": 90.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 3.8503,
+    "area_scale": 14.8248,
+    "b": 3.8503,
+    "h": 3.8503,
+    "k": 3.8503,
+    "lat": -30.0,
+    "lon": 120.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 3.8503,
+    "area_scale": 14.8248,
+    "b": 3.8503,
+    "h": 3.8503,
+    "k": 3.8503,
+    "lat": -30.0,
+    "lon": 150.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.9332,
+    "area_scale": 3.7374,
+    "b": 1.9332,
+    "h": 1.9332,
+    "k": 1.9332,
+    "lat": 0.0,
+    "lon": -150.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.9332,
+    "area_scale": 3.7374,
+    "b": 1.9332,
+    "h": 1.9332,
+    "k": 1.9332,
+    "lat": 0.0,
+    "lon": -120.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.9332,
+    "area_scale": 3.7374,
+    "b": 1.9332,
+    "h": 1.9332,
+    "k": 1.9332,
+    "lat": 0.0,
+    "lon": -90.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.9332,
+    "area_scale": 3.7374,
+    "b": 1.9332,
+    "h": 1.9332,
+    "k": 1.9332,
+    "lat": 0.0,
+    "lon": -60.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.9332,
+    "area_scale": 3.7374,
+    "b": 1.9332,
+    "h": 1.9332,
+    "k": 1.9332,
+    "lat": 0.0,
+    "lon": -30.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.9332,
+    "area_scale": 3.7374,
+    "b": 1.9332,
+    "h": 1.9332,
+    "k": 1.9332,
+    "lat": 0.0,
+    "lon": 0.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.9332,
+    "area_scale": 3.7374,
+    "b": 1.9332,
+    "h": 1.9332,
+    "k": 1.9332,
+    "lat": 0.0,
+    "lon": 30.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.9332,
+    "area_scale": 3.7374,
+    "b": 1.9332,
+    "h": 1.9332,
+    "k": 1.9332,
+    "lat": 0.0,
+    "lon": 60.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.9332,
+    "area_scale": 3.7374,
+    "b": 1.9332,
+    "h": 1.9332,
+    "k": 1.9332,
+    "lat": 0.0,
+    "lon": 90.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.9332,
+    "area_scale": 3.7374,
+    "b": 1.9332,
+    "h": 1.9332,
+    "k": 1.9332,
+    "lat": 0.0,
+    "lon": 120.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.9332,
+    "area_scale": 3.7374,
+    "b": 1.9332,
+    "h": 1.9332,
+    "k": 1.9332,
+    "lat": 0.0,
+    "lon": 150.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.2921,
+    "area_scale": 1.6694,
+    "b": 1.2921,
+    "h": 1.2921,
+    "k": 1.2921,
+    "lat": 30.0,
+    "lon": -150.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.2921,
+    "area_scale": 1.6694,
+    "b": 1.2921,
+    "h": 1.2921,
+    "k": 1.2921,
+    "lat": 30.0,
+    "lon": -120.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.2921,
+    "area_scale": 1.6694,
+    "b": 1.2921,
+    "h": 1.2921,
+    "k": 1.2921,
+    "lat": 30.0,
+    "lon": -90.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.2921,
+    "area_scale": 1.6694,
+    "b": 1.2921,
+    "h": 1.2921,
+    "k": 1.2921,
+    "lat": 30.0,
+    "lon": -60.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.2921,
+    "area_scale": 1.6694,
+    "b": 1.2921,
+    "h": 1.2921,
+    "k": 1.2921,
+    "lat": 30.0,
+    "lon": -30.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.2921,
+    "area_scale": 1.6694,
+    "b": 1.2921,
+    "h": 1.2921,
+    "k": 1.2921,
+    "lat": 30.0,
+    "lon": 0.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.2921,
+    "area_scale": 1.6694,
+    "b": 1.2921,
+    "h": 1.2921,
+    "k": 1.2921,
+    "lat": 30.0,
+    "lon": 30.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.2921,
+    "area_scale": 1.6694,
+    "b": 1.2921,
+    "h": 1.2921,
+    "k": 1.2921,
+    "lat": 30.0,
+    "lon": 60.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.2921,
+    "area_scale": 1.6694,
+    "b": 1.2921,
+    "h": 1.2921,
+    "k": 1.2921,
+    "lat": 30.0,
+    "lon": 90.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.2921,
+    "area_scale": 1.6694,
+    "b": 1.2921,
+    "h": 1.2921,
+    "k": 1.2921,
+    "lat": 30.0,
+    "lon": 120.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.2921,
+    "area_scale": 1.6694,
+    "b": 1.2921,
+    "h": 1.2921,
+    "k": 1.2921,
+    "lat": 30.0,
+    "lon": 150.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.0394,
+    "area_scale": 1.0804,
+    "b": 1.0394,
+    "h": 1.0394,
+    "k": 1.0394,
+    "lat": 60.0,
+    "lon": -150.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.0394,
+    "area_scale": 1.0804,
+    "b": 1.0394,
+    "h": 1.0394,
+    "k": 1.0394,
+    "lat": 60.0,
+    "lon": -120.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.0394,
+    "area_scale": 1.0804,
+    "b": 1.0394,
+    "h": 1.0394,
+    "k": 1.0394,
+    "lat": 60.0,
+    "lon": -90.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.0394,
+    "area_scale": 1.0804,
+    "b": 1.0394,
+    "h": 1.0394,
+    "k": 1.0394,
+    "lat": 60.0,
+    "lon": -60.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.0394,
+    "area_scale": 1.0804,
+    "b": 1.0394,
+    "h": 1.0394,
+    "k": 1.0394,
+    "lat": 60.0,
+    "lon": -30.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.0394,
+    "area_scale": 1.0804,
+    "b": 1.0394,
+    "h": 1.0394,
+    "k": 1.0394,
+    "lat": 60.0,
+    "lon": 0.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.0394,
+    "area_scale": 1.0804,
+    "b": 1.0394,
+    "h": 1.0394,
+    "k": 1.0394,
+    "lat": 60.0,
+    "lon": 30.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.0394,
+    "area_scale": 1.0804,
+    "b": 1.0394,
+    "h": 1.0394,
+    "k": 1.0394,
+    "lat": 60.0,
+    "lon": 60.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.0394,
+    "area_scale": 1.0804,
+    "b": 1.0394,
+    "h": 1.0394,
+    "k": 1.0394,
+    "lat": 60.0,
+    "lon": 90.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.0394,
+    "area_scale": 1.0804,
+    "b": 1.0394,
+    "h": 1.0394,
+    "k": 1.0394,
+    "lat": 60.0,
+    "lon": 120.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   },
+   {
+    "a": 1.0394,
+    "area_scale": 1.0804,
+    "b": 1.0394,
+    "h": 1.0394,
+    "k": 1.0394,
+    "lat": 60.0,
+    "lon": 150.0,
+    "max_angle": 0.0,
+    "projection": "North Polar Stereographic"
+   }
+  ]
+ },
+ "projections": [
+  {
+   "id": "mercator",
+   "label": "Web Mercator"
+  },
+  {
+   "id": "globe",
+   "label": "Globe"
+  },
+  {
+   "id": "equirectangular",
+   "label": "Equirectangular (Plate Carrée)"
+  },
+  {
+   "id": "miller",
+   "label": "Miller Cylindrical"
+  },
+  {
+   "id": "mollweide",
+   "label": "Mollweide (equal-area world)"
+  },
+  {
+   "id": "cylindricalEqualArea",
+   "label": "Lambert Cylindrical Equal Area"
+  },
+  {
+   "id": "robinson",
+   "label": "Robinson"
+  },
+  {
+   "id": "equalEarth",
+   "label": "Equal Earth"
+  },
+  {
+   "id": "naturalEarth",
+   "label": "Natural Earth"
+  },
+  {
+   "id": "winkelTripel",
+   "label": "Winkel Tripel"
+  },
+  {
+   "id": "eckertIV",
+   "label": "Eckert IV (equal-area world)"
+  },
+  {
+   "id": "northPolar",
+   "label": "North Polar Stereographic"
+  },
+  {
+   "id": "southPolar",
+   "label": "South Polar Stereographic"
+  },
+  {
+   "id": "europeEqualArea",
+   "label": "Europe Equal Area (ETRS89 LAEA)"
+  },
+  {
+   "id": "usaAlbers",
+   "label": "USA Contiguous Albers Equal Area"
+  },
+  {
+   "id": "albers",
+   "label": "Albers Equal Area Conic"
+  },
+  {
+   "id": "lambertConformal",
+   "label": "Lambert Conformal Conic"
+  },
+  {
+   "id": "vn2000tm3",
+   "label": "VN-2000 / TM-3 (Vietnam)"
+  },
+  {
+   "id": "vn2000Utm48",
+   "label": "VN-2000 / UTM zone 48N"
+  },
+  {
+   "id": "vn2000Utm49",
+   "label": "VN-2000 / UTM zone 49N"
+  }
+ ]
+}

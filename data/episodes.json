@@ -573,5 +573,72 @@
   "lab": "ep-010-forma/lab",
   "thumb": "ep-010-forma/og.jpg",
   "createdAt": "2026-12-07T07:47:17+08:00"
+ },
+ {
+  "no": 11,
+  "id": "ep-011",
+  "date": "2026-12-08",
+  "title": "地圖上格陵蘭跟非洲一樣大，其實只有 7%：一次畫 7 種地球（RustGIS）",
+  "oneliner": "10 月 10 日開源、58 天 3.3k 星的純 Rust 免費 GIS：Python 一行換投影出圖。實測墨卡托把格陵蘭放大 14.7 倍，8 張世界地圖加分析 1.06 秒跑完。",
+  "domain": "地圖與地理空間",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "好玩",
+  "resources": [
+   {
+    "name": "opengeos/RustGIS",
+    "url": "https://github.com/opengeos/RustGIS",
+    "license": "Apache-2.0",
+    "stars": "3.3k（2026-12-08）",
+    "lang": "Rust",
+    "role": "main",
+    "title": "RustGIS",
+    "what": "用 Rust 寫的免費地圖分析軟體",
+    "commercial": "可免費商用"
+   },
+   {
+    "name": "pyproj",
+    "url": "https://github.com/pyproj4/pyproj",
+    "license": "MIT",
+    "stars": "PyPI pyproj 3.8.0",
+    "lang": "Python",
+    "role": "support",
+    "what": "對答案用：老牌座標轉換套件"
+   },
+   {
+    "name": "Natural Earth 1:110m",
+    "url": "https://www.naturalearthdata.com/",
+    "license": "公有領域",
+    "stars": "RustGIS 內建範例資料",
+    "lang": "GeoJSON",
+    "role": "support",
+    "what": "RustGIS 內建的世界國界資料"
+   }
+  ],
+  "demo": "切換 7 種把地球攤平的畫法（墨卡托、Robinson、Equal Earth…），每張都是 RustGIS 實際畫的；看格陵蘭和非洲的大小比例怎麼變，先猜再揭曉",
+  "highlights": [
+   "墨卡托上格陵蘭看起來是非洲的 108%，真實只有 7.4%（放大 14.7 倍）",
+   "RustGIS 自己算的變形倍率跟 pyproj 對答案，北緯 60° 多半差 1%，最多 2.1%",
+   "開專案、合併非洲、畫 8 張圖、算面積，整套 1.06 秒；每張圖 28–45 ms"
+  ],
+  "tags": [
+   "gis",
+   "maps",
+   "rust",
+   "python",
+   "projection",
+   "webassembly"
+  ],
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-10-10",
+   "evidence": "https://api.github.com/search/repositories?q=repo:opengeos/RustGIS",
+   "why": "58 天 2,698 個 commit、出了 10 個版本；10 月 10 日開源",
+   "version": "0.10.0"
+  },
+  "path": "ep-011-rustgis/",
+  "lab": "ep-011-rustgis/lab",
+  "thumb": "ep-011-rustgis/og.jpg",
+  "createdAt": "2026-12-08T07:34:46+08:00"
  }
 ]

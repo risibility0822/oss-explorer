@@ -1,0 +1,150 @@
+{
+ "no": 11,
+ "id": "ep-011",
+ "slug": "ep-011-rustgis",
+ "date": "2026-12-08",
+ "title": "地圖上格陵蘭跟非洲一樣大，其實只有 7%：一次畫 7 種地球（RustGIS）",
+ "oneliner": "10 月 10 日開源、58 天 3.3k 星的純 Rust 免費 GIS：Python 一行換投影出圖。實測墨卡托把格陵蘭放大 14.7 倍，8 張世界地圖加分析 1.06 秒跑完。",
+ "domain": "地圖與地理空間",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "好玩",
+ "resources": [
+  {
+   "name": "opengeos/RustGIS",
+   "url": "https://github.com/opengeos/RustGIS",
+   "license": "Apache-2.0",
+   "stars": "3.3k（2026-12-08）",
+   "lang": "Rust",
+   "role": "main",
+   "title": "RustGIS",
+   "what": "用 Rust 寫的免費地圖分析軟體",
+   "commercial": "可免費商用"
+  },
+  {
+   "name": "pyproj",
+   "url": "https://github.com/pyproj4/pyproj",
+   "license": "MIT",
+   "stars": "PyPI pyproj 3.8.0",
+   "lang": "Python",
+   "role": "support",
+   "what": "對答案用：老牌座標轉換套件"
+  },
+  {
+   "name": "Natural Earth 1:110m",
+   "url": "https://www.naturalearthdata.com/",
+   "license": "公有領域",
+   "stars": "RustGIS 內建範例資料",
+   "lang": "GeoJSON",
+   "role": "support",
+   "what": "RustGIS 內建的世界國界資料"
+  }
+ ],
+ "demo": "切換 7 種把地球攤平的畫法（墨卡托、Robinson、Equal Earth…），每張都是 RustGIS 實際畫的；看格陵蘭和非洲的大小比例怎麼變，先猜再揭曉",
+ "highlights": [
+  "墨卡托上格陵蘭看起來是非洲的 108%，真實只有 7.4%（放大 14.7 倍）",
+  "RustGIS 自己算的變形倍率跟 pyproj 對答案，北緯 60° 多半差 1%，最多 2.1%",
+  "開專案、合併非洲、畫 8 張圖、算面積，整套 1.06 秒；每張圖 28–45 ms"
+ ],
+ "tags": [
+  "gis",
+  "maps",
+  "rust",
+  "python",
+  "projection",
+  "webassembly"
+ ],
+ "ideas": [
+  {
+   "title": "地理課的「地圖說謊」教材",
+   "pitch": "學生拖一個國家到不同緯度、切換投影，看面積怎麼變；圖用 RustGIS 預先產生，網頁只放圖片和數字。",
+   "effort": "一個週末",
+   "value": "賣給補習班或做成付費教案包"
+  },
+  {
+   "title": "新聞地圖出圖機器人",
+   "pitch": "編輯丟一個 GeoJSON 或 CSV，伺服器用 rustgis 套件自動選等面積投影、上色、輸出 PNG，30 秒內交圖。",
+   "effort": "一個月",
+   "value": "按月收費給地方媒體與 NGO"
+  },
+  {
+   "title": "讓 AI 幫你查地圖資料",
+   "pitch": "把 rustgis-cli 的 MCP 伺服器接到 Claude，問「離捷運站 500 公尺內有幾間咖啡店」直接得到圖和數字。",
+   "effort": "一個週末",
+   "value": "做成房仲或展店選址的小工具"
+  }
+ ],
+ "sources": [
+  "https://github.com/opengeos/RustGIS",
+  "https://api.github.com/search/repositories?q=repo:opengeos/RustGIS",
+  "https://github.com/opengeos/RustGIS/blob/main/LICENSE",
+  "https://pypi.org/project/rustgis/0.10.0/",
+  "https://github.com/opengeos/RustGIS/blob/main/docs/python.md",
+  "https://github.com/opengeos/RustGIS/blob/main/ATTRIBUTION.md",
+  "https://github.com/opengeos/RustGIS/releases/tag/v0.10.0",
+  "https://pypi.org/project/pyproj/3.8.0/",
+  "https://www.naturalearthdata.com/about/terms-of-use/",
+  "https://en.wikipedia.org/wiki/Tissot%27s_indicatrix"
+ ],
+ "poolAdd": [
+  {
+   "name": "Terrascope",
+   "url": "https://github.com/a-shygun/Terrascope",
+   "domain": "地圖與地理空間",
+   "why": "終端機裡用點字畫世界地圖，疊即時天氣、飛機、地震（MIT，462 ★，2026-09 誕生）"
+  },
+  {
+   "name": "ohmwork",
+   "url": "https://github.com/linjiejim/ohmwork",
+   "domain": "硬體・IoT・嵌入式・機器人",
+   "why": "可以動手撥弄的電路模擬教室（MIT，1.5k ★，2026-11-24 誕生）"
+  },
+  {
+   "name": "BetterSPICE",
+   "url": "https://github.com/arwidcool/BetterSPICE",
+   "domain": "硬體・IoT・嵌入式・機器人",
+   "why": "邊畫邊模擬的電路軟體，線上直接顯示電壓（Rust，557 ★，2026-11 誕生）"
+  },
+  {
+   "name": "Avril",
+   "url": "https://github.com/Avril-Exoplanet/Avril",
+   "domain": "科學・數學・生醫・氣候",
+   "why": "用 TESS 公開資料找系外行星候選（Apache-2.0，462 ★，2026-11 誕生）"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 012 集：硬體或科學，找一個這週誕生、可以在瀏覽器裡動手玩的模擬器",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 6,
+  "accent": 2,
+  "stage": 3,
+  "colors": [
+   "#264653",
+   "#2a9d8f",
+   "#e9c46a",
+   "#f4a261",
+   "#e76f51"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "地圖集配色：海岸綠＝非洲（主色）、橘紅＝格陵蘭、深藍綠＝Tissot 圓、沙色＝陸地",
+  "url": "https://slidehelper.com"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-10-10",
+  "evidence": "https://api.github.com/search/repositories?q=repo:opengeos/RustGIS",
+  "why": "58 天 2,698 個 commit、出了 10 個版本；10 月 10 日開源",
+  "version": "0.10.0"
+ },
+ "layout": {
+  "kind": "toy",
+  "why": "這期最強的是一按就換一種地球：投影切換＋大小對比佔第一屏，後面三張圖講倍率、對答案、速度"
+ }
+}

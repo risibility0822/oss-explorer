@@ -368,5 +368,35 @@
   "effort": "一個月",
   "value": "上架 Mac App Store（注意 GPL）",
   "starred": false
+ },
+ {
+  "id": "ep-011-1",
+  "episode": "ep-011",
+  "no": 11,
+  "title": "地理課的「地圖說謊」教材",
+  "pitch": "學生拖一個國家到不同緯度、切換投影，看面積怎麼變；圖用 RustGIS 預先產生，網頁只放圖片和數字。",
+  "effort": "一個週末",
+  "value": "賣給補習班或做成付費教案包",
+  "starred": false
+ },
+ {
+  "id": "ep-011-2",
+  "episode": "ep-011",
+  "no": 11,
+  "title": "新聞地圖出圖機器人",
+  "pitch": "編輯丟一個 GeoJSON 或 CSV，伺服器用 rustgis 套件自動選等面積投影、上色、輸出 PNG，30 秒內交圖。",
+  "effort": "一個月",
+  "value": "按月收費給地方媒體與 NGO",
+  "starred": false
+ },
+ {
+  "id": "ep-011-3",
+  "episode": "ep-011",
+  "no": 11,
+  "title": "讓 AI 幫你查地圖資料",
+  "pitch": "把 rustgis-cli 的 MCP 伺服器接到 Claude，問「離捷運站 500 公尺內有幾間咖啡店」直接得到圖和數字。",
+  "effort": "一個週末",
+  "value": "做成房仲或展店選址的小工具",
+  "starred": false
  }
 ]

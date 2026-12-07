@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-07T07:47:17+08:00</updated>
+  <updated>2026-12-08T07:34:46+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#011｜地圖上格陵蘭跟非洲一樣大，其實只有 7%：一次畫 7 種地球（RustGIS）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-011-rustgis/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-011-rustgis/</id>
+    <updated>2026-12-08T07:34:46+08:00</updated>
+    <category term="地圖與地理空間"/>
+    <summary>10 月 10 日開源、58 天 3.3k 星的純 Rust 免費 GIS：Python 一行換投影出圖。實測墨卡托把格陵蘭放大 14.7 倍，8 張世界地圖加分析 1.06 秒跑完。</summary>
+  </entry>
   <entry>
     <title>#010｜打幾行字就做出 3D 零件，比 Blender 快 60 倍（Forma）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-010-forma/"/>

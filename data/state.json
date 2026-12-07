@@ -1,5 +1,5 @@
 {
- "episodeCount": 10,
+ "episodeCount": 11,
  "domainCounts": {
   "AI 模型與推論": 1,
   "好玩・怪奇・創意程式・藝術": 1,
@@ -10,15 +10,16 @@
   "開放資料集": 1,
   "隱私・安全・網路": 1,
   "前端・設計・UI・字體・圖示": 1,
-  "多媒體": 1
+  "多媒體": 1,
+  "地圖與地理空間": 1
  },
  "recentDomains": [
-  "資料庫與後端基礎設施",
   "自架服務 self-hosted",
   "開放資料集",
   "隱私・安全・網路",
   "前端・設計・UI・字體・圖示",
-  "多媒體"
+  "多媒體",
+  "地圖與地理空間"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -30,7 +31,8 @@
   "https://data.gov.tw/dataset/19995",
   "https://github.com/Continuum-AI-Corp/scuttle",
   "https://github.com/antfu/img-auto-parallax",
-  "https://github.com/wrong-nebula/forma"
+  "https://github.com/wrong-nebula/forma",
+  "https://github.com/opengeos/RustGIS"
  ],
  "pool": [
   {
@@ -236,11 +238,35 @@
    "url": "https://huggingface.co/baidu/Unlimited-SVG",
    "domain": "AI 模型與推論",
    "why": "百度的文字／圖片轉 SVG 模型，HF 熱門（需確認能否 CPU 跑）"
+  },
+  {
+   "name": "Terrascope",
+   "url": "https://github.com/a-shygun/Terrascope",
+   "domain": "地圖與地理空間",
+   "why": "終端機裡用點字畫世界地圖，疊即時天氣、飛機、地震（MIT，462 ★，2026-09 誕生）"
+  },
+  {
+   "name": "ohmwork",
+   "url": "https://github.com/linjiejim/ohmwork",
+   "domain": "硬體・IoT・嵌入式・機器人",
+   "why": "可以動手撥弄的電路模擬教室（MIT，1.5k ★，2026-11-24 誕生）"
+  },
+  {
+   "name": "BetterSPICE",
+   "url": "https://github.com/arwidcool/BetterSPICE",
+   "domain": "硬體・IoT・嵌入式・機器人",
+   "why": "邊畫邊模擬的電路軟體，線上直接顯示電壓（Rust，557 ★，2026-11 誕生）"
+  },
+  {
+   "name": "Avril",
+   "url": "https://github.com/Avril-Exoplanet/Avril",
+   "domain": "科學・數學・生醫・氣候",
+   "why": "用 TESS 公開資料找系外行星候選（Apache-2.0，462 ★，2026-11 誕生）"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-07T07:47:17+08:00",
- "nextHint": "第 011 集：地圖或科學，找一個這週誕生、能在瀏覽器裡玩的全球新專案",
+ "lastRunAt": "2026-12-08T07:45:47+08:00",
+ "nextHint": "第 012 集：硬體或科學，找一個這週誕生、可以在瀏覽器裡動手玩的模擬器",
  "feedback": {},
  "starNotes": []
 }

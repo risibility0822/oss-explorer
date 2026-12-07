@@ -1,0 +1,4 @@
+rustgis==0.10.0
+pyproj==3.8.0
+shapely==2.2.0
+pillow==13.0.0

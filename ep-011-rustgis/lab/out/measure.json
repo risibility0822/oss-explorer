@@ -1,0 +1,151 @@
+{
+ "real_km2_pyproj": {
+  "Africa": 29946316.426582202,
+  "Greenland": 2206662.456041978
+ },
+ "real_km2_rustgis": {
+  "Africa": 29946316.426582217,
+  "Greenland": 2206662.456041976
+ },
+ "real_ratio_greenland_over_africa": 0.07368727507611615,
+ "projections": {
+  "mercator": {
+   "tissot60_vs_equator_pyproj_point": 4.0000000003592175,
+   "pyproj_point_areal_scale_raw": {
+    "0": 1.0000000000166667,
+    "30": 1.3333333333732518,
+    "60": 4.000000000425884
+   },
+   "diff60_pct": 2.42464111994789,
+   "greenland_over_africa_on_map": 1.0807420120322113,
+   "looks_bigger_than_real_x": 14.666603031742536,
+   "tissot60_vs_equator_pyproj": 4.056084973564958,
+   "tissot60_vs_equator_rustgis": 3.9600675474322045,
+   "tissot30_vs_equator_pyproj": 1.332352959253015,
+   "tissot30_vs_equator_rustgis": 1.328896394159134,
+   "parity_max_diff_pct": 2.42464111994789,
+   "rustgis_area_scale": {
+    "-60.0": 3.9866,
+    "-30.0": 1.3378,
+    "0.0": 1.0067,
+    "30.0": 1.3378,
+    "60.0": 3.9866
+   }
+  },
+  "equirectangular": {
+   "tissot60_vs_equator_pyproj_point": 1.9999999999908973,
+   "pyproj_point_areal_scale_raw": {
+    "0": 1.0,
+    "30": 1.1547005383804063,
+    "60": 1.9999999999908973
+   },
+   "diff60_pct": 0.16050824926233664,
+   "greenland_over_africa_on_map": 0.2644156024068441,
+   "looks_bigger_than_real_x": 3.5883482206895674,
+   "tissot60_vs_equator_pyproj": 1.9917978604272164,
+   "tissot60_vs_equator_rustgis": 1.995,
+   "tissot30_vs_equator_pyproj": 1.1515964299959518,
+   "tissot30_vs_equator_rustgis": 1.1537,
+   "parity_max_diff_pct": 0.18233249580030808,
+   "rustgis_area_scale": {
+    "-60.0": 1.995,
+    "-30.0": 1.1537,
+    "0.0": 1.0,
+    "30.0": 1.1537,
+    "60.0": 1.995
+   }
+  },
+  "robinson": {
+   "tissot60_vs_equator_pyproj_point": 1.47219229788582,
+   "pyproj_point_areal_scale_raw": {
+    "0": 0.8154016393257438,
+    "30": 0.9155279410021567,
+    "60": 1.2004280130988314
+   },
+   "diff60_pct": 3.513596309526934,
+   "greenland_over_africa_on_map": 0.1384689281657825,
+   "looks_bigger_than_real_x": 1.8791430138073277,
+   "tissot60_vs_equator_pyproj": 1.4501757202254315,
+   "tissot60_vs_equator_rustgis": 1.5029845291752955,
+   "tissot30_vs_equator_pyproj": 1.1046884756286108,
+   "tissot30_vs_equator_rustgis": 1.1851626263856743,
+   "parity_max_diff_pct": 6.790135713482714,
+   "rustgis_area_scale": {
+    "-60.0": 1.2338,
+    "-30.0": 0.9729,
+    "0.0": 0.8209,
+    "30.0": 0.9729,
+    "60.0": 1.2338
+   }
+  },
+  "equalEarth": {
+   "tissot60_vs_equator_pyproj_point": 0.9999999999712937,
+   "pyproj_point_areal_scale_raw": {
+    "0": 0.9999999999674106,
+    "30": 0.9999999999598534,
+    "60": 0.9999999999387044
+   },
+   "diff60_pct": 0.9907992289766243,
+   "greenland_over_africa_on_map": 0.07289884315019485,
+   "looks_bigger_than_real_x": 0.9893002974379649,
+   "tissot60_vs_equator_pyproj": 0.9900920077102338,
+   "tissot60_vs_equator_rustgis": 1.0,
+   "tissot30_vs_equator_pyproj": 0.9966945092419084,
+   "tissot30_vs_equator_rustgis": 1.0,
+   "parity_max_diff_pct": 0.9907992289766243,
+   "rustgis_area_scale": {
+    "-60.0": 1.0,
+    "-30.0": 1.0,
+    "0.0": 1.0,
+    "30.0": 1.0,
+    "60.0": 1.0
+   }
+  },
+  "mollweide": {
+   "tissot60_vs_equator_pyproj_point": 0.999999999920815,
+   "pyproj_point_areal_scale_raw": {
+    "0": 0.9999999999627718,
+    "30": 0.9999999999543571,
+    "60": 0.9999999998835868
+   },
+   "diff60_pct": 0.0025058748836626066,
+   "greenland_over_africa_on_map": 0.07289305030237243,
+   "looks_bigger_than_real_x": 0.9892216834870972,
+   "tissot60_vs_equator_pyproj": 0.9900913639167235,
+   "tissot60_vs_equator_rustgis": 0.9900665540876131,
+   "tissot30_vs_equator_pyproj": 0.9966945610363908,
+   "tissot30_vs_equator_rustgis": 0.9967219628489125,
+   "parity_max_diff_pct": 0.0027491932096501692,
+   "rustgis_area_scale": {
+    "-60.0": 0.9967,
+    "-30.0": 1.0034,
+    "0.0": 1.0067,
+    "30.0": 1.0034,
+    "60.0": 0.9967
+   }
+  },
+  "winkelTripel": {
+   "tissot60_vs_equator_pyproj_point": 1.516779998281987,
+   "pyproj_point_areal_scale_raw": {
+    "0": 0.8182612692882337,
+    "30": 0.8910952345871878,
+    "60": 1.2411223266252236
+   },
+   "diff60_pct": 0.2609561013477979,
+   "greenland_over_africa_on_map": 0.1598391531754803,
+   "looks_bigger_than_real_x": 2.169155434372794,
+   "tissot60_vs_equator_pyproj": 1.5056182179288344,
+   "tissot60_vs_equator_rustgis": 1.501699441612042,
+   "tissot30_vs_equator_pyproj": 1.0856442157648134,
+   "tissot30_vs_equator_rustgis": 1.0854576353483856,
+   "parity_max_diff_pct": 0.2609561013477979,
+   "rustgis_area_scale": {
+    "-60.0": 1.2371,
+    "-30.0": 0.8942,
+    "0.0": 0.8238,
+    "30.0": 0.8942,
+    "60.0": 1.2371
+   }
+  }
+ }
+}
