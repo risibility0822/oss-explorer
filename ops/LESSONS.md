@@ -51,3 +51,4 @@
 - 2026-12-04：2026-12-04 起「外框固定、內頁自由」：先問這期最強的是什麼、選 meta.layout（toy／data-story／comparison…），再排版。拿掉目錄時，主角卡要是 .cover 的直接子元素才會在右欄（oss.py card 已處理）；主角卡的配角 what 和 novelty.why 寫短，不然卡片太高會把 Demo 擠出第一屏（第 009 集重做時從 590px 拉到 514px）。
 - 2026-12-04：toy 版型讓主角卡和 Demo 並排：.toy-top 用 grid、header 與 .cover 設 display:contents，外框元件只改 grid 位置（check 允許 grid-column/row/order/align-self）。手機 360px 下 h2 是 keep-all，16 個字以上不帶標點的子句會撐破版面，h2 要短。
 - 2026-12-07：Demo 從程式碼找「最後一個零件名稱」時，只比對行首沒縮排的 name =（/^([A-Za-z_]\w*)\s*=(?!=)/gm）；縮排的續行參數（at=…）會被誤當零件名。另外 PyPI 有 bpy（Blender 5.3），uv 5 秒就裝好（約 1 GB），可以拿 Blender 當 3D 工具的實測對照組；比較時要分開量「含啟動」與「扣掉啟動」，倍數差很多（60 倍 vs 20 倍）。
+- 2026-12-08：PROJ 的 +proj=wintri 預設 lat_1=0，不是標準 Winkel Tripel（要加 +lat_1=50.467）；拿 pyproj 對答案前先確認兩邊用的是同一個投影參數，並用 get_factors 比『同一點』的倍率，不要拿整個圓的平均跟點值比。RustGIS（PyPI rustgis，Python 3.12+）headless 出圖每張 30–45 ms，layer.style(color=) 不生效要用 s.run('layer.color')；zoom_to 給 (west,south,east,north) 可以把世界地圖裁到陸地。
