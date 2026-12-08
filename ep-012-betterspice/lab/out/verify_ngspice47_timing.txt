@@ -1,0 +1,5 @@
+# 2026-12-09（台灣時間）執行 verify.sh 的 ngspice 47 迴圈時終端機的原始輸出（照抄）
+exit=0 24.153279160 s
+exit=0 24.129162149 s
+exit=0 24.273660774 s
+455 / 455 circuits, 858 / 858 analyses, 5767 / 5767 signals pass

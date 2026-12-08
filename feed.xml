@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-08T07:34:46+08:00</updated>
+  <updated>2026-12-09T07:57:48+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#012｜瀏覽器裡的電路模擬器，跟老牌 ngspice 對答案 4,647 項全對（BetterSPICE）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-012-betterspice/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-012-betterspice/</id>
+    <updated>2026-12-09T07:57:48+08:00</updated>
+    <category term="硬體・IoT・嵌入式・機器人"/>
+    <summary>11 月 7 日公開的電路模擬器，計算核心能在網頁裡跑。重跑作者的 455 個測試電路，換上同版 ngspice 47 全過（4,647 項結果直接跟 ngspice 比；Ubuntu 內建的 42 版只過 434 個電路）。能用它設計產品來賣，但不能賣它本身。</summary>
+  </entry>
   <entry>
     <title>#011｜地圖上格陵蘭跟非洲一樣大，其實只有 7%：一次畫 7 種地球（RustGIS）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-011-rustgis/"/>

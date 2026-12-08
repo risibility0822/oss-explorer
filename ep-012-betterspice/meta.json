@@ -1,0 +1,136 @@
+{
+ "no": 12,
+ "id": "ep-012",
+ "slug": "ep-012-betterspice",
+ "date": "2026-12-09",
+ "title": "瀏覽器裡的電路模擬器，跟老牌 ngspice 對答案 4,647 項全對（BetterSPICE）",
+ "oneliner": "11 月 7 日公開的電路模擬器，計算核心能在網頁裡跑。重跑作者的 455 個測試電路，換上同版 ngspice 47 全過（4,647 項結果直接跟 ngspice 比；Ubuntu 內建的 42 版只過 434 個電路）。能用它設計產品來賣，但不能賣它本身。",
+ "domain": "硬體・IoT・嵌入式・機器人",
+ "format": "組合技",
+ "tier": "新星",
+ "lens": "商業潛力",
+ "resources": [
+  {
+   "name": "arwidcool/BetterSPICE",
+   "url": "https://github.com/arwidcool/BetterSPICE",
+   "license": "AGPL-3.0＋Commons Clause",
+   "stars": "589（2026-12-09）",
+   "lang": "Rust",
+   "role": "main",
+   "title": "BetterSPICE",
+   "what": "邊畫邊算、網頁也能跑的電路模擬器",
+   "commercial": "可拿來設計產品賣，不能賣軟體本身"
+  },
+  {
+   "name": "ngspice",
+   "url": "https://ngspice.sourceforge.io/",
+   "license": "BSD-3-Clause",
+   "stars": "47 版（2026-12-09 從原始碼編）",
+   "lang": "C",
+   "role": "support",
+   "what": "對答案用：業界常用的開源電路模擬核心"
+  }
+ ],
+ "demo": "三種電路拉滑桿換零件值，BetterSPICE 引擎在你的瀏覽器當場算出波形，疊上 ngspice 47 事先算好的虛線，即時顯示兩邊差多少。",
+ "highlights": [
+  "三種電路 22 組數值：最大差 0.71%（整流、每 0.2 毫秒算一次），改成每 0.05 毫秒後全部 ≤0.001%",
+  "重跑作者 455 個測試電路：ngspice 47 全過（4,647 項結果對 ngspice），Ubuntu 的 42 版只過 434 個",
+  "授權是 AGPL-3.0 加 Commons Clause：設計的電路與產品可以賣，軟體本身與付費服務不行"
+ ],
+ "tags": [
+  "circuit",
+  "spice",
+  "simulation",
+  "rust",
+  "webassembly",
+  "electronics"
+ ],
+ "ideas": [
+  {
+   "title": "賣電路範本包",
+   "pitch": "用它做好電源、濾波器的電路檔和報告，附模擬結果賣給學生或創客",
+   "effort": "一個月",
+   "value": "授權明寫你做的電路與報告歸你，可以販售"
+  },
+  {
+   "title": "硬體新創的設計檢查",
+   "pitch": "出板前跑一次模擬、把報告附進設計審查",
+   "effort": "一個週末",
+   "value": "零授權費取代部分付費模擬工具"
+  },
+  {
+   "title": "免費的電子課互動講義",
+   "pitch": "把電路嵌進網頁讓學生拉滑桿看波形",
+   "effort": "一個週末",
+   "value": "引流與教學口碑；必須免費並公開原始碼"
+  }
+ ],
+ "sources": [
+  "https://github.com/arwidcool/BetterSPICE",
+  "https://api.github.com/search/repositories?q=repo:arwidcool/BetterSPICE",
+  "https://github.com/arwidcool/BetterSPICE/blob/main/LICENSE",
+  "https://github.com/arwidcool/BetterSPICE/releases/tag/betterspice-v1.1.0",
+  "https://github.com/arwidcool/BetterSPICE/blob/main/docs/VERIFICATION.md",
+  "https://commonsclause.com/",
+  "https://opensource.org/osd",
+  "https://ngspice.sourceforge.io/",
+  "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html",
+  "https://github.com/ra3xdh/qucs_s",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "FieldCraft",
+   "url": "https://github.com/tangency-labs/fieldcraft",
+   "domain": "科學・數學・生醫・氣候",
+   "why": "純 Rust 的結構、熱、流體模擬軟體，有網頁版（MIT/Apache-2.0，936 ★，2026-10 誕生）"
+  },
+  {
+   "name": "OpenOSC",
+   "url": "https://github.com/bve/OpenOSC",
+   "domain": "硬體・IoT・嵌入式・機器人",
+   "why": "手持示波器的開源韌體（GPL-3.0，1.1k ★，2026-11 誕生）"
+  },
+  {
+   "name": "esp-labs-web",
+   "url": "https://github.com/agharsallah/esp-labs-web",
+   "domain": "硬體・IoT・嵌入式・機器人",
+   "why": "ESP32-S3 互動教學：腳位圖與模擬器（MIT，1.2k ★，2026-10 誕生）"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 013 集：AI 模型或生產力工具，找一個這週剛發布、CPU 就跑得動的新東西",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 13,
+  "accent": 2,
+  "stage": 1,
+  "colors": [
+   "#bce784",
+   "#5dd39e",
+   "#348aa7",
+   "#525174",
+   "#513b56"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "電路板防焊漆的綠＝BetterSPICE 波形與重點色；深藍紫＝ngspice 參考線",
+  "url": "https://slidehelper.com"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-11-07",
+  "evidence": "https://api.github.com/search/repositories?q=repo:arwidcool/BetterSPICE",
+  "why": "11 月 7 日公開，一個月發 28 版、11/28 出 1.0",
+  "version": "1.1.0"
+ },
+ "layout": {
+  "kind": "comparison",
+  "why": "組合技的核心是兩個模擬器對答案：同一電路兩條線疊在一起，差多少一眼看出"
+ }
+}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #012｜瀏覽器裡的電路模擬器，跟老牌 ngspice 對答案 4,647 項全對（BetterSPICE）</title>
+<meta name="description" content="BetterSPICE：一個月前開源、引擎能在網頁裡跑的電路模擬器。我們重跑作者的 455 個測試電路，換上同版 ngspice 後全過（其中 4,647 項結果直接跟 ngspice 對照）；三種電路的波形你可以在瀏覽器裡當場算。">
+<meta property="og:title" content="開源探索誌 #012｜瀏覽器裡的電路模擬器，跟老牌 ngspice 對答案 4,647 項全對">
+<meta property="og:description" content="BetterSPICE：一個月前開源、引擎能在網頁裡跑的電路模擬器。我們重跑作者的 455 個測試電路，換上同版 ngspice 後全過（其中 4,647 項結果直接跟 ngspice 對照）；三種電路的波形你可以在瀏覽器裡當場算。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-012-betterspice/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-012-betterspice/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 13 組：色1 #bce784、色2 #5dd39e、色3 #348aa7、色4 #525174、色5 #513b56。重點色＝第 2 色、舞台＝第 1 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#008358,#5dd39e);
+  --accent-ink:light-dark(#00764f,#5dd39e);
+  --accent-soft:light-dark(#d8f3e4,#143224);
+  --stage:light-dark(#e9f0e1,#252c1e);
+  --pal-1:light-dark(#6e9431,#bce784);
+  --pal-1-ink:light-dark(#507400,#bce784);
+  --pal-1-soft:light-dark(#e4f0d7,#253016);
+  --pal-1-mark:light-dark(#d1f2a9,#3e561a);
+  --pal-2:light-dark(#119c6b,#5dd39e);
+  --pal-2-ink:light-dark(#007951,#5dd39e);
+  --pal-2-soft:light-dark(#d8f3e4,#143224);
+  --pal-2-mark:light-dark(#a7fad0,#065b3d);
+  --pal-3:light-dark(#348aa7,#348aa7);
+  --pal-3-ink:light-dark(#15738f,#4b9fbc);
+  --pal-3-soft:light-dark(#d5f0fb,#11303b);
+  --pal-3-mark:light-dark(#c0edff,#00566d);
+  --pal-4:light-dark(#525174,#6f6f94);
+  --pal-4-ink:light-dark(#525174,#9291b8);
+  --pal-4-soft:light-dark(#e9eaf8,#2a2a38);
+  --pal-4-mark:light-dark(#e1e1ff,#4a496b);
+  --pal-5:light-dark(#513b56,#826b88);
+  --pal-5-ink:light-dark(#513b56,#a68cab);
+  --pal-5-soft:light-dark(#f1e7f3,#312833);
+  --pal-5-mark:light-dark(#f1ddf5,#513b56);
+}
+/* palette:end */
+/* ===== 本集設計（讀過 frontend-design、visual-explainer、eli5-method 與 oss-episode/design.md）=====
+   SUBJECT: 電子實驗桌：示波器畫面（兩條通道疊在一起看）、電路板、零件值（1 kΩ、470 µF）。對答案＝把兩台儀器的線疊起來。
+   COLOR:   SlideHelper 第 13 組（電路板的綠）。綠（第 2 色）＝BetterSPICE，在你的瀏覽器算的實線；深藍紫（第 4 色）＝ngspice，事先算好的虛線，像示波器的第二通道；淺黃綠（第 1 色）只當 Demo 舞台。授權圖的「可以／不行」用系列的 --ok／--risk 加上 ✓／✗ 形狀。
+   TYPE:    系列字型不變；零件值照電子業習慣寫（220 Ω、47 µF），第一次出現在 Demo 說明裡換成白話。
+   LAYOUT:  meta.layout＝comparison，從草稿 C 改起：上面「主角卡｜示波器 Demo」並排，Demo 本身就是兩條線的對照；下面三張圖各一個比較（差多少、版本對不對、能不能賣）。唯一大膽的地方是 Demo 的大示波器畫面。
+   CHECKED: 沒有 30 秒看懂卡片、章節編號、漸層、全大寫小標、「·」資訊串、「→」連結、進場動畫；圖表都是 HTML／SVG 長條，從 0 開始。
+   ===== */
+#demo [hidden]{display:none!important}
+#demo .demo-stage{background:var(--stage);border-radius:14px;padding-top:12px;padding-bottom:14px;padding-left:14px;padding-right:14px}
+#demo .demo-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#demo button{min-height:44px;padding-left:14px;padding-right:14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px;cursor:pointer}
+#demo button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+#demo .demo-what{font-size:15px;line-height:1.6;margin-top:10px;margin-bottom:0;max-width:46em}
+#demo .demo-ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 12px;margin-bottom:8px}
+#demo .demo-ctl label{font-size:15px;font-weight:700}
+#demo .demo-ctl input[type=range]{flex:1 1 120px;min-height:44px;accent-color:var(--accent);cursor:ew-resize}
+#demo .demo-ctl output{font-family:var(--disp);font-weight:800;font-size:20px;min-width:4em;font-variant-numeric:tabular-nums}
+#demo .demo-step{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:15px}
+#demo .demo-scope{position:relative;background:var(--bg);border-radius:10px;padding-top:6px;padding-bottom:4px;padding-left:4px;padding-right:8px}
+#demo svg{display:block;width:100%;height:auto}
+#demo svg .grid{stroke:var(--line);stroke-width:1}
+#demo svg .axis{fill:var(--mute);font-size:13px;font-family:var(--sans)}
+#demo svg .bs{fill:none;stroke:var(--pal-2);stroke-width:7;stroke-opacity:.45;stroke-linejoin:round}
+#demo svg .ng{fill:none;stroke:var(--pal-4-ink);stroke-width:2.5;stroke-dasharray:7 5}
+#demo .demo-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:8px;margin-bottom:0}
+#demo .demo-legend b{display:inline-block;width:22px;height:0;border-top:7px solid var(--pal-2);opacity:.5;vertical-align:4px;margin-right:6px}
+#demo .demo-legend b.ng{border-top:2px dashed var(--pal-4-ink);opacity:1}
+#demo .demo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;margin-bottom:0}
+#demo .demo-stats div{background:var(--bg);border-radius:8px;padding-top:6px;padding-bottom:8px;padding-left:10px;padding-right:10px}
+#demo .demo-stats dt{font-size:13px;color:var(--mute)}
+#demo .demo-stats dd{margin:0;font-family:var(--disp);font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+#demo .demo-stats dd small{display:block;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--mute)}
+#demo .demo-status{font-size:14px;color:var(--mute);margin-top:8px;margin-bottom:0}
+#demo .demo-notice{font-size:13px;color:var(--mute);margin-top:8px;margin-bottom:0;line-height:1.5}
+@media(max-width:760px){#demo .demo-ctl{grid-template-columns:minmax(0,1fr) auto}#demo .demo-ctl input[type=range]{grid-column:1/-1;grid-row:2}#demo .demo-stage{padding-left:10px;padding-right:10px}#demo .demo-what{font-size:14px}#demo .demo-stats dd{font-size:17px}#demo .demo-tabs button{flex:1 1 auto;padding-left:8px;padding-right:8px}.toy-top .dek{font-size:16px}.toy-top>#demo{padding-top:4px}.toy-top .cover>div:first-child{margin-bottom:8px}}
+
+/* 上方：標題跨全寬，下面一列「主角卡｜Demo」並排 */
+.toy-top{position:relative;padding-top:clamp(24px,4vw,48px)}
+.toy-top>header,.toy-top .cover{display:contents}
+.toy-top .cover>div:first-child{margin-bottom:12px}
+@media(min-width:861px){
+  .toy-top{display:grid;grid-template-rows:auto auto auto 1fr;grid-template-columns:minmax(280px,1fr) minmax(0,2.7fr);column-gap:clamp(16px,2vw,24px);align-items:start}
+  .toy-top .mast,.toy-top .cover>div:first-child{grid-column:1/-1;grid-row:auto}
+  .toy-top .cover>aside{grid-column:1;grid-row:auto}
+  .toy-top>#demo{grid-column:2;grid-row:span 2;padding-top:0;padding-bottom:0}
+  .toy-top h1{font-size:clamp(28px,3vw,38px);margin-top:0;margin-bottom:6px}
+  .toy-top .dek{margin-bottom:16px;max-width:44em}
+}
+/* 主線 */
+.ep-agree,.ep-suite,.ep-money,.ep-note,.ep-ideas{padding-top:clamp(40px,6vw,72px)}
+.err{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.2em;gap:10px 12px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.err .t{position:relative;height:22px;border-bottom:1px solid var(--line)}
+.err .t i{position:absolute;left:0;top:0;bottom:0;min-width:2px;border-radius:4px;background:var(--pal-2)}
+.err .t i.hi{background:var(--risk)}
+.err small{display:block;font-size:13px;color:var(--mute)}
+.err .v{text-align:right;font-family:var(--disp);font-weight:800}
+.err .scale{grid-column:2;position:relative;height:18px;font-size:13px;color:var(--mute)}
+.err .scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.err .scale span:first-child{transform:none}
+.err .scale span:last-child{transform:translateX(-100%)}
+@media(max-width:600px){.err{grid-template-columns:minmax(0,7.6em) minmax(0,1fr) 4.6em;font-size:14px}}
+.suite{display:grid;gap:14px}
+.suite .row p{margin-top:0;margin-bottom:6px;font-size:15px}
+.suite .row p b{font-family:var(--disp);font-size:22px;font-weight:800;margin-right:6px;font-variant-numeric:tabular-nums}
+.suite .bar{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--bg)}
+.suite .bar i{display:block;height:100%}
+.suite .bar i.ok{background:var(--pal-2)}
+.suite .bar i.no{background:var(--risk)}
+.suite-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:10px;margin-bottom:0}
+.suite-key b{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--pal-2)}
+.suite-key b.no{background:var(--risk);border-radius:50%}
+.lic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:0;padding-left:0;list-style:none;max-width:52em}
+.lic li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start;font-size:15px;line-height:1.55;padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lic li::before{content:"✓";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:800;color:var(--ok);border:2px solid var(--ok)}
+.lic li.no::before{content:"✗";color:var(--risk);border-color:var(--risk);border-radius:4px}
+.lic li.if::before{content:"!";color:var(--pal-4-ink);border-color:var(--pal-4-ink);border-style:dashed;border-radius:4px}
+.lic li b{display:block}
+@media(max-width:600px){.lic{grid-template-columns:minmax(0,1fr)}}
+.note-sum{font-weight:700;margin-top:0}
+.note-list{margin:0;padding-left:1.2em;max-width:44em}.note-list li{margin-top:8px;margin-bottom:8px}
+.ideas-mini{margin:0;padding-left:1.2em;max-width:44em}
+.ideas-mini li{margin-top:10px;margin-bottom:10px}
+.ideas-mini b{font-size:17px;margin-right:8px}
+.ideas-mini span{font-size:15px;color:var(--mute)}
+.pair{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.pair th,.pair td{text-align:left;padding-top:8px;padding-bottom:8px;padding-right:10px;border-bottom:1px solid var(--line)}
+.nw{white-space:nowrap}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap toy-top">
+<header class="mast-wrap" data-section="header">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">012</p><p class="meta">2026-12-09　<br>硬體・IoT・嵌入式・機器人　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>瀏覽器裡的電路模擬器，<wbr>跟老牌 ngspice <wbr>對答案 4,647 項全對</h1>
+    <p class="dek"><dfn>電路模擬器</dfn><span class="gloss">（先在電腦上算出電路會怎麼動，不用真的焊）</span>通常要裝軟體。BetterSPICE 一個月前開源，負責計算的核心能直接在網頁裡跑：下面的實線是你的瀏覽器當場算的，虛線是業界常用的 ngspice 算的。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>BetterSPICE</p><a class="open" href="https://github.com/arwidcool/BetterSPICE">看原始碼</a>
+        <p class="what">邊畫邊算、網頁也能跑的電路模擬器</p>
+        <p class="facts"><span><b>★ 589</b> GitHub 星</span><span>AGPL-3.0＋Commons Clause：可拿來設計產品賣，不能賣軟體本身</span></p>
+        <p class="src">arwidcool/BetterSPICE（星數 2026-12-09 查）</p>
+        <p class="also">搭配：<a href="https://ngspice.sourceforge.io/">ngspice</a>（對答案用：業界常用的開源電路模擬核心）</p>
+        <p class="why"><b>新在哪</b>11 月 7 日公開，一個月發 28 版、11/28 出 1.0（2026-11-07）</p>
+      </aside>
+      <!-- subject:end -->
+    
+    
+  </div>
+</header>
+
+<section data-section="demo" id="demo" aria-label="Demo：三種電路，兩個模擬器對答案">
+  <div class="demo-stage">
+    <div class="demo-tabs" role="group" aria-label="選一種電路">
+      <button type="button" data-c="rc" aria-pressed="false">RC 充放電</button>
+      <button type="button" data-c="rect" aria-pressed="true">整流濾波</button>
+      <button type="button" data-c="lc" aria-pressed="false">LC 振盪</button>
+    </div>
+    <div class="demo-ctl"><label for="demoVal" id="demoLab">R1</label><input type="range" id="demoVal" min="0" max="4" step="1" value="2"><output id="demoOut" for="demoVal"></output></div>
+    <div class="demo-scope"><svg id="demoSvg" viewBox="0 0 640 300" role="img" aria-label="波形圖"></svg></div>
+    <div class="demo-step" id="demoStep" role="group" aria-label="時間切多細" hidden>
+      <span>模擬器每隔多久算一次：</span><button type="button" data-ms="0.0002" aria-pressed="true">0.2 毫秒（原範例）</button><button type="button" data-ms="0.00005" aria-pressed="false">0.05 毫秒</button>
+    </div>
+    <p class="demo-what" id="demoWhat"></p>
+    <p class="demo-legend"><span><b></b>BetterSPICE：你的瀏覽器剛剛算的</span><span><b class="ng"></b>ngspice 47：我們事先在工作區算好</span></p>
+    <dl class="demo-stats">
+      <div><dt>你的瀏覽器算了</dt><dd id="demoMs">—</dd></div>
+      <div><dt>兩邊最大差距</dt><dd id="demoErr">—</dd></div>
+      <div><dt id="demoX1">ngspice 算的點數</dt><dd id="demoX">—</dd></div>
+    </dl>
+    <p class="demo-status" id="demoStatus" aria-live="polite">載入模擬引擎中（7.5 MB，第一次要幾秒）…</p>
+    <p class="demo-notice">計算核心：BetterSPICE 1.1.0 的程式碼（1.1.0 之後的 main，引擎沒改）原封不動編成 <dfn>WebAssembly</dfn><span class="gloss">（讓瀏覽器跑編譯好的程式的格式）</span>。Based on BetterSPICE, <a href="https://github.com/arwidcool/BetterSPICE">https://github.com/arwidcool/BetterSPICE</a>（AGPL-3.0＋Commons Clause，<a href="engine/LICENSE">授權全文</a>）。</p>
+  </div>
+</section>
+</div>
+
+<section class="wrap ep-agree" id="agree">
+  <h2>差最多的是整流電路 0.71%，算得更密就剩 0.001%</h2>
+  <figure>
+    <div class="err" role="img" aria-label="四組電路中兩個模擬器的最大差距（佔波形高低差的百分比）：RC 充放電 0.000%，LC 振盪 0.006%，整流濾波每 0.2 毫秒算一次 0.712%，每 0.05 毫秒算一次 0.001%">
+      <span>RC 充放電<small>5 種電阻值</small></span><span class="t"><i style="width:0%"></i></span><span class="v">0.000%</span>
+      <span>LC 振盪<small>5 種損耗電阻值</small></span><span class="t"><i style="width:0.6%"></i></span><span class="v">0.006%</span>
+      <span>整流濾波<small>6 種電容值，每 0.2 毫秒算一次</small></span><span class="t"><i class="hi" style="width:71.2%"></i></span><span class="v">0.712%</span>
+      <span>同一個整流<small>改成每 0.05 毫秒算一次</small></span><span class="t"><i style="width:0.1%"></i></span><span class="v">0.001%</span>
+      <span class="scale" aria-hidden="true"><span style="left:0">0%</span><span style="left:50%">0.5%</span><span style="left:100%">1%</span></span>
+    </div>
+    <figcaption>每列取該組最差的一個數值：兩條波形在同一時間點相差多少，除以波形最高到最低的距離。兩邊讀同一份<dfn>網表</dfn><span class="gloss">（列出零件和接法的文字檔）</span>。整流的差距出在<dfn>二極體</dfn><span class="gloss">（只讓電流往一個方向走的零件）</span>剛打開電流的那一下：兩邊挑的計算時間點不同，中間用直線連起來就差一點；1 毫秒＝千分之一秒，改成每 0.05 毫秒算一次，差距掉到千分之一。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-suite" id="suite">
+  <h2>重跑作者的 455 個測試電路：ngspice 版本要對</h2>
+  <figure>
+    <div class="suite" role="img" aria-label="用系統套件裡的 ngspice 42：455 個電路通過 434 個；用作者指定的 ngspice 47：455 個全部通過">
+      <div class="row"><p><b>434／455</b>用 Linux 系統套件裡現成的 ngspice 42</p><div class="bar"><i class="ok" style="width:95.4%"></i><i class="no" style="width:4.6%"></i></div></div>
+      <div class="row"><p><b>455／455</b>用作者指定的 ngspice 47（我們自己下載原始碼做成程式）</p><div class="bar"><i class="ok" style="width:100%"></i></div></div>
+    </div>
+    <p class="suite-key"><span><b></b>對得上</span><span><b class="no"></b>對不上</span></p>
+    <figcaption>用它內建的檢查指令跑 repo 裡的 455 個測試電路、5,767 項結果（波形或單一電壓值）。其中 4,647 項直接跟 ngspice 比；另外 1,120 項是 ngspice 算不了的零件，改跟公式或規格書比。42 版對不上的 21 個電路，是 ngspice 這幾版自己改過的零件。結論：作者宣稱的「全部通過」重跑得出來，前提是用同一版 ngspice。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-money" id="money">
+  <h2>可以用它設計產品來賣，不能賣它本身</h2>
+  <figure>
+    <ul class="lic" aria-label="BetterSPICE 授權能做與不能做的事">
+      <li><span><b>公司裡拿來設計電路</b>不用付錢，也不用公開你的電路。</span></li>
+      <li class="no"><span><b>賣這個軟體或改過的版本</b>Commons Clause 這條附加條款明文禁止。</span></li>
+      <li><span><b>賣你用它做出來的東西</b>電路檔、報告、匯出的圖和最後的產品都歸你。</span></li>
+      <li class="no"><span><b>包成付費的線上服務或付費支援</b>同樣算「賣它」。</span></li>
+      <li class="if"><span><b>放進你的網站或 App</b>可以，但整個作品要用同樣授權公開原始碼，並寫上 Based on BetterSPICE。</span></li>
+      <li class="if"><span><b>README 寫「免費開源」</b>嚴格說不算：禁止販售不符合開源定義，作者在授權段也自稱「原始碼公開」。</span></li>
+    </ul>
+    <figcaption>整理自 repo 的 LICENSE 原文（AGPL-3.0 加上 Commons Clause，2026-12-09 讀）。<dfn>AGPL</dfn><span class="gloss">（改了或拿去提供線上服務，就要公開原始碼的授權）</span>本身允許收費，Commons Clause 把這件事拿掉。這不是法律意見，商用前請找律師看原文。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-note" id="note">
+  <h2>要注意</h2>
+  <p class="note-sum">準確度重跑得出來，但這是一個人一個多月做出來的專案。</p>
+  <ul class="note-list">
+    <li>一個作者、3,538 次修改，作者生病或沒興趣，專案就停。</li>
+    <li>網頁版只有約 600 個廠商零件的<dfn>模型</dfn><span class="gloss">（描述某顆零件怎麼反應的資料）</span>，桌面版有 16 萬個；安裝檔還沒有<dfn>數位簽章</dfn><span class="gloss">（證明檔案沒被改過的電子印章）</span>，第一次開會被系統擋一下。</li>
+    <li>本集只實測三種簡單電路和作者自己的測試集，沒測可以跑程式的晶片、大型電路板或廠商零件模型。</li>
+  </ul>
+</section>
+
+<section class="wrap ep-ideas" data-section="ideas" id="ideas">
+  <h2>可以拿它做什麼</h2>
+  <ul class="ideas-mini">
+    <li><b>賣電路範本包</b><span>用它做好電源、濾波器的電路檔和報告，附模擬結果賣給學生或自造者；授權明寫成果歸你。一個月。</span></li>
+    <li><b>硬體新創的設計檢查</b><span>送工廠做電路板前先模擬一次，把報告附進內部檢查，零授權費。一個週末。</span></li>
+    <li><b>免費的電子課互動講義</b><span>像上面的 Demo 把電路嵌進網頁讓學生拉滑桿；要免費並公開原始碼。一個週末。</span></li>
+  </ul>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>BetterSPICE 1.1.0 從原始碼編譯，對照 ngspice 42 與 47；腳本和原始輸出都在 lab/</span></summary><div class="body">
+    <p>2026-12-09（台灣時間）在雲端工作區（2 核、Linux、Node 22、Rust 1.98.1）實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-012-betterspice/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    <ul>
+      <li><b>編網頁引擎</b>：BetterSPICE 1.1.0 之後的 main（commit e686b4e，<code>crates/</code> 跟 1.1.0 tag 沒有差異）的 <code>crates/bs-wasm</code> 用 <code>cargo build --release --target wasm32-unknown-unknown</code> 編譯（1 分 22 秒），<code>wasm-bindgen 0.2.129</code> 產生 JS 接口，<code>wasm-opt -O3</code> 從 9.1 MB 壓到 7.5 MB（gzip 後 2.6 MB），再用 esbuild 包成 <code>engine/bspice.bundle.js</code>。程式碼沒有改。</li>
+      <li><b>ngspice</b>：Ubuntu 套件 ngspice 42，以及從 SourceForge 下載 ngspice-47.tar.gz（SHA-256 894e6496…）自己編的執行檔和共用函式庫。</li>
+      <li><code>compare.mjs</code>：在 Node 裡載入跟網頁同一份 WebAssembly 引擎，三個官方範例電路（RC 充放電、半波整流濾波、LC 振盪）各換 5–6 個零件值，BetterSPICE 跑完用它的 <code>exportSpice</code> 匯出網表，加上 <code>.tran</code> 交給 ngspice 47 跑，逐點比較。輸出 <code>out/compare.json</code>。</li>
+      <li><code>step_check.mjs</code>：只看整流電路，把最大時間步從 0.2 ms 縮到 0.05、0.01 ms：差距從 0.19–0.88% 降到 0.0005–0.0009%（0.05 ms），0.01 ms 時 0.0002–0.0003%（<code>out/step_check.json</code>）。</li>
+      <li><code>verify.sh</code>：<code>bspice verify verification/circuits</code>，先用 ngspice 42（434／455 個電路、5,679／5,741 項結果），再設 <code>BSPICE_NGSPICE</code> 指到 ngspice 47（455／455、5,767／5,767，24.15／24.13／24.27 秒，見 <code>out/verify_ngspice47_timing.txt</code>）。42 版對不上的 21 個電路：溫度模型、二極體完整模型、功率電晶體（VDMOS）、JFET、石英諧振器、訊號源與自訂公式電源。5,767 項裡 4,647 項跟 ngspice 比，1,120 項跟公式或規格書範圍比（作者 README 也這樣分開寫）。完整輸出在 <code>out/verify_ngspice42.log.gz</code>、<code>out/verify_ngspice47.log.gz</code>。</li>
+    </ul>
+    <div class="scroll"><table class="pair"><thead><tr><th>電路</th><th>數值</th><th>最大差距（在 ngspice 時間點上比）</th><th>漣波 BetterSPICE／ngspice</th></tr></thead><tbody>
+      <tr><td>RC 充放電</td><td>R1 220 Ω–4.7 kΩ</td><td>0.000%</td><td>—</td></tr>
+      <tr><td>整流，每格 0.2 ms</td><td>C1 22 µF</td><td>0.568%</td><td>10.600／10.600 V</td></tr>
+      <tr><td>整流，每格 0.2 ms</td><td>C1 100 µF</td><td>0.875%</td><td>5.829／5.819 V</td></tr>
+      <tr><td>整流，每格 0.2 ms</td><td>C1 1000 µF</td><td>0.086%</td><td>0.879／0.883 V</td></tr>
+      <tr><td>整流，每格 0.05 ms</td><td>C1 22–1000 µF</td><td>≤0.001%</td><td>兩邊相同到 1 mV</td></tr>
+      <tr><td>LC 振盪</td><td>R1 0.2–30 Ω</td><td>0.005–0.008%</td><td>—</td></tr>
+    </tbody></table></div>
+    <p>速度：同一個電路 BetterSPICE（Node 裡的 WebAssembly）中位數約 1.5–8 ms，ngspice 47 約 7.5–19 ms，但 ngspice 的時間包含開新程式、讀檔、寫檔，兩者不能直接比快慢，所以主線沒放。用 ngspice 42 時 RC 電路的差距是 0.021%，換 47 變成 0.000%，版本差異在這裡也看得到。</p>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>不用裝：開網頁版；想自己對答案：命令列三行</span></summary><div class="body">
+    <p>最快：打開作者的網頁版 <a href="https://app.bspicesim.com">app.bspicesim.com</a>，從 1,000 個範例電路挑一個按 F5。下面是本集實際跑過的命令列版本（需要 Rust 與 ngspice 47 的共用函式庫）：</p>
+    <div class="codehead"><span>Linux；本集實際跑過</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">git clone https://github.com/arwidcool/BetterSPICE && cd BetterSPICE
+cargo build --release -p bs-cli
+BSPICE_NGSPICE=/path/to/libngspice.so ./target/release/bspice verify verification/circuits</pre>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>AGPL＋Commons Clause 的細節；跟 LTspice、ngspice、Qucs-S 比</span></summary><div class="body">
+    <ul>
+      <li><b>授權</b>：LICENSE 原文是 GNU AGPL v3.0，前面加上 Commons Clause 1.0（禁止販售）與第 7 條附加條款：要保留 Based on BetterSPICE 字樣、改過要標明、不能用 BetterSPICE 這個名字。作者在 LICENSE 裡明寫：你畫的電路、模擬結果、報告與匯出不受這份授權約束。廠商模型庫各自依原廠條款。</li>
+      <li><b>本集看到的問題</b>：bs-wasm 的說明寫可以用 <code>--no-default-features --features engine,live-steps</code> 編一個不含腳本功能、小三分之一的版本，但 1.1.0 編不過（<code>mixed::Ctrl</code> 找不到），本集改用完整版。</li>
+      <li><b>網頁版和桌面版差在哪</b>：網頁版沒有 ngspice、只有約 600 個開放授權模型，不能接 AI；作者說大電路在桌面版最多快 1.4 倍。</li>
+    </ul>
+    <div class="scroll"><table class="pair stack"><thead><tr><th>工具</th><th>授權</th><th>適合</th></tr></thead><tbody>
+      <tr><td>BetterSPICE</td><td>AGPL-3.0＋Commons Clause</td><td>邊畫邊看電壓、網頁就能用；不能拿來賣</td></tr>
+      <tr><td>ngspice</td><td>主體 BSD-3-Clause（少數檔案另有 LGPL／MPL／GPL）</td><td>業界常用的開源計算核心，可以包進商用產品（注意例外檔案）；沒有圖形介面</td></tr>
+      <tr><td>LTspice</td><td>免費但不開源（Analog Devices）</td><td>最多人用的免費模擬器，原廠模型多；只有桌面版</td></tr>
+      <tr><td>Qucs-S</td><td>GPL-2.0 以上</td><td>開源的圖形介面，底下可接 ngspice</td></tr>
+    </tbody></table></div>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>作者的網站、驗證文件，以及前幾集的 WebAssembly 工具</span></summary><div class="body">
+    <ul>
+      <li><a href="https://github.com/arwidcool/BetterSPICE/blob/main/docs/VERIFICATION.md">VERIFICATION.md</a>：作者怎麼定義「通過」，哪些地方是 ngspice 自己算錯。</li>
+      <li><a href="https://github.com/arwidcool/BetterSPICE/blob/main/docs/ROBUSTNESS.md">ROBUSTNESS.md</a>：跟 ngspice、LTspice 三方比較的方法與數字（作者自己跑的，本集沒重跑）。</li>
+      <li><a href="../ep-011-rustgis/">第 11 集 RustGIS</a>：同樣是 Rust 寫、同時有桌面版和網頁版的新工具；本集也是把 Rust 編成 WebAssembly 放進頁面。</li>
+      <li><a href="../ep-008-scuttle/">第 8 集 Scuttle</a>：把 Go 寫的加密程式編成 WebAssembly 在頁面裡跑，跟本集的做法一樣。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>10 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/arwidcool/BetterSPICE">arwidcool/BetterSPICE</a>（README、原始碼；commit e686b4e，2026-12-06）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:arwidcool/BetterSPICE">GitHub API</a>：589 星、55 fork、建立於 2026-11-07（2026-12-09 查）</li>
+    <li><a href="https://github.com/arwidcool/BetterSPICE/blob/main/LICENSE">LICENSE 原文</a>（AGPL-3.0＋Commons Clause，2026-12-09 讀）</li>
+    <li><a href="https://github.com/arwidcool/BetterSPICE/releases/tag/betterspice-v1.1.0">v1.1.0</a>（tag 日期 2026-12-06；v0.2.1 是 2026-11-07、v1.0.0 是 2026-11-28，由 git 確認，共 28 個版本 tag）</li>
+    <li><a href="https://github.com/arwidcool/BetterSPICE/blob/main/docs/VERIFICATION.md">docs/VERIFICATION.md</a>：作者用 ngspice 47 驗證</li>
+    <li><a href="https://commonsclause.com/">Commons Clause</a>：禁止販售的附加條款</li>
+    <li><a href="https://opensource.org/osd">Open Source Definition</a>（第 1 條：不得限制販售）</li>
+    <li><a href="https://ngspice.sourceforge.io/">ngspice</a>（47 版原始碼；COPYING：主體 Modified BSD，KLU、tclspice 為 LGPLv2，osdi 為 MPL-2.0）</li>
+    <li><a href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html">LTspice</a>（Analog Devices 的免費模擬器）</li>
+    <li><a href="https://github.com/ra3xdh/qucs_s">Qucs-S</a>（GPL-2.0 以上）</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 精選配色第 13 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>012</i>開源探索誌｜BetterSPICE</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-09。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script src="engine/bspice.bundle.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+
+// Demo：BetterSPICE 引擎在瀏覽器裡跑；虛線來自 demo/ref.json（lab/compare.mjs 用 ngspice 47 實跑）
+const INFO={
+  rc:{what:"電源在 0 V 和 5 V 之間來回切換，經過電阻 R1（擋電流的零件）替電容（像小水桶一樣存電的零件）充電、放電。R1 越大，充得越慢。",lab:"R1（電阻）",unit:"Ω",ylab:"電容電壓 V"},
+  rect:{what:"這叫整流：12 V 的交流電經過二極體（只讓電流單向走的零件）只留上半邊，電容 C1 負責撐住電壓。C1 越小，電壓掉得越多（叫漣波）。0.2 毫秒那格看得出兩條線有一點錯開，換 0.05 毫秒就疊在一起。",lab:"C1（電容）",unit:"F",ylab:"輸出電壓 V"},
+  lc:{what:"充好 5 V 的電容（C）接上線圈（L，會抵抗電流變化的零件），電能在兩者之間來回盪（每秒約 5,000 次）。R1 是線路的損耗，越大停得越快。",lab:"R1（損耗）",unit:"Ω",ylab:"電容電壓 V"}
+};
+const fmt=(v,u)=>{if(u==="F"){return v>=1e-3?`${+(v*1e3).toFixed(1)} mF`:`${+(v*1e6).toFixed(0)} µF`}return v>=1000?`${+(v/1000).toFixed(1)} kΩ`:`${v} Ω`};
+let REF=null,cur="rc",ms="0.0002",ready=false;
+const btns=[...document.querySelectorAll("#demo .demo-tabs button")],stepBtns=[...document.querySelectorAll("#demoStep button")];
+const slider=$("demoVal");
+const variants=()=>{const key=cur==="rect"&&ms==="0.00005"?"rectfine":cur;return REF.variants.filter(v=>v.circuit===key)};
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+const interp=(xs,ys,x)=>{let lo=0,hi=xs.length-1;if(x<=xs[0])return ys[0];if(x>=xs[hi])return ys[hi];while(hi-lo>1){const m=(lo+hi)>>1;if(xs[m]<=x)lo=m;else hi=m}const k=(x-xs[lo])/(xs[hi]-xs[lo]);return ys[lo]+k*(ys[hi]-ys[lo])};
+function draw(t,y,ng,stop){
+  const svg=$("demoSvg");svg.replaceChildren();
+  const W=640,H=300,L=46,R=8,T=10,B=34;
+  let lo=Math.min(...ng),hi=Math.max(...ng);for(const v of y){if(v<lo)lo=v;if(v>hi)hi=v}
+  const pad=(hi-lo)*0.06||1;lo-=pad;hi+=pad;
+  const X=s=>L+(W-L-R)*s/stop,Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  const step=Math.pow(10,Math.floor(Math.log10((hi-lo)/4)));const k=[1,2,5,10].find(m=>(hi-lo)/(step*m)<=6)*step;
+  for(let v=Math.ceil(lo/k)*k;v<=hi;v+=k){svg.append(el("line",{class:"grid",x1:L,x2:W-R,y1:Y(v),y2:Y(v)}),el("text",{class:"axis",x:L-6,y:Y(v)+4,"text-anchor":"end"},`${+v.toFixed(2)}`))}
+  const msStop=stop*1000,tk=msStop/4;
+  for(let i=0;i<=4;i++){const s=i*tk/1000;svg.append(el("text",{class:"axis",x:X(s),y:H-12,"text-anchor":i===0?"start":i===4?"end":"middle"},`${+(i*tk).toFixed(1)}${i===4?" ms":""}`))}
+  const pts=[];for(let i=0;i<t.length;i++)pts.push(`${X(t[i]).toFixed(1)},${Y(y[i]).toFixed(1)}`);
+  const ngp=ng.map((v,i)=>`${X(stop*i/(ng.length-1)).toFixed(1)},${Y(v).toFixed(1)}`);
+  svg.append(el("polyline",{class:"bs",points:pts.join(" ")}),el("polyline",{class:"ng",points:ngp.join(" ")}));
+}
+function run(){
+  if(!REF)return;const vs=variants();const v=vs[+slider.value];
+  $("demoOut").textContent=fmt(v.value,INFO[cur].unit);
+  if(!ready){draw([],[],v.ngGrid,v.stop);return}
+  const base=JSON.parse(JSON.stringify(REF.circuits[v.circuit]));
+  base.parts.find(p=>p.id===v.part).p[v.param]=v.value;
+  const t0=performance.now();let r;
+  try{r=window.BSPICE.tran(JSON.stringify(base),v.stop,v.maxStep)}catch(e){$("demoStatus").textContent=`引擎回報錯誤：${e.message||e}`;return}
+  const dt=performance.now()-t0;
+  const s=r.series.find(x=>x.name===v.signal);
+  const N=v.ngGrid.length-1;let sw=Math.max(...v.ngGrid)-Math.min(...v.ngGrid),m=0;
+  for(let i=0;i<=N;i++){const d=Math.abs(interp(r.t,s.values,v.stop*i/N)-v.ngGrid[i]);if(d>m)m=d}
+  const pct=100*m/sw;
+  draw(r.t,s.values,v.ngGrid,v.stop);
+  $("demoMs").innerHTML=`${dt<10?dt.toFixed(1):Math.round(dt)} ms<small>${r.t.length.toLocaleString()} 個時間點</small>`;
+  $("demoErr").innerHTML=`${pct<0.001?"<0.001":pct.toFixed(3)}%<small>佔波形高低差</small>`;
+  if(v.ripple){const w=(ts,ys)=>{let a=1e9,b=-1e9;for(let i=0;i<ts.length;i++)if(ts[i]>=0.1){a=Math.min(a,ys[i]);b=Math.max(b,ys[i])}return b-a};
+    $("demoX1").textContent="最後一段的漣波";$("demoX").innerHTML=`${w(r.t,s.values).toFixed(2)} V<small>ngspice：${v.ripple.ng.toFixed(2)} V</small>`}
+  else{$("demoX1").textContent="ngspice 算的點數";$("demoX").innerHTML=`${v.ngPoints.toLocaleString()}<small>BetterSPICE：${r.t.length.toLocaleString()}</small>`}
+  $("demoSvg").setAttribute("aria-label",`${INFO[cur].ylab}的波形：BetterSPICE 實線與 ngspice 虛線，最大差距 ${pct.toFixed(3)}%`);
+  window.__demoState={circuit:v.circuit,value:v.value,points:r.t.length,errPct:pct,ms:dt};
+}
+function pick(c){cur=c;btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===c)));
+  $("demoWhat").innerHTML=INFO[c].what;$("demoLab").textContent=INFO[c].lab;$("demoStep").hidden=c!=="rect";
+  const n=variants().length;slider.max=n-1;slider.value=Math.floor((n-1)/2);run()}
+btns.forEach(b=>b.addEventListener("click",()=>pick(b.dataset.c)));
+stepBtns.forEach(b=>b.addEventListener("click",()=>{ms=b.dataset.ms;stepBtns.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));run()}));
+slider.addEventListener("input",run);
+window.__qaReady=(async()=>{
+  try{
+    REF=await (await fetch("demo/ref.json")).json();pick("rect");
+    await window.BSPICE.load(new URL("engine/bs_wasm_bg.wasm",location.href).href);
+    ready=true;$("demoStatus").textContent="引擎已載入：拉滑桿或換電路，波形會在你的瀏覽器重算。";run();
+  }catch(e){$("demoStatus").textContent=`載入失敗：${e.message||e}。請重新整理，或改看下面的實測圖。`}
+})();
+}
+</script>
+</body>
+</html>

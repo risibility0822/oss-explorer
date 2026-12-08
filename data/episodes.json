@@ -640,5 +640,63 @@
   "lab": "ep-011-rustgis/lab",
   "thumb": "ep-011-rustgis/og.jpg",
   "createdAt": "2026-12-08T07:34:46+08:00"
+ },
+ {
+  "no": 12,
+  "id": "ep-012",
+  "date": "2026-12-09",
+  "title": "瀏覽器裡的電路模擬器，跟老牌 ngspice 對答案 4,647 項全對（BetterSPICE）",
+  "oneliner": "11 月 7 日公開的電路模擬器，計算核心能在網頁裡跑。重跑作者的 455 個測試電路，換上同版 ngspice 47 全過（4,647 項結果直接跟 ngspice 比；Ubuntu 內建的 42 版只過 434 個電路）。能用它設計產品來賣，但不能賣它本身。",
+  "domain": "硬體・IoT・嵌入式・機器人",
+  "format": "組合技",
+  "tier": "新星",
+  "lens": "商業潛力",
+  "resources": [
+   {
+    "name": "arwidcool/BetterSPICE",
+    "url": "https://github.com/arwidcool/BetterSPICE",
+    "license": "AGPL-3.0＋Commons Clause",
+    "stars": "589（2026-12-09）",
+    "lang": "Rust",
+    "role": "main",
+    "title": "BetterSPICE",
+    "what": "邊畫邊算、網頁也能跑的電路模擬器",
+    "commercial": "可拿來設計產品賣，不能賣軟體本身"
+   },
+   {
+    "name": "ngspice",
+    "url": "https://ngspice.sourceforge.io/",
+    "license": "BSD-3-Clause",
+    "stars": "47 版（2026-12-09 從原始碼編）",
+    "lang": "C",
+    "role": "support",
+    "what": "對答案用：業界常用的開源電路模擬核心"
+   }
+  ],
+  "demo": "三種電路拉滑桿換零件值，BetterSPICE 引擎在你的瀏覽器當場算出波形，疊上 ngspice 47 事先算好的虛線，即時顯示兩邊差多少。",
+  "highlights": [
+   "三種電路 22 組數值：最大差 0.71%（整流、每 0.2 毫秒算一次），改成每 0.05 毫秒後全部 ≤0.001%",
+   "重跑作者 455 個測試電路：ngspice 47 全過（4,647 項結果對 ngspice），Ubuntu 的 42 版只過 434 個",
+   "授權是 AGPL-3.0 加 Commons Clause：設計的電路與產品可以賣，軟體本身與付費服務不行"
+  ],
+  "tags": [
+   "circuit",
+   "spice",
+   "simulation",
+   "rust",
+   "webassembly",
+   "electronics"
+  ],
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-11-07",
+   "evidence": "https://api.github.com/search/repositories?q=repo:arwidcool/BetterSPICE",
+   "why": "11 月 7 日公開，一個月發 28 版、11/28 出 1.0",
+   "version": "1.1.0"
+  },
+  "path": "ep-012-betterspice/",
+  "lab": "ep-012-betterspice/lab",
+  "thumb": "ep-012-betterspice/og.jpg",
+  "createdAt": "2026-12-09T07:57:48+08:00"
  }
 ]

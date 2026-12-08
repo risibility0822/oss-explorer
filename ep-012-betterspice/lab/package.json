@@ -1,0 +1,10 @@
+{
+  "name": "ep012-betterspice-lab",
+  "private": true,
+  "type": "module",
+  "description": "開源探索誌 #012 實測用：wasm-opt 與 esbuild（BetterSPICE 的 wasm-bindgen 輸出放在 ../pkg）",
+  "devDependencies": {
+    "binaryen": "123.0.0",
+    "esbuild": "0.25.0"
+  }
+}

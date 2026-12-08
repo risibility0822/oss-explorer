@@ -1,0 +1,22 @@
+rc R1 220 pts bs=2054 ng=2054 maxErr=0.000% rms=0.000% bs=5.3ms ng=12.0ms 
+rc R1 470 pts bs=2053 ng=2053 maxErr=0.000% rms=0.000% bs=3.1ms ng=11.1ms 
+rc R1 1000 pts bs=2053 ng=2053 maxErr=0.000% rms=0.000% bs=2.9ms ng=13.2ms 
+rc R1 2200 pts bs=2053 ng=2053 maxErr=0.000% rms=0.000% bs=3.6ms ng=9.5ms 
+rc R1 4700 pts bs=2053 ng=2053 maxErr=0.000% rms=0.000% bs=2.3ms ng=12.0ms 
+rect C1 0.000022 pts bs=616 ng=615 maxErr=0.568% rms=0.036% bs=2.0ms ng=7.5ms ripple bs=10.600 ng=10.600
+rect C1 0.000047 pts bs=616 ng=615 maxErr=0.495% rms=0.043% bs=1.8ms ng=7.9ms ripple bs=8.616 ng=8.628
+rect C1 0.0001 pts bs=615 ng=616 maxErr=0.875% rms=0.065% bs=1.8ms ng=8.5ms ripple bs=5.829 ng=5.819
+rect C1 0.00022 pts bs=616 ng=616 maxErr=0.329% rms=0.026% bs=2.5ms ng=9.9ms ripple bs=3.322 ng=3.329
+rect C1 0.00047 pts bs=616 ng=616 maxErr=0.189% rms=0.022% bs=3.3ms ng=8.7ms ripple bs=1.760 ng=1.757
+rect C1 0.001 pts bs=616 ng=616 maxErr=0.086% rms=0.012% bs=1.5ms ng=8.4ms ripple bs=0.879 ng=0.883
+rectfine C1 0.000022 pts bs=2411 ng=2411 maxErr=0.000% rms=0.000% bs=5.8ms ng=13.5ms ripple bs=10.606 ng=10.606
+rectfine C1 0.000047 pts bs=2411 ng=2411 maxErr=0.001% rms=0.000% bs=5.4ms ng=13.5ms ripple bs=8.635 ng=8.635
+rectfine C1 0.0001 pts bs=2412 ng=2412 maxErr=0.001% rms=0.000% bs=5.4ms ng=13.5ms ripple bs=5.848 ng=5.848
+rectfine C1 0.00022 pts bs=2412 ng=2412 maxErr=0.000% rms=0.000% bs=8.1ms ng=13.8ms ripple bs=3.338 ng=3.338
+rectfine C1 0.00047 pts bs=2412 ng=2412 maxErr=0.001% rms=0.000% bs=5.2ms ng=14.9ms ripple bs=1.765 ng=1.765
+rectfine C1 0.001 pts bs=2412 ng=2412 maxErr=0.000% rms=0.000% bs=5.4ms ng=13.7ms ripple bs=0.885 ng=0.885
+lc R1 0.2 pts bs=5007 ng=5011 maxErr=0.005% rms=0.003% bs=6.3ms ng=18.6ms 
+lc R1 1 pts bs=5007 ng=5011 maxErr=0.005% rms=0.002% bs=5.6ms ng=18.7ms 
+lc R1 3 pts bs=5007 ng=5011 maxErr=0.006% rms=0.001% bs=5.9ms ng=18.9ms 
+lc R1 10 pts bs=5007 ng=5011 maxErr=0.006% rms=0.001% bs=5.8ms ng=19.1ms 
+lc R1 30 pts bs=5007 ng=5011 maxErr=0.008% rms=0.001% bs=5.7ms ng=19.1ms 
