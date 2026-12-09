@@ -62,7 +62,8 @@ function bytesNote() {
   let t = 0, e = 0;
   for (const r of performance.getEntriesByType("resource")) if (r.name.includes("unkernel-0.3.0")) { t += r.transferSize || 0; e += r.encodedBodySize || 0; }
   if (!e) return "—";
-  return t > 1024 ? `${(t / 1048576).toFixed(1)} MB` : `0 MB<small>都從瀏覽器快取來</small>`;
+  if (t < 1024) return `0 MB<small>都從瀏覽器快取來</small>`;
+  return t < e * 0.5 ? `${(t / 1048576).toFixed(1)} MB<small>其餘從瀏覽器快取來</small>` : `${(t / 1048576).toFixed(1)} MB`;
 }
 
 async function boot() {
