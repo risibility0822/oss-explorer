@@ -71,7 +71,8 @@ async function boot() {
   statusEl.textContent = "下載並編譯核心中…";
   const t0 = performance.now();
   vm = await U.createKernel({
-    distro: V + "alpine.erofs", memoryMiB: 256, consoleSize: { cols: term.cols, rows: term.rows },
+    // 不預先整包下載映像：GitHub Pages 上預取常被中斷（2026-12-10 線上實測），改成只用分段讀取
+    distro: await U.openDistroDisk(V + "alpine.erofs", { prefetch: false }), memoryMiB: 256, consoleSize: { cols: term.cols, rows: term.rows },
     onProgress: (p) => { if (p.stage === "start") statusEl.textContent = "核心開機中…"; },
     onOutput: (b) => {
       term.write(b);
