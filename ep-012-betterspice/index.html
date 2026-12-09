@@ -341,7 +341,8 @@ const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.s
 const interp=(xs,ys,x)=>{let lo=0,hi=xs.length-1;if(x<=xs[0])return ys[0];if(x>=xs[hi])return ys[hi];while(hi-lo>1){const m=(lo+hi)>>1;if(xs[m]<=x)lo=m;else hi=m}const k=(x-xs[lo])/(xs[hi]-xs[lo]);return ys[lo]+k*(ys[hi]-ys[lo])};
 function draw(t,y,ng,stop){
   const svg=$("demoSvg");svg.replaceChildren();
-  const W=640,H=300,L=46,R=8,T=10,B=34;
+  const W=Math.round(Math.max(300,Math.min(640,svg.parentNode.clientWidth-12||640))),H=W<480?240:300,L=40,R=8,T=10,B=30;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   let lo=Math.min(...ng),hi=Math.max(...ng);for(const v of y){if(v<lo)lo=v;if(v>hi)hi=v}
   const pad=(hi-lo)*0.06||1;lo-=pad;hi+=pad;
   const X=s=>L+(W-L-R)*s/stop,Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
@@ -381,6 +382,7 @@ function pick(c){cur=c;btns.forEach(b=>b.setAttribute("aria-pressed",String(b.da
 btns.forEach(b=>b.addEventListener("click",()=>pick(b.dataset.c)));
 stepBtns.forEach(b=>b.addEventListener("click",()=>{ms=b.dataset.ms;stepBtns.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));run()}));
 slider.addEventListener("input",run);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(run,150)});
 window.__qaReady=(async()=>{
   try{
     REF=await (await fetch("demo/ref.json")).json();pick("rect");
