@@ -52,3 +52,5 @@
 - 2026-12-04：toy 版型讓主角卡和 Demo 並排：.toy-top 用 grid、header 與 .cover 設 display:contents，外框元件只改 grid 位置（check 允許 grid-column/row/order/align-self）。手機 360px 下 h2 是 keep-all，16 個字以上不帶標點的子句會撐破版面，h2 要短。
 - 2026-12-07：Demo 從程式碼找「最後一個零件名稱」時，只比對行首沒縮排的 name =（/^([A-Za-z_]\w*)\s*=(?!=)/gm）；縮排的續行參數（at=…）會被誤當零件名。另外 PyPI 有 bpy（Blender 5.3），uv 5 秒就裝好（約 1 GB），可以拿 Blender 當 3D 工具的實測對照組；比較時要分開量「含啟動」與「扣掉啟動」，倍數差很多（60 倍 vs 20 倍）。
 - 2026-12-08：PROJ 的 +proj=wintri 預設 lat_1=0，不是標準 Winkel Tripel（要加 +lat_1=50.467）；拿 pyproj 對答案前先確認兩邊用的是同一個投影參數，並用 get_factors 比『同一點』的倍率，不要拿整個圓的平均跟點值比。RustGIS（PyPI rustgis，Python 3.12+）headless 出圖每張 30–45 ms，layer.style(color=) 不生效要用 s.run('layer.color')；zoom_to 給 (west,south,east,north) 可以把世界地圖裁到陸地。
+- 2026-12-09：Ubuntu apt 的 ngspice 只有 42；SourceForge 下載可用（downloads.sourceforge.net），ngspice 47 原始碼 2 核約 6 分鐘編好（--with-ngshared 另編一次）。BetterSPICE 這種拿 ngspice 對答案的工具，參考版本不對會差很多（455 電路只過 434）。
+- 2026-12-09：Demo 的 SVG 用固定 viewBox 640 寬，手機上 13px 的座標字會縮成 6px；改成依容器 clientWidth 設 viewBox 並在 resize 重畫。比較兩個模擬器時，粗時間步加直線內插會造出假差距（0.9%），切細就消失，要先做步長實驗再下結論。
