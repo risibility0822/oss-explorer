@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #013｜瀏覽器裡開機一台真的 Linux，檔案到手 0.5 秒就能打指令（unkernel）</title>
+<meta name="description" content="unkernel 把 Linux 核心整個編成 WebAssembly，四週前建立、已 7 千星。我們在瀏覽器裡開機 5 次：檔案到手後 0.5 秒出現命令列；開檔、開程式這類核心的事只比原生慢 1–4 倍，程式自己算的事慢 17–66 倍。頁面上就有一台能打字的。">
+<meta property="og:title" content="開源探索誌 #013｜瀏覽器裡開機一台真的 Linux，檔案到手 0.5 秒就能打指令">
+<meta property="og:description" content="unkernel 把 Linux 核心整個編成 WebAssembly，四週前建立、已 7 千星。我們在瀏覽器裡開機 5 次：檔案到手後 0.5 秒出現命令列；開檔、開程式這類核心的事只比原生慢 1–4 倍，程式自己算的事慢 17–66 倍。頁面上就有一台能打字的。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-013-unkernel/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-013-unkernel/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 18 組：色1 #003049、色2 #d62828、色3 #f77f00、色4 #fcbf49、色5 #eae2b7。重點色＝第 3 色、舞台＝第 1 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#b35a00,#f77f00);
+  --accent-ink:light-dark(#a05000,#f77f00);
+  --accent-soft:light-dark(#ffe6d6,#3d2515);
+  --stage:light-dark(#e1f0fa,#1d2b35);
+  --pal-1:light-dark(#003049,#4b7793);
+  --pal-1-ink:light-dark(#003049,#6b98b5);
+  --pal-1-soft:light-dark(#deeef9,#1d2e38);
+  --pal-1-mark:light-dark(#cbeaff,#003049);
+  --pal-2:light-dark(#d62828,#da2c2b);
+  --pal-2-ink:light-dark(#ce1c20,#ff594f);
+  --pal-2-soft:light-dark(#ffe4e0,#3f221f);
+  --pal-2-mark:light-dark(#ffdbd6,#773731);
+  --pal-3:light-dark(#d56c00,#f77f00);
+  --pal-3-ink:light-dark(#a55200,#f77f00);
+  --pal-3-soft:light-dark(#ffe6d6,#3d2515);
+  --pal-3-mark:light-dark(#ffddc7,#723e15);
+  --pal-4:light-dark(#b38000,#fcbf49);
+  --pal-4-ink:light-dark(#8a6100,#fcbf49);
+  --pal-4-soft:light-dark(#f8e9d2,#37290f);
+  --pal-4-mark:light-dark(#ffe0ac,#654700);
+  --pal-5:light-dark(#918a61,#eae2b7);
+  --pal-5-ink:light-dark(#716943,#eae2b7);
+  --pal-5-soft:light-dark(#eeecdd,#2e2c1d);
+  --pal-5-mark:light-dark(#ebe6c6,#554e27);
+}
+/* palette:end */
+
+/* ===== 本集設計（讀過 frontend-design、visual-explainer、eli5-method 與 oss-episode/design.md）=====
+   SUBJECT: 終端機與開機紀錄：黑框裡一行行冒出的 [0.0938] 時間戳、提示字元、Linux 企鵝。主角就是那個黑框本身。
+   COLOR:   SlideHelper 第 18 組。深藍（第 1 色）＝終端機螢幕；橘（第 3 色，Tux 的嘴和腳）＝unkernel／你的瀏覽器在做的事；圖 3 時間軸依序用淡藍、深藍、橘、金黃標四個階段，橘只給「Linux 核心開機」。紅（第 2 色）不用，避免看起來像錯誤。
+   TYPE:    系列字型不變；終端機用系統等寬字（ui-monospace），這是終端機本來的樣子，不拿來當小標籤。
+   LAYOUT:  meta.layout＝toy，從草稿 A 改起：桌機上主角卡｜大終端機並排，手機上終端機緊跟主角卡。唯一大膽的地方是那個會自己開機的黑框；下面三張圖安靜：速度倍數、做法對照、開機時間軸。
+   CHECKED: 沒有 30 秒看懂卡片、章節編號、漸層、全大寫小標、「·」資訊串、「→」連結、進場動畫；終端機的深藍不是近黑；倍數圖用對數刻度並標出 1×／10×／100×。
+   ===== */
+#demo [hidden]{display:none!important}
+#demo .demo-stage{background:var(--stage);border-radius:14px;padding-top:12px;padding-bottom:14px;padding-left:14px;padding-right:14px}
+#demo .demo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#demo .demo-status{margin:0;font-size:15px;font-weight:700}
+#demo button{min-height:44px;padding-left:14px;padding-right:14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px;cursor:pointer}
+#demo button:disabled{opacity:.55;cursor:not-allowed}
+#demo .demo-term{--term-bg:light-dark(var(--pal-1),var(--pal-1-mark));background:var(--term-bg);border-radius:10px;padding-top:10px;padding-bottom:8px;padding-left:10px;padding-right:6px;height:380px;overflow:hidden}
+#demo .demo-term .demo-xt{height:100%;overflow:hidden}
+#demo .demo-term .xterm{height:100%}
+#demo .demo-cmds{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#demo .demo-cmds button{font-size:14px}
+#demo .demo-type{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:8px}
+#demo .demo-type input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:16px;padding-left:12px;padding-right:12px}
+#demo .demo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;margin-bottom:0}
+#demo .demo-stats div{background:var(--bg);border-radius:8px;padding-top:6px;padding-bottom:8px;padding-left:10px;padding-right:10px}
+#demo .demo-stats dt{font-size:13px;color:var(--mute)}
+#demo .demo-stats dd{margin:0;font-family:var(--disp);font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3;color:var(--accent-ink)}
+#demo .demo-stats dd small{display:block;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--mute)}
+#demo .demo-notice{font-size:13px;color:var(--mute);margin:0;line-height:1.5}
+#demo .demo-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+@media(max-width:760px){#demo .demo-stage{padding-left:8px;padding-right:8px}#demo .demo-term{height:300px;padding-left:6px;padding-right:2px}#demo .demo-stats dd{font-size:17px}#demo .demo-cmds button{flex:1 1 auto;padding-left:8px;padding-right:8px}.toy-top .dek{font-size:16px}.toy-top .cover>div:first-child{margin-bottom:8px}.toy-top>#demo{padding-top:0}#demo .demo-status{font-size:14px}.ratio .scale em{display:none}}
+
+/* 上方：標題跨全寬，下面一列「主角卡｜Demo」並排 */
+.toy-top{position:relative;padding-top:clamp(24px,4vw,48px)}
+.toy-top>header,.toy-top .cover{display:contents}
+.toy-top .cover>div:first-child{margin-bottom:12px}
+@media(min-width:861px){
+  .toy-top{display:grid;grid-template-rows:auto auto auto 1fr;grid-template-columns:minmax(280px,1fr) minmax(0,2.7fr);column-gap:clamp(16px,2vw,24px);align-items:start}
+  .toy-top .mast,.toy-top .cover>div:first-child{grid-column:1/-1;grid-row:auto}
+  .toy-top .cover>aside{grid-column:1;grid-row:auto}
+  .toy-top>#demo{grid-column:2;grid-row:span 2;padding-top:0;padding-bottom:0}
+  .toy-top h1{font-size:clamp(28px,3vw,38px);margin-top:0;margin-bottom:6px}
+  .toy-top .dek{margin-bottom:16px;max-width:46em}
+}
+/* 主線 */
+.ep-speed,.ep-how,.ep-boot,.ep-note,.ep-ideas{padding-top:clamp(40px,6vw,72px)}
+.ratio{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.4em;gap:8px 12px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.ratio .grp{grid-column:1/-1;font-weight:700;margin-top:6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.ratio .t{position:relative;height:22px}
+.ratio .t::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px dashed var(--line)}
+.ratio .t i{position:absolute;left:0;top:0;bottom:0;min-width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+.ratio small{display:block;font-size:13px;color:var(--mute)}
+.ratio .v{text-align:right;font-family:var(--disp);font-weight:800}
+.ratio .scale{grid-column:2;position:relative;height:18px;font-size:13px;color:var(--mute)}
+.ratio .scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.ratio .scale em{font-style:normal}
+.ratio .scale span:first-child{transform:none}
+.ratio .scale span:last-child{transform:translateX(-100%)}
+@media(max-width:600px){.ratio{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;font-size:14px}}
+.pull{font-family:var(--head);font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.35;max-width:20em;margin-top:clamp(28px,4vw,44px);margin-bottom:0;padding-bottom:8px}
+.ep-how>p{max-width:44em}
+.ways{width:100%;border-collapse:collapse;font-size:15px}
+.ways th,.ways td{text-align:left;vertical-align:top;padding-top:9px;padding-bottom:9px;padding-right:10px;border-bottom:1px solid var(--line)}
+.ways thead th{font-size:14px;color:var(--mute);font-weight:600}
+.ways tbody th{font-weight:700}
+.ways tbody th small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.ways tr.me th,.ways tr.me td{background:var(--accent-soft)}
+.ways td span{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;font-weight:800;vertical-align:-3px}
+.ways .real span{color:var(--accent-ink);border:2px solid var(--accent-ink);border-radius:50%}
+.ways .emu span{color:var(--pal-1-ink);border:2px dashed var(--pal-1-ink);border-radius:4px}
+.ways .none span{color:var(--mute);border:2px solid var(--line);border-radius:4px}
+.ways-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:10px;margin-bottom:0}
+.tl{position:relative;display:flex;height:44px;border-radius:8px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.tl i{display:block;height:100%}
+.tl .a{background:var(--pal-1-soft)}
+.tl .b{background:var(--pal-1)}
+.tl .c{background:var(--accent)}
+.tl .d{background:var(--pal-4)}
+.tl-key{list-style:none;margin:12px 0 0;padding-left:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;font-size:15px}
+.tl-key li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start}
+.tl-key b{display:block;width:16px;height:16px;border-radius:3px;margin-top:4px}
+.tl-key em{font-style:normal;font-family:var(--disp);font-weight:800;margin-right:6px}
+.tl-scale{position:relative;height:18px;font-size:13px;color:var(--mute);margin-top:4px}
+.tl-scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.tl-scale span:first-child{transform:none}.tl-scale span:last-child{transform:translateX(-100%)}
+@media(max-width:600px){.tl-key{grid-template-columns:minmax(0,1fr)}}
+.note-sum{font-weight:700;margin-top:0}
+.note-list{margin:0;padding-left:1.2em;max-width:44em}.note-list li{margin-top:8px;margin-bottom:8px}
+.ideas-mini{margin:0;padding-left:1.2em;max-width:44em}
+.ideas-mini li{margin-top:10px;margin-bottom:10px}
+.ideas-mini b{font-size:17px;margin-right:8px}
+.ideas-mini span{font-size:15px;color:var(--mute)}
+.pair{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.pair th,.pair td{text-align:left;padding-top:8px;padding-bottom:8px;padding-right:10px;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.ways{font-size:13px}.ways th,.ways td{padding-right:4px}.ways td{font-size:0}.ways td span{font-size:14px;margin-right:0}.ways thead th{font-size:13px}.ways tbody th small{display:none}.tl-scale span:nth-child(5){display:none}#demo .demo-stats{grid-template-columns:minmax(0,1fr)}#demo .demo-stats div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}#demo .demo-stats dd small{display:none}}
+#demoReboot{white-space:nowrap;flex:0 0 auto}
+#demo .demo-foot .demo-notice{flex:1 1 0;min-width:0}
+.ratio{max-width:820px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="xterm.css">
+</head>
+<body>
+<div class="wrap toy-top">
+<header class="mast-wrap" data-section="header">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">013</p><p class="meta">2026-12-10　<br>開發者工具　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>瀏覽器裡開機一台真的 Linux，<wbr>檔案到手 0.5 秒就能打指令</h1>
+    <p class="dek"><dfn>Linux</dfn><span class="gloss">（Android 手機和大多數伺服器用的作業系統）</span>平常要裝在電腦上。unkernel 把它的核心編成網頁能跑的格式：下面的深藍框就是一台。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>unkernel</p><a class="open" href="https://github.com/pithings/unkernel">看原始碼</a>
+        <p class="what">能在瀏覽器裡開機的真 Linux 核心</p>
+        <p class="facts"><span><b>★ 7,048</b> GitHub 星</span><span>GPL-2.0＋MIT：可商用；核心 GPL 要附原始碼</span></p>
+        <p class="src">pithings/unkernel（星數 2026-12-10 查）</p>
+        <p class="also">搭配：<a href="https://github.com/xtermjs/xterm.js">xterm.js</a>（網頁裡的終端機畫面）</p>
+        <p class="why"><b>為什麼是現在</b>GitHub 近 30 天新專案 7 日漲星第 10：真 Linux 在瀏覽器裡 1 秒內開機（本站趨勢雷達，2026-12-10）</p>
+      </aside>
+      <!-- subject:end -->
+    
+    
+    
+    
+    
+    
+    
+  </div>
+</header>
+
+<section data-section="demo" id="demo" aria-label="Demo：在瀏覽器裡開機的 Linux 終端機">
+  <div class="demo-stage">
+    <div class="demo-bar">
+      <p class="demo-status" id="demoStatus" aria-live="polite">準備開機（第一次要下載約 17–19 MB）…</p>
+    </div>
+    <div class="demo-term" id="demoTerm" role="region" aria-label="Linux 終端機（可以點一下直接打字）"></div>
+    <div class="demo-cmds" role="group" aria-label="點一下，幫你在終端機打指令">
+      <button type="button" data-cmd="uname -a" disabled>這是什麼核心？</button>
+      <button type="button" data-cmd="ps" disabled>現在跑著哪些程式？</button>
+      <button type="button" data-cmd="echo &quot;你好，$(date)&quot; &gt; hello.txt &amp;&amp; cat hello.txt &amp;&amp; ls -l" disabled>存一個檔案</button>
+      <button type="button" data-cmd="time sh -c 'i=0; while [ $i -lt 300 ]; do busybox true; i=$((i+1)); done'" disabled>連開 300 個程式</button>
+      <button type="button" data-cmd="time sh -c 'head -c 20000000 /dev/zero | sha256sum'" disabled>算 20 MB 的檢查碼</button>
+    </div>
+    <form class="demo-type" id="demoForm">
+      <input id="demoInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="自己打一行指令" placeholder="自己打指令，例如 ls /etc" disabled>
+      <button type="submit" id="demoSend" disabled>送出</button>
+    </form>
+    <dl class="demo-stats">
+      <div><dt>你的瀏覽器開到能打指令</dt><dd id="demoBoot">—</dd></div>
+      <div><dt>核心走到第一個程式</dt><dd id="demoKernel">—</dd></div>
+      <div><dt>這次下載</dt><dd id="demoBytes">—</dd></div>
+    </dl>
+    <div class="demo-foot"><p class="demo-notice">這台 Linux 沒有網路、關掉分頁就消失。檔案來源與授權見<a href="#limits">授權、限制與替代品</a>。</p><button type="button" id="demoReboot" disabled>重新開機</button></div>
+  </div>
+</section>
+</div>
+
+<section class="wrap ep-speed" id="speed">
+  <h2>交給核心的事只慢 1–4 倍，程式自己算的事慢 17–66 倍</h2>
+  <figure>
+    <div class="ratio" role="img" aria-label="unkernel 比原生 Linux 慢幾倍：寫 2000 個小檔 1.2 倍、管線傳 400 MB 1.2 倍、連開 1000 個程式 1.3 倍、讀寫 100 萬次 3.7 倍；算檢查碼 17 倍、數到 10 萬 33 倍、gzip 壓縮再解開 33 倍、排序 10 萬行 66 倍">
+      <span class="grp">主要是核心在忙</span>
+      <span>寫 2,000 個小檔<small>開檔、寫入、刪除</small></span><span class="t"><i style="width:3.9%"></i></span><span class="v">1.2×</span>
+      <span>程式之間傳 400 MB<small>前一個的輸出接給下一個</small></span><span class="t"><i style="width:4%"></i></span><span class="v">1.2×</span>
+      <span>連開 1,000 個程式<small>開新程式再結束</small></span><span class="t"><i style="width:5.7%"></i></span><span class="v">1.3×</span>
+      <span>讀寫 100 萬次<small>每次 64 位元組</small></span><span class="t"><i style="width:28.4%"></i></span><span class="v">3.7×</span>
+      <span class="grp">主要是程式自己在算</span>
+      <span>算 20 MB 的檢查碼<small>SHA-256</small></span><span class="t"><i style="width:61.7%"></i></span><span class="v">17×</span>
+      <span>從 1 數到 10 萬<small>打字指令的程式自己數</small></span><span class="t"><i style="width:76%"></i></span><span class="v">33×</span>
+      <span>壓縮再解開<small>gzip</small></span><span class="t"><i style="width:75.9%"></i></span><span class="v">33×</span>
+      <span>排序 10 萬行</span><span class="t"><i style="width:91.1%"></i></span><span class="v">66×</span>
+      <span class="scale" aria-hidden="true"><span style="left:0">1×<em>（一樣快）</em></span><span style="left:50%">10×</span><span style="left:100%">100×</span></span>
+    </div>
+    <figcaption>同一份 8 項工作（<a href="lab/workloads.sh">lab/workloads.sh</a>）：Chromium（Chrome 的開源版）裡的 unkernel，對上同一台雲端機器<dfn>原生</dfn><span class="gloss">（直接在電腦上）</span>跑的 Linux，各跑 5 次取中位數。但書：兩邊都用 busybox（常用指令打包成的小程式），版本與晶片不同。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-how" id="how">
+  <h2>為什麼：核心是真的編過去，只有你的程式在模擬器上跑</h2>
+  <p><dfn>核心</dfn><span class="gloss">（作業系統裡的總管：分配記憶體、開關程式、讀寫檔案）</span>直接編成 <dfn>WebAssembly</dfn><span class="gloss">（讓瀏覽器跑編譯好的程式的格式）</span>。你打的指令則是給 <dfn>ARM</dfn><span class="gloss">（手機常用的晶片，跟一般電腦聽不懂同一套指令）</span>的程式，要靠<dfn>模擬器</dfn><span class="gloss">（用軟體假裝成另一種晶片，一道道翻譯）</span>才能跑。</p>
+  <figure>
+    <table class="ways">
+      <thead><tr><th scope="col">在瀏覽器裡跑 Linux 的做法</th><th scope="col">核心</th><th scope="col">一般程式</th><th scope="col">記憶體分頁</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">模擬整台電腦<small>v86、JSLinux</small></th><td class="emu"><span>◇</span>模擬</td><td class="emu"><span>◇</span>模擬</td><td class="emu"><span>◇</span>模擬</td></tr>
+        <tr><th scope="row">假扮核心<small>WebVM</small></th><td class="none"><span>✕</span>沒有，執行環境代答</td><td class="emu"><span>◇</span>模擬</td><td class="emu"><span>◇</span>執行環境自己做</td></tr>
+        <tr><th scope="row">程式改編成網頁格式<small>WebContainers 等</small></th><td class="none"><span>✕</span>沒有</td><td class="none"><span>✕</span>要重新編譯</td><td class="none"><span>✕</span>沒有</td></tr>
+        <tr><th scope="row">核心編過去、但沒有分頁<small>linux-wasm</small></th><td class="real"><span>●</span>真的，直接跑</td><td class="none"><span>✕</span>要重新編譯</td><td class="none"><span>✕</span>沒有</td></tr>
+        <tr class="me"><th scope="row">unkernel</th><td class="real"><span>●</span>真的，直接跑</td><td class="emu"><span>◇</span>不用改，模擬 ARM 晶片</td><td class="real"><span>●</span>真的分頁表</td></tr>
+      </tbody>
+    </table>
+    <p class="ways-key"><span>● 真的程式碼直接跑</span><span>◇ 靠模擬</span><span>✕ 沒有或要改</span></p>
+    <figcaption>整理自 unkernel README 的比較表（分類是作者的）。<dfn>記憶體分頁</dfn><span class="gloss">（核心記「哪塊記憶體是誰的」的表）</span>是真的，所以開新程式幾乎原生速度。</figcaption>
+  </figure>
+  <p class="pull">真的部分跑得快，假裝的部分才慢。</p>
+</section>
+
+<section class="wrap ep-boot" id="boot">
+  <h2>檔案到手後 0.5 秒能打指令，大半時間花在啟動系統</h2>
+  <figure>
+    <div role="img" aria-label="開機時間軸（中位數，共 456 毫秒）：編譯核心 62 毫秒、準備記憶體並啟動 42 毫秒、核心開機約 83 毫秒、Alpine 啟動到能打指令約 269 毫秒">
+      <div class="tl"><i class="a" style="width:13.6%"></i><i class="b" style="width:9.2%"></i><i class="c" style="width:18.2%"></i><i class="d" style="width:59%"></i></div>
+      <div class="tl-scale" aria-hidden="true"><span style="left:0">0</span><span style="left:21.9%">100</span><span style="left:43.9%">200</span><span style="left:65.8%">300</span><span style="left:87.7%">400</span><span style="left:100%">456 ms</span></div>
+      <ul class="tl-key">
+        <li><b style="background:var(--pal-1-soft);border:1px solid var(--line)"></b><span><em>62</em>瀏覽器把 13 MB 的核心轉成能跑的格式</span></li>
+        <li><b style="background:var(--pal-1)"></b><span><em>42</em>準備 256 MB 記憶體、啟動</span></li>
+        <li><b style="background:var(--accent)"></b><span><em>83</em>Linux 核心開機，跑到第一個程式</span></li>
+        <li><b style="background:var(--pal-4)"></b><span><em>269</em>讀進 Alpine（精簡版 Linux）、開好打字畫面</span></li>
+      </ul>
+    </div>
+    <figcaption><a href="lab/bench.js">lab/bench.js</a> 開機 5 次的中位數，<b>不含網路下載</b>；Demo 上的秒數才是你真實的等待。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-note" id="note">
+  <h2>要注意</h2>
+  <ul class="note-list">
+    <li>適合學指令、試工具，不適合把程式碼建成軟體或大量算資料。</li>
+    <li>瀏覽器要 Chrome／Edge 137+、Firefox 153+、Safari 27+ 或 iOS 27（用到新功能 JSPI）；本集只在 Chromium 實測。</li>
+    <li>本頁這台沒有網路，裝不了新軟體；作者的 <a href="https://unkernel.dev/">unkernel.dev</a> 靠轉接伺服器才連得出去。</li>
+    <li>才四週大、還沒出正式版；85% 的修改出自作者 Pooya Parsa（含他的第二個帳號）。</li>
+    <li>核心是 GPL-2.0：放進產品要附原始碼；網頁用的程式套件是 MIT（幾乎沒限制）。</li>
+  </ul>
+</section>
+
+<section class="wrap ep-ideas" data-section="ideas" id="ideas">
+  <h2>可以拿它做什麼</h2>
+  <ul class="ideas-mini">
+    <li><b>命令列工具的「免安裝試用」頁</b><span>讀者打開網頁就能在真 Linux 裡試你的命令列工具，不用開伺服器。一個週末。</span></li>
+    <li><b>Linux 指令互動講義</b><span>每課一台乾淨的 Linux，做壞就重開。一個月。</span></li>
+    <li><b>測試裡的拋棄式 Linux</b><span>在自動測試裡開一台用完就丟的 Linux。一個週末。</span></li>
+  </ul>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>Chromium 158 開機 5 次、8 項工作對照原生 Linux；腳本和原始輸出都在 lab/</span></summary><div class="body">
+    <p>2026-12-10（台灣時間）在雲端工作區（4 核 Intel Xeon 2.1 GHz、Ubuntu、Node 22、Playwright 內建 Chromium 158.0.8127.88 無頭模式）實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-013-unkernel/lab">lab/ 資料夾</a>。</p>
+    <ul>
+      <li><b>檔案來源</b>：npm 套件 <code>unkernel@0.3.0-261208-e33fa0c</code> 的瀏覽器檔案，與 GitHub release 同版的 <code>alpine.erofs</code>（Alpine 3.24.4，4,046,848 位元組，SHA-256 跟 release 的 distros.json 一致），放在 <code>../vendor/unkernel-0.3.0-261208/</code>，本頁和測試都用這一份。</li>
+      <li><code>bench.html</code>＋<code>bench.js</code>：Playwright 開新分頁，<code>createKernel()</code> 開機（256 MB 記憶體，跟本頁 Demo 一樣；1 顆 CPU），記錄各階段時間與出現提示字元的時間，再把 <code>workloads.sh</code> 一行行打進終端機。5 次開機的提示字元時間：456／437／447／471／479 毫秒。原始輸出 <code>bench_unkernel.json</code>。</li>
+      <li><code>native.sh</code>：Ubuntu 的 <code>busybox-static</code> 1.36.1，所有指令都換成 busybox 版本，K=20（每項重複 20 次再除），跑 5 輪。原始輸出 <code>native_raw.txt</code>。</li>
+      <li><code>summarize.py</code> 算中位數與倍數，輸出 <code>summary.json</code>。也用主機端的時鐘量了一次 unkernel 每項的時間，跟核心自己的 <code>/proc/uptime</code> 相差 0.04 秒以內，表示裡面的時鐘沒有走慢。</li>
+    </ul>
+    <div class="scroll"><table class="pair"><thead><tr><th scope="row">工作</th><th>unkernel（秒）</th><th>原生（秒）</th><th>倍數</th></tr></thead><tbody>
+      <tr><td>寫 2,000 個小檔</td><td>0.41</td><td>0.343</td><td>1.2×</td></tr>
+      <tr><td>管線傳 400 MB（4 KB × 10 萬）</td><td>0.30</td><td>0.247</td><td>1.2×</td></tr>
+      <tr><td>連開 1,000 個程式（busybox true）</td><td>1.42</td><td>1.062</td><td>1.3×</td></tr>
+      <tr><td>dd 讀寫 100 萬次 × 64 B</td><td>0.76</td><td>0.205</td><td>3.7×</td></tr>
+      <tr><td>SHA-256 20 MB</td><td>1.16</td><td>0.068</td><td>17.1×</td></tr>
+      <tr><td>shell 迴圈數到 10 萬</td><td>4.30</td><td>0.130</td><td>33.1×</td></tr>
+      <tr><td>seq 20 萬 | gzip | gunzip</td><td>1.80</td><td>0.054</td><td>33.0×</td></tr>
+      <tr><td>seq 10 萬 | sort -r</td><td>2.39</td><td>0.036</td><td>66.4×</td></tr>
+    </tbody></table></div>
+    <p>原生的「連開 1,000 個程式」要 1.06 秒，比一般實體機慢，因為這台雲端機器本身也是虛擬機；作者 README 用 Node 量到 fork 比原生還快（57 對 73 微秒，2026-11-14，當時程式用的是 riscv64 版，不是現在的 ARM），本集沒重現這個細項。</p>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>網頁裡開一台 Linux 的最小程式碼（本頁就是這樣寫的）</span></summary><div class="body">
+    <p>瀏覽器版：把 npm 套件的 <code>dist/</code> 和 Alpine 映像放在同一個網站上（映像要能用 Range 分段讀取，GitHub Pages 可以）。下面這段在本集的 <code>lab/bench.html</code> 實際跑過：</p>
+    <div class="codehead"><span>瀏覽器；本集實際跑過</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">import { createKernel } from "./unkernel/web.mjs";
+const vm = await createKernel({ distro: "./alpine.erofs", memoryMiB: 256 });
+const dec = new TextDecoder();
+vm.onOutput((b) =&gt; console.log(dec.decode(b)));
+vm.write("uname -a\n");</pre>
+    <p>命令列版是 <code>npx unkernel</code>，需要 Node 24 以上；本集的工作區是 Node 22，<b>沒有實測</b>。</p>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>GPL 的核心＋MIT 的套件；跟 v86、WebVM、linux-wasm 比</span></summary><div class="body">
+    <ul>
+      <li><b>授權</b>：repo 預設 GPL-2.0-or-later（LICENSE 原文是 GPL v2），<code>js/</code>、<code>web/</code> 是 MIT（LICENSE-MIT）；npm 套件標 <code>MIT AND GPL-2.0-only</code>，因為裡面有 Linux 核心和 busybox。核心修補是 GPL-2.0-only。開機的 Alpine／Debian 映像裡的套件各自保有原授權。本站照 GPL 的要求附上授權全文與原始碼位置（<a href="../vendor/unkernel-0.3.0-261208/README.md">vendor/unkernel-0.3.0-261208/README.md</a>）。Demo 的終端機畫面是 <a href="https://github.com/xtermjs/xterm.js">xterm.js</a> 5.5.0（MIT）。</li>
+      <li><b>審查後仍待改進</b>：兩輪審查後還沒處理的：手機上終端機會在字中間換行；Demo 按鈕跑完的 real／user 秒數沒有附原生對照；點子還沒有真實案例佐證。</li>
+      <li><b>本集看到的限制</b>：只有 1 顆 CPU 時，算東西的速度靠它的 ARM 模擬器（有即時編譯，但浮點運算仍走直譯）；記憶體用了就不還給瀏覽器（README 寫到寫了 700 MB 又刪掉，Node 仍佔 900 MB）。</li>
+    </ul>
+    <div class="scroll"><table class="pair stack"><thead><tr><th scope="row">專案</th><th>授權（2026-12-10 查）</th><th>做法與適合</th></tr></thead><tbody>
+      <tr><td>unkernel</td><td>GPL-2.0＋MIT（SDK）</td><td>真核心編成 WebAssembly、有分頁；開機快、系統呼叫快，跑不用改的 ARM 程式</td></tr>
+      <tr><td><a href="https://github.com/copy/v86">v86</a></td><td>BSD-2-Clause，23,806 星</td><td>模擬整台 x86 電腦，能開 Windows 98 之類的老系統；每件事都經過模擬</td></tr>
+      <tr><td><a href="https://github.com/leaningtech/webvm">WebVM</a></td><td>Apache-2.0（網頁），底下的 CheerpX 引擎另有授權</td><td>不跑核心，執行環境假扮系統呼叫；跑 x86 程式</td></tr>
+      <tr><td><a href="https://github.com/joelseverin/linux-wasm">linux-wasm</a></td><td>GPL-2.0-only，1,315 星</td><td>unkernel 的 <code>arch/wasm</code> 以它為基礎；沒有分頁，程式要重新編譯</td></tr>
+    </tbody></table></div>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>作者的完整版網站、靈感來源，以及前幾集也編成 WebAssembly 的工具</span></summary><div class="body">
+    <ul>
+      <li><a href="https://unkernel.dev/">unkernel.dev</a>：作者的完整版，有桌面、網路、存檔，Debian 還能開 Firefox 視窗。</li>
+      <li><a href="https://github.com/imxieyi/Kernarium">Kernarium</a>：README 說的點子來源，在 iOS 上原生跑真 Linux 核心來開 Android。</li>
+      <li><a href="../ep-012-betterspice/">第 12 集 BetterSPICE</a>：把 Rust 寫的電路模擬核心編成 WebAssembly 放進頁面，跟本集同一招，規模小很多。</li>
+      <li><a href="../ep-008-scuttle/">第 8 集 Scuttle</a>：Go 程式編成 WebAssembly 在頁面裡跑。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>10 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/pithings/unkernel">pithings/unkernel</a>（README、原始碼；最新 commit 0de96fd，2026-12-08）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:pithings/unkernel">GitHub API</a>：7,048 星、545 fork、建立於 2026-11-12（2026-12-10 查）</li>
+    <li><a href="https://github.com/pithings/unkernel/blob/main/LICENSE">LICENSE</a> 與 <a href="https://github.com/pithings/unkernel/blob/main/LICENSE-MIT">LICENSE-MIT</a> 原文（2026-12-10 讀）</li>
+    <li><a href="https://www.npmjs.com/package/unkernel">npm：unkernel</a>（0.3.0-261208-e33fa0c 於 2026-12-08 發布；2026-11-12 起共 25 個版本）</li>
+    <li><a href="https://github.com/pithings/unkernel/releases/tag/v0.3.0-261208-e33fa0c">Release v0.3.0-261208-e33fa0c</a>：distros.json 與 alpine.erofs</li>
+    <li>git 歷史（2026-12-10 clone）：387 次 commit、33 位作者，Pooya Parsa 269 次、pi0x 59 次</li>
+    <li>趨勢：<a href="https://github.com/search?q=created%3A%3E2026-11-10&amp;s=stars&amp;o=desc&amp;type=repositories">GitHub 近 30 天新專案</a>，本站趨勢雷達 2026-12-10 記錄 7 天內 +1,233 星</li>
+    <li><a href="https://github.com/copy/v86">copy/v86</a>、<a href="https://github.com/leaningtech/webvm">leaningtech/webvm</a>、<a href="https://github.com/joelseverin/linux-wasm">joelseverin/linux-wasm</a>（星數與授權 2026-12-10 用 GitHub API 查）</li>
+    <li><a href="https://github.com/xtermjs/xterm.js">xterm.js</a> 5.5.0（MIT），Demo 的終端機畫面</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 精選配色第 18 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>013</i>開源探索誌｜unkernel</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-10。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script src="term.bundle.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

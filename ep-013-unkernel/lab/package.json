@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "description": "第 013 集用到的套件（鎖定版本）",
+  "dependencies": {
+    "unkernel": "0.3.0-261208-e33fa0c",
+    "@xterm/xterm": "5.5.0",
+    "@xterm/addon-fit": "0.10.0",
+    "esbuild": "0.25.0"
+  }
+}

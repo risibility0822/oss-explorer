@@ -698,5 +698,71 @@
   "lab": "ep-012-betterspice/lab",
   "thumb": "ep-012-betterspice/og.jpg",
   "createdAt": "2026-12-09T07:57:48+08:00"
+ },
+ {
+  "no": 13,
+  "id": "ep-013",
+  "date": "2026-12-10",
+  "title": "瀏覽器裡開機一台真的 Linux，檔案到手 0.5 秒就能打指令（unkernel）",
+  "oneliner": "unkernel 把 Linux 核心整個編成 WebAssembly，四週前建立、已 7 千星。我們在瀏覽器裡開機 5 次：檔案到手後 0.5 秒出現命令列；開檔、開程式這類核心的事只比原生慢 1–4 倍，程式自己算的事慢 17–66 倍。頁面上就有一台能打字的。",
+  "domain": "開發者工具",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "厲害",
+  "resources": [
+   {
+    "name": "pithings/unkernel",
+    "url": "https://github.com/pithings/unkernel",
+    "license": "GPL-2.0＋MIT（JS SDK）",
+    "stars": "7,048（2026-12-10）",
+    "lang": "Zig／C／TypeScript",
+    "role": "main",
+    "title": "unkernel",
+    "what": "能在瀏覽器裡開機的真 Linux 核心",
+    "commercial": "可商用；核心 GPL 要附原始碼"
+   },
+   {
+    "name": "xtermjs/xterm.js",
+    "url": "https://github.com/xtermjs/xterm.js",
+    "license": "MIT",
+    "stars": "21,414（2026-12-10）",
+    "lang": "TypeScript",
+    "role": "support",
+    "what": "網頁裡的終端機畫面"
+   }
+  ],
+  "demo": "頁面裡直接開機一台 Alpine Linux（unkernel 0.3.0），能點按鈕或自己打指令，並顯示你的瀏覽器開到命令列花了幾秒",
+  "highlights": [
+   "Chromium 裡開機 5 次：檔案到手後中位數 0.46 秒出現命令列，核心自己 0.08 秒跑到第一個程式",
+   "8 項工作對照原生 Linux：開檔、開程式、管線只慢 1.2–1.3 倍，排序、壓縮、算檢查碼慢 17–66 倍",
+   "原因：核心是真的編成 WebAssembly，只有使用者程式在 ARM 模擬器上跑"
+  ],
+  "tags": [
+   "WebAssembly",
+   "Linux",
+   "瀏覽器",
+   "模擬器",
+   "Alpine"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "unkernel：Linux 核心編成 WebAssembly",
+   "source": "本站趨勢雷達",
+   "url": "https://github.com/pithings/unkernel",
+   "date": "2026-12-10",
+   "traffic": "7,048 星，7 天內 +1,233",
+   "why": "GitHub 近 30 天新專案 7 日漲星第 10：真 Linux 在瀏覽器裡 1 秒內開機"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-11-12",
+   "evidence": "https://api.github.com/search/repositories?q=repo:pithings/unkernel",
+   "why": "11/12 建立，四週 387 次修改、25 個 npm 版本，已 7 千星",
+   "version": "0.3.0-261208-e33fa0c"
+  },
+  "path": "ep-013-unkernel/",
+  "lab": "ep-013-unkernel/lab",
+  "thumb": "ep-013-unkernel/og.jpg",
+  "createdAt": "2026-12-10T07:53:59+08:00"
  }
 ]

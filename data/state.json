@@ -1,10 +1,10 @@
 {
- "episodeCount": 12,
+ "episodeCount": 13,
  "domainCounts": {
   "AI 模型與推論": 1,
   "好玩・怪奇・創意程式・藝術": 1,
   "AI 應用與 Agent 框架": 1,
-  "開發者工具": 1,
+  "開發者工具": 2,
   "資料庫與後端基礎設施": 1,
   "自架服務 self-hosted": 1,
   "開放資料集": 1,
@@ -15,12 +15,12 @@
   "硬體・IoT・嵌入式・機器人": 1
  },
  "recentDomains": [
-  "開放資料集",
   "隱私・安全・網路",
   "前端・設計・UI・字體・圖示",
   "多媒體",
   "地圖與地理空間",
-  "硬體・IoT・嵌入式・機器人"
+  "硬體・IoT・嵌入式・機器人",
+  "開發者工具"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -34,21 +34,10 @@
   "https://github.com/antfu/img-auto-parallax",
   "https://github.com/wrong-nebula/forma",
   "https://github.com/opengeos/RustGIS",
-  "https://github.com/arwidcool/BetterSPICE"
+  "https://github.com/arwidcool/BetterSPICE",
+  "https://github.com/pithings/unkernel"
  ],
  "pool": [
-  {
-   "name": "Loro",
-   "url": "https://github.com/loro-dev/loro",
-   "domain": "資料庫與後端基礎設施",
-   "why": "新一代 CRDT，可移動樹與完整歷史"
-  },
-  {
-   "name": "Automerge",
-   "url": "https://github.com/automerge/automerge",
-   "domain": "資料庫與後端基礎設施",
-   "why": "類 Git 歷史的 CRDT，有 Swift 綁定"
-  },
   {
    "name": "Hocuspocus",
    "url": "https://github.com/ueberdosis/hocuspocus",
@@ -224,12 +213,6 @@
    "why": "Vercel 的 WebGPU 推論與著色器工具層（MIT，2.8k ★）"
   },
   {
-   "name": "unkernel",
-   "url": "https://github.com/pithings/unkernel",
-   "domain": "開發者工具",
-   "why": "Linux 核心編成 WebAssembly，瀏覽器裡不到一秒開機（GPL-2.0＋MIT，6.6k ★，2026-11 誕生）"
-  },
-  {
    "name": "rust-anything",
    "url": "https://github.com/erkamyaman/rust-anything",
    "domain": "開發者工具",
@@ -276,11 +259,29 @@
    "url": "https://github.com/agharsallah/esp-labs-web",
    "domain": "硬體・IoT・嵌入式・機器人",
    "why": "ESP32-S3 互動教學：腳位圖與模擬器（MIT，1.2k ★，2026-10 誕生）"
+  },
+  {
+   "name": "sculta",
+   "url": "https://github.com/wrong-nebula/sculta",
+   "domain": "好玩・怪奇・創意程式・藝術",
+   "why": "1.2 MB 純 Rust 3D 建模引擎給 AI 用，12/2 建立已 1.5 萬星"
+  },
+  {
+   "name": "openset-llm",
+   "url": "https://github.com/opensetlabs/openset-llm",
+   "domain": "AI 模型與推論",
+   "why": "8 GB RAM 純 CPU 跑本地 LLM，OpenAI 相容"
+  },
+  {
+   "name": "fast-anything",
+   "url": "https://github.com/EL4CTEO/fast-anything",
+   "domain": "開發者工具",
+   "why": "只把慢的 5% 改寫成 Rust，並證明行為一致"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-09T07:57:48+08:00",
- "nextHint": "第 013 集：AI 模型或生產力工具，找一個這週剛發布、CPU 就跑得動的新東西",
+ "lastRunAt": "2026-12-10T07:53:59+08:00",
+ "nextHint": "第 014 集：科學或生醫領域，找一個這個月新發布、能在瀏覽器或 CPU 上跑的工具或資料",
  "feedback": {},
  "starNotes": []
 }

@@ -760,7 +760,21 @@ def cmd_check(a):
 
 # ───────────────────────── qa（Playwright）─────────────────────────
 class _Quiet(http.server.SimpleHTTPRequestHandler):
+    """本機測試伺服器。支援 Range 分段讀取（GitHub Pages 也支援；ep-013 unkernel 的磁碟映像靠它，2026-12-10）。"""
     def log_message(self, *a): pass
+    def send_head(self):
+        rng, path = self.headers.get("Range"), self.translate_path(self.path)
+        m = re.match(r"bytes=(\d+)-(\d*)$", rng or "")
+        if not m or not os.path.isfile(path): return super().send_head()
+        size = os.path.getsize(path); s = int(m.group(1)); e = min(int(m.group(2)) if m.group(2) else size - 1, size - 1)
+        if s >= size:
+            self.send_response(416); self.send_header("Content-Range", f"bytes */{size}"); self.end_headers(); return None
+        f = open(path, "rb"); f.seek(s)
+        self.send_response(206); self.send_header("Content-Type", self.guess_type(path)); self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Range", f"bytes {s}-{e}/{size}"); self.send_header("Content-Length", str(e - s + 1)); self.end_headers()
+        try: self.wfile.write(f.read(e - s + 1))
+        finally: f.close()
+        return None
 
 def serve():
     handler = functools.partial(_Quiet, directory=str(ROOT))

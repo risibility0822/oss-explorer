@@ -428,5 +428,35 @@
   "effort": "一個週末",
   "value": "引流與教學口碑；必須免費並公開原始碼",
   "starred": false
+ },
+ {
+  "id": "ep-013-1",
+  "episode": "ep-013",
+  "no": 13,
+  "title": "命令列工具的「免安裝試用」頁",
+  "pitch": "讀者打開網頁就能在真 Linux 裡試你的命令列工具，不用開伺服器",
+  "effort": "一個週末",
+  "value": "提高 CLI 產品的試用轉換，零主機成本",
+  "starred": false
+ },
+ {
+  "id": "ep-013-2",
+  "episode": "ep-013",
+  "no": 13,
+  "title": "Linux 指令互動講義",
+  "pitch": "每課一台乾淨的 Linux，做壞就重開",
+  "effort": "一個月",
+  "value": "賣給補習班或線上課程平台",
+  "starred": false
+ },
+ {
+  "id": "ep-013-3",
+  "episode": "ep-013",
+  "no": 13,
+  "title": "測試裡的拋棄式 Linux",
+  "pitch": "在 Node 裡跑腳本測試，跑完即丟；隔離程度要另外驗證",
+  "effort": "一個週末",
+  "value": "省掉 CI 裡開容器的時間",
+  "starred": false
  }
 ]

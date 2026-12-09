@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-09T07:57:48+08:00</updated>
+  <updated>2026-12-10T07:53:59+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#013｜瀏覽器裡開機一台真的 Linux，檔案到手 0.5 秒就能打指令（unkernel）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-013-unkernel/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-013-unkernel/</id>
+    <updated>2026-12-10T07:53:59+08:00</updated>
+    <category term="開發者工具"/>
+    <summary>unkernel 把 Linux 核心整個編成 WebAssembly，四週前建立、已 7 千星。我們在瀏覽器裡開機 5 次：檔案到手後 0.5 秒出現命令列；開檔、開程式這類核心的事只比原生慢 1–4 倍，程式自己算的事慢 17–66 倍。頁面上就有一台能打字的。</summary>
+  </entry>
   <entry>
     <title>#012｜瀏覽器裡的電路模擬器，跟老牌 ngspice 對答案 4,647 項全對（BetterSPICE）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-012-betterspice/"/>

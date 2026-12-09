@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>unkernel bench</title><pre id=o></pre>
+<script type=module>
+import {createKernel} from '../../vendor/unkernel-0.3.0-261208/web.mjs';
+const t0=performance.now(), dec=new TextDecoder(); window.buf=''; window.stages=[];
+const vm=await createKernel({distro:'../../vendor/unkernel-0.3.0-261208/alpine.erofs', memoryMiB:256,
+  onProgress:p=>{ if(!stages.length||stages.at(-1)[1]!==p.stage) stages.push([Math.round(performance.now()-t0),p.stage]); }});
+window.vm=vm;
+vm.onOutput(b=>{ buf+=dec.decode(b,{stream:true}); if(!window.tPrompt&&buf.includes('⇒')) window.tPrompt=Math.round(performance.now()-t0); });
+</script>
