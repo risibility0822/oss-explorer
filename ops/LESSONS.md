@@ -54,3 +54,4 @@
 - 2026-12-08：PROJ 的 +proj=wintri 預設 lat_1=0，不是標準 Winkel Tripel（要加 +lat_1=50.467）；拿 pyproj 對答案前先確認兩邊用的是同一個投影參數，並用 get_factors 比『同一點』的倍率，不要拿整個圓的平均跟點值比。RustGIS（PyPI rustgis，Python 3.12+）headless 出圖每張 30–45 ms，layer.style(color=) 不生效要用 s.run('layer.color')；zoom_to 給 (west,south,east,north) 可以把世界地圖裁到陸地。
 - 2026-12-09：Ubuntu apt 的 ngspice 只有 42；SourceForge 下載可用（downloads.sourceforge.net），ngspice 47 原始碼 2 核約 6 分鐘編好（--with-ngshared 另編一次）。BetterSPICE 這種拿 ngspice 對答案的工具，參考版本不對會差很多（455 電路只過 434）。
 - 2026-12-09：Demo 的 SVG 用固定 viewBox 640 寬，手機上 13px 的座標字會縮成 6px；改成依容器 clientWidth 設 viewBox 並在 resize 重畫。比較兩個模擬器時，粗時間步加直線內插會造出假差距（0.9%），切細就消失，要先做步長實驗再下結論。
+- 2026-12-10：unkernel（Linux 核心編成 WASM）在 Playwright 的 Chromium 158 可直接開機（JSPI 有）；磁碟映像靠 Range 分段讀，oss.py 的本機測試伺服器已補 Range。GitHub Pages 上 openDistroDisk 的整包預取會中斷並印 console 錯誤，用 { prefetch: false } 只分段讀。Pages 會壓縮 .wasm：13 MB 核心實際只下載約 7 MB，頁面寫下載量要用線上實測值。
