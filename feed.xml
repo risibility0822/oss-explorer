@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-10T07:53:59+08:00</updated>
+  <updated>2026-12-11T08:29:33+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#014｜同一根梁，選錯小塊只算出三分之一的彎曲（FieldCraft）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-014-fieldcraft/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-014-fieldcraft/</id>
+    <updated>2026-12-11T08:29:33+08:00</updated>
+    <category term="科學・數學・生醫・氣候"/>
+    <summary>FieldCraft 是兩個月前誕生的開源結構／熱／流體模擬軟體，純 Rust 寫成。我們把它的計算核心編進網頁解一根懸臂梁：最基本的直邊小塊（hex8）切 5 段，只算出正確彎曲的 33%；同一個網格打開一個選項就到 99%。它自己公開 634 個對答案的數字，對 625 個。</summary>
+  </entry>
   <entry>
     <title>#013｜瀏覽器裡開機一台真的 Linux，檔案到手 0.5 秒就能打指令（unkernel）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-013-unkernel/"/>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #014｜同一根梁，選錯小塊只算出三分之一的彎曲（FieldCraft）</title>
+<meta name="description" content="FieldCraft 是兩個月大的開源結構模擬軟體。它的計算核心編進網頁解一根懸臂梁：最基本的直邊小塊切 5 段只算出正確彎曲的 33%，打開一個選項就到 99%。">
+<meta property="og:title" content="開源探索誌 #014｜同一根梁，選錯小塊只算出三分之一的彎曲（FieldCraft）">
+<meta property="og:description" content="FieldCraft 是兩個月大的開源結構模擬軟體。它的計算核心編進網頁解一根懸臂梁：最基本的直邊小塊切 5 段只算出正確彎曲的 33%，打開一個選項就到 99%。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-014-fieldcraft/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-014-fieldcraft/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 124 組：色1 #26547c、色2 #ef476f、色3 #ffd166、色4 #06d6a0、色5 #8b7097。重點色＝第 2 色、舞台＝第 1 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#d62c5c,#ef476f);
+  --accent-ink:light-dark(#c6144f,#ff5b7e);
+  --accent-soft:light-dark(#ffe3e6,#3f2226);
+  --stage:light-dark(#e2effb,#1f2b36);
+  --pal-1:light-dark(#26547c,#4876a0);
+  --pal-1-ink:light-dark(#26547c,#6797c2);
+  --pal-1-soft:light-dark(#dceefe,#1c2d3d);
+  --pal-1-mark:light-dark(#d0e8ff,#225078);
+  --pal-2:light-dark(#ef476f,#ef476f);
+  --pal-2-ink:light-dark(#c91b52,#fd557a);
+  --pal-2-soft:light-dark(#ffe3e6,#3f2226);
+  --pal-2-mark:light-dark(#ffdade,#763641);
+  --pal-3:light-dark(#ac8200,#ffd166);
+  --pal-3-ink:light-dark(#846300,#ffd166);
+  --pal-3-soft:light-dark(#f6ead1,#352a0e);
+  --pal-3-mark:light-dark(#ffe1a0,#624900);
+  --pal-4:light-dark(#009b73,#06d6a0);
+  --pal-4-ink:light-dark(#007757,#06d6a0);
+  --pal-4-soft:light-dark(#d6f3e6,#113226);
+  --pal-4-mark:light-dark(#90fed3,#005b43);
+  --pal-5:light-dark(#8b7097,#8b7097);
+  --pal-5-ink:light-dark(#795e85,#a489b1);
+  --pal-5-soft:light-dark(#f1e7f6,#312736);
+  --pal-5-mark:light-dark(#f2dbfc,#5b4266);
+}
+/* palette:end */
+
+/* ===== 本集設計（讀過 frontend-design、visual-explainer、eli5-method 與 oss-episode/design.md）=====
+   SUBJECT: 結構分析軟體的畫面：一根被夾住的梁、切成一格格的網格、變形後歪掉的格子、課本上的彎曲公式。主角是那根會彎的梁。
+   COLOR:   SlideHelper 第 124 組，跟有限元素應力圖慣用的藍→綠→黃→紅同一個世界。深藍（第 1 色）＝電腦算的梁（網格）；綠（第 4 色）＝課本答案（對的）；粉紅（重點色，第 2 色）只標「差多少」；黃不用。
+   TYPE:    系列字型不變；Demo 的大百分比用 Bricolage，網格旁的標籤用內文字，不用等寬字。
+   LAYOUT:  meta.layout＝toy，從草稿 A 改起：桌機上主角卡｜梁的 Demo 並排，手機上 Demo 緊跟主角卡。唯一大膽的地方是那根你切網格它就彎給你看的梁；下面三張圖安靜：收斂折線、三格示意、634 格考卷。
+   CHECKED: 沒有 30 秒看懂卡片、章節編號、漸層、全大寫小標、「·」資訊串、「→」連結、進場動畫；圖不用固定 viewBox，依寬度重畫，字不會縮小；數字都從 lab/ 的原始輸出來。
+   ===== */
+#demo [hidden]{display:none!important}
+#demo .demo-stage{background:var(--stage);border-radius:14px;padding-top:12px;padding-bottom:14px;padding-left:14px;padding-right:14px}
+#demo .demo-q{margin:0 0 8px;font-size:16px;font-weight:700;line-height:1.5}
+#demo .demo-ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin-bottom:10px}
+#demo .demo-ctl>span{font-size:15px;color:var(--mute)}
+#demo .demo-seg{display:flex;flex-wrap:wrap;gap:6px}
+#demo .demo-seg button{min-height:44px;padding-left:12px;padding-right:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px;cursor:pointer;line-height:1.25}
+#demo .demo-seg button small{display:block;font-size:13px;color:var(--mute)}
+#demo .demo-seg button[aria-pressed=true]{background:var(--pal-1);border-color:var(--pal-1);color:var(--bg)}
+#demo .demo-seg button[aria-pressed=true] small{color:inherit}
+#demo .demo-seg button:disabled{opacity:.55;cursor:wait}
+#demo .demo-n{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;gap:10px;align-items:center}
+#demo .demo-n input{width:100%;min-height:44px;accent-color:var(--pal-1);cursor:pointer}
+#demo .demo-n output{font-family:var(--disp);font-weight:800;font-size:20px;text-align:right}
+#demo .demo-fig{background:var(--bg);border-radius:10px;padding-top:8px;padding-bottom:6px;padding-left:8px;padding-right:8px}
+#demo .demo-fig svg{display:block;width:100%;height:auto}
+#demo .demo-read{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin-bottom:10px}
+#demo .demo-big{font-family:var(--disp);font-weight:800;font-size:clamp(44px,6vw,64px);line-height:1;font-variant-numeric:tabular-nums;color:var(--pal-1-ink)}
+#demo .demo-big.bad{color:var(--accent-ink)}
+#demo .demo-read p{margin:0;font-size:15px;line-height:1.55}
+#demo .demo-read p b{font-family:var(--disp);font-variant-numeric:tabular-nums}
+#demo .demo-status{font-size:14px;color:var(--mute);margin-top:8px;margin-bottom:0}
+#demo .demo-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:6px;margin-bottom:0}
+#demo .demo-key i{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:6px}
+#demo .demo-key .k-fe{height:12px;background:var(--pal-1-soft);border:2px solid var(--pal-1)}
+#demo .demo-key .k-tb{border-top:3px dashed var(--pal-4)}
+#demo .demo-key .k-0{border-top:2px dotted var(--mute)}
+@media(max-width:760px){#demo .demo-stage{padding-left:8px;padding-right:8px}#demo .demo-ctl{grid-template-columns:minmax(0,1fr)}#demo .demo-ctl>span{margin-bottom:-4px}#demo .demo-seg button{flex:1 1 30%;padding-left:6px;padding-right:6px}.toy-top .dek{font-size:16px}.toy-top .cover>div:first-child{margin-bottom:8px}}
+
+/* 上方：標題跨全寬，下面一列「主角卡｜Demo」並排 */
+.toy-top{position:relative;padding-top:clamp(24px,4vw,48px)}
+.toy-top>header,.toy-top .cover{display:contents}
+.toy-top .cover>div:first-child{margin-bottom:12px}
+@media(min-width:861px){
+  .toy-top{display:grid;grid-template-rows:auto auto auto 1fr;grid-template-columns:minmax(280px,1fr) minmax(0,2.4fr);column-gap:clamp(16px,2vw,24px);align-items:start}
+  .toy-top .mast,.toy-top .cover>div:first-child{grid-column:1/-1;grid-row:auto}
+  .toy-top .cover>aside{grid-column:1;grid-row:auto}
+  .toy-top>#demo{grid-column:2;grid-row:span 2;padding-top:0;padding-bottom:0}
+  .toy-top h1{font-size:clamp(28px,3vw,40px);margin-top:0;margin-bottom:6px}
+  .toy-top .dek{margin-bottom:16px;max-width:46em}
+}
+/* 主線 */
+.ep-conv,.ep-why,.ep-exam,.ep-note,.ep-ideas{padding-top:clamp(36px,5vw,56px)}
+.conv-key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-top:4px;margin-bottom:6px}
+.conv-key i{display:inline-block;width:24px;vertical-align:middle;margin-right:6px}
+.conv-key .c1{border-top:3px solid var(--accent)}
+.conv-key .c2{border-top:3px solid var(--pal-1)}
+.conv-key .c3{border-top:3px dashed var(--pal-5)}
+.conv-key .c0{border-top:2px solid var(--pal-4)}
+#convChart svg{display:block;width:100%;height:auto;overflow:visible}
+.why-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px)}
+.why-row>div{background:var(--pal-1-soft);border-radius:10px;padding-top:10px;padding-bottom:12px;padding-left:12px;padding-right:12px}
+.why-row>.w1{background:var(--pal-4-soft)}.why-row>.w2{background:var(--accent-soft)}
+.why-row svg{display:block;width:100%;height:auto;max-width:220px;margin-left:auto;margin-right:auto}
+.why-row h3{font-size:17px;margin-top:8px}
+.why-row p{font-size:15px;margin:0;color:var(--mute);line-height:1.6}
+@media(max-width:700px){.why-row{grid-template-columns:minmax(0,1fr)}.why-row>.w1{background:var(--pal-4-soft)}.why-row>.w2{background:var(--accent-soft)}
+.why-row svg{max-width:200px}}
+
+.exam{display:grid;grid-template-columns:repeat(auto-fill,minmax(9px,1fr));gap:2px;max-width:760px}
+.exam i{display:block;aspect-ratio:1;background:var(--pal-1-soft);border:1px solid var(--pal-1);border-radius:1px}
+.exam i.x{background:var(--accent);border-color:var(--accent)}
+.exam-key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-top:10px;margin-bottom:0}
+.exam-key b{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:1px}
+.exam-key .o{background:var(--pal-1-soft);border:1px solid var(--pal-1)}
+.exam-key .x{background:var(--accent)}
+.exam-why{margin-top:14px;max-width:44em;font-size:16px}
+.note-list{margin:0;padding-left:1.2em;max-width:44em}.note-list li{margin-top:8px;margin-bottom:8px}
+.ideas-mini{margin:0;padding-left:1.2em;max-width:44em}
+.ideas-mini li{margin-top:10px;margin-bottom:10px}
+.ideas-mini b{font-size:17px;margin-right:8px}
+.ideas-mini span{font-size:15px;color:var(--mute)}
+.pair{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.pair th,.pair td{padding-top:6px;padding-bottom:6px;padding-left:8px;padding-right:8px;border-bottom:1px solid var(--line);text-align:right}
+.pair th:first-child,.pair td:first-child{text-align:left}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap toy-top">
+<header class="mast-wrap" data-section="header">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">014</p><p class="meta">2026-12-11　<br>科學・數學・生醫・氣候　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>同一根梁，選錯小塊<wbr>只算出三分之一的彎曲</h1>
+    <p class="dek">工程師用<dfn>有限元素分析</dfn><span class="gloss">（把零件切成很多小塊，算每塊怎麼變形）</span>檢查零件會不會彎斷。這根梁是 FieldCraft 的計算核心在你的瀏覽器裡當場算的。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>FieldCraft</p><a class="open" href="https://github.com/tangency-labs/fieldcraft">看原始碼</a>
+        <p class="what">一個程式包辦結構、熱與流體模擬的開源軟體</p>
+        <p class="facts"><span><b>★ 990</b> GitHub 星</span><span>MIT OR Apache-2.0：可免費商用</span></p>
+        <p class="src">tangency-labs/fieldcraft（星數 2026-12-11 查）</p>
+        <p class="why"><b>新在哪</b>10/13 建立，兩個月 1,742 次修改、45 位作者，已發到 0.10.1（2026-10-13）</p>
+      </aside>
+      <!-- subject:end -->
+    
+    
+    
+    
+  </div>
+</header>
+
+<section data-section="demo" id="demo" aria-label="Demo：在瀏覽器裡用 FieldCraft 解一根懸臂梁">
+  <div class="demo-stage">
+    <p class="demo-q">左端夾住、右端往下拉的梁，電腦算出來會彎多少？</p>
+    <div class="demo-read">
+      <div class="demo-big" id="pct" aria-live="polite">—</div>
+      <p id="readTxt">載入計算核心中…</p>
+    </div>
+    <div class="demo-ctl">
+      <span id="kLab">小塊的種類</span>
+      <div class="demo-seg" role="group" aria-labelledby="kLab">
+        <button type="button" data-k="plain" aria-pressed="true" disabled title="hex8">直邊小塊<small>最基本</small></button>
+        <button type="button" data-k="inc" aria-pressed="false" disabled title="hex8＋不相容模式">直邊＋偷彎<small>打開一個選項</small></button>
+        <button type="button" data-k="h20" aria-pressed="false" disabled title="hex20">彎邊小塊<small>邊可以彎</small></button>
+      </div>
+      <label for="nx">沿著梁切幾段</label>
+      <div class="demo-n"><input id="nx" type="range" min="0" max="6" step="1" value="3" aria-valuetext="5 段" disabled><output id="nxOut" for="nx">5</output></div>
+    </div>
+    <div class="demo-fig" id="beamFig" role="img" aria-label="梁的側面：變形前的外框、電腦算出的網格、課本答案的中心線"></div>
+    <p class="demo-key"><span><i class="k-fe"></i>電腦算的梁</span><span><i class="k-tb"></i>課本答案（中心線）</span><span><i class="k-0"></i>還沒受力</span></p>
+    <p class="demo-status" id="status">第一次要下載約 1.2 MB 的計算核心（WebAssembly：讓瀏覽器跑編譯好程式的格式）。</p>
+  </div>
+</section>
+</div>
+
+<section class="wrap ep-conv" id="conv">
+  <h2>直邊小塊切 40 段還少 3%，打開「偷彎」切 5 段就到 99%</h2>
+  <figure>
+    <p class="conv-key" aria-hidden="true"><span><i class="c1"></i>直邊小塊</span><span><i class="c2"></i>直邊＋偷彎</span><span><i class="c3"></i>彎邊小塊</span><span><i class="c0"></i>課本答案 100%</span></p>
+    <div id="convChart" role="img" aria-label="沿梁切 1、2、5、10、20、40 段時，算出的彎曲占課本答案的比例。直邊小塊：2%、7%、33%、67%、89%、97%。直邊加偷彎：75%、94%、98.9%、99.7%、99.8%、99.9%。彎邊小塊：77%、96%、99.7%、99.97%、99.99%、99.99%。"></div>
+    <figcaption>FieldCraft 0.10.1 官方 Linux 版跑 54 種組合（<a href="lab/sweep_native.py">lab/sweep_native.py</a>，原始輸出 <a href="lab/sweep_native.json">sweep_native.json</a>），這張是梁的高與寬各切 2 層的 18 組。課本答案用 Timoshenko 梁公式（連「被推歪」的部分也算進去），跟 FieldCraft 自己的驗證題同一根梁。準確有代價：彎邊小塊切 40 段要解 3,663 個數，是直邊的 3.3 倍，瀏覽器裡慢約 5.5 倍。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-why" id="why">
+  <h2>為什麼太硬：直邊小塊的邊彎不了</h2>
+  <figure>
+    <div class="why-row">
+      <div class="w1"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 40 Q100 20 180 40 L180 80 Q100 60 20 80 Z" fill="var(--pal-4-soft)" stroke="var(--pal-4)" stroke-width="3"/><path d="M100 30 L100 70" stroke="var(--ink)" stroke-width="2"/><text x="100" y="16" text-anchor="middle" font-size="16" fill="var(--ink)">拉長</text><text x="100" y="106" text-anchor="middle" font-size="16" fill="var(--ink)">壓短</text></svg><h3>真的梁：每一小段彎成弧形</h3><p>上面拉長、下面壓短，中間那條直線還是跟上下邊保持直角。</p></div>
+      <div class="w2"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 40 L180 30 L180 70 L20 80 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/><path d="M38 47 L38 31 M38 31 l-6 8 M38 31 l6 8" stroke="var(--accent)" stroke-width="2" fill="none"/><path d="M162 63 L162 79 M162 79 l-6 -8 M162 79 l6 -8" stroke="var(--accent)" stroke-width="2" fill="none"/></svg><h3>直邊小塊：邊彎不了，只好歪</h3><p>它把彎曲誤算成「整塊被推歪」，推歪很費力，所以整根梁變得太硬。</p></div>
+      <div class="w3"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 40 Q100 22 180 40 L180 80 Q100 62 20 80 Z" fill="var(--pal-1-soft)" stroke="var(--pal-1)" stroke-width="3"/><circle cx="100" cy="31" r="5" fill="var(--pal-1)"/><circle cx="100" cy="71" r="5" fill="var(--pal-1)"/></svg><h3>不相容模式：塊裡偷加一個彎</h3><p>每塊內部多給一個能彎的形狀（圓點處），但不跟隔壁共用，所以叫「不相容」。</p></div>
+    </div>
+    <figcaption>示意圖，不是計算結果。這個現象叫<dfn>剪力鎖死</dfn><span class="gloss">（小塊被迫用「歪掉」假裝彎曲，結果算得太硬）</span>，教科書裡的老問題。FieldCraft 的「偷彎」選項真名是不相容模式。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-exam" id="exam">
+  <h2>它自己出考卷：634 個數字對了 625 個，錯的 9 個公開寫原因</h2>
+  <figure>
+    <div class="exam" id="examGrid" role="img" aria-label="634 個方格，625 個是通過的淺藍格，9 個是沒通過的粉紅格"></div>
+    <p class="exam-key"><span><b class="o"></b>在容許誤差內 625</span><span><b class="x"></b>沒過 9</span></p>
+    <figcaption>來源：FieldCraft 0.10.1 的 <a href="https://github.com/tangency-labs/fieldcraft/blob/v0.10.1/docs/oracle.md">docs/oracle.md</a>（2026-12-11 讀）：150 個案例、634 個數字，對照理論公式或工程界公認的標準考題。結果凍結進測試，之後的修改讓數字偏掉就擋下來。這是它自己報的成績，我們只重跑了 Demo 那根一端夾住的梁。</figcaption>
+  </figure>
+  <p class="exam-why">沒過的 9 個裡有 5 個是切得很粗時直邊小塊太硬（例如彎成 90° 的梁只算出 88%）；另外 4 個是薄板和流體題。</p>
+</section>
+
+<section class="wrap ep-note" id="note">
+  <h2>要注意</h2>
+  <ul class="note-list">
+    <li>才兩個月大（0.10 版），作者自己的免責聲明寫「結果可能是錯的」，拿來做設計或安全決定前要由專業人員檢查。</li>
+    <li>用指令建模時「偷彎」（不相容模式）預設是關的，直邊小塊要切很細才準；不知道就會拿到太硬的答案。</li>
+    <li>本頁只實測最簡單的線性靜力（變形小、材料不會永久變形）；它的非線性、熱、流體功能我們沒有跑。</li>
+    <li>修改很快：1,742 次修改中 67% 來自主要作者，首頁說明上的驗證數字（176 個）已經落後文件（634 個）。</li>
+  </ul>
+</section>
+
+<section class="wrap ep-ideas" data-section="ideas" id="ideas">
+  <h2>可以拿它做什麼</h2>
+  <ul class="ideas-mini">
+    <li><b>結構力學的互動講義</b><span>每題一根梁或一塊板，學生自己切小塊，看切越細越接近正確答案，由 FieldCraft 當場算。一個月。</span></li>
+    <li><b>讓 AI 幫你檢查支架會不會彎</b><span>它有 MCP 伺服器（AI 助手呼叫外部工具的標準），描述零件和受力就自動分析並對照公式。一個週末。</span></li>
+    <li><b>零件改版就自動重算強度</b><span>學它自己的驗證：把常用零件的結果存起來，設計一改就重算比對。一個週末。</span></li>
+  </ul>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>官方 Linux 版掃 54 組、瀏覽器版對答案；腳本和原始輸出都在 lab/</span></summary><div class="body">
+    <p>2026-12-11（台灣時間）在雲端工作區（4 核、約 15 GB 記憶體、Ubuntu、Playwright 內建 Chromium）實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-014-fieldcraft/lab">lab/ 資料夾</a>。</p>
+    <ul>
+      <li><b>同一根梁</b>：長 10、截面 1×1、楊氏係數 1000、蒲松比 0、尖端往下 1，跟 FieldCraft 自己的驗證案例 <a href="https://github.com/tangency-labs/fieldcraft/tree/v0.10.1/tests/oracle/cantilever-hex8-incompatible">cantilever-hex8-incompatible</a> 相同（單位用 mm、N、MPa）。課本答案 PL³/3EI＋PL/κGA＝4.024（κ＝5/6）。原生對照組的指令產生器：<code>recipe.py</code>。</li>
+      <li><b>原生對照組</b>：GitHub Releases 的官方 <code>fieldcraft-0.10.1-linux-x86_64.tar.gz</code>，用它的 MCP 伺服器（<code>fieldcraft-cli mcp --headless</code>）的 batch 工具跑同一串指令（<code>native_mcp.py</code>）。<code>sweep_native.py</code> 掃 3 種元素 × 沿梁 6 種段數 × 厚度 3 種層數，各跑 3 次取中位數，輸出 <code>sweep_native.json</code>。</li>
+      <li><b>瀏覽器版</b>：clone 0.10.1 標籤（commit 6058f82，美國時間 2026-12-08）的原始碼，只取 model、mesh、solver 三個套件，自己寫一個約 70 行的包裝（<code>wrap/src/lib.rs</code>）：網格照抄 FieldCraft <code>mesh.block</code> 指令的做法、材料與邊界用它存檔的格式、求解直接呼叫 <code>solve_static</code>。用 Rust 1.99.1 編成 WebAssembly，wasm-bindgen 0.2.130 產生載入程式，<code>fcmini_bg.wasm</code> 3.6 MB（壓縮後約 1.2 MB）。<b>沒有改 FieldCraft 的計算程式碼。</b>先試過把整個指令引擎編進來，檔案 294 MB，放棄（官方網頁版靠 wasm-opt 壓到 26 MB）。</li>
+      <li id="parityLi"><b>瀏覽器 vs 原生</b>：Playwright 內建 Chromium 160 用頁面上同一個 WebAssembly 解 21 組（各 3 次取中位數，<code>browser_bench.py</code> → <code>browser_bench.json</code>），其中跟原生版重疊的 18 組，尖端下垂最大相對差 1.9×10⁻¹¹（推測是單位換算與加總順序造成的捨入）。每次求解 1–109 毫秒：一般方塊 40 段 18 毫秒、hex20 40 段 109 毫秒（3,663 個未知數）。載入並初始化 WebAssembly 約 46 毫秒（本機，不含網路）。</li>
+    </ul>
+    <div class="scroll"><table class="pair"><thead><tr><th>元素（高寬各 2 層）</th><th>1 段</th><th>2 段</th><th>5 段</th><th>10 段</th><th>20 段</th><th>40 段</th></tr></thead><tbody>
+      <tr><td>一般 hex8</td><td>2.0%</td><td>7.4%</td><td>33.3%</td><td>66.6%</td><td>88.8%</td><td>96.9%</td></tr>
+      <tr><td>hex8＋不相容模式</td><td>75.1%</td><td>93.7%</td><td>98.9%</td><td>99.7%</td><td>99.8%</td><td>99.9%</td></tr>
+      <tr><td>hex20</td><td>77.4%</td><td>95.5%</td><td>99.7%</td><td>99.97%</td><td>99.99%</td><td>99.99%</td></tr>
+    </tbody></table></div>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>下載官方 Linux 版，一行指令解同一根梁（實測過）</span></summary><div class="body">
+    <p>下面是本集實際跑過的步驟。<code>beam.json</code> 可以用 <code>python3 lab/recipe.py hex8 &gt; beam.json</code> 產生（預設沿梁 20 段、高寬各 2 層、不開偷彎），格式跟 FieldCraft 的 <code>tests/oracle/*/recipe.json</code> 一樣。</p>
+    <div class="codehead"><span>Linux：下載、解 tar、跑一串指令</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">curl -LO https://github.com/tangency-labs/fieldcraft/releases/download/v0.10.1/fieldcraft-0.10.1-linux-x86_64.tar.gz
+tar xzf fieldcraft-0.10.1-linux-x86_64.tar.gz
+cd fieldcraft-0.10.1-linux-x86_64/bin
+./fieldcraft-cli run beam.json          # 印出模型摘要
+python3 /path/to/lab/native_mcp.py ./fieldcraft-cli beam.json   # 拿到尖端下垂等結果</pre>
+    <p>也有 macOS（Apple Silicon）安裝檔與 Windows 免安裝版；不想裝就開它的網頁版 <a href="https://tangency-labs.github.io/fieldcraft/app/">tangency-labs.github.io/fieldcraft/app</a>（我們的環境連不到，沒有實測）。</p>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>MIT／Apache 二選一，可以商用；跟老牌開源軟體比</span></summary><div class="body">
+    <ul>
+      <li><b>授權</b>：程式碼 MIT 或 Apache-2.0 擇一（repo 的 LICENSE-MIT、LICENSE-APACHE、NOTICE 原文），商用沒問題。幾何部分來自同門的 SolidCraft（同樣 MIT／Apache-2.0）。另有 DISCLAIMER.md：不保證結果正確，用在設計或安全決定前要由合格人員檢查。</li>
+      <li><b>成熟度</b>：2026-10-13 建立，到 12-09 發布的 0.10.1（標籤 commit 是美國時間 12-08）共 1,742 次修改、45 位作者，67% 的修改來自主要作者 jyviko；README 的 Status 自稱「early but working end to end」。</li>
+      <li><b>本頁 Demo 的限制</b>：只有計算核心，梁的網格用 <code>mesh.block</code> 直接產生；為了畫圖，我們從 <code>solve_static</code> 回傳的全部節點裡挑出側面的角點，用直線連起來（hex20 的邊其實可以彎）。計算時間在手機上會比較慢。</li>
+    </ul>
+    <div class="scroll"><table class="stack"><thead><tr><th>軟體</th><th>授權</th><th>差別</th></tr></thead><tbody>
+      <tr><td>FieldCraft</td><td>MIT／Apache-2.0</td><td>純 Rust、一個程式包網格到求解、有 MCP 給 AI 用、能編成 WebAssembly；很新</td></tr>
+      <tr><td><a href="https://github.com/FreeCAD/FreeCAD">FreeCAD FEM</a></td><td>LGPL-2.1</td><td>老牌開源 CAD 的分析模組，求解交給外部程式（例如 CalculiX）</td></tr>
+      <tr><td><a href="https://github.com/ElmerCSC/elmerfem">Elmer</a></td><td>GitHub 標示 NOASSERTION（以 repo 授權檔為準）</td><td>芬蘭 CSC 的多物理模擬，功能廣，介面老</td></tr>
+      <tr><td>Abaqus、ANSYS 等</td><td>商業授權</td><td>業界標準，FieldCraft 能寫出 Abaqus、Nastran、LS-DYNA 的輸入檔接過去</td></tr>
+    </tbody></table></div>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>同門的 CAD、以前介紹過的 3D 與模擬工具</span></summary><div class="body">
+    <ul>
+      <li><a href="https://github.com/tangency-labs/solidcraft">SolidCraft</a>：同一個團隊的 CAD，2026-10-07 建立，已 20,897 星（2026-12-11）；FieldCraft 讀它的零件來切網格。</li>
+      <li><a href="../ep-010-forma/">第 010 集 Forma</a>：打幾行字做出 3D 零件。組合技：Forma 出零件 → 匯出 STEP → FieldCraft 切網格算強度（我們沒試過，要先確認 Forma 的匯出格式）。</li>
+      <li><a href="../ep-012-betterspice/">第 012 集 BetterSPICE</a>：一樣是「拿老牌軟體或理論對答案」的新模擬器，那集是電路。</li>
+      <li>FieldCraft 的 <a href="https://github.com/tangency-labs/fieldcraft/blob/v0.10.1/docs/mcp.md">MCP 說明</a>：讓 AI 助手開零件、切網格、求解、截圖。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>11 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/tangency-labs/fieldcraft">tangency-labs/fieldcraft</a>（README、git 紀錄，2026-12-11 clone）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:tangency-labs/fieldcraft">GitHub API：990 星、建立日 2026-10-13</a>（2026-12-11 查）</li>
+    <li><a href="https://github.com/tangency-labs/fieldcraft/blob/v0.10.1/LICENSE-MIT">LICENSE-MIT</a>、<a href="https://github.com/tangency-labs/fieldcraft/blob/v0.10.1/LICENSE-APACHE">LICENSE-APACHE</a>、<a href="https://github.com/tangency-labs/fieldcraft/blob/v0.10.1/DISCLAIMER.md">DISCLAIMER.md</a></li>
+    <li><a href="https://github.com/tangency-labs/fieldcraft/blob/v0.10.1/docs/oracle.md">docs/oracle.md：625／634 通過</a>（0.10.1，2026-12-11 讀）</li>
+    <li><a href="https://github.com/tangency-labs/fieldcraft/tree/v0.10.1/tests/oracle/cantilever-hex8-incompatible">驗證案例 cantilever-hex8-incompatible</a>（Timoshenko 與 Gere《Mechanics of Materials》的公式）；標準考題包含 NAFEMS、MacNeal–Harder</li>
+    <li><a href="https://github.com/tangency-labs/fieldcraft/releases/tag/v0.10.1">Release v0.10.1</a>（2026-12-09 發布，官方 Linux 版）</li>
+    <li><a href="https://github.com/tangency-labs/fieldcraft/blob/v0.10.1/crates/model/src/sections.rs">sections.rs：不相容模式（incompatible_modes）預設 false</a></li>
+    <li><a href="https://github.com/tangency-labs/solidcraft">tangency-labs/solidcraft</a>（20,897 星，2026-12-11 查）</li>
+    <li><a href="https://github.com/FreeCAD/FreeCAD">FreeCAD</a>（LGPL-2.1，2026-12-11 查）、<a href="https://github.com/ElmerCSC/elmerfem">Elmer</a></li>
+    <li><a href="https://github.com/rustwasm/wasm-bindgen">wasm-bindgen</a>（MIT／Apache-2.0，Rust 編 WebAssembly 的工具）</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 精選配色第 124 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>014</i>開源探索誌｜FieldCraft</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-11。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script src="fcmini.js"></script>
+<script>
+{
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+const $=id=>document.getElementById(id);
+const SVGNS="http://www.w3.org/2000/svg";
+
+// ===== 共用：梁與課本公式（跟 lab/recipe.py 相同）=====
+const L=10,E=1000,NU=0,P=1,NZ=2;
+const I=1/12,G=E/(2*(1+NU)),REF=P*L**3/(3*E*I)+P*L/(5/6*G);
+const NXS=[1,2,3,5,10,20,40];
+const KINDS={plain:{kind:"hex8",inc:false,name:"直邊小塊"},inc:{kind:"hex8",inc:true,name:"直邊＋偷彎"},h20:{kind:"hex20",inc:false,name:"彎邊小塊"}};
+const textbook=x=>P*x*x*(3*L-x)/(6*E*I)+P*x/(5/6*G);
+
+// ===== Demo：在瀏覽器裡解梁 =====
+const fig=$("beamFig"),btns=[...document.querySelectorAll("#demo .demo-seg button")],nxIn=$("nx");
+let cur={k:"plain",nx:5},last=null,busy=false,ready=false;
+function solve(kKey,nx){
+  const k=KINDS[kKey],t0=performance.now();
+  const out=JSON.parse(wasm_bindgen.solve(k.kind,k.inc,nx,NZ,L));
+  const ms=performance.now()-t0;
+  if(!out.ok)throw new Error(out.error);
+  const near=(a,b)=>Math.abs(a-b)<1e-6,all=out.result.nodes;
+  const at=(x,y,z)=>all.find(n=>near(n[0],x)&&near(n[1],y)&&near(n[2],z));
+  const nodes=[];
+  for(let i=0;i<=nx;i++)for(let j=0;j<=NZ;j++){const n=at(L*i/nx,0,j/NZ);nodes.push({x:n[0],z:n[2],ux:n[3],uz:n[5]})}
+  return {kKey,nx,ms,dofs:out.result.dofs,tip:-at(L,.5,.5)[5],nodes};
+}
+function draw(r){
+  const W=Math.max(280,fig.clientWidth-16),padL=34,padR=14,padT=16;
+  const s=(W-padL-padR)/L, H=Math.round(padT+(1+REF+0.35)*s+8);
+  const X=x=>padL+x*s, Y=z=>padT+(1-z)*s;
+  const svg=document.createElementNS(SVGNS,"svg");
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("aria-hidden","true");
+  let h="";
+  // 牆
+  h+=`<rect x="${padL-14}" y="${padT-8}" width="14" height="${s+16}" fill="var(--mute)" opacity=".35"/>`;
+  for(let k=0;k<5;k++)h+=`<path d="M${padL-14} ${padT-8+k*(s+16)/5+10} l-10 10" stroke="var(--mute)" stroke-width="1.5"/>`;
+  // 變形前
+  h+=`<rect x="${X(0)}" y="${Y(1)}" width="${L*s}" height="${s}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="2 4"/>`;
+  // 網格（變形後）
+  if(r){
+    const g=(i,j)=>r.nodes[i*(NZ+1)+j], px=n=>X(n.x+n.ux), pz=n=>Y(n.z+n.uz);
+    for(let i=0;i<r.nx;i++)for(let j=0;j<NZ;j++){
+      const a=g(i,j),b=g(i+1,j),c=g(i+1,j+1),d=g(i,j+1);
+      h+=`<path d="M${px(a)} ${pz(a)}L${px(b)} ${pz(b)}L${px(c)} ${pz(c)}L${px(d)} ${pz(d)}Z" fill="var(--pal-1-soft)" stroke="var(--pal-1)" stroke-width="${r.nx>20?1:1.6}"/>`;
+    }
+  }
+  // 課本答案的中心線
+  let d="";for(let i=0;i<=60;i++){const x=L*i/60;d+=(i?"L":"M")+X(x).toFixed(1)+" "+Y(.5-textbook(x)).toFixed(1)}
+  h+=`<path d="${d}" fill="none" stroke="var(--pal-4)" stroke-width="3" stroke-dasharray="8 6"/>`;
+  // 差距
+  if(r){
+    const yT=Y(.5-r.tip),yR=Y(.5-REF),xe=X(L)+2;
+    if(yR-yT>14)h+=`<path d="M${xe} ${yT+3}L${xe} ${yR-3}" stroke="var(--accent)" stroke-width="3"/><path d="M${xe-6} ${yT+3}h12M${xe-6} ${yR-3}h12" stroke="var(--accent)" stroke-width="3"/>`;
+  }
+  svg.innerHTML=h;fig.replaceChildren(svg);
+}
+function show(r){
+  last=r;draw(r);
+  const pct=r.tip/REF*100,txt=pct>=99.95?"100%":(pct>=99?pct.toFixed(1):pct.toFixed(0))+"%";
+  const big=$("pct");big.textContent=txt;big.classList.toggle("bad",pct<95);
+  const gap=pct<95?`，<b>少了 ${(100-pct).toFixed(0)}%</b>（右端粉紅線）`:"";
+  $("readTxt").innerHTML=`算出的彎曲 ÷ 課本答案${gap}。<br>右端往下 <b>${r.tip.toFixed(3)}</b> mm，課本 <b>${REF.toFixed(3)}</b> mm；${esc(KINDS[r.kKey].name)}切 ${r.nx} 段、電腦要同時解 ${r.dofs.toLocaleString()} 個數，你的瀏覽器算了 <b>${r.ms<10?r.ms.toFixed(1):Math.round(r.ms)}</b> 毫秒。`;
+}
+function run(){
+  if(!ready||busy)return;busy=true;
+  btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===cur.k)));
+  $("status").textContent="計算中…";
+  requestAnimationFrame(()=>setTimeout(()=>{
+    try{show(solve(cur.k,cur.nx));$("status").textContent="換一種小塊、拉一下段數，看梁彎多少。"}
+    catch(e){$("status").textContent="計算失敗："+e.message}
+    busy=false;
+    const want=pending;pending=null;if(want){cur=want;run()}
+  },0));
+}
+let pending=null;
+function request(k,nx){const w={k,nx};if(busy){pending=w;return}cur=w;run()}
+btns.forEach(b=>b.addEventListener("click",()=>request(b.dataset.k,cur.nx)));
+nxIn.addEventListener("input",()=>{const nx=NXS[+nxIn.value];$("nxOut").textContent=nx;nxIn.setAttribute("aria-valuetext",nx+" 段");request(cur.k,nx)});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{draw(last);drawConv()},120)});
+draw(null);
+window.__qaReady=(async()=>{
+  try{
+    const t0=performance.now();
+    await wasm_bindgen({module_or_path:new URL("fcmini_bg.wasm",location.href)});
+    window.__fcLoadMs=performance.now()-t0;
+    try{solve('plain',2)}catch(e){}
+    ready=true;btns.forEach(b=>b.disabled=false);nxIn.disabled=false;
+    run();
+  }catch(e){$("status").textContent="計算核心載入失敗（"+e.message+"）。下面的圖是預先跑好的結果。";$("readTxt").textContent="這個瀏覽器載入不了 WebAssembly。"}
+})();
+window.__fc={solve,REF,get last(){return last}};
+
+// ===== 圖 1：收斂折線（資料來自 lab/sweep_native.json，高寬各 2 層）=====
+const CONV=[
+  {c:"var(--accent)",dash:"",v:[0.0196,0.074,0.333,0.666,0.888,0.9687]},
+  {c:"var(--pal-1)",dash:"",v:[0.7505,0.9369,0.9891,0.9965,0.9984,0.9989]},
+  {c:"var(--pal-5)",dash:"7 5",v:[0.7738,0.9554,0.997,0.9997,0.9999,0.9999]}];
+const CX=[1,2,5,10,20,40];
+function drawConv(){
+  const box=$("convChart"),W=Math.max(280,box.clientWidth),H=Math.round(Math.min(360,Math.max(220,W*.5)));
+  const l=46,r=16,t=12,b=56,x=n=>l+Math.log(n)/Math.log(40)*(W-l-r),y=v=>t+(1-v)*(H-t-b);
+  let h="";
+  for(const v of [0,.25,.5,.75,1]){h+=`<path d="M${l} ${y(v)}H${W-r}" stroke="${v===1?"var(--pal-4)":"var(--line)"}" stroke-width="${v===1?2:1}"/><text x="${l-8}" y="${y(v)+5}" text-anchor="end" font-size="14" fill="var(--mute)">${v*100}%</text>`}
+  for(const n of CX)h+=`<text x="${x(n)}" y="${H-b+22}" text-anchor="middle" font-size="14" fill="var(--mute)">${n}</text>`;
+  h+=`<text x="${l}" y="${H-6}" font-size="14" fill="var(--mute)">沿梁切幾段（刻度依倍數拉開）</text>`;
+  for(const s of CONV){h+=`<path d="${s.v.map((v,i)=>(i?"L":"M")+x(CX[i]).toFixed(1)+" "+y(v).toFixed(1)).join("")}" fill="none" stroke="${s.c}" stroke-width="3" stroke-dasharray="${s.dash}"/>`;
+    s.v.forEach((v,i)=>h+=`<circle cx="${x(CX[i])}" cy="${y(v)}" r="4" fill="${s.c}"/>`)}
+  const i5=2;h+=`<text x="${x(5)-10}" y="${y(.333)-8}" text-anchor="end" font-size="15" font-weight="700" fill="var(--accent-ink)">5 段只有 33%</text>`;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${h}</svg>`;
+}
+drawConv();
+
+// ===== 圖 3：634 題考卷 =====
+{const g=$("examGrid");let h="";for(let i=0;i<634;i++)h+=`<i${i>=625?' class="x"':''}></i>`;g.innerHTML=h}
+}
+</script>
+</body>
+</html>

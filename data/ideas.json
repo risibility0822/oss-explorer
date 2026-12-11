@@ -458,5 +458,35 @@
   "effort": "一個週末",
   "value": "省掉 CI 裡開容器的時間",
   "starred": false
+ },
+ {
+  "id": "ep-014-1",
+  "episode": "ep-014",
+  "no": 14,
+  "title": "結構力學的互動講義",
+  "pitch": "每題一根梁或一塊板，學生自己切小塊，看切越細越接近正確答案，由 FieldCraft 當場算",
+  "effort": "一個月",
+  "value": "賣給大學課程或工程補習班，零主機成本",
+  "starred": false
+ },
+ {
+  "id": "ep-014-2",
+  "episode": "ep-014",
+  "no": 14,
+  "title": "讓 AI 幫你檢查支架會不會彎",
+  "pitch": "FieldCraft 有 MCP 伺服器，接上 AI 助手描述零件和受力，自動跑分析並對照公式",
+  "effort": "一個週末",
+  "value": "做成 3D 列印或五金設計的小工具",
+  "starred": false
+ },
+ {
+  "id": "ep-014-3",
+  "episode": "ep-014",
+  "no": 14,
+  "title": "零件改版就自動重算強度",
+  "pitch": "像 FieldCraft 自己的驗證一樣，把常用零件的分析結果存起來，設計一改就在 CI 重算並比對",
+  "effort": "一個週末",
+  "value": "給硬體新創或 3D 列印賣家的品質把關服務",
+  "starred": false
  }
 ]

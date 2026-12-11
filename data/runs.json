@@ -545,5 +545,48 @@
     "fixed": 4
    }
   }
+ },
+ {
+  "runId": "20261211-0724",
+  "startedAt": "2026-12-11T07:24:27+08:00",
+  "endedAt": "2026-12-11T08:29:33+08:00",
+  "status": "ok",
+  "episode": "ep-014",
+  "note": "",
+  "steps": {
+   "radar": "pass",
+   "palette": "pass",
+   "check": "pass",
+   "qa": "pass",
+   "register": "pass",
+   "build": "pass",
+   "review": "pass",
+   "design": "pass"
+  },
+  "review": {
+   "content": {
+    "verdict": "revise",
+    "scores": {
+     "正確性": 4,
+     "Demo 真實可玩": 5,
+     "深度與洞見": 4,
+     "新穎與價值": 4,
+     "原創與有趣": 4
+    },
+    "rounds": 3,
+    "mustFix": 8,
+    "fixed": 3
+   },
+   "design": {
+    "verdict": "revise",
+    "scores": {
+     "一眼抓重點": 4,
+     "設計與完成度": 4
+    },
+    "rounds": 3,
+    "mustFix": 22,
+    "fixed": 5
+   }
+  }
  }
 ]

@@ -1,0 +1,125 @@
+{
+ "no": 14,
+ "id": "ep-014",
+ "slug": "ep-014-fieldcraft",
+ "date": "2026-12-11",
+ "title": "同一根梁，選錯小塊只算出三分之一的彎曲（FieldCraft）",
+ "oneliner": "FieldCraft 是兩個月前誕生的開源結構／熱／流體模擬軟體，純 Rust 寫成。我們把它的計算核心編進網頁解一根懸臂梁：最基本的直邊小塊（hex8）切 5 段，只算出正確彎曲的 33%；同一個網格打開一個選項就到 99%。它自己公開 634 個對答案的數字，對 625 個。",
+ "domain": "科學・數學・生醫・氣候",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "好玩",
+ "resources": [
+  {
+   "name": "tangency-labs/fieldcraft",
+   "url": "https://github.com/tangency-labs/fieldcraft",
+   "license": "MIT OR Apache-2.0",
+   "stars": "990（2026-12-11）",
+   "lang": "Rust",
+   "role": "main",
+   "title": "FieldCraft",
+   "what": "一個程式包辦結構、熱與流體模擬的開源軟體",
+   "commercial": "可免費商用"
+  }
+ ],
+ "demo": "FieldCraft 0.10.1 的計算核心編成 WebAssembly：選元素種類、切幾段，瀏覽器當場解一根懸臂梁，畫出變形並對照課本公式",
+ "highlights": [
+  "最基本的直邊小塊（hex8）沿梁切 5 段，只算出 Timoshenko 公式彎曲的 33%；切 40 段仍少 3%",
+  "同一個網格打開「偷彎」（不相容模式）：切 5 段就到 98.9%；邊會彎的 20 點小塊（hex20）切 5 段到 99.7%",
+  "FieldCraft 自己出考卷：150 個案例 634 個數字對照理論或文獻，625 個在容許誤差內，9 個錯的公開寫原因"
+ ],
+ "tags": [
+  "有限元素",
+  "CAE",
+  "Rust",
+  "WebAssembly",
+  "結構力學"
+ ],
+ "ideas": [
+  {
+   "title": "結構力學的互動講義",
+   "pitch": "每題一根梁或一塊板，學生自己切小塊，看切越細越接近正確答案，由 FieldCraft 當場算",
+   "effort": "一個月",
+   "value": "賣給大學課程或工程補習班，零主機成本"
+  },
+  {
+   "title": "讓 AI 幫你檢查支架會不會彎",
+   "pitch": "FieldCraft 有 MCP 伺服器，接上 AI 助手描述零件和受力，自動跑分析並對照公式",
+   "effort": "一個週末",
+   "value": "做成 3D 列印或五金設計的小工具"
+  },
+  {
+   "title": "零件改版就自動重算強度",
+   "pitch": "像 FieldCraft 自己的驗證一樣，把常用零件的分析結果存起來，設計一改就在 CI 重算並比對",
+   "effort": "一個週末",
+   "value": "給硬體新創或 3D 列印賣家的品質把關服務"
+  }
+ ],
+ "sources": [
+  "https://github.com/tangency-labs/fieldcraft",
+  "https://api.github.com/search/repositories?q=repo:tangency-labs/fieldcraft",
+  "https://github.com/tangency-labs/fieldcraft/blob/v0.10.1/LICENSE-MIT",
+  "https://github.com/tangency-labs/fieldcraft/blob/v0.10.1/docs/oracle.md",
+  "https://github.com/tangency-labs/fieldcraft/tree/v0.10.1/tests/oracle/cantilever-hex8-incompatible",
+  "https://github.com/tangency-labs/fieldcraft/releases/tag/v0.10.1",
+  "https://github.com/tangency-labs/fieldcraft/blob/v0.10.1/DISCLAIMER.md",
+  "https://github.com/tangency-labs/solidcraft",
+  "https://github.com/FreeCAD/FreeCAD",
+  "https://github.com/ElmerCSC/elmerfem"
+ ],
+ "poolAdd": [
+  {
+   "name": "mjbatch",
+   "url": "https://github.com/kevinzakka/mjbatch",
+   "domain": "科學・數學・生醫・氣候",
+   "why": "CPU 上平行跑上千個 MuJoCo 機器人模擬（Apache-2.0）"
+  },
+  {
+   "name": "Avril",
+   "url": "https://github.com/Avril-Exoplanet/Avril",
+   "domain": "科學・數學・生醫・氣候",
+   "why": "用 TESS 公開資料找系外行星候選（Apache-2.0）；資料主機要先確認連得到"
+  },
+  {
+   "name": "SolidCraft",
+   "url": "https://github.com/tangency-labs/solidcraft",
+   "domain": "多媒體",
+   "why": "FieldCraft 的同門 CAD，10/7 建立已 2 萬星（MIT／Apache-2.0）"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 015 集：生產力或桌面 App，找一個這個月剛發布、全世界在討論的新工具",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 124,
+  "accent": 2,
+  "stage": 1,
+  "colors": [
+   "#26547c",
+   "#ef476f",
+   "#ffd166",
+   "#06d6a0",
+   "#8b7097"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "有限元素應力圖慣用藍→紅：深藍＝電腦算的梁、綠＝課本答案、粉紅＝算錯的部分",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "toy",
+  "why": "最強的是你自己切網格、看梁彎多少，跟課本答案差多少一眼就看到，讓它佔第一屏"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-10-13",
+  "evidence": "https://api.github.com/search/repositories?q=repo:tangency-labs/fieldcraft",
+  "why": "10/13 建立，兩個月 1,742 次修改、45 位作者，已發到 0.10.1",
+  "version": "0.10.1"
+ }
+}

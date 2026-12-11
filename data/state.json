@@ -1,5 +1,5 @@
 {
- "episodeCount": 13,
+ "episodeCount": 14,
  "domainCounts": {
   "AI 模型與推論": 1,
   "好玩・怪奇・創意程式・藝術": 1,
@@ -12,15 +12,16 @@
   "前端・設計・UI・字體・圖示": 1,
   "多媒體": 1,
   "地圖與地理空間": 1,
-  "硬體・IoT・嵌入式・機器人": 1
+  "硬體・IoT・嵌入式・機器人": 1,
+  "科學・數學・生醫・氣候": 1
  },
  "recentDomains": [
-  "隱私・安全・網路",
   "前端・設計・UI・字體・圖示",
   "多媒體",
   "地圖與地理空間",
   "硬體・IoT・嵌入式・機器人",
-  "開發者工具"
+  "開發者工具",
+  "科學・數學・生醫・氣候"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -35,15 +36,10 @@
   "https://github.com/wrong-nebula/forma",
   "https://github.com/opengeos/RustGIS",
   "https://github.com/arwidcool/BetterSPICE",
-  "https://github.com/pithings/unkernel"
+  "https://github.com/pithings/unkernel",
+  "https://github.com/tangency-labs/fieldcraft"
  ],
  "pool": [
-  {
-   "name": "Hocuspocus",
-   "url": "https://github.com/ueberdosis/hocuspocus",
-   "domain": "自架服務 self-hosted",
-   "why": "Yjs 後端，可跟第 1 集組合"
-  },
   {
    "name": "BlockNote",
    "url": "https://github.com/TypeCellOS/BlockNote",
@@ -243,12 +239,6 @@
    "why": "用 TESS 公開資料找系外行星候選（Apache-2.0，462 ★，2026-11 誕生）"
   },
   {
-   "name": "FieldCraft",
-   "url": "https://github.com/tangency-labs/fieldcraft",
-   "domain": "科學・數學・生醫・氣候",
-   "why": "純 Rust 的結構、熱、流體模擬軟體，有網頁版（MIT/Apache-2.0，936 ★，2026-10 誕生）"
-  },
-  {
    "name": "OpenOSC",
    "url": "https://github.com/bve/OpenOSC",
    "domain": "硬體・IoT・嵌入式・機器人",
@@ -277,11 +267,23 @@
    "url": "https://github.com/EL4CTEO/fast-anything",
    "domain": "開發者工具",
    "why": "只把慢的 5% 改寫成 Rust，並證明行為一致"
+  },
+  {
+   "name": "mjbatch",
+   "url": "https://github.com/kevinzakka/mjbatch",
+   "domain": "科學・數學・生醫・氣候",
+   "why": "CPU 上平行跑上千個 MuJoCo 機器人模擬（Apache-2.0）"
+  },
+  {
+   "name": "SolidCraft",
+   "url": "https://github.com/tangency-labs/solidcraft",
+   "domain": "多媒體",
+   "why": "FieldCraft 的同門 CAD，10/7 建立已 2 萬星（MIT／Apache-2.0）"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-10T07:53:59+08:00",
- "nextHint": "第 014 集：科學或生醫領域，找一個這個月新發布、能在瀏覽器或 CPU 上跑的工具或資料",
+ "lastRunAt": "2026-12-11T08:29:33+08:00",
+ "nextHint": "第 015 集：生產力或桌面 App，找一個這個月剛發布、全世界在討論的新工具",
  "feedback": {},
  "starNotes": []
 }
