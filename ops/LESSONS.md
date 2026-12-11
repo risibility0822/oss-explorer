@@ -55,3 +55,4 @@
 - 2026-12-09：Ubuntu apt 的 ngspice 只有 42；SourceForge 下載可用（downloads.sourceforge.net），ngspice 47 原始碼 2 核約 6 分鐘編好（--with-ngshared 另編一次）。BetterSPICE 這種拿 ngspice 對答案的工具，參考版本不對會差很多（455 電路只過 434）。
 - 2026-12-09：Demo 的 SVG 用固定 viewBox 640 寬，手機上 13px 的座標字會縮成 6px；改成依容器 clientWidth 設 viewBox 並在 resize 重畫。比較兩個模擬器時，粗時間步加直線內插會造出假差距（0.9%），切細就消失，要先做步長實驗再下結論。
 - 2026-12-10：unkernel（Linux 核心編成 WASM）在 Playwright 的 Chromium 158 可直接開機（JSPI 有）；磁碟映像靠 Range 分段讀，oss.py 的本機測試伺服器已補 Range。GitHub Pages 上 openDistroDisk 的整包預取會中斷並印 console 錯誤，用 { prefetch: false } 只分段讀。Pages 會壓縮 .wasm：13 MB 核心實際只下載約 7 MB，頁面寫下載量要用線上實測值。
+- 2026-12-11：Rust 專案要做瀏覽器 Demo 時，不要把整個指令引擎（含幾何、繪圖）編成 WASM：FieldCraft 整包 25 分鐘、294 MB；只取 model／mesh／solver 三個 crate 加 70 行包裝，2 分鐘、3.6 MB，結果跟官方 CLI 相差 1e-11。先用同一份包裝編原生版對答案，再編 wasm32。cargo 抓大型 git 依賴用 CARGO_NET_GIT_FETCH_WITH_CLI=true；大 crate 平行編譯會 OOM，用 -j 2～3。官方發行版 CLI 的 MCP batch 工具可當原生對照組。
