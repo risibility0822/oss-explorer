@@ -48,7 +48,10 @@ SECTIONS = ["header", "demo", "run", "sources"]
 FOLDED = ["run", "sources"]   # 必須包在 <details> 裡（預設收合）
 MIN_MAIN_FIGURES = 2   # 主線至少 2 張 <figure>，每張都要有 <figcaption> 寫一句結論
 LAYOUT_SINCE = "2026-12-04"
-LAYOUT_KINDS = ["data-story", "toy", "comparison", "explainer", "timeline", "visual", "essay", "custom"]
+PROTO_SINCE = "2026-12-12"   # 主人 2026-12-11 指定：主要 Demo 改做「產品原型」，而且要先做網路調查（meta.prototype）
+PROTO_EV_TYPES = ["issue", "discussion", "forum", "review", "competitor", "search", "article", "dependents", "other"]
+PROTO_VOICE = {"issue", "discussion", "forum", "review"}   # 真實使用者的聲音
+LAYOUT_KINDS = ["product", "data-story", "toy", "comparison", "explainer", "timeline", "visual", "essay", "custom"]
 MAIN_TEXT_MAX = 1500   # 主線（<details> 與 Demo 以外）可見文字的上限（字元）
 MAX_EP_BYTES, MAX_FILE_BYTES = 20 * 1024 * 1024, 45 * 1024 * 1024
 
@@ -713,6 +716,56 @@ def cmd_check(a):
             except ValueError: errs.append("meta.novelty.date 要是 YYYY-MM-DD")
             if not str(nov.get("evidence", "")).startswith("http"): errs.append("meta.novelty.evidence 要放證據網址（release 頁、repo 建立日的 API、公告）")
             if len(nov.get("why", "")) > 60 or not nov.get("why"): errs.append("meta.novelty.why 要用一句話（≤60 字）寫新在哪")
+        # 產品原型：先調查（真實來源）→ 三個構想 → 挑一個做成可用的原型（2026-12-12 起）
+        pt = meta.get("prototype")
+        if not pt and str(meta.get("date", "")) >= PROTO_SINCE:
+            errs.append("meta.prototype 必填：先做網路調查（lab/research/prototype.md），再決定原型（見 SKILL.md「原型調查」）")
+        if pt:
+            ev = pt.get("evidence") or []; ids = {x.get("id") for x in ev}
+            types = {x.get("type") for x in ev}
+            if len(ev) < 6: errs.append(f"meta.prototype.evidence 至少 6 個真實來源（現在 {len(ev)} 個）")
+            if len(types) < 3: errs.append("meta.prototype.evidence 至少 3 種來源（issue／討論區／競品／搜尋…），不要全是同一種")
+            if not types & PROTO_VOICE: errs.append("meta.prototype.evidence 至少要有一個真實使用者的聲音（issue、discussion、forum、review）")
+            if "competitor" not in types: errs.append("meta.prototype.evidence 至少要有一個競品或現有做法（type=competitor）")
+            for x in ev:
+                if x.get("type") not in PROTO_EV_TYPES: errs.append(f"evidence {x.get('id')}: type 要是 {', '.join(PROTO_EV_TYPES)}")
+                if not str(x.get("url", "")).startswith("http"): errs.append(f"evidence {x.get('id')}: 要有網址")
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x.get("date", ""))): errs.append(f"evidence {x.get('id')}: date 要是 YYYY-MM-DD（來源的日期，查不到就寫查詢日）")
+                if not x.get("signal") or len(x["signal"]) > 80: errs.append(f"evidence {x.get('id')}: signal 用自己的話一句（≤80 字）寫它說明了什麼需求")
+            rp = ep / "lab" / "research" / "prototype.md"
+            if not rp.exists(): errs.append("缺 lab/research/prototype.md（原型調查紀錄：來源、需求整理、三個構想、為什麼選這個）")
+            else:
+                rtxt = rp.read_text("utf-8")
+                miss = [x.get("id") for x in ev if x.get("url") and x["url"] not in rtxt]
+                if miss: errs.append(f"lab/research/prototype.md 沒有列出這些來源的網址：{', '.join(map(str, miss))}")
+            cands = pt.get("candidates") or []
+            if len(cands) < 3: errs.append("meta.prototype.candidates 要有 3 個構想（每個都引用調查來源）")
+            for cd in cands:
+                if len(set(cd.get("evidence") or []) & ids) < 2: errs.append(f"構想「{cd.get('name')}」至少要引用 2 個調查來源（evidence 的 id）")
+            picked = [cd for cd in cands if cd.get("picked")]
+            down = pt.get("downgraded")
+            if down:
+                if not down.get("reason"): errs.append("meta.prototype.downgraded.reason：寫為什麼這期做不成原型")
+                try:
+                    wk = dt.date.fromisoformat(str(meta.get("date"))).isocalendar()[:2]
+                    others = [x for x in load(DATA / "episodes.json", []) if x.get("id") != meta.get("id") and (x.get("prototype") or {}).get("downgraded")
+                              and dt.date.fromisoformat(str(x.get("date"))).isocalendar()[:2] == wk]
+                    if others: errs.append(f"這週已經降級過一次（{others[0].get('path')}）：一週最多一次，請換題或做成原型")
+                except ValueError: pass
+            else:
+                if len(picked) != 1: errs.append("meta.prototype.candidates 要剛好有一個 picked: true")
+                for k_ in ("name", "pitch", "who", "job", "why"):
+                    if not pt.get(k_): errs.append(f"meta.prototype.{k_} 必填")
+                if len(pt.get("pitch", "")) > 40: errs.append("meta.prototype.pitch 一句話（≤40 字）：給誰用來做什麼")
+                if len(pt.get("flow") or []) != 3: errs.append("meta.prototype.flow 要三步：輸入什麼 → 看到什麼結果 → 帶走什麼")
+                if not (1 <= len(pt.get("gaps") or []) <= 3): errs.append("meta.prototype.gaps 寫 1–3 個「離真正的產品還差什麼」")
+                if not pt.get("notDone"): errs.append("meta.prototype.notDone：列出原型沒做的部分（頁面上要標「原型未做」）")
+                elif "原型未做" not in text: errs.append("頁面上看不到「原型未做」：沒做的功能要在原型裡直接標出來")
+                if pt.get("name") and pt["name"] not in re.sub(r"<[^>]+>", "", main_txt): errs.append(f"主線看不到原型名稱「{pt['name']}」")
+                outs = pt.get("output") or []
+                if not outs: errs.append("meta.prototype.output：使用者能帶走什麼（download、copy、share-link、print）")
+                if "download" in outs and qc.exists() and "expect_download" not in qc.read_text("utf-8"):
+                    errs.append("原型能下載，但 lab/qa_check.py 沒有測下載（用 page.expect_download()）")
         if c.get("trendDay") and meta.get("id") == c.get("id") and not meta.get("trend"):
             errs.append("今天是熱門話題日：meta.json 要填 trend（kind、topic、source、date、why），說明這集接上哪個熱門話題")
         # 本集主角卡：名字、連結、星數、授權一定要在第一屏，內容必須跟 meta.json 一致
@@ -1097,6 +1150,7 @@ def cmd_register(a):
     entry = {k: meta[k] for k in ("no", "id", "date", "title", "oneliner", "domain", "format", "tier", "lens", "resources", "demo", "highlights", "tags")}
     if meta.get("trend"): entry["trend"] = meta["trend"]
     if meta.get("novelty"): entry["novelty"] = meta["novelty"]
+    if meta.get("prototype"): entry["prototype"] = {k: meta["prototype"][k] for k in ("name", "pitch", "downgraded") if meta["prototype"].get(k)}
     entry.update(path=f"{ep.name}/", lab=f"{ep.name}/lab", thumb=f"{ep.name}/og.jpg" if (ep / "og.jpg").exists() else None,
                  createdAt=meta.get("createdAt") or (None if (redo and redo["id"] == meta["id"]) else next((x.get("createdAt") for x in episodes if x["id"] == meta["id"]), None)) or iso())   # 重新登錄不改原本的時間；重做才更新
     episodes = [x for x in episodes if x["id"] != meta["id"]] + [entry]; episodes.sort(key=lambda x: x["no"])

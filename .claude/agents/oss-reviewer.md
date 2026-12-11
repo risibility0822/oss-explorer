@@ -22,6 +22,8 @@ tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
    - 頁面上的 benchmark 和輸出要跟 `lab/` 裡的原始輸出檔一字不差，或能清楚推導出來。必要時自己重跑 lab 裡較快的腳本（30 秒內的）。
    - 「X 公司在用」這類說法要找到來源。
 5. **Demo 真實性**：Demo 用的是不是真的函式庫（看 `<script src>` 和打包檔）？互動測試 `lab/qa_check.py` 是否真的操作了 Demo 並檢查有意義的結果，而不是只檢查元素存在？
+5b. **原型調查是真的**（2026-12-12 起，meta.prototype）：至少抽 3 個 evidence 網址用 WebFetch 打開（加 `?v=` 或日期參數避快取），確認來源存在、日期對、`signal` 沒有誇大或曲解；`lab/research/prototype.md` 的需求整理和三個構想是不是都對得上來源，選中的構想是不是調查裡最有根據的那個（不是事後找來源配合）。有編造或對不上的來源就是 must_fix。
+5c. **原型能不能用**：讀 `lab/qa_check.py`，它有沒有用範例資料把「輸入 → 結果 → 帶走」走完、下載的檔案有沒有被檢查內容？頁面上 meta.prototype.notDone 的項目有沒有標「原型未做」？主線有沒有「離產品還差什麼」？降級的那期，`downgraded.reason` 合不合理？
 6. **評分**：依 `ops/rubric.md` 打分，每項附一句理由。
 
 ## 回傳格式
@@ -32,8 +34,8 @@ tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 {
   "episode": "ep-NNN-slug",
   "verdict": "pass 或 revise",
-  "scores": {"正確性": 5, "Demo 真實可玩": 4, "深度與洞見": 4, "新穎與價值": 3, "原創與有趣": 3},
-  "reasons": {"正確性": "…", "Demo 真實可玩": "…", "深度與洞見": "…", "新穎與價值": "…", "原創與有趣": "…"},
+  "scores": {"正確性": 5, "Demo 真實可玩": 4, "原型與需求": 4, "深度與洞見": 4, "新穎與價值": 3, "原創與有趣": 3},
+  "reasons": {"正確性": "…", "Demo 真實可玩": "…", "原型與需求": "…", "深度與洞見": "…", "新穎與價值": "…", "原創與有趣": "…"},
   "facts_checked": [{"claim": "…", "source": "…", "ok": true}],
   "must_fix": ["具體問題＋在哪裡＋怎麼修"],
   "should_fix": ["…"],

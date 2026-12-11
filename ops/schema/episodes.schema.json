@@ -216,6 +216,20 @@
       "type": "string"
      }
     }
+   },
+   "prototype": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "pitch": {
+      "type": "string"
+     },
+     "downgraded": {
+      "type": "object"
+     }
+    }
    }
   }
  }

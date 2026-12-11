@@ -446,6 +446,7 @@
    "properties": {
     "kind": {
      "enum": [
+      "product",
       "data-story",
       "toy",
       "comparison",
@@ -459,6 +460,164 @@
     "why": {
      "type": "string",
      "maxLength": 60
+    }
+   }
+  },
+  "prototype": {
+   "type": "object",
+   "description": "產品原型（2026-12-12 起必填）：先做網路調查，再從三個構想挑一個做成可用的原型",
+   "required": [
+    "evidence",
+    "candidates"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "pitch": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "who": {
+     "type": "string"
+    },
+    "job": {
+     "type": "string"
+    },
+    "flow": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "output": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "download",
+       "copy",
+       "share-link",
+       "print",
+       "other"
+      ]
+     }
+    },
+    "notDone": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "gaps": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 3
+    },
+    "why": {
+     "type": "string",
+     "maxLength": 100
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "type",
+       "url",
+       "date",
+       "signal"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "type": {
+        "enum": [
+         "issue",
+         "discussion",
+         "forum",
+         "review",
+         "competitor",
+         "search",
+         "article",
+         "dependents",
+         "other"
+        ]
+       },
+       "url": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "signal": {
+        "type": "string",
+        "maxLength": 80
+       }
+      }
+     }
+    },
+    "candidates": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "pitch",
+       "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "pitch": {
+        "type": "string"
+       },
+       "evidence": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "score": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 5
+        }
+       },
+       "picked": {
+        "type": "boolean"
+       },
+       "note": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "downgraded": {
+     "type": "object",
+     "required": [
+      "reason"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "reason": {
+       "type": "string"
+      }
+     }
     }
    }
   }
