@@ -24,4 +24,5 @@
 | [012](ep-012-betterspice/) | 2026-12-09 | 瀏覽器裡的電路模擬器，跟老牌 ngspice 對答案 4,647 項全對（BetterSPICE） | 硬體・IoT・嵌入式・機器人 |
 | [013](ep-013-unkernel/) | 2026-12-10 | 瀏覽器裡開機一台真的 Linux，檔案到手 0.5 秒就能打指令（unkernel） | 開發者工具 |
 | [014](ep-014-fieldcraft/) | 2026-12-11 | 同一根梁，選錯小塊只算出三分之一的彎曲（FieldCraft） | 科學・數學・生醫・氣候 |
+| [015](ep-015-data-brokers/) | 2026-12-14 | 看懂資料仲介的推託回信，下一封當場寫好（f*ck_data_brokers） | 隱私・安全・網路 |
 <!-- EPISODES:END -->

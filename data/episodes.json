@@ -812,5 +812,87 @@
   "lab": "ep-014-fieldcraft/lab",
   "thumb": "ep-014-fieldcraft/og.jpg",
   "createdAt": "2026-12-11T08:29:33+08:00"
+ },
+ {
+  "no": 15,
+  "id": "ep-015",
+  "date": "2026-12-14",
+  "title": "看懂資料仲介的推託回信，下一封當場寫好（f*ck_data_brokers）",
+  "oneliner": "11 月底誕生、17 天 6 千星的 f*ck_data_brokers 會寫信要資料仲介刪個資，還會判讀對方的推託回信。我們用 Pyodide 讓它原封不動在瀏覽器裡跑，做成「回信解碼器」：貼上回信就蓋章說明推託類型、寫好下一封英文信；564 句測試回信判讀全部一致。",
+  "domain": "隱私・安全・網路",
+  "format": "組合技",
+  "tier": "新星",
+  "lens": "商業潛力",
+  "resources": [
+   {
+    "name": "gary23w/f-ck_data_brokers",
+    "url": "https://github.com/gary23w/f-ck_data_brokers",
+    "license": "MIT",
+    "stars": "6,114（2026-12-14）",
+    "lang": "Python",
+    "role": "main",
+    "title": "f*ck_data_brokers",
+    "what": "替你寫信要資料仲介刪個資、還會判讀回信的工具",
+    "commercial": "可免費商用"
+   },
+   {
+    "name": "pyodide/pyodide",
+    "url": "https://github.com/pyodide/pyodide",
+    "license": "MPL-2.0",
+    "lang": "Python / C",
+    "role": "support",
+    "title": "Pyodide",
+    "what": "讓 Python 在瀏覽器裡跑",
+    "stars": "14,977（2026-12-14）"
+   },
+   {
+    "name": "加州資料仲介登記冊",
+    "url": "https://cppa.ca.gov/data_broker_registry/",
+    "license": "政府公開資料",
+    "role": "support",
+    "title": "加州登記冊",
+    "what": "原專案名單的主要來源（另有德州、奧勒岡）",
+    "stars": "—",
+    "lang": "CSV"
+   }
+  ],
+  "demo": "回信解碼器：填名字、選公司，寫好第一封刪除信；貼上資料仲介的回信，Pyodide 在瀏覽器裡跑原專案的判讀規則，蓋章說明推託類型、標出關鍵句，並產生下一封英文回覆（可複製、下載 .eml、用郵件 App 開啟）",
+  "highlights": [
+   "原專案測試裡的 564 句回信，CPython 3.13 與瀏覽器裡的 Pyodide（Python 3.14）判讀逐句相同，564／564",
+   "原專案名單 1,718 筆（加州 625、德州 455、奧勒岡 397、各國回報 180、大平台 61），同一家公司多州登記的合併後 970 家，其中 83 家沒有 Email",
+   "付費去個資服務一年 39–129 美元（Optery 入門、Incogni、DeleteMe），加州 DROP 免費但限加州居民；這個工具免費，代價是自己回信"
+  ],
+  "tags": [
+   "隱私",
+   "個資",
+   "資料仲介",
+   "Pyodide",
+   "CCPA",
+   "GDPR"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "f*ck_data_brokers",
+   "source": "GitHub 近 30 天新專案（趨勢雷達）",
+   "url": "https://github.com/gary23w/f-ck_data_brokers",
+   "date": "2026-12-14",
+   "traffic": "6,114 星（17 天）",
+   "why": "雷達上近 30 天新專案前 20 名，也上過 HN 首頁：大家都想把自己從個資名單上刪掉"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-11-26",
+   "evidence": "https://api.github.com/search/repositories?q=repo:gary23w/f-ck_data_brokers",
+   "why": "11/26 建立，17 天 236 次修改、30 位作者、6 千星，Show HN 262 分",
+   "version": "1.0.0"
+  },
+  "prototype": {
+   "name": "回信解碼器",
+   "pitch": "給寄過刪除信的人：貼上資料仲介的回信，看懂推託、拿走下一封信"
+  },
+  "path": "ep-015-data-brokers/",
+  "lab": "ep-015-data-brokers/lab",
+  "thumb": "ep-015-data-brokers/og.jpg",
+  "createdAt": "2026-12-14T07:54:25+08:00"
  }
 ]

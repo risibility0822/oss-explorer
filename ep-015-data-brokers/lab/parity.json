@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-13",
+ "cases": 564,
+ "same": 564,
+ "diff": [],
+ "stable_over_runs": true,
+ "cpython": "3.13.18",
+ "pyodide_python": "3.14.2",
+ "chromium": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36",
+ "pyodide_load_ms": [
+  1654,
+  1636,
+  1638
+ ],
+ "package_load_ms": [
+  471,
+  457,
+  458
+ ],
+ "classify_all_ms": [
+  116.4,
+  117.2,
+  111.9
+ ],
+ "median": {
+  "pyodide_load_ms": 1638,
+  "package_load_ms": 458,
+  "classify_all_ms": 116.4
+ }
+}

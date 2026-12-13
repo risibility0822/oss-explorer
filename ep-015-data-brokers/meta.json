@@ -1,0 +1,310 @@
+{
+ "no": 15,
+ "id": "ep-015",
+ "slug": "ep-015-data-brokers",
+ "date": "2026-12-14",
+ "title": "看懂資料仲介的推託回信，下一封當場寫好（f*ck_data_brokers）",
+ "oneliner": "11 月底誕生、17 天 6 千星的 f*ck_data_brokers 會寫信要資料仲介刪個資，還會判讀對方的推託回信。我們用 Pyodide 讓它原封不動在瀏覽器裡跑，做成「回信解碼器」：貼上回信就蓋章說明推託類型、寫好下一封英文信；564 句測試回信判讀全部一致。",
+ "domain": "隱私・安全・網路",
+ "format": "組合技",
+ "tier": "新星",
+ "lens": "商業潛力",
+ "resources": [
+  {
+   "name": "gary23w/f-ck_data_brokers",
+   "url": "https://github.com/gary23w/f-ck_data_brokers",
+   "license": "MIT",
+   "stars": "6,114（2026-12-14）",
+   "lang": "Python",
+   "role": "main",
+   "title": "f*ck_data_brokers",
+   "what": "替你寫信要資料仲介刪個資、還會判讀回信的工具",
+   "commercial": "可免費商用"
+  },
+  {
+   "name": "pyodide/pyodide",
+   "url": "https://github.com/pyodide/pyodide",
+   "license": "MPL-2.0",
+   "lang": "Python / C",
+   "role": "support",
+   "title": "Pyodide",
+   "what": "讓 Python 在瀏覽器裡跑",
+   "stars": "14,977（2026-12-14）"
+  },
+  {
+   "name": "加州資料仲介登記冊",
+   "url": "https://cppa.ca.gov/data_broker_registry/",
+   "license": "政府公開資料",
+   "role": "support",
+   "title": "加州登記冊",
+   "what": "原專案名單的主要來源（另有德州、奧勒岡）",
+   "stars": "—",
+   "lang": "CSV"
+  }
+ ],
+ "demo": "回信解碼器：填名字、選公司，寫好第一封刪除信；貼上資料仲介的回信，Pyodide 在瀏覽器裡跑原專案的判讀規則，蓋章說明推託類型、標出關鍵句，並產生下一封英文回覆（可複製、下載 .eml、用郵件 App 開啟）",
+ "highlights": [
+  "原專案測試裡的 564 句回信，CPython 3.13 與瀏覽器裡的 Pyodide（Python 3.14）判讀逐句相同，564／564",
+  "原專案名單 1,718 筆（加州 625、德州 455、奧勒岡 397、各國回報 180、大平台 61），同一家公司多州登記的合併後 970 家，其中 83 家沒有 Email",
+  "付費去個資服務一年 39–129 美元（Optery 入門、Incogni、DeleteMe），加州 DROP 免費但限加州居民；這個工具免費，代價是自己回信"
+ ],
+ "tags": [
+  "隱私",
+  "個資",
+  "資料仲介",
+  "Pyodide",
+  "CCPA",
+  "GDPR"
+ ],
+ "ideas": [
+  {
+   "title": "Gmail 側欄的「推託偵測」",
+   "pitch": "瀏覽器擴充套件：打開仲介的回信，側欄就蓋章並備好回覆；規則跑在本機",
+   "effort": "一個月",
+   "value": "一次性買斷，隱私工具最怕的伺服器成本是零"
+  },
+  {
+   "title": "替家人代辦的小型服務",
+   "pitch": "多人設定檔＋這個判讀器，替親友一起處理刪除請求（issue #47 有人提過；原專案作者自己也在賣代辦服務）",
+   "effort": "長期",
+   "value": "價格壓在 DeleteMe 家庭方案（一年 329 美元）的一半以下"
+  },
+  {
+   "title": "台灣個資法版的刪除信",
+   "pitch": "加上個資法第 3 條（請求刪除）的條文與中文回信規則，給在國外網站留下資料的台灣人",
+   "effort": "一個週末",
+   "value": "送出 PR 給原專案，或做成中文版網頁吸引台灣使用者"
+  }
+ ],
+ "sources": [
+  "https://github.com/gary23w/f-ck_data_brokers",
+  "https://api.github.com/search/repositories?q=repo:gary23w/f-ck_data_brokers",
+  "https://pypi.org/project/fuck-data-brokers/",
+  "https://news.ycombinator.com/item?id=50658191",
+  "https://github.com/gary23w/f-ck_data_brokers/issues/115",
+  "https://github.com/gary23w/f-ck_data_brokers/issues/97",
+  "https://github.com/gary23w/f-ck_data_brokers/issues/52",
+  "https://github.com/gary23w/f-ck_data_brokers/issues/47",
+  "https://help.joindeleteme.com/hc/en-us/articles/26605377008531-How-much-does-a-DeleteMe-Subscription-cost",
+  "https://stateofsurveillance.org/guides/basic/incogni-vs-deleteme/",
+  "https://allaboutcookies.org/deleteme-vs-optery",
+  "https://privacy.ca.gov/2026/10/drop-faq-blog/",
+  "https://cppa.ca.gov/data_broker_registry/",
+  "https://github.com/pyodide/pyodide"
+ ],
+ "poolAdd": [
+  {
+   "name": "Unlimited-SVG",
+   "url": "https://github.com/baidu/Unlimited-SVG",
+   "domain": "AI 模型與推論",
+   "why": "百度的圖轉 SVG 視覺語言模型（MIT），11/25 建立已 5 千星；要 GPU，等有小型版再做"
+  },
+  {
+   "name": "KuroCat",
+   "url": "https://github.com/qianyiai/KuroCat",
+   "domain": "生產力・知識管理・桌面 App",
+   "why": "Tauri 桌面打字貓（MIT），3 千星；好玩但要想出原型使用者"
+  },
+  {
+   "name": "neonclipping",
+   "url": "https://github.com/iamajmeena/neonclipping",
+   "domain": "多媒體",
+   "why": "貼連結出直式字幕短片（AGPL-3.0）；需要連得到 YouTube"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 016 集：生產力或桌面 App，找一個這個月剛發布、全世界在討論的新工具，做成能帶走結果的原型",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 3,
+  "accent": 4,
+  "stage": 3,
+  "colors": [
+   "#50514f",
+   "#f25f5c",
+   "#ffe066",
+   "#247ba0",
+   "#70c1b3"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "航空信封的藍紅斜紋：藍＝寄出去的信（重點色），黃＝螢光筆標出回信裡被判讀的那句話，紅＝推託／拒絕，綠＝已刪除",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "最強的是貼上一封真回信就蓋章、寫好下一封，讓原型佔第一屏，文章只講它靠什麼、值多少"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-11-26",
+  "evidence": "https://api.github.com/search/repositories?q=repo:gary23w/f-ck_data_brokers",
+  "why": "11/26 建立，17 天 236 次修改、30 位作者、6 千星，Show HN 262 分",
+  "version": "1.0.0"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "f*ck_data_brokers",
+  "source": "GitHub 近 30 天新專案（趨勢雷達）",
+  "url": "https://github.com/gary23w/f-ck_data_brokers",
+  "date": "2026-12-14",
+  "traffic": "6,114 星（17 天）",
+  "why": "雷達上近 30 天新專案前 20 名，也上過 HN 首頁：大家都想把自己從個資名單上刪掉"
+ },
+ "prototype": {
+  "name": "回信解碼器",
+  "pitch": "給寄過刪除信的人：貼上資料仲介的回信，看懂推託、拿走下一封信",
+  "who": "寄了刪除信、收到看不懂回信的一般人（原專案使用者、加州 DROP 以外的人）",
+  "job": "判斷對方的回信是答應、推託還是拒絕，並寄出正確的下一封信",
+  "flow": [
+   "輸入：名字、Email、所在地、選公司（970 家），貼上對方回信",
+   "結果：判讀章（10 種回信＋看不懂）、螢光筆標出觸發的句子、對方案件編號",
+   "帶走：第一封信與下一封回覆，複製、下載 .eml、用郵件 App 開啟"
+  ],
+  "output": [
+   "copy",
+   "download",
+   "other"
+  ],
+  "notDone": [
+   "幫你寄信",
+   "讀信箱",
+   "追蹤每一件的進度",
+   "替家人代辦",
+   "帳號與付款"
+  ],
+  "gaps": [
+   "準確度沒有真實數字：只有開發者寫的測試句，要有使用者回報真實回信",
+   "寄信、讀信箱、追蹤進度要碰信箱或存資料，得做成擴充套件或有伺服器",
+   "非英文回信與更多地區的法律（例如台灣個資法）"
+  ],
+  "why": "回信判讀是這個專案最常被修、最有價值的部分，又是純 Python，能原封不動在瀏覽器跑；回信常含個資不必上傳，回應 HN 的隱私擔心。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "forum",
+    "url": "https://news.ycombinator.com/item?id=50658191",
+    "date": "2026-11-26",
+    "title": "Show HN: Fuck_data_brokers.py",
+    "signal": "有人問表單要身分證怎麼辦、不交是不是就不用刪；有人擔心寄信等於再給一次資料"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/gary23w/f-ck_data_brokers/issues/115",
+    "date": "2026-12-09",
+    "title": "The reply loop stalls at \"which request?\"",
+    "signal": "真實使用者跑了幾天，卡在回信對不到是哪一件，只好手翻狀態檔"
+   },
+   {
+    "id": "E3",
+    "type": "issue",
+    "url": "https://github.com/gary23w/f-ck_data_brokers/issues/97",
+    "date": "2026-12-07",
+    "title": "passive phrasing read as wants_details",
+    "signal": "回信措辭很微妙，判讀錯就會寄出不該寄的反駁信"
+   },
+   {
+    "id": "E4",
+    "type": "issue",
+    "url": "https://github.com/gary23w/f-ck_data_brokers/issues/52",
+    "date": "2026-12-02",
+    "title": "What am I doing wrong?",
+    "signal": "產生 625 封信卻寄不出去：終端機與寄信設定的門檻高"
+   },
+   {
+    "id": "E5",
+    "type": "issue",
+    "url": "https://github.com/gary23w/f-ck_data_brokers/issues/47",
+    "date": "2026-12-01",
+    "title": "Question/Feature（多人設定檔）",
+    "signal": "有人想替親友代辦，已經有人想把它變成小型服務"
+   },
+   {
+    "id": "E6",
+    "type": "competitor",
+    "url": "https://help.joindeleteme.com/hc/en-us/articles/26605377008531-How-much-does-a-DeleteMe-Subscription-cost",
+    "date": "2026-12-14",
+    "title": "DeleteMe 訂閱價格",
+    "signal": "單人年繳 129 美元、家庭 329 美元：替你處理的服務有人買單"
+   },
+   {
+    "id": "E7",
+    "type": "competitor",
+    "url": "https://stateofsurveillance.org/guides/basic/incogni-vs-deleteme/",
+    "date": "2026-12-14",
+    "title": "Incogni vs DeleteMe: Prices, Coverage",
+    "signal": "Incogni 年費約 84–96 美元、Optery 入門 39 美元"
+   },
+   {
+    "id": "E8",
+    "type": "competitor",
+    "url": "https://privacy.ca.gov/2026/10/drop-faq-blog/",
+    "date": "2026-10-06",
+    "title": "CalPrivacy：DROP FAQ",
+    "signal": "加州官方免費平台已有 55 萬人登記，但只限加州居民"
+   },
+   {
+    "id": "E9",
+    "type": "other",
+    "url": "https://github.com/gary23w/f-ck_data_brokers/issues",
+    "date": "2026-12-14",
+    "title": "Issue 列表（62 則）",
+    "signal": "大量 issue 在修回信分類與補各國名單：回信判讀是社群最在意的部分"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "回信解碼器",
+    "pitch": "貼上仲介回信，看懂推託、拿到下一封英文信",
+    "evidence": [
+     "E1",
+     "E2",
+     "E3",
+     "E9"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "免終端機寄信頁",
+    "pitch": "填資料、選所在地，一次產生給幾百家仲介的刪除信",
+    "evidence": [
+     "E4",
+     "E1",
+     "E6"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 4,
+     "wow": 3
+    },
+    "picked": false
+   },
+   {
+    "name": "家庭代辦看板",
+    "pitch": "替家人代辦的人，多個人的請求進度一頁追",
+    "evidence": [
+     "E5",
+     "E6",
+     "E7"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 2,
+     "wow": 3
+    },
+    "picked": false
+   }
+  ]
+ }
+}

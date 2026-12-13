@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-11T08:29:33+08:00</updated>
+  <updated>2026-12-14T07:54:25+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#015｜看懂資料仲介的推託回信，下一封當場寫好（f*ck_data_brokers）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-015-data-brokers/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-015-data-brokers/</id>
+    <updated>2026-12-14T07:54:25+08:00</updated>
+    <category term="隱私・安全・網路"/>
+    <summary>11 月底誕生、17 天 6 千星的 f*ck_data_brokers 會寫信要資料仲介刪個資，還會判讀對方的推託回信。我們用 Pyodide 讓它原封不動在瀏覽器裡跑，做成「回信解碼器」：貼上回信就蓋章說明推託類型、寫好下一封英文信；564 句測試回信判讀全部一致。</summary>
+  </entry>
   <entry>
     <title>#014｜同一根梁，選錯小塊只算出三分之一的彎曲（FieldCraft）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-014-fieldcraft/"/>

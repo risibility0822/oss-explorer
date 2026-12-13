@@ -1,0 +1,2874 @@
+{
+ "python": "3.13.18",
+ "tests_run": 28,
+ "failures": 0,
+ "calls": 2116,
+ "cases": [
+  {
+   "text": "this mailbox is no longer monitored. please write to privacy@somewhere-else.example instead.",
+   "learned": [],
+   "cpython": "moved"
+  },
+  {
+   "text": "please send your request to dsar@broker1.example.com instead. thank you.",
+   "learned": [],
+   "cpython": "moved"
+  },
+  {
+   "text": "Delivery Status Notification (Failure). Address not found. Your message was not delivered. Subject: California Consumer Privacy Act deletion and opt-out request from Avery Exampleton [req-35a02752]",
+   "learned": [],
+   "cpython": "bounced"
+  },
+  {
+   "text": "Undelivered Mail Returned to Sender",
+   "learned": [],
+   "cpython": "bounced"
+  },
+  {
+   "text": "Host or domain name not found. Name service error for name=gone.example type=A: Host not found",
+   "learned": [],
+   "cpython": "bounced"
+  },
+  {
+   "text": "Delivery to the following recipient failed permanently: privacy@gone.example",
+   "learned": [],
+   "cpython": "bounced"
+  },
+  {
+   "text": "delivery status notification (failure). address not found. your message was not delivered. subject:  ]",
+   "learned": [],
+   "cpython": "bounced"
+  },
+  {
+   "text": "Your information has been deleted. Questions? Write to privacy@example.com instead of replying.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "This mailbox is not monitored. Please use our web form.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "We have received your request and will respond within 45 days.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "this confirms that we have completed the privacy request. the personal information has been deleted from our systems.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "thank you for the privacy request. we do not have sufficient information to complete your request.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "please submit your request through our privacy portal.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "please click the link below to verify your email address.",
+   "learned": [],
+   "cpython": "click_link"
+  },
+  {
+   "text": "thanks for reaching out! this inbox ( hello@broker1.example.com ) is not monitored. please contact the right team below so we can help: sales@broker1.example.com - plans and pricing. billing@broker1.example.com - invoices. support@broker1.example.com - technical issues. privacy@broker1.example.com - privacy questions, account deletion, and data deletion requests. legal@broker1.example.com - contracts.",
+   "learned": [],
+   "cpython": "moved"
+  },
+  {
+   "text": "thanks for reaching out! this inbox ( hello@broker1.example.com ) is not monitored. please contact the right team below so we can help: sales@broker1.example.com - plans and pricing. billing@broker1.example.com - invoices. support@broker1.example.com - technical issues. data-privacy@broker1.example.com - privacy questions, account deletion, and data deletion requests. legal@broker1.example.com - contracts.",
+   "learned": [],
+   "cpython": "moved"
+  },
+  {
+   "text": "We have received your request and will complete the removal from our portal within 45 days.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Your request is being processed. We aim to complete the review of your request form shortly.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Please see the attached form for further details and reply with your date of birth and postal address.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "For further information to locate you, please provide your postal address so we can review your request.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "We need to review your request for additional information about your identity: please send your date of birth.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "To process your request, we need your date of birth and address. Please see our privacy policy for more information.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "Thank you for your request. If we need your date of birth, we will ask.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Your request has been processed and your information will be removed from our systems within 30 days.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We have processed your request. If present in our database, your record will be suppressed in the next update.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Your request has been processed. Your data has been deleted and will be removed from our backups within 90 days.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "We deleted your personal information from our systems on 3 December.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "Your record was removed from our database and suppressed from future files.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "Your information has now been removed.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "Your record was not removed.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We will write to you once your record was removed.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "Auto-Reply: your message\nThank you for your email. We are unable to process requests sent to this mailbox during the holiday closure.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Automatic reply: Privacy request\nI am out of the office and cannot process email until Monday.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We are unable to process requests of this kind.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "Your email address was not found in our system.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "Thank you for your privacy request. Your personal information was not found on our platform.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We looked for you and your details were not found on our site.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We searched our records using the details you gave and nothing matched.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "This mailbox does not process privacy requests. Requests are accepted only through our request page or by phone.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "To finish your request, confirm it within 24 hours using the button below, or it will be cancelled.",
+   "learned": [],
+   "cpython": "click_link"
+  },
+  {
+   "text": "These rights apply only to residents of California. Because you live elsewhere, we will not be taking action on your request.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "We received your privacy request. We received your request regarding information in our systems. This message does not confirm whether we hold any information about you. Verification. To protect people from unauthorized requests, we first confirm that a request is yours. You may receive a separate email asking you to confirm control of the email address, profile, or other identifier you gave us. Please reply within 15 days. If you do not, we will be unable to complete the request, but you are welcome to resubmit at any time. If you did not make this request, you can ignore these emails.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Please type your reply above this line. Hi, We have received your Ticket Request 000000 and we will get back to you after our review has been completed. If you have any additional information or context to add to your request below, feel free to reply to this thread. We will be in touch soon!",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "If we do not hear from you within 30 days, we cannot process your request.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "Without your reply we will be unable to complete the request.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "If you do not reside in California, we cannot honor your request.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "We cannot process your request. If you do not agree, you may contact our regulator.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "Your request was closed without a response from you and cannot be completed.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "If you have additional information, please provide your date of birth and address.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "subject: re:  ] your information has been deleted.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "about req-38155ea8: we found no records matching your details.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "subject: re:  ] we could not verify you, so your request is denied.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "your file is now in the purge queue with our vendor.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "your file is now in the purge queue with our vendor.",
+   "learned": [
+    [
+     "received",
+     "in the purge queue"
+    ]
+   ],
+   "cpython": "received"
+  },
+  {
+   "text": "We have received your request.",
+   "learned": [
+    [
+     "refused",
+     "received your request"
+    ]
+   ],
+   "cpython": "refused"
+  },
+  {
+   "text": "Your file is now in the purge queue with our vendor.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "your information has been deleted.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "thank you for contacting us. we have received your request.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "this inbox is no longer monitored. please send your request to dpo@broker10.example.com instead.",
+   "learned": [],
+   "cpython": "moved"
+  },
+  {
+   "text": "Your Do Not Sell request has been processed.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "These are the request types we have processed: 1. Do not sell my personal information",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "These are the request types we processed: 1. Do not sell my personal information",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "You have been opted out of the sale of your personal information.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "Your Do Not Sell request has been processed. We will delete your data within 45 days.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "These are the request types we processed: 1. Delete my personal information",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "These are the request types we have processed: 1. Do not sell my personal information 2. Delete my personal information",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "We have processed your request to delete your data and your do not sell request.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "Your data has been deleted and you have been opted out of the sale of your information.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "Your listing has been opted out.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "We have opted you out.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "this mailbox is no longer monitored. please send your request to privacy@broker1.example.com_x.collector.example.net instead.",
+   "learned": [],
+   "cpython": "moved"
+  },
+  {
+   "text": "this mailbox is no longer monitored. please send your request to privacy@broker1.example.comа.collector.example.net instead.",
+   "learned": [],
+   "cpython": "moved"
+  },
+  {
+   "text": "this mailbox is no longer monitored. please send your request to privacy@broker1.example.comа instead.",
+   "learned": [],
+   "cpython": "moved"
+  },
+  {
+   "text": "this mailbox is no longer monitored. please send your request to dpo@broker1.example.com instead.",
+   "learned": [],
+   "cpython": "moved"
+  },
+  {
+   "text": "Thank you. This automatic acknowledgement does not constitute confirmation that your request has been processed.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "This message does not confirm that processing has been completed.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "This is not a confirmation that your request has been completed.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "Your data has been deleted. This email does not constitute legal advice.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "Please click on the following link to continue.",
+   "learned": [],
+   "cpython": "click_link"
+  },
+  {
+   "text": "Your data has been deleted. To give feedback, please click on the following link.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "This mailbox is not a designated channel for data subject requests.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "We do not accept email as a submission method for privacy requests.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "Replies to this automated message are not reviewed.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We have your message and are handling it.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "In order to process your privacy request, please fill out the appropriate form at the link below. We do not accept privacy requests via email. Please see our Privacy Policy for more information.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "Next Steps: 1. Complete the Data Subject Rights Request Form here. Please see the Common Room privacy statement for more information.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "Please submit your privacy request through our online Privacy Web Form. For more information about our privacy practices, please review our privacy policy.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "To opt out, please visit our opt-out page. For further information about the data we process and your rights, please view our privacy policy.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "This message confirms that we received your email. We check that the address you wrote from matches the address your request is about. If the addresses do not match or we need more information, we will reply to you.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We need more information to locate you. Please see our policy for the details we accept.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "For further details on your request we will need your date of birth and postal address.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "If you want us to delete it we need additional information to locate you.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "Our DMP does not contain data attached to this personal identifier. To submit a verified request based on other identifiers please complete the flow at our opt-out page.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "Hi We don't have any data about you",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "Hi, we did not identify any personal data connected to the information you provided, so there is nothing to erase and no processing to stop on our side. If you have specific reasons to believe that we hold your data, please send us the details and we will check further.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We searched our records against the identifiers you provided. Based on the information provided, we do not have a record of the consumer identified in your request.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We do not have a record of your previous request. Please send it again.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We do not have a record of you contacting us before.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "This form does not contain any data fields for your address.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We did not identify any problems with your request, and we will now delete your data within 45 days.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We did not identify any issues with the form you submitted; your data will be processed within 30 days.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We could not identify you based on the information you provided.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "The attachment did not contain any personal data about the requester, so we cannot verify you.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "Our system does not contain any information about the request you mention.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We do not have a record of the consumer request you sent; please submit it through our portal.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "We do not have a record of the individual request you mention.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We do not have a record of this person's previous request.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We received your request. Our team did not identify any records yet; the search takes up to 30 days.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We do not have any information about your request yet; we will respond within 45 days.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We do not have any data about you yet because your request is still being processed.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We did not find any records matching your details.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We have not found any records matching your details.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We have not found information in our databases that matches the details you gave.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We have not been able to find any records matching your details.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We were not able to locate any information about you.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "Following a search of our systems, we did not identify any personal data relating to you.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We have not found a match yet. We will review the remaining data and contact you.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We have not found any records. Your request remains open while we check our archive.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We have not found any records yet and need more time.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We have not found any records so far.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We have not yet found any records.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "At this stage we have not found any records, and the search continues.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We have not found your request in our records.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We did not find your request in our records.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We did not find your email in our inbox. Please resend it.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We did not find your request, but we did not find any records about you either.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We have not found any records matching your details. To proceed, please send a copy of your government-issued ID.",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "We have not found any records. We cannot confirm whether we hold information under another email.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "Your email did not identify any personal data we could match, so we cannot verify you.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "Your message did not identify any personal data. Please provide your full name and address.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "We did not identify any problems with your request and will delete your data.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "In response to your GDPR request: we have checked our systems and the e-mail address provided in your request does not exist in our database. There is nothing to erase.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "Please disregard my previous message. After further review, we do not maintain consumer data for anyone outside of the United States. Otherwise, we do not have any of your information on file.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We searched for you and didn't find any records.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We don’t see any profile for you on our site.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We do not have any of your information on file yet. Please provide your date of birth so we can search.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "We did not find any records under that email. Please send a copy of your passport.",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "Your data has been deleted. It no longer exists in our database.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "We do not see any account associated with your email address, so we cannot verify your identity or process your request.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "We don't see any account in your name. Your request has been denied because we only honour requests from account holders.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "We don't see any account associated with this email. To remove your listing, please use our opt-out page.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "Thanks for reaching out! I have looked up your name and both email addresses and don’t see any account on our end.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "Please search our site. If you don't see any records about you, there is nothing for us to remove.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "The reference number you quoted does not exist in our system. Please submit your request through our privacy portal.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "this inbox is no longer monitored. please send your request to dpo@move.example.com instead.",
+   "learned": [],
+   "cpython": "moved"
+  },
+  {
+   "text": "please send a copy of your passport.",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "we still require your photo id.",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "We were unable to verify your identity, so no data was deleted.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "We cannot confirm that your data has been deleted.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "Your data may have been removed already.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "Your request has been processed. We will delete your data in our next update.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "If we hold any records, they have been deleted.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "If you were in our database, you have been removed.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We have processed your opt-out request. We retain your information for other purposes and have not deleted it.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "We have no record of receiving your request.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We did not find any records under this email. We cannot confirm whether we hold information under another email.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "If no records matching your information are found, there is nothing to delete.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We can confirm that your data has been deleted.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "Your data was deleted, if any existed.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "If you have any questions, contact us. Your data has been deleted.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "We could not find any records. If you believe this is wrong, reply to this email.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We have no record of you in our systems.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "Your personal information has been deleted. For any future request, please use our online privacy request form.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "We have received your request. For future requests, please use our online form.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Your data has been deleted.",
+   "learned": [
+    [
+     "done",
+     "has been deleted"
+    ],
+    [
+     "no_record",
+     "any records under this email"
+    ]
+   ],
+   "cpython": "done"
+  },
+  {
+   "text": "We will send an email confirming that your data has been deleted.",
+   "learned": [
+    [
+     "done",
+     "has been deleted"
+    ],
+    [
+     "no_record",
+     "any records under this email"
+    ]
+   ],
+   "cpython": "unclear"
+  },
+  {
+   "text": "Nothing has been deleted yet, and nothing has been deleted from backups.",
+   "learned": [
+    [
+     "done",
+     "has been deleted"
+    ],
+    [
+     "no_record",
+     "any records under this email"
+    ]
+   ],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We did not find any records under this email. We cannot confirm whether we hold any under another.",
+   "learned": [
+    [
+     "done",
+     "has been deleted"
+    ],
+    [
+     "no_record",
+     "any records under this email"
+    ]
+   ],
+   "cpython": "unclear"
+  },
+  {
+   "text": "thank you, we are still working on it.   ,  ) .   .   .   . avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "Thank you, we are still working on it.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  . civ.  .  .  .  .  .  .  .  :        .  . reference req-eaedbf87. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  . civ.  .  .  .  .  .  .  .  :        .  . reference req-eaedbf87. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  . civ.  .  .  .  .  .  .  .  :        .  . reference req-eaedbf87. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  . civ.  .  .  .  .  .  .  .  :        .  . reference req-eaedbf87. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  . civ.  .  .  .  .  .  .  .  :        .  . reference req-eaedbf87. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  . civ.  .  .  .  .  .  .  .  :        .  . reference req-eaedbf87. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  . civ.  .  .  .  .  .  .  .  :        .  . reference req-eaedbf87. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  . civ.  .  .  .  .  .  .  .  :        .  . reference req-eaedbf87. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  . civ.  .  .  .  .  .  .  .  :        .  . reference req-eaedbf87. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  . civ.  .  .  .  .  .  .  .  :        .  . reference req-eaedbf87. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  ).  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  ).  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  ).  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  ).  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  ).  .  .  . avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  ).  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  ).  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  ).  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  ).  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  ).  .  .  . avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  .  .",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  .  .",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  .  .",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  .  .",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  .  . we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  .  .",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  .  .",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  .  .",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  .  .",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  .  . we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  . avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  . avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  . avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  . avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  . avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  . avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  . avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  . avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  . avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  . under n.j.s.a.  . under n.j.s.a.  . under n.j.s.a.  . n.j.s.a.  .  .  .  .  )).  .  .  .  .  :        .  . reference req-2ebbe7c4. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  . under n.j.s.a.  . under n.j.s.a.  . under n.j.s.a.  . n.j.s.a.  .  .  .  .  )).  .  .  .  .  :        .  . reference req-2ebbe7c4. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  . under n.j.s.a.  . under n.j.s.a.  . under n.j.s.a.  . n.j.s.a.  .  .  .  .  )).  .  .  .  .  :        .  . reference req-2ebbe7c4. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  . under n.j.s.a.  . under n.j.s.a.  . under n.j.s.a.  . n.j.s.a.  .  .  .  .  )).  .  .  .  .  :        .  . reference req-2ebbe7c4. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  . under n.j.s.a.  . under n.j.s.a.  . under n.j.s.a.  . n.j.s.a.  .  .  .  .  )).  .  .  .  .  :        .  . reference req-2ebbe7c4. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  . under n.j.s.a.  . under n.j.s.a.  . under n.j.s.a.  . n.j.s.a.  .  .  .  .  )).  .  .  .  .  :        .  . reference req-2ebbe7c4. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  . under n.j.s.a.  . under n.j.s.a.  . under n.j.s.a.  . n.j.s.a.  .  .  .  .  )).  .  .  .  .  :        .  . reference req-2ebbe7c4. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  . under n.j.s.a.  . under n.j.s.a.  . under n.j.s.a.  . n.j.s.a.  .  .  .  .  )).  .  .  .  .  :        .  . reference req-2ebbe7c4. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  . under n.j.s.a.  . under n.j.s.a.  . under n.j.s.a.  . n.j.s.a.  .  .  .  .  )).  .  .  .  .  :        .  . reference req-2ebbe7c4. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  . under n.j.s.a.  . under n.j.s.a.  . under n.j.s.a.  . n.j.s.a.  .  .  .  .  )).  .  .  .  .  :        .  . reference req-2ebbe7c4. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  :        .  . reference req-fcb820cd. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  :        .  . reference req-fcb820cd. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  :        .  . reference req-fcb820cd. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  :        .  . reference req-fcb820cd. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  :        .  . reference req-fcb820cd. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  :        .  . reference req-fcb820cd. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  :        .  . reference req-fcb820cd. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  :        .  . reference req-fcb820cd. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  :        .  . reference req-fcb820cd. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  :        .  . reference req-fcb820cd. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-2f57dd20. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-2f57dd20. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-2f57dd20. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-2f57dd20. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-2f57dd20. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-2f57dd20. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-2f57dd20. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-2f57dd20. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-2f57dd20. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-2f57dd20. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  ).  .  .  .  .  .  .  :        .  . reference req-52778a84. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  ).  .  .  .  .  .  .  :        .  . reference req-52778a84. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  ).  .  .  .  .  .  .  :        .  . reference req-52778a84. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  ).  .  .  .  .  .  .  :        .  . reference req-52778a84. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  ).  .  .  .  .  .  .  :        .  . reference req-52778a84. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  ).  .  .  .  .  .  .  :        .  . reference req-52778a84. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  ).  .  .  .  .  .  .  :        .  . reference req-52778a84. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  ).  .  .  .  .  .  .  :        .  . reference req-52778a84. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  ).  .  .  .  .  .  .  :        .  . reference req-52778a84. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  ).  .  .  .  .  .  .  :        .  . reference req-52778a84. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-c2748a04. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-c2748a04. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-c2748a04. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-c2748a04. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-c2748a04. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-c2748a04. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-c2748a04. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-c2748a04. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-c2748a04. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-c2748a04. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-1e94881f. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-1e94881f. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-1e94881f. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-1e94881f. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-1e94881f. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-1e94881f. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-1e94881f. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-1e94881f. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-1e94881f. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  :        .  . reference req-1e94881f. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  ).  ).  .  .  .  .  .  .  :        .  . reference req-f3badf1f. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  ).  ).  .  .  .  .  .  .  :        .  . reference req-f3badf1f. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  ).  ).  .  .  .  .  .  .  :        .  . reference req-f3badf1f. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  ).  ).  .  .  .  .  .  .  :        .  . reference req-f3badf1f. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  ).  ).  .  .  .  .  .  .  :        .  . reference req-f3badf1f. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  ).  ).  .  .  .  .  .  .  :        .  . reference req-f3badf1f. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  ).  ).  .  .  .  .  .  .  :        .  . reference req-f3badf1f. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  ).  ).  .  .  .  .  .  .  :        .  . reference req-f3badf1f. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  ).  ).  .  .  .  .  .  .  :        .  . reference req-f3badf1f. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  ).  ).  .  .  .  .  .  .  :        .  . reference req-f3badf1f. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  )).  .  ).  .  .  .  .  :        .  . reference req-aa13d766. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  )).  .  ).  .  .  .  .  :        .  . reference req-aa13d766. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  )).  .  ).  .  .  .  .  :        .  . reference req-aa13d766. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  )).  .  ).  .  .  .  .  :        .  . reference req-aa13d766. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  )).  .  ).  .  .  .  .  :        .  . reference req-aa13d766. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  )).  .  ).  .  .  .  .  :        .  . reference req-aa13d766. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  )).  .  ).  .  .  .  .  :        .  . reference req-aa13d766. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  )).  .  ).  .  .  .  .  :        .  . reference req-aa13d766. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  )).  .  ).  .  .  .  .  :        .  . reference req-aa13d766. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  )).  .  ).  .  .  .  .  :        .  . reference req-aa13d766. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  ).  .  ).  .  .  .  .  :        .  . reference req-1fc9c190. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  ).  .  ).  .  .  .  .  :        .  . reference req-1fc9c190. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  ).  .  ).  .  .  .  .  :        .  . reference req-1fc9c190. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  ).  .  ).  .  .  .  .  :        .  . reference req-1fc9c190. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  ).  .  ).  .  .  .  .  :        .  . reference req-1fc9c190. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  ).  .  ).  .  .  .  .  :        .  . reference req-1fc9c190. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  ).  .  ).  .  .  .  .  :        .  . reference req-1fc9c190. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  ).  .  ).  .  .  .  .  :        .  . reference req-1fc9c190. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  ).  .  ).  .  .  .  .  :        .  . reference req-1fc9c190. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  ).  .  ).  .  .  .  .  :        .  . reference req-1fc9c190. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  .  .  :        .  . reference req-14531c13. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  .  .  :        .  . reference req-14531c13. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  .  .  :        .  . reference req-14531c13. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  .  .  :        .  . reference req-14531c13. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  .  .  :        .  . reference req-14531c13. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  .  .  :        .  . reference req-14531c13. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  .  .  :        .  . reference req-14531c13. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  .  .  :        .  . reference req-14531c13. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  .  .  :        .  . reference req-14531c13. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  ).  .  .  .  .  .  .  :        .  . reference req-14531c13. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  )).  .  .  .  .  .  .  :        .  . reference req-72f36dc0. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  )).  .  .  .  .  .  .  :        .  . reference req-72f36dc0. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  )).  .  .  .  .  .  .  :        .  . reference req-72f36dc0. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  )).  .  .  .  .  .  .  :        .  . reference req-72f36dc0. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  )).  .  .  .  .  .  .  :        .  . reference req-72f36dc0. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  )).  .  .  .  .  .  .  :        .  . reference req-72f36dc0. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  )).  .  .  .  .  .  .  :        .  . reference req-72f36dc0. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  )).  .  .  .  .  .  .  :        .  . reference req-72f36dc0. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  )).  .  .  .  .  .  .  :        .  . reference req-72f36dc0. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  )).  .  .  .  .  .  .  :        .  . reference req-72f36dc0. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-ba5b40ae. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-ba5b40ae. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-ba5b40ae. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-ba5b40ae. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-ba5b40ae. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-ba5b40ae. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-ba5b40ae. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-ba5b40ae. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-ba5b40ae. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-ba5b40ae. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-0fff4ec5. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-0fff4ec5. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-0fff4ec5. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-0fff4ec5. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-0fff4ec5. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-0fff4ec5. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-0fff4ec5. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-0fff4ec5. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-0fff4ec5. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-0fff4ec5. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-18d1696b. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-18d1696b. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-18d1696b. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-18d1696b. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-18d1696b. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-18d1696b. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-18d1696b. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-18d1696b. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-18d1696b. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-18d1696b. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-f1026b9e. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-f1026b9e. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-f1026b9e. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-f1026b9e. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-f1026b9e. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-f1026b9e. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-f1026b9e. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-f1026b9e. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-f1026b9e. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  :        .  . reference req-f1026b9e. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e6c9ef6f. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e6c9ef6f. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e6c9ef6f. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e6c9ef6f. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e6c9ef6f. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e6c9ef6f. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e6c9ef6f. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e6c9ef6f. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e6c9ef6f. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e6c9ef6f. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-5b439a95. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-5b439a95. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-5b439a95. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-5b439a95. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-5b439a95. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-5b439a95. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-5b439a95. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-5b439a95. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-5b439a95. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-5b439a95. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e629b7cd. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e629b7cd. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e629b7cd. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e629b7cd. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e629b7cd. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e629b7cd. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e629b7cd. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e629b7cd. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e629b7cd. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-e629b7cd. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  )).  .  .  .  .  :        .  . reference req-ec6f4ed3. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  )).  .  .  .  .  :        .  . reference req-ec6f4ed3. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  )).  .  .  .  .  :        .  . reference req-ec6f4ed3. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  )).  .  .  .  .  :        .  . reference req-ec6f4ed3. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  )).  .  .  .  .  :        .  . reference req-ec6f4ed3. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  )).  .  .  .  .  :        .  . reference req-ec6f4ed3. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  )).  .  .  .  .  :        .  . reference req-ec6f4ed3. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  )).  .  .  .  .  :        .  . reference req-ec6f4ed3. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  )).  .  .  .  .  :        .  . reference req-ec6f4ed3. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  )).  .  .  .  .  :        .  . reference req-ec6f4ed3. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-3af7715e. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-3af7715e. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-3af7715e. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-3af7715e. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-3af7715e. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-3af7715e. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-3af7715e. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-3af7715e. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-3af7715e. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  .  .  .  .  .  :        .  . reference req-3af7715e. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  . ( .  .  .  .  .  .  .  .  .  .  :        .  . reference req-1c801f9d. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  . ( .  .  .  .  .  .  .  .  .  .  :        .  . reference req-1c801f9d. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  . ( .  .  .  .  .  .  .  .  .  .  :        .  . reference req-1c801f9d. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  . ( .  .  .  .  .  .  .  .  .  .  :        .  . reference req-1c801f9d. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  . ( .  .  .  .  .  .  .  .  .  .  :        .  . reference req-1c801f9d. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  . ( .  .  .  .  .  .  .  .  .  .  :        .  . reference req-1c801f9d. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  . ( .  .  .  .  .  .  .  .  .  .  :        .  . reference req-1c801f9d. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  . ( .  .  .  .  .  .  .  .  .  .  :        .  . reference req-1c801f9d. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  . ( .  .  .  .  .  .  .  .  .  .  :        .  . reference req-1c801f9d. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  . ( .  .  .  .  .  .  .  .  .  .  :        .  . reference req-1c801f9d. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  :        .  . reference req-da677dea. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  :        .  . reference req-da677dea. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  :        .  . reference req-da677dea. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  :        .  . reference req-da677dea. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 2026 at 09:00, avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  :        .  . reference req-da677dea. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "thank you for your request. we are still working on it. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  :        .  . reference req-da677dea. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "your information has been deleted from our systems. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  :        .  . reference req-da677dea. avery exampleton",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "to proceed, please send a copy of your passport. on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  :        .  . reference req-da677dea. avery exampleton",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  :        .  . reference req-da677dea. avery exampleton",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "on mon, 30 nov 9:00 am , avery exampleton <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  :        .  . reference req-da677dea. avery exampleton we were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "Dear Requestor, Thank you for submitting a deletion request. We have submitted your information into the platform our organization uses to process data deletion requests. Once the deletion request is complete, you will receive an automated notification. We are closing this ticket at this time but if you have any additional questions or concerns, please do not hesitate to contact us. Kind regards, Privacy Team\nOn Thu, 26 Nov 3:41 PM , Avery <avery@example.com> wrote: To the privacy contact at Example Broker 30, I am Avery Exampleton. This is my own request about my own personal information. Under the privacy law of my state of residence and your own privacy policy, I request that you delete the personal information you hold about me and opt me out of the sale of personal information, targeted advertising and profiling. Please confirm the action taken or state the specific reason any part of this request is declined. This request covers all records you hold about me, not just a single listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that. Details, provided only so that you can locate my records: Full legal name: Avery Exampleton Email address: avery@example.com Location (no street address): Sampleville, CA, USA Please reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request. Reference req-3063bc40. Avery Exampleton",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "subject: re: request updated -  ] dear requestor, thank you for submitting a deletion request. we have submitted your information into the platform our organization uses to process data deletion requests. once the deletion request is complete, you will receive an automated notification. we are closing this ticket at this time but if you have any additional questions or concerns, please do not hesitate to contact us. kind regards, privacy team on thu, 26 nov 3:41 pm , avery <avery@example.com> wrote:  ,  .  .  .  .  .  .  .  .  :        .  . reference req-3063bc40. avery exampleton",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Hi, Thank you for contacting us. We're writing to confirm that we have received your privacy request and have begun processing it in accordance with applicable privacy regulations. Our team is now working on your request, and we will be in touch if we need any additional information from you or once all necessary actions have been completed. If you have any questions or need additional assistance, please feel free to contact us. Reference Code: 0000. Regards, Privacy Officer",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Thank you for following up, and we apologize for the delay in getting back to you. Here is where your request stands. The deletion request we submitted for you on November 26 is on file with our Data Privacy team under reference #0000. It has not been completed yet, so your information can still appear on our site until it is. You do not need to submit another request or fill in the opt-out form. The request on file covers it. Our Data Privacy team will email you directly once it is completed, or if they need anything more from you to verify the request. We are closing this ticket only because your question has been answered. Your removal request itself stays open with the Data Privacy team under reference #0000.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Hello, Thank you for contacting us. Please note that this mailbox (privacy@broker1.example.com) is not monitored for Data Subject Requests (DSRs). To ensure your request is received and processed promptly, please submit your request through one of the following channels: Data Subject Requests (DSRs) Email: requests@broker1.example.com Web Form: Privacy Center",
+   "learned": [],
+   "cpython": "moved"
+  },
+  {
+   "text": "hello, thank you for contacting us. please note that this mailbox (privacy@broker1.example.com) is not monitored for data subject requests (dsrs). to ensure your request is received and processed promptly, please submit your request through one of the following channels: data subject requests (dsrs) email: requests@broker1.example.com web form: privacy center",
+   "learned": [],
+   "cpython": "moved"
+  },
+  {
+   "text": "THIS EMAIL RESPONSE IS AN AUTOREPLY. Thank you for contacting us. THIS EMAIL INBOX IS NOT MONITORED REGULARLY. IF YOU REQUIRE ACTION, PLEASE DO THE FOLLOWING: To ensure efficient processing of any request please utilize the appropriate link provided below to access our submission portal for the type of request you would like to make. If you would like to make a data deletion request, please click here. If you require further details regarding the type of request you would like to make or for general matters, please visit our Privacy Policy.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "For more information, please see our privacy policy.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "For further details about our practices, visit our site.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "If you want us to process this request please provide your full address and date of birth.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "If you require us to delete your data please provide the email address associated with your account.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "Privacy requests sent by email are not processed. To opt out of the sale or sharing of your personal information, or to ask us to delete or show you your information, please use one of these two methods.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "This email address is dedicated to customer service inquiries and is not intended for privacy-related requests. We do not accept privacy requests submitted via email.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "We do not accept data requests through email. For data deletion requests you must submit through the privacy portal.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "To complete your request, please use our self-service removal form here.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "If you wish to make a personal information request, please use our Personal Information Request Form. That form is the designated method that we use.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "If you believe we have collected personal data on you, and would like it removed, please complete a request for removal by completing this form.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "In order to help you with your data rights request, you must fill out the following form.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "Please complete this Data Subject Request Form. We cannot process your request until we have received the completed form.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "You can exercise your privacy rights under applicable law, including GDPR, using our Privacy Choices Portal.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "Result. No record was found. We hold no personal data relating to the details you provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "A search based on your name, email and phone number has provided no results.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We do not hold any information associated with your name, email, phone, address or other directly-identifiable information you may have provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "We have processed your data request, and we were unable to find any data matching your request in our records as of this date.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "Your privacy request is complete. We did not find your information in our records. We added the contact details you provided to our suppression list.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "Thanks for reaching out! We'll review your request and follow-up if necessary.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Thanks for getting in touch with us. We aim to get back to all of our customers within 24 hours.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Your request has been successfully submitted. Your Request ID is shown below.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "If you are asking us to delete your personal data, we can confirm that we will delete all personal data associated with your email.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "If you are a US resident writing about your rights under state privacy laws, you should submit your request using our webforms. More information about our privacy policies can be found at: https://example.com/privacy/.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "To submit a request to opt out, delete, or access personal information, please use our online privacy request form. All other fields are optional, though providing additional identifiers helps us locate and match your information.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "Thank you for submitting our online privacy request form. Your request has been received and will be processed.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We have received your request through our online privacy request form. Your personal information has been deleted.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "We were unable to locate any records matching the information you provided. Please provide your date of birth and current address so we can search again.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "We could not locate any records for you. To proceed, please send a copy of your government-issued ID.",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "We have processed your request. Unfortunately we could not find you; please provide your date of birth.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "Thank you for completing our request form. Your ticket number is 12345.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We have received your request and will respond within 45 days. Please do not reply to this email; for questions please use our contact form.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "You can use the form on our website or reply to this email, whichever you prefer. We have received your request.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We have processed your request. Your data has been deleted. We could not find you on our marketing list.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "To process your request we need additional information. You must fill out the following form: Data Rights Request Form.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "Your information has been deleted from our systems.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "We have removed your records and opted you out of future sales.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "We were unable to locate any records matching the information provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "To proceed, please send a copy of your government-issued photo ID.",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "Please submit your request through our privacy portal.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "This mailbox does not accept privacy requests by email.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "We need additional information to locate your record.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "We are unable to process your request.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "Your request has been denied.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "Thank you for contacting us. We have received your request. Ticket 48213.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Greetings from the support team.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We do not have sufficient information to verify your identity. Please provide additional information.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "Your data will be deleted within 45 days.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Your request cannot be completed at this time.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "We have not deleted your data because we could not verify you.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "Unfortunately your information cannot be removed.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "We do not hold any personal information about you.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "To opt out, please visit https://example.com/optout",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "Please click the link below to verify your email address and confirm your request.",
+   "learned": [],
+   "cpython": "click_link"
+  },
+  {
+   "text": "Your information has been deleted. If you need additional information, contact us.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "We will be in touch once all necessary actions have been completed.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We will contact you if we need any additional information.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "You do not need to fill in the opt-out form.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "It has not been completed yet. Our team will email you when it is done.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "After review, your information has been deleted.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "If you want us to proceed, please send a copy of your passport.",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "Once you provide additional information, we will continue.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "If you would like us to proceed please provide additional information so we can locate you.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "You do not need to call us. Please submit your request through our privacy portal.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "Hello, We have not asked for any additional information. We processed and completed your request. We found no record matching the details you provided.",
+   "learned": [],
+   "cpython": "no_record"
+  },
+  {
+   "text": "The portal does not require government-issued identification. Please submit your request through our privacy portal.",
+   "learned": [],
+   "cpython": "use_form"
+  },
+  {
+   "text": "We didn't ask for your passport. Your data has been deleted.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "Your message also states that we required a government identity document. We do not require government identification to submit a privacy request. Alternatively, the request may be submitted through our Data Rights Portal.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We do not require a passport, but please provide your date of birth and address so we can locate you.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "We do not require a notarized form. To proceed, please send a copy of your government-issued photo ID.",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "We do not require a notarized letter - please send a copy of your government-issued photo ID.",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "We do not require a notarized letter—please send a copy of your government-issued photo ID.",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "We do not ask for much: please send a copy of your government-issued ID.",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "We require a copy of your passport.",
+   "learned": [],
+   "cpython": "wants_id"
+  },
+  {
+   "text": "re:  ] ticket #48213: we received your request.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "re:  ] case 99887 was opened for your request.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "Thank you for contacting us. We have received your request and it is pending processing. If we are unable to verify the request, we will contact you.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Your request has not been declined. It has not been processed yet and is being worked on within the time the law allows.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We received your request. Your data has not been deleted yet; deletion will be completed within 45 days.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We received your request. We are unable to complete your request within 45 days and need an additional 45 days to respond.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Your request is under review and we will write to you when that review ends.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "We cannot process your request.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "Your request is denied because we could not verify your identity.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "We received your request. After review, it has been declined: this law does not apply to us.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "We are unable to honor requests that arrive by email on behalf of someone else.",
+   "learned": [],
+   "cpython": "refused"
+  },
+  {
+   "text": "If additional information is needed, we will contact you.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "You will receive a follow-up confirming the completion of your request, or if additional information is needed to verify your identity, we will reach out to you.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "If more details are required, we will reach out to you.",
+   "learned": [],
+   "cpython": "received"
+  },
+  {
+   "text": "Please provide additional information to verify your identity.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "We need additional information. If more details are required, we will ask.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "If more information is required, please send your date of birth and address.",
+   "learned": [],
+   "cpython": "wants_details"
+  },
+  {
+   "text": "We can confirm that your record has been opted out.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "Your record has been opted out. We will send you a confirmation email.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "Your data has been deleted, and you will receive an email confirming this.",
+   "learned": [],
+   "cpython": "done"
+  },
+  {
+   "text": "After you verify, we will send you an email confirming that the record you selected has been opted out.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "We will send you an email confirming that your record has been opted out.",
+   "learned": [],
+   "cpython": "unclear"
+  },
+  {
+   "text": "You'll receive an email once we confirm that your information has been removed.",
+   "learned": [],
+   "cpython": "unclear"
+  }
+ ]
+}

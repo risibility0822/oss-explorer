@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #015｜看懂資料仲介的推託回信，下一封當場寫好（f*ck_data_brokers）</title>
+<meta name="description" content="11 月底誕生、17 天 6 千星的 f*ck_data_brokers 會寫信要資料仲介刪個資，還會判讀對方的推託回信。我們用 Pyodide 讓它原封不動在瀏覽器裡跑，做成「回信解碼器」：貼上回信就蓋章說明推託類型、寫好下一封英文信；564 句測試回信判讀全部一致。">
+<meta property="og:title" content="開源探索誌 #015｜看懂資料仲介的推託回信，下一封當場寫好">
+<meta property="og:description" content="11 月底誕生、17 天 6 千星的 f*ck_data_brokers 會寫信要資料仲介刪個資，還會判讀對方的推託回信。我們用 Pyodide 讓它原封不動在瀏覽器裡跑，做成「回信解碼器」：貼上回信就蓋章說明推託類型、寫好下一封英文信；564 句測試回信判讀全部一致。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-015-data-brokers/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-015-data-brokers/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 3 組：色1 #50514f、色2 #f25f5c、色3 #ffe066、色4 #247ba0、色5 #70c1b3。重點色＝第 4 色、舞台＝第 3 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#237a9f,#3a8eb3);
+  --accent-ink:light-dark(#116e93,#4ea1c6);
+  --accent-soft:light-dark(#d5f0fe,#112f3d);
+  --stage:light-dark(#f1edde,#2d291a);
+  --pal-1:light-dark(#50514f,#71726f);
+  --pal-1-ink:light-dark(#50514f,#939492);
+  --pal-1-soft:light-dark(#ebebea,#2b2b2b);
+  --pal-1-mark:light-dark(#e4e5e3,#4c4d4b);
+  --pal-2:light-dark(#e95755,#f25f5c);
+  --pal-2-ink:light-dark(#c33236,#f76360);
+  --pal-2-soft:light-dark(#ffe4e1,#3f2220);
+  --pal-2-mark:light-dark(#ffdbd7,#773734);
+  --pal-3:light-dark(#a18600,#ffe066);
+  --pal-3-ink:light-dark(#7d6800,#ffe066);
+  --pal-3-soft:light-dark(#f2ecd1,#322b0f);
+  --pal-3-mark:light-dark(#fbe48f,#5c4c00);
+  --pal-4:light-dark(#247ba0,#247ba0);
+  --pal-4-ink:light-dark(#167196,#4b9dc3);
+  --pal-4-soft:light-dark(#d5f0fe,#112f3d);
+  --pal-4-mark:light-dark(#c6ebff,#005573);
+  --pal-5:light-dark(#439689,#70c1b3);
+  --pal-5-ink:light-dark(#1d766a,#70c1b3);
+  --pal-5-soft:light-dark(#d7f2ec,#13312d);
+  --pal-5-mark:light-dark(#b7f3e7,#005a50);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 寄出去的刪除信和對方的回信：信封、郵戳、橡皮章、在信上用螢光筆畫重點。資料仲介的回信是一堆客套話，真正的意思藏在一兩句裡。
+   COLOR:   SlideHelper 第 3 組，取航空信封的藍紅斜紋加螢光筆黃。藍（第 4 色）＝寄出去的信、按鈕；黃（第 3 色）＝螢光筆，只標判讀器抓到的那句；紅（第 2 色）＝拒絕、要證件；青（第 5 色）＝結案；灰（第 1 色）＝還在等。
+   TYPE:    系列字型不變。信件本文用等寬字（真的是要複製寄出的純文字），判讀結果用宋體當橡皮章。
+   LAYOUT:  product（草稿 A 改）：原型佔第一屏，左邊「1 貼上回信」、右邊「2 你和對方」（手機上回信在前）；結果和帶走按鈕緊貼在解碼按鈕下面。唯一大膽的地方：判讀結果蓋成一個歪斜的橡皮章，回信裡的關鍵句用螢光筆畫出來。
+   CHECKED: 沒有奶油底＋赤陶色、沒有卡片側邊色條、沒有漸層、沒有全大寫小標與「·」串字、連結不加箭頭；編號只用在真正有順序的兩步。 */
+#demo [hidden]{display:none!important}
+#demo{padding-top:8px;padding-bottom:8px}
+.demo-stage{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.demo-name{font-family:var(--head);font-size:clamp(24px,3vw,30px);line-height:1.3;margin:0}
+.demo-pitch{margin:4px 0 0;font-size:16px}
+.demo-why{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.demo-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,32px);margin-top:18px}
+#demo .demo-h{font-size:19px;margin:0 0 10px;display:flex;gap:8px;align-items:baseline}
+#demo .demo-h .n{font-family:var(--disp);font-weight:800;color:var(--accent-ink)}
+.demo-f{display:grid;gap:10px}
+.demo-f label{display:grid;gap:3px;font-size:15px;font-weight:600}
+.demo-f label small{font-weight:400;color:var(--mute)}
+#demo input,#demo select,#demo textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;padding-top:9px;padding-bottom:9px;padding-left:10px;padding-right:10px;min-height:44px;width:100%;box-sizing:border-box}
+#demo textarea{min-height:150px;resize:vertical;line-height:1.55}
+#demo input:focus-visible,#demo select:focus-visible,#demo textarea:focus-visible,#demo button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.demo-hits{display:grid;gap:4px;margin:6px 0 0;padding:0;list-style:none;max-height:260px;overflow:auto}
+.demo-hits button{display:grid;width:100%;text-align:left;gap:0;padding-top:8px;padding-bottom:8px;padding-left:10px;padding-right:10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.demo-hits button small{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.demo-hits button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.demo-picked{margin:8px 0 0;font-size:15px;overflow-wrap:anywhere}
+.demo-picked b{font-size:16px}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px;border-radius:10px;border:1px solid var(--accent-ink);background:var(--bg);color:var(--accent-ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.demo-btn.go{background:var(--accent-ink);color:var(--bg)}
+.demo-btn:disabled{opacity:.5;cursor:not-allowed}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.demo-samples{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.demo-samples button{min-height:44px;padding-top:6px;padding-bottom:6px;padding-left:12px;padding-right:12px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.demo-samples button[aria-pressed=true]{border-color:var(--ink)}
+.demo-status{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.demo-err{margin:8px 0 0;color:var(--risk);font-weight:600;font-size:15px}
+.demo-out{margin-top:16px;padding-top:16px;border-top:1px dashed var(--mute)}
+.demo-verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.demo-stamp{font-family:var(--head);font-weight:800;font-size:clamp(22px,3vw,28px);line-height:1.15;padding-top:8px;padding-bottom:8px;padding-left:14px;padding-right:14px;border:3px solid currentColor;border-radius:6px;transform:rotate(-4deg);text-align:center;max-width:9.5em}
+.demo-stamp small{display:block;font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:.02em}
+.demo-stamp[data-g=close]{color:var(--pal-5-ink)}
+.demo-stamp[data-g=push]{color:var(--pal-3-ink)}
+.demo-stamp[data-g=no]{color:var(--pal-2-ink)}
+.demo-stamp[data-g=wait]{color:var(--pal-1-ink)}
+@media (prefers-reduced-motion:no-preference){.demo-stamp.hit{animation:demoStamp .28s ease-out}}
+@keyframes demoStamp{from{transform:rotate(-4deg) scale(1.35);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.demo-mean{margin:0;font-size:16px}
+.demo-mean .orig{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+.demo-reply{margin:12px 0 0;padding-top:10px;padding-bottom:10px;padding-left:12px;padding-right:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-size:15px;line-height:1.6;max-height:180px;overflow:auto;overflow-wrap:anywhere}
+.demo-reply mark{background:var(--pal-3-mark);color:var(--ink);padding:0 2px;border-radius:2px}
+.demo-meta{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.demo-letter{margin:14px 0 0}
+.demo-letter h3{margin:0 0 6px;font-size:17px}
+.demo-letter pre{margin:0;padding-top:10px;padding-bottom:10px;padding-left:12px;padding-right:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}
+.demo-tip{margin:8px 0 0;font-size:14px;padding-top:8px;padding-bottom:8px;padding-left:10px;padding-right:10px;background:var(--accent-soft);border-radius:8px;overflow-wrap:anywhere}
+.demo-todo{margin:16px 0 0;font-size:14px;color:var(--mute)}
+.demo-todo b{color:var(--ink)}
+.demo-todo span{display:inline-block;margin-right:6px;padding:0 8px;border:1px dashed var(--mute);border-radius:12px}
+@media(max-width:760px){.demo-cols{grid-template-columns:minmax(0,1fr)}.demo-verdict{grid-template-columns:minmax(0,1fr)}.demo-stamp{justify-self:start}}
+/* 圖 */
+.ep-sec h2{max-width:24em}
+.srcbar{display:flex;height:26px;margin:10px 0 4px;border-radius:4px;overflow:hidden}
+.srcbar i{display:block;height:100%}
+.srckey{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;padding:0;list-style:none;font-size:14px}
+.srckey i{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:2px;vertical-align:-1px}
+.waffle{display:grid;grid-template-columns:repeat(47,minmax(0,1fr));gap:2px;margin:8px 0}
+.waffle i{display:block;aspect-ratio:1;border-radius:1px}
+.wkey{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;padding:0;list-style:none;font-size:14px}
+.wkey i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+@media(max-width:600px){.waffle{grid-template-columns:repeat(24,minmax(0,1fr))}}
+.price{display:grid;gap:8px;margin:8px 0}
+.price div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.price .bar{position:relative;height:22px}
+.price .bar i{position:absolute;top:0;bottom:0;left:0;background:var(--pal-1);border-radius:3px}
+.price .bar i.rng{background:var(--pal-1-soft);border:1px dashed var(--pal-1)}
+.price .bar span{position:absolute;top:0;white-space:nowrap;font-family:var(--disp);font-weight:800;line-height:22px}
+.price .free b{color:var(--accent-ink)}
+.demo-hint{font-size:14px;color:var(--mute)}
+#demo .demo-h small{font-family:var(--font);font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+.demo-ex{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--accent-ink)}
+.demo-need{margin:0;font-size:15px;padding-top:8px;padding-bottom:8px;padding-left:10px;padding-right:10px;border:1px dashed var(--mute);border-radius:8px}
+.mech3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 0;padding:0;list-style:none}
+.mech3 li{display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding-top:14px;padding-bottom:16px;padding-left:14px;padding-right:14px;border-top:3px solid var(--ink);background:var(--stage)}
+.mech3 .q{margin:0;font-size:16px;line-height:1.55}
+.mech3 .q mark{background:var(--pal-3-mark);color:var(--ink);padding:0 2px}
+.mech3 .q s{color:var(--mute)}
+.mech3 .r{margin:0;font-size:14px;color:var(--mute)}
+.demo-stamp.sm{justify-self:start;margin:4px 0 0;font-size:19px;border-width:2px}
+@media(max-width:760px){.mech3{grid-template-columns:minmax(0,1fr)}}
+.lbars p{margin:6px 0 0;font-size:15px;font-weight:600}
+.lbars .srcbar{margin-top:4px;margin-bottom:0}
+.noemail{height:12px;margin-top:3px;border:2px solid var(--risk);border-top:0;box-sizing:border-box}
+.lbars .nolab{margin-top:2px;font-weight:400;font-size:14px;color:var(--risk)}
+.wsame{margin:4px 0 6px;font-size:16px}
+.wsame b{font-family:var(--disp);font-weight:800;font-size:24px}
+.waffle i.g-close,.wkey i.g-close{border-radius:50%}
+.waffle i.g-no,.wkey i.g-no{transform:rotate(45deg) scale(.78)}
+.waffle i.g-wait,.wkey i.g-wait{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--pal-1)}
+.price .bar i.zero{width:3px;background:var(--accent-ink)}
+.price .free .bar span{left:12px}
+.ep-note ul{margin:0;padding-left:1.2em}
+.gaps{margin:0;padding-left:1.2em}
+.ideas-h{margin-top:32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">015</p><p class="meta">2026-12-14　<br>隱私・安全・網路　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>仲介回信要護照？<wbr>貼上來，看它在推託什麼</h1>
+    <p class="dek">貼上<dfn>資料仲介</dfn><span class="gloss">（蒐集、轉賣你個資的公司）</span>的英文回信，馬上知道它在推託什麼、下一封怎麼回；回信不會離開你的電腦。</p>
+      <!-- 本集主角卡：填好 meta.json 後跑 `oss.py card` 自動插在這裡（名字、連結、星數、授權），不要手寫 --></div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>f*ck_data_brokers</p><a class="open" href="https://github.com/gary23w/f-ck_data_brokers">看原始碼</a>
+        <p class="what">替你寫信要資料仲介刪個資、還會判讀回信的工具</p>
+        <p class="facts"><span><b>★ 6,114</b> GitHub 星</span><span>MIT：可免費商用</span></p>
+        <p class="src">gary23w/f-ck_data_brokers（星數 2026-12-14 查）</p>
+        <p class="also">搭配：<a href="https://github.com/pyodide/pyodide">Pyodide</a>（讓 Python 在瀏覽器裡跑）、<a href="https://cppa.ca.gov/data_broker_registry/">加州登記冊</a>（原專案名單的主要來源（另有德州、奧勒岡））</p>
+        <p class="why"><b>為什麼是現在</b>雷達上近 30 天新專案前 20 名，也上過 HN 首頁：大家都想把自己從個資名單上刪掉（GitHub 近 30 天新專案（趨勢雷達），2026-12-14）</p>
+      </aside>
+      <!-- subject:end -->
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：回信解碼器">
+  <div class="demo-stage">
+    <p class="demo-name">回信解碼器</p>
+    <p class="demo-pitch">給寄過刪除信的人：貼上資料仲介的回信，看懂它在推託什麼，拿走下一封該寄的英文信。</p>
+    <div class="demo-row"><button type="button" class="demo-btn" id="btnSample" disabled>用範例走一遍</button><span class="demo-hint">自動填名字、選公司、寫第一封信、解碼一封回信</span></div>
+    <div class="demo-cols">
+      <div class="demo-col">
+        <h2 class="demo-h"><span class="n">1</span>貼上對方的回信</h2>
+        <div class="demo-samples" id="samples" role="group" aria-label="範例回信"></div>
+        <label class="demo-f"><span class="sr">對方回信的內容</span><textarea id="reply" placeholder="把資料仲介寄來的英文回信整封貼在這裡（只在你的瀏覽器裡判讀，不會上傳）"></textarea></label>
+        <div class="demo-row"><button type="button" class="demo-btn go" id="btnDecode" disabled>解碼這封回信</button></div>
+        <p class="demo-err" id="err" role="alert" hidden></p>
+        <div class="demo-out" id="out" hidden aria-live="polite">
+          <p class="demo-ex" id="exTag">範例：點上面的按鈕換一封，或貼上你收到的信</p>
+          <div class="demo-verdict"><p class="demo-stamp" id="stamp"></p><p class="demo-mean" id="mean"></p></div>
+          <div class="demo-reply" id="replyShow"></div>
+          <p class="demo-meta" id="meta"></p>
+          <div class="demo-letter" id="nextOut">
+            <h3 id="nextH">下一封</h3>
+            <p class="demo-need" id="nextNeed" hidden>在「2 你和對方」填上名字、Email、選好公司，就幫你寫好這封回覆。</p>
+            <pre id="nextPre"></pre>
+            <div class="demo-row" id="nextBtns"><button type="button" class="demo-btn go" data-copyto="next">複製回覆</button><button type="button" class="demo-btn" data-dl="next">下載回覆信件檔</button><a class="demo-btn" id="nextMail" href="#">用郵件 App 寄回覆</a></div>
+          </div>
+          <div class="demo-letter" id="finalOut" hidden>
+            <h3>對方再拒絕一次：寄最後通知</h3><pre id="finalPre"></pre>
+            <div class="demo-row"><button type="button" class="demo-btn" data-copyto="final">複製最後通知</button><button type="button" class="demo-btn" data-dl="final">下載最後通知信件檔</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-col">
+        <h2 class="demo-h"><span class="n">2</span>你和對方<small>寫信才需要</small></h2>
+        <div class="demo-f">
+          <label>你的英文全名<input id="pName" type="text" autocomplete="name" placeholder="例如 Alex Chen"></label>
+          <label>寄信用的 Email<input id="pEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+          <label>你住在哪裡 <small id="lawHint">決定信裡引用哪一條法律</small><select id="pPlace"><option value="">載入中…</option></select></label>
+          <label>寄給哪家公司 <small>從 970 家登記在案的公司裡找</small><input id="bq" type="search" placeholder="輸入公司名稱，例如 Acxiom" autocomplete="off" aria-controls="bHits"></label>
+        </div>
+        <ul class="demo-hits" id="bHits" aria-label="搜尋結果"></ul>
+        <p class="demo-picked" id="bPicked" aria-live="polite">還沒選公司。</p>
+        <p id="goNext" hidden><a class="demo-btn go" href="#nextOut">看寫好的回覆</a></p>
+        <div class="demo-f"><label>第一封信寄出日 <small>催促信用來算過了幾天</small><input id="sentAt" type="date"></label></div>
+        <div class="demo-row"><button type="button" class="demo-btn" id="btnFirst" disabled>寫第一封刪除信</button></div>
+        <div id="firstOut" class="demo-letter" hidden>
+          <h3 id="firstH">第一封信</h3>
+          <pre id="firstPre"></pre>
+          <div class="demo-row"><button type="button" class="demo-btn" data-copyto="first">複製第一封</button><button type="button" class="demo-btn" data-dl="first">下載第一封信件檔</button><a class="demo-btn" id="firstMail" href="#">用郵件 App 寄第一封</a></div>
+          <p class="demo-tip" id="firstTip" hidden></p>
+        </div>
+      </div>
+    </div>
+    <p class="demo-status" id="status" aria-live="polite">第一次要下載約 7 MB 的瀏覽器版 Python，之後判讀一封信不到 1 秒。「信件檔」（.eml）用郵件 App 打開就能寄。</p>
+    <p class="demo-todo"><b>原型未做：</b><span>幫你寄信</span><span>讀你的信箱</span><span>追蹤每一件的進度</span><span>替家人代辦</span><span>帳號與付款</span></p>
+  </div>
+</section>
+
+<section class="wrap ep-sec" id="rules">
+  <h2>判讀是一張依序比對的句型表：先刪掉假設句，第一條對上的就蓋章</h2>
+  <figure>
+    <ol class="mech3">
+      <li><p class="q">To proceed, please send a copy of your <mark>passport</mark>.</p><p class="r">對上「證件」那條：passport、driver's license、photo ID…</p><p class="demo-stamp sm" data-g="no">要你交證件</p></li>
+      <li><p class="q"><s>If additional information is needed,</s> we <mark>will contact you</mark>.</p><p class="r">「如果…」是假設，先刪掉；剩下的只是「會再聯絡」</p><p class="demo-stamp sm" data-g="wait">只是收到了</p></li>
+      <li><p class="q">We have processed your opt-out request… and <mark>have not deleted</mark> it.</p><p class="r">出現「have not deleted」，「已處理」就不算刪除，改判「拒絕」</p><p class="demo-stamp sm" data-g="no">拒絕</p></li>
+    </ol>
+    <figcaption>三句都用原專案實際判讀過。第二句以前被誤判成「要更多個資」，有人回報（<a href="https://github.com/gary23w/f-ck_data_brokers/issues/97">issue #97</a>）才修好。原型用 <dfn>Pyodide</dfn><span class="gloss">（讓 Python 在瀏覽器裡跑的工具）</span>直接執行原專案的程式檔，一行沒改。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-sec" id="list">
+  <h2>原專案名單 1,718 筆，合併重複後 970 家，83 家不收 Email</h2>
+  <figure>
+    <div class="lbars" role="img" aria-label="上排：原專案名單 1,718 筆，加州 625、德州 455、奧勒岡 397、各國網友回報 180、大型平台 61。下排：同一家公司在多州登記的合併後 970 家，加州 625、德州 57、奧勒岡 48、網友回報 179、大型平台 61，其中 83 家沒有公布 Email">
+      <p>名單 1,718 筆</p>
+      <div class="srcbar" style="width:100%"><i style="width:36.4%;background:var(--pal-4)"></i><i style="width:26.5%;background:var(--pal-1)"></i><i style="width:23.1%;background:var(--pal-5)"></i><i style="width:10.4%;background:var(--pal-3)"></i><i style="width:3.6%;background:var(--pal-2)"></i></div>
+      <p>合併後 970 家</p>
+      <div class="srcbar" style="width:56.5%"><i style="width:64.4%;background:var(--pal-4)"></i><i style="width:5.9%;background:var(--pal-1)"></i><i style="width:4.9%;background:var(--pal-5)"></i><i style="width:18.5%;background:var(--pal-3)"></i><i style="width:6.3%;background:var(--pal-2)"></i></div>
+      <div class="noemail" style="width:4.8%"></div><p class="nolab">紅框：83 家沒有 Email，只能填網頁表單</p>
+    </div>
+    <ul class="srckey"><li><i style="background:var(--pal-4)"></i>加州登記</li><li><i style="background:var(--pal-1)"></i>德州登記</li><li><i style="background:var(--pal-5)"></i>奧勒岡登記</li><li><i style="background:var(--pal-3)"></i>各國網友回報</li><li><i style="background:var(--pal-2)"></i>大型平台（Apple、Airbnb 等）</li></ul>
+    <figcaption>美國加州、德州、奧勒岡規定資料仲介要公開登記，名單主要從這三份抄來；德州、奧勒岡的公司大多也在加州登記。算法見 <a href="lab/README.md">lab/README.md</a>。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-sec" id="exam">
+  <h2>作者寫好的 564 句檢查用回信，瀏覽器裡判讀全部一樣</h2>
+  <figure>
+    <div class="waffle" id="waffle" role="img" aria-label="564 個小方格，每格一句測試回信，依判讀結果分四組；一般電腦與瀏覽器的結果 564 句全部相同，0 句不同"></div>
+    <p class="wsame"><b>564</b> 句相同　<b>0</b> 句不同</p>
+    <ul class="wkey" id="wkey"></ul>
+    <figcaption>這 564 句是作者為了檢查規則寫的範例，在一般電腦上和在瀏覽器裡各判讀一次逐句對答案，連跑 3 次不變（<a href="lab/parity.py">parity.py</a>）。退信 5 句歸在紅色組；比例不代表真實回信。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-sec" id="money">
+  <h2>付費服務一年 39 到 129 美元，賣的就是「替你回信、追到底」</h2>
+  <figure>
+    <div class="price" role="img" aria-label="一年費用：DeleteMe 129 美元、Incogni 約 84 到 96 美元、Optery 入門 39 美元、加州 DROP 免費但限加州居民、f*ck_data_brokers 免費但要自己處理回信">
+      <div><span>DeleteMe 單人</span><span class="bar"><i style="width:80%"></i><span style="left:calc(80% + 6px)">$129</span></span></div>
+      <div><span>Incogni</span><span class="bar"><i class="rng" style="width:59.5%"></i><i style="width:52%"></i><span style="left:calc(59.5% + 6px)">$84–96</span></span></div>
+      <div><span>Optery 入門</span><span class="bar"><i style="width:24%"></i><span style="left:calc(24% + 6px)">$39</span></span></div>
+      <div class="free"><span>加州 DROP</span><span class="bar"><i class="zero"></i><span><b>$0</b>，限加州居民</span></span></div>
+      <div class="free"><span>f*ck_data_brokers</span><span class="bar"><i class="zero"></i><span><b>$0</b>＋自己回信的時間</span></span></div>
+    </div>
+    <figcaption>年費取自 DeleteMe 說明中心與比較文章（2026-12-14 經搜尋讀取，網站本身連不到）；Incogni 各來源差很多，取常見區間。<dfn>DROP</dfn> 是加州政府的免費平台。付費服務還會定期重查、代填表單。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-sec ep-note" id="note">
+  <h2>要注意</h2>
+  <ul>
+    <li>判讀規則只認英文回信。</li>
+    <li>台灣不在它的 22 個地區裡：選「其他地區」，信裡不寫條文，也沒有投訴管道。</li>
+    <li>「已刪除」是對方的說法，不是證據；規則判斷錯一句，就可能寄出不該寄的反駁信。</li>
+    <li>信件是範本，不是法律意見。</li>
+  </ul>
+</section>
+
+<section class="wrap ep-sec" data-section="ideas" id="ideas">
+  <h2>離真正的產品還差什麼</h2>
+  <ul class="gaps">
+    <li>準確度：只有測試句，沒有真實回信的統計。</li>
+    <li>寄信、讀信箱、追蹤進度要碰信箱或存資料，得做成裝在瀏覽器裡的外掛，或有一台幫你存資料的主機。</li>
+    <li>非英文的回信與更多地區的法律，例如台灣的個資法。</li>
+  </ul>
+  <h2 class="ideas-h">可以拿它做什麼</h2>
+  <div class="idea"><h3>Gmail 側欄的「推託偵測」<span class="effort">一個月</span></h3><p>打開仲介的回信，側欄就蓋章並備好回覆；規則跑在本機，賣一次性買斷。</p></div>
+  <div class="idea"><h3>替家人代辦的小型服務<span class="effort">長期</span></h3><p>有使用者想替親友一起處理（<a href="https://github.com/gary23w/f-ck_data_brokers/issues/47">使用者回報 #47</a>），原作者也在賣代辦服務；定價可壓在 DeleteMe 家庭方案（年 329 美元）一半以下。</p></div>
+  <div class="idea"><h3>台灣個資法版的刪除信<span class="effort">一個週末</span></h3><p>加上個資法第 3 條（請求刪除）與中文回信規則，可以提交回原專案。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details id="research"><summary><b>原型怎麼決定的</b><span>9 個來源、3 個構想，選了回信解碼器</span></summary><div class="body">
+    <p>為什麼做這個：這個專案的使用者跑了幾天，卡在「這封回信是什麼意思、該回哪一件」（<a href="https://github.com/gary23w/f-ck_data_brokers/issues/115">issue #115</a>）。先讀了這個專案的 62 則 issue、Hacker News 上的 Show HN 討論（262 分、60 則留言），再查付費去個資服務的價格與加州官方的 DROP。整理出三種人：看不懂回信的、不會用終端機寄信的、想替家人代辦或乾脆付錢的。</p>
+    <table class="stack"><thead><tr><th>構想</th><th>給誰用來做什麼</th><th>依據</th><th>需求／做得出來／想玩</th></tr></thead><tbody>
+      <tr><td><b>回信解碼器（選）</b></td><td>貼上回信，看懂推託、拿到下一封信</td><td>HN 討論、#115、#97、issue 列表</td><td>5／5／4</td></tr>
+      <tr><td>免終端機寄信頁</td><td>填資料，一次產生幾百封刪除信</td><td>#52、HN、DeleteMe 價格</td><td>4／4／3</td></tr>
+      <tr><td>家庭代辦看板</td><td>多個人的請求進度一頁追</td><td>#47、DeleteMe、Incogni</td><td>3／2／3</td></tr>
+    </tbody></table>
+    <p>選回信解碼器，因為判讀規則是這個專案最常被修、也最有價值的部分，而且是純 Python，可以原封不動搬進瀏覽器。完整紀錄：<a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+  </div></details>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>564 句對答案、載入時間、怎麼重跑</span></summary><div class="body">
+    <p>2026-12-14 在雲端工作區實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-015-data-brokers/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    <ul>
+      <li>原專案：commit <code>0f32287</code>（2026-12-13），版本 1.0.0；原專案自己的回信測試 28 個全過（CPython 3.13.18）。</li>
+      <li><a href="lab/record_cases.py">record_cases.py</a>：跑原專案的 test_replies.py，把每次判讀的輸入與結果錄下來：2,116 次呼叫，不重複 564 句。</li>
+      <li><a href="lab/parity.py">parity.py</a>：在 Headless Chromium 160 裡載入 Pyodide 314.0.8，同樣 564 句逐句比對：564 相同、0 不同。各跑 3 次取中位數：Pyodide 啟動 1,638 毫秒（本機檔案，不含網路下載）、載入原專案 458 毫秒、判讀全部 564 句 116 毫秒（平均一句約 0.2 毫秒）。</li>
+      <li>頁面上的原型呼叫的是原專案的 <code>replies.classify</code>、<code>replies.their_ref</code>、<code>templates.first_letter／answer_letter／reminder_letter／final_notice</code>；接線程式是 <a href="decoder.py">decoder.py</a>（約 90 行，只負責把結果轉成 JSON，以及找出是哪幾個字觸發判讀）。螢光筆是照 classify 的比對順序重走一次找出來的，屬於近似重現：判讀結果本身一律以 classify 為準。</li>
+      <li>互動測試 <a href="lab/qa_check.py">lab/qa_check.py</a>：用範例資料走完整個流程，下載 .eml 並檢查內容。</li>
+    </ul>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>不想用網頁，就在自己電腦用原專案</span></summary><div class="body">
+    <div class="codehead"><span>安裝並打開選單（需要 Python 3.8 以上；本集實測的是 2026-12-13 的版本，加 ==1.0.0.post202612132117 可以裝到同一版）</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+    <pre id="c1">pip install fuck-data-brokers
+fuck-data-brokers</pre>
+    <div class="codehead"><span>只用它的回信判讀（本集實測過）</span><button type="button" class="copybtn" data-copy="c2">複製</button></div>
+    <pre id="c2">from fuck_data_brokers import replies
+replies.classify("To proceed, please send a copy of your passport.")
+# → 'wants_id'</pre>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>MIT 可商用；跟付費服務、加州 DROP 比較</span></summary><div class="body">
+    <p>程式是 MIT 授權（LICENSE 原文），可以免費商用、改寫、包進付費產品；Pyodide 是 MPL-2.0，原封不動附上即可。名單資料來自美國各州的公開登記冊與社群回報，地址會失效（issue 裡常有退信回報）。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>費用</th><th>誰適合</th><th>代價</th></tr></thead><tbody>
+      <tr><td>f*ck_data_brokers</td><td>免費</td><td>願意自己回信的人</td><td>終端機、自己寄信、自己判讀回信</td></tr>
+      <tr><td>加州 DROP</td><td>免費</td><td>加州居民</td><td>只涵蓋在加州登記的仲介</td></tr>
+      <tr><td>DeleteMe／Incogni／Optery</td><td>一年 39–129 美元</td><td>想交給別人處理的人</td><td>要把個資交給服務商</td></tr>
+    </tbody></table>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>同樣「資料不上傳」的前幾集</span></summary><div class="body">
+    <ul>
+      <li><a href="../ep-001-rembg/">第 001 集 rembg</a>：同樣是把開源工具搬進瀏覽器，照片不上傳就能去背；兩集合起來就是「隱私工具不必有伺服器」。</li>
+      <li><a href="../ep-013-unkernel/">第 013 集 unkernel</a>：連 Linux 核心都能在瀏覽器裡跑；Pyodide 是同一條路上更成熟的一站。</li>
+      <li><a href="https://privacy.ca.gov/drop/">加州 DROP</a>：住加州的人先用這個，原專案也會提醒。</li>
+      <li><a href="https://pyodide.org/">Pyodide 官網</a>：想把自己的純 Python 工具搬上網頁時從這裡開始。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>12 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/gary23w/f-ck_data_brokers">gary23w/f-ck_data_brokers</a>：原始碼、LICENSE（MIT）、README（2026-12-14 clone，commit 0f32287）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:gary23w/f-ck_data_brokers">GitHub API</a>：6,114 星、建立於 2026-11-26（2026-12-14 查）</li>
+    <li><a href="https://pypi.org/project/fuck-data-brokers/">PyPI fuck-data-brokers</a>：1.0.0 系列，最新上傳 2026-12-13</li>
+    <li><a href="https://news.ycombinator.com/item?id=50658191">Show HN: Fuck_data_brokers.py</a>：2026-11-26，262 分、60 則留言（2026-12-14 由 HN API 讀取）</li>
+    <li><a href="https://github.com/gary23w/f-ck_data_brokers/issues/115">issue #115</a>、<a href="https://github.com/gary23w/f-ck_data_brokers/issues/97">#97</a>、<a href="https://github.com/gary23w/f-ck_data_brokers/issues/52">#52</a>、<a href="https://github.com/gary23w/f-ck_data_brokers/issues/47">#47</a>（2026-12-14 讀取）</li>
+    <li><a href="https://help.joindeleteme.com/hc/en-us/articles/26605377008531-How-much-does-a-DeleteMe-Subscription-cost">DeleteMe 說明中心：訂閱價格</a>（2026-12-14 透過搜尋讀取）</li>
+    <li><a href="https://stateofsurveillance.org/guides/basic/incogni-vs-deleteme/">Incogni vs DeleteMe: Prices, Coverage</a>（2026-12-14 透過搜尋讀取）</li>
+    <li><a href="https://allaboutcookies.org/deleteme-vs-optery">DeleteMe vs. Optery 2026</a>（2026-12-14 透過搜尋讀取）</li>
+    <li><a href="https://privacy.ca.gov/2026/10/drop-faq-blog/">CalPrivacy：DROP FAQ</a>（2026-10；2026-12-14 透過搜尋讀取）</li>
+    <li><a href="https://cppa.ca.gov/data_broker_registry/">加州資料仲介登記冊</a>：原專案名單的主要來源</li>
+    <li><a href="https://github.com/pyodide/pyodide">Pyodide</a> 314.0.8（npm，MPL-2.0）</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 精選配色第 3 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>015</i>開源探索誌｜f*ck_data_brokers</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-14。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script src="../vendor/pyodide-314.0.8/pyodide.js"></script>
+<script>
+{
+// 共用小工具：保留
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+// 步驟圖：<g class="st" data-s="N">、<li data-n="N">；從第 1 步（兩格）開始，讀者按「下一步」讓圖長大；不自動播放
+{const $=id=>document.getElementById(id),groups=[...document.querySelectorAll("#mechSvg .st")],caps=[...document.querySelectorAll("#mCaps li")],N=caps.length;let step=1;
+ const go=k=>{step=Math.max(1,Math.min(N,k));groups.forEach(g=>{const s=+g.dataset.s;g.classList.toggle("off",s>step);g.classList.toggle("now",s===step&&step<N)});caps.forEach(li=>li.classList.toggle("on",+li.dataset.n===step));$("mPos").textContent=`${step} / ${N}`;$("mPrev").disabled=step===1;$("mNext").disabled=step===N};
+ if(N){$("mPrev").addEventListener("click",()=>go(step-1));$("mNext").addEventListener("click",()=>go(step+1));go(1);window.__mech={go,get step(){return step}}}}
+// ↓ 本集的 Demo 程式：回信解碼器（Pyodide 跑 f*ck_data_brokers 原本的 Python）
+{
+const $=id=>document.getElementById(id);
+const PLACE_ZH={california:"美國加州",new_jersey:"美國紐澤西州",us_other:"美國其他州",quebec:"加拿大魁北克",canada_other:"加拿大（魁北克以外）",eu:"歐盟、挪威、冰島、列支敦斯登",uk:"英國",brazil:"巴西",australia:"澳洲",switzerland:"瑞士",mexico:"墨西哥",south_africa:"南非",japan:"日本",chile:"智利",argentina:"阿根廷",colombia:"哥倫比亞",ecuador:"厄瓜多",peru:"秘魯",uruguay:"烏拉圭",israel:"以色列",india:"印度",turkey:"土耳其",other:"其他地區（含台灣）"};
+const KIND={
+  done:{zh:"說已刪除",g:"close",en:"done",say:"對方說刪掉了。這是他們的說法、不是證據，但就是你要的答案：這件可以結案，過幾個月再查一次。"},
+  no_record:{zh:"說查無資料",g:"close",en:"no record",say:"對方說手上沒有你的資料。結案，少一家。"},
+  received:{zh:"只是收到了",g:"wait",en:"received",say:"自動回覆「我們收到了」，還沒有處理。法定期限照算；到期沒下文，就寄下面這封催促信。"},
+  unclear:{zh:"看不出來",g:"wait",en:"unclear",say:"規則判斷不出這封信的意思。自己讀一遍；如果要你點連結或交證件，先別照做。"},
+  click_link:{zh:"要你點連結",g:"push",en:"click link",say:"對方要你點連結確認。先看連結是不是對方自己的網域，是才點，而且要快，有些幾小時就失效。原專案不會替你點。"},
+  wants_details:{zh:"要更多個資",g:"push",en:"wants details",say:"對方要你先給更多個資（生日、地址），才肯刪他手上的個資。下面這封回覆請他用已有的資料處理，或說明哪一項真的必要。"},
+  use_form:{zh:"叫你去填表",g:"push",en:"use form",say:"對方要你改用網頁表單。你已經用書面寄給他們公布的隱私信箱了；下面這封請他照信處理，或說出依據哪條規定不收 Email。"},
+  moved:{zh:"叫你改寄",g:"push",en:"moved",say:"對方要你改寄到別的信箱。只相信對方自己網域的地址；其他網域的地址先到他們官網確認。"},
+  wants_id:{zh:"要你交證件",g:"no",en:"wants ID",say:"對方要護照或駕照。賣個資的公司想要更多個資：下面這封婉拒，請他用已提供的資料處理，至少先停止販售。"},
+  refused:{zh:"拒絕",g:"no",en:"refused",say:"對方拒絕了。回一次；再拒絕，就寄最後通知，說明會向主管機關投訴。"},
+  bounced:{zh:"信被退回",g:"no",en:"bounced",say:"信被退回，對方根本沒收到。去他們官網找隱私信箱或表單。"}
+};
+// 範例回信：措辭取自原專案 tests/test_replies.py（MIT）
+const SAMPLES=[
+  ["要護照","To proceed, please send a copy of your passport."],
+  ["叫你填表","In order to process your privacy request, please fill out the appropriate form at the link below. We do not accept privacy requests via email. Please see our Privacy Policy for more information."],
+  ["查無資料？","We were unable to locate any records matching the information you provided. Please provide your date of birth and current address so we can search again."],
+  ["處理了？","We have processed your opt-out request. We retain your information for other purposes and have not deleted it."],
+  ["只限加州","These rights apply only to residents of California. Because you live elsewhere, we will not be taking action on your request."],
+  ["自動回覆","Please type your reply above this line. Hi, We have received your Ticket Request 000000 and we will get back to you after our review has been completed. If you have any additional information or context to add to your request below, feel free to reply to this thread. We will be in touch soon!"],
+  ["說刪了","Your information has been deleted from our systems."]
+];
+const S={py:null,brokers:[],key:null,ref:null,letters:{},last:null,ready:false};
+window.__fdb=S;
+const status=t=>{$("status").textContent=t};
+const err=t=>{const e=$("err");e.hidden=!t;e.textContent=t||""};
+const rnd=()=>"req-"+Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(16).padStart(2,"0")).join("");
+const profile=()=>({name:$("pName").value.trim(),email:$("pEmail").value.trim(),place:$("pPlace").value||"other",city:"",country:""});
+const broker=()=>S.brokers.find(b=>b[0]===S.key);
+function checkProfile(){
+  const p=profile();
+  if(!/[A-Za-zÀ-ɏ]/.test(p.name))return "先在「2 你和對方」填你的英文全名（信是寄給外國公司的）。";
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email))return "Email 的格式不對，例如 you@example.com。";
+  if(!S.key)return "先在「2 你和對方」選一家公司。";
+  return "";
+}
+function refresh(){
+  const ok=S.ready;
+  $("btnFirst").disabled=!ok;$("btnSample").disabled=!ok;$("btnDecode").disabled=!ok;
+}
+// 搜尋公司
+function search(){
+  const q=$("bq").value.trim().toLowerCase(),ul=$("bHits");ul.textContent="";
+  if(!q||!S.ready)return;
+  const hits=S.brokers.filter(b=>b[1].toLowerCase().includes(q)).slice(0,8);
+  if(!hits.length){const li=document.createElement("li");li.textContent="找不到，換個寫法（只收在美國各州登記，或社群回報過的公司）。";li.style.fontSize="14px";ul.append(li);return}
+  for(const b of hits){
+    const li=document.createElement("li"),bt=document.createElement("button");
+    bt.type="button";bt.setAttribute("aria-pressed",String(b[0]===S.key));
+    const n=document.createElement("span");n.textContent=b[1];
+    const sm=document.createElement("small");sm.textContent=b[2]?b[2]:"沒有 Email，只能填網頁表單";
+    bt.append(n,sm);bt.addEventListener("click",()=>pick(b[0]));li.append(bt);ul.append(li);
+  }
+}
+function pick(key){
+  S.key=key;const b=broker();S.ref=rnd();S.letters={};$("firstOut").hidden=true;
+  const p=$("bPicked");p.textContent="";
+  const nb=document.createElement("b");nb.textContent=b[1];p.append("已選：",nb," ");
+  if(b[2]){const s=document.createElement("span");s.textContent="（"+b[2]+"）";p.append(s)}
+  else{const s=document.createElement("span");s.textContent="：沒有公布 Email，信寫好要貼到它的網頁表單 ";p.append(s);if(b[3]&&/^https?:\/\//.test(b[3].split(/[;\s]/)[0])){const a=document.createElement("a");a.href=b[3].split(/[;\s]/)[0];a.textContent="打開它的隱私頁";a.rel="noopener";p.append(a)}}
+  [...$("bHits").querySelectorAll("button")].forEach(x=>x.setAttribute("aria-pressed",String(x.querySelector("span").textContent===b[1])));
+  err("");redo();
+}
+function sentStamp(){const v=$("sentAt").value;const t=v?Date.parse(v+"T12:00:00Z"):Date.now()-20*864e5;return Math.floor(t/1000)}
+function call(fn,...args){return JSON.parse(S.py.globals.get(fn)(...args))}
+function writeFirst(){
+  const m=checkProfile();if(m){err(m);return null}
+  err("");
+  const r=call("first",JSON.stringify(profile()),S.key,S.ref);
+  S.letters.first={to:broker()[2],subject:r.subject,body:r.body};
+  $("firstH").textContent="第一封信："+r.law+"（對方通常有 "+r.days+" 天回覆）";
+  $("firstPre").textContent="Subject: "+r.subject+"\n\n"+r.body;
+  $("firstMail").href=mailto(S.letters.first);
+  const tip=$("firstTip");tip.hidden=!r.tips.length;tip.textContent=r.tips.length?"原專案給你這個地區的提醒："+r.tips[0]:"";
+  $("firstOut").hidden=false;return r;
+}
+function mailto(l){return "mailto:"+encodeURIComponent(l.to||"")+"?subject="+encodeURIComponent(l.subject)+"&body="+encodeURIComponent(l.body)}
+function eml(l){
+  const enc=s=>"=?UTF-8?B?"+btoa(unescape(encodeURIComponent(s)))+"?=";
+  return ["To: "+(l.to||""),"From: "+profile().email,"Subject: "+enc(l.subject),"MIME-Version: 1.0","Content-Type: text/plain; charset=UTF-8","Content-Transfer-Encoding: 8bit","X-Unsent: 1","",l.body.replace(/\r?\n/g,"\r\n")].join("\r\n");
+}
+function download(which){
+  const l=S.letters[which];if(!l)return;
+  const blob=new Blob([eml(l)],{type:"message/rfc822"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=S.ref+"-"+which+".eml";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function highlight(text,hit){
+  const box=$("replyShow");box.textContent="";
+  if(!hit){box.textContent=text;return false}
+  const re=new RegExp(hit.split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("\\s+"),"i");
+  const m=re.exec(text);
+  if(!m){box.textContent=text;return false}
+  const mk=document.createElement("mark");mk.textContent=m[0];
+  box.append(text.slice(0,m.index),mk,text.slice(m.index+m[0].length));return true;
+}
+function decode(auto,quiet){
+  const text=$("reply").value;
+  if(!text.trim()){err("先把回信貼進上面的框，或點一個範例。");return}
+  err("");
+  const ok=!checkProfile();
+  let subject="";
+  if(ok){const first=call("first",JSON.stringify(profile()),S.key,S.ref);subject=first.subject;S.letters.first=S.letters.first||{to:broker()[2],subject:first.subject,body:first.body}}
+  const r=call("decode",text,JSON.stringify(profile()),ok?S.key:"",S.ref||"req-00000000",sentStamp(),subject);
+  S.last=r;const k=KIND[r.kind]||KIND.unclear;
+  $("exTag").hidden=!auto;
+  const st=$("stamp");st.dataset.g=k.g;st.textContent="";st.append(k.zh);const sm=document.createElement("small");sm.textContent=k.en;st.append(sm);
+  st.classList.remove("hit");void st.offsetWidth;st.classList.add("hit");
+  const mean=$("mean");mean.textContent=k.say;const o=document.createElement("span");o.className="orig";o.textContent="原專案的說法："+r.meaning;mean.append(o);
+  const marked=highlight(text,r.hit);
+  $("meta").textContent=(marked?"螢光筆＝觸發這個判讀的字。":"這次判讀沒有對應到單一句子。")+(r.their_ref?"對方的案件編號："+r.their_ref+"（回信時附上）。":"")+"判讀耗時 "+r.ms.toFixed(1)+" 毫秒。";
+  const next=r.letter;
+  $("nextNeed").hidden=!(r.needs_letter&&!next);
+  if(next){
+    S.letters.next={to:broker()[2],subject:next[0],body:next[1]};
+    $("nextH").textContent=r.kind==="received"||r.kind==="unclear"?"到期沒下文時寄的催促信":"下一封：照這封回";
+    $("nextPre").textContent="Subject: "+next[0]+"\n\n"+next[1];$("nextMail").href=mailto(S.letters.next);
+  }else{
+    delete S.letters.next;
+    $("nextH").textContent=r.needs_letter?"下一封：要寄一封回覆":(r.kind==="done"||r.kind==="no_record"?"不用回信，這件結案。":"這種回信不用寄信回覆，照上面的建議自己處理。");
+    $("nextPre").textContent="";
+  }
+  $("nextBtns").hidden=!next;$("nextPre").hidden=!next;
+  if(r.final){S.letters.final={to:broker()[2],subject:r.final[0],body:r.final[1]};$("finalPre").textContent="Subject: "+r.final[0]+"\n\n"+r.final[1];$("finalOut").hidden=false}
+  else{delete S.letters.final;$("finalOut").hidden=true}
+  $("out").hidden=false;
+  if(!auto&&!quiet&&matchMedia("(max-width:760px)").matches)$("out").scrollIntoView({block:"start",behavior:"smooth"});
+}
+// 資料填好或改了：已經有判讀結果就重寫回覆
+function redo(){if(!S.ready||!S.last||$("out").hidden)return;const had=!!S.letters.next;decode(!$("exTag").hidden,true);$("goNext").hidden=!(S.letters.next&&matchMedia("(max-width:760px)").matches)}
+["pName","pEmail"].forEach(id=>$(id).addEventListener("input",redo));$("pPlace").addEventListener("change",redo);$("sentAt").addEventListener("change",redo);
+// 中文輸入法：選字期間不觸發搜尋
+let composing=false;
+$("bq").addEventListener("compositionstart",()=>composing=true);
+$("bq").addEventListener("compositionend",()=>{composing=false;search()});
+$("bq").addEventListener("input",()=>{if(!composing)search()});
+$("btnFirst").addEventListener("click",writeFirst);
+$("btnDecode").addEventListener("click",()=>decode(false));
+$("btnSample").addEventListener("click",()=>{
+  $("pName").value="Alex Example";$("pEmail").value="alex@example.com";$("pPlace").value="california";$("pPlace").dispatchEvent(new Event("change"));
+  $("bq").value="Acxiom";search();const a=S.brokers.find(b=>/^Acxiom/i.test(b[1])&&b[2]);if(a)pick(a[0]);
+  writeFirst();setSample(0);decode(false);
+});
+function setSample(i){$("reply").value=SAMPLES[i][1];[...$("samples").children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)))}
+SAMPLES.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.textContent=s[0];b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{setSample(i);if(S.ready)decode(false)});$("samples").append(b)});
+$("reply").addEventListener("input",()=>[...$("samples").children].forEach(b=>b.setAttribute("aria-pressed","false")));
+document.querySelectorAll("[data-copyto]").forEach(b=>b.addEventListener("click",async()=>{
+  const l=S.letters[b.dataset.copyto];if(!l)return;const t0=b.textContent;
+  try{await navigator.clipboard.writeText("Subject: "+l.subject+"\n\n"+l.body);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent=t0,1600)}));
+document.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",()=>download(b.dataset.dl)));
+{const d=new Date(Date.now()-20*864e5);$("sentAt").value=d.toISOString().slice(0,10)}
+// 載入 Pyodide 與原專案
+window.__qaReady=(async()=>{
+  try{
+    status("正在下載瀏覽器版 Python（約 7 MB，第一次 5–20 秒）…");
+    const t0=performance.now();
+    const py=await loadPyodide({indexURL:new URL("../vendor/pyodide-314.0.8/",location.href).href});
+    status("正在載入 f*ck_data_brokers 的規則與名單…");
+    const zip=await (await fetch("fdb-1.0.0.zip")).arrayBuffer();
+    py.unpackArchive(zip,"zip",{extractDir:"/pkg"});
+    py.runPython(await (await fetch("decoder.py")).text());
+    S.py=py;
+    const info=JSON.parse(py.globals.get("info")());
+    S.brokers=JSON.parse(py.globals.get("broker_list")());
+    const sel=$("pPlace");sel.textContent="";
+    for(const [k,en] of info.places){const o=document.createElement("option");o.value=k;o.textContent=k==="other"?PLACE_ZH[k]:(PLACE_ZH[k]||en)+"（"+en+"）";sel.append(o)}
+    sel.value="other";S.laws=info.laws;
+    const hint=()=>{$("lawHint").textContent="信裡會引用："+(S.laws[sel.value]||"")};sel.addEventListener("change",hint);hint();
+    S.ready=true;refresh();search();setSample(0);decode(true);
+    status("準備好了：f*ck_data_brokers "+info.version+"、名單 "+S.brokers.length+" 家公司，載入花了 "+((performance.now()-t0)/1000).toFixed(1)+" 秒。之後的判讀都在你的瀏覽器裡。");
+  }catch(e){status("載入失敗："+(e&&e.message||e)+"。重新整理再試一次；公司網路擋 .wasm 檔時也會這樣。");throw e}
+})();
+// 圖 2：564 句的方格，依橡皮章的四組上色、形狀也不同
+{const C=[["close",179,"結案（說已刪除 90、查無資料 89）","var(--pal-5)"],["push",69,"推託（叫你填表 30、要更多個資 23、改寄 12、點連結 4）","var(--pal-3)"],["no",98,"拒絕或要證件（要證件 70、拒絕 23、退信 5）","var(--pal-2)"],["wait",218,"還在等（只是收到了 110、看不出來 108）","var(--pal-1)"]];
+ const w=$("waffle"),k=$("wkey");
+ for(const [id,n,zh,c] of C){for(let i=0;i<n;i++){const x=document.createElement("i");x.style.background=c;x.className="g-"+id;w.append(x)}const li=document.createElement("li");const sw=document.createElement("i");sw.style.background=c;sw.className="g-"+id;li.append(sw,zh);k.append(li)}}
+}
+}
+</script>
+</body>
+</html>

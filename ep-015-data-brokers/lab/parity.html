@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>parity harness</title></head><body>
+<p id="s">載入中</p>
+<script src="../../vendor/pyodide-314.0.8/pyodide.js"></script>
+<script>
+window.__run = (async () => {
+  const t0 = performance.now();
+  const py = await loadPyodide({ indexURL: new URL('../../vendor/pyodide-314.0.8/', location.href).href });
+  const t1 = performance.now();
+  const zip = await (await fetch('../fdb-1.0.0.zip')).arrayBuffer();
+  py.unpackArchive(zip, 'zip', { extractDir: '/pkg' });
+  py.runPython(await (await fetch('../decoder.py')).text());
+  const t2 = performance.now();
+  return { py, loadMs: t1 - t0, pkgMs: t2 - t1, pyVersion: py.runPython('import sys; sys.version.split()[0]') };
+})();
+</script></body></html>
