@@ -57,3 +57,4 @@
 - 2026-12-10：unkernel（Linux 核心編成 WASM）在 Playwright 的 Chromium 158 可直接開機（JSPI 有）；磁碟映像靠 Range 分段讀，oss.py 的本機測試伺服器已補 Range。GitHub Pages 上 openDistroDisk 的整包預取會中斷並印 console 錯誤，用 { prefetch: false } 只分段讀。Pages 會壓縮 .wasm：13 MB 核心實際只下載約 7 MB，頁面寫下載量要用線上實測值。
 - 2026-12-11：Rust 專案要做瀏覽器 Demo 時，不要把整個指令引擎（含幾何、繪圖）編成 WASM：FieldCraft 整包 25 分鐘、294 MB；只取 model／mesh／solver 三個 crate 加 70 行包裝，2 分鐘、3.6 MB，結果跟官方 CLI 相差 1e-11。先用同一份包裝編原生版對答案，再編 wasm32。cargo 抓大型 git 依賴用 CARGO_NET_GIT_FETCH_WITH_CLI=true；大 crate 平行編譯會 OOM，用 -j 2～3。官方發行版 CLI 的 MCP batch 工具可當原生對照組。
 - 2026-12-11：2026-12-12 起主要 Demo 是產品原型：先做 2b 原型調查（≥6 個真實來源、要有使用者的聲音和競品），三個構想都要引用來源，再做；降級一週最多一次。
+- 2026-12-14：純 Python、零依賴的專案用 Pyodide（npm pyodide 314.x，放 vendor/pyodide-<版本>/，約 13 MB、gzip 後約 6.5 MB）就能原封不動在瀏覽器跑，不必重寫；用 unpackArchive 解開原專案 zip，再用 spy 包住原函式錄下它自己測試的輸入當對答案的題庫（564/564）。注意 replies.their_ref(text, ours) 的 ours 要的是小寫化後的文字，傳原文會漏抓。
