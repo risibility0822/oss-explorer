@@ -60,3 +60,5 @@
 - 2026-12-14：純 Python、零依賴的專案用 Pyodide（npm pyodide 314.x，放 vendor/pyodide-<版本>/，約 13 MB、gzip 後約 6.5 MB）就能原封不動在瀏覽器跑，不必重寫；用 unpackArchive 解開原專案 zip，再用 spy 包住原函式錄下它自己測試的輸入當對答案的題庫（564/564）。注意 replies.their_ref(text, ours) 的 ours 要的是小寫化後的文字，傳原文會漏抓。
 - 2026-12-15：Rust 工作區裡的幾個 crate 要單獨編 WASM 時，包裝 crate 放在工作區外、用 path 依賴，但一定要複製原工作區的 Cargo.lock 和 [patch] 段，不然會抓到不相容的新版依賴（PdfCraft 的 hayro-syntax）；依賴裡有 wasm-bindgen 時，從 GitHub Releases 下載同版本的 wasm-bindgen CLI（musl 版）最快。pdf.js 6 沒有 convertToViewportRectangle，用 viewport.transform 自己換算座標；全站 button 有 min-height:44px，疊在預覽上的定位按鈕要設 min-height:0。
 - 2026-12-15：自製測試樣本要先渲染看一眼再定答案：樣本 06 原本以為是「表格淺灰底」，其實淺灰不透明框畫在字之後把字蓋住了，答案標反；改正後反而找到 PdfCraft 的真漏洞（只把對比低於 3 的框算蓋住）。
+- 2026-12-16：純 JavaScript 寫的小模型（tiny-voca js/）不用 onnxruntime：放 Web Worker 裡直接 esbuild 打包、模型檔放本集資料夾即可；固定 seed 時瀏覽器與 Node 輸出逐位元組相同，可當最強的對答案。faster-whisper 1.2.1 配新版 PyAV 會在 decode_audio 丟 metadata_errors TypeError，自己用 wave＋scipy resample_poly 讀 WAV 傳 numpy 陣列即可。
+- 2026-12-16：impeccable 會把 padding 用 clamp() 的容器誤判 cramped-padding，Demo 舞台的 padding 寫固定 px（手機用 media query 另設）就消失。原型的選單預設值一定要在選項清單裡（角色語速 1.1 不在 0.85/1/1.15 清單時，畫面顯示「慢」但實際是快）。
