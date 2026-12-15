@@ -1,5 +1,5 @@
 {
- "episodeCount": 15,
+ "episodeCount": 16,
  "domainCounts": {
   "AI 模型與推論": 1,
   "好玩・怪奇・創意程式・藝術": 1,
@@ -13,15 +13,16 @@
   "多媒體": 1,
   "地圖與地理空間": 1,
   "硬體・IoT・嵌入式・機器人": 1,
-  "科學・數學・生醫・氣候": 1
+  "科學・數學・生醫・氣候": 1,
+  "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "多媒體",
   "地圖與地理空間",
   "硬體・IoT・嵌入式・機器人",
   "開發者工具",
   "科學・數學・生醫・氣候",
-  "隱私・安全・網路"
+  "隱私・安全・網路",
+  "生產力・知識管理・桌面 App"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -38,27 +39,10 @@
   "https://github.com/arwidcool/BetterSPICE",
   "https://github.com/pithings/unkernel",
   "https://github.com/tangency-labs/fieldcraft",
-  "https://github.com/gary23w/f-ck_data_brokers"
+  "https://github.com/gary23w/f-ck_data_brokers",
+  "https://github.com/storytold/pdfcraft"
  ],
  "pool": [
-  {
-   "name": "MediaPipe",
-   "url": "https://github.com/google-ai-edge/mediapipe",
-   "domain": "AI 模型與推論",
-   "why": "瀏覽器手勢／姿勢偵測，模型在 GCS"
-  },
-  {
-   "name": "BiRefNet",
-   "url": "https://github.com/ZhengPeng7/BiRefNet",
-   "domain": "AI 模型與推論",
-   "why": "MIT 授權的高解析去背，可跟 rembg 做組合技"
-  },
-  {
-   "name": "forge",
-   "url": "https://github.com/antoinezambelli/forge",
-   "domain": "AI 應用與 Agent 框架",
-   "why": "讓本機小模型的 tool-calling 變可靠（MIT，2.3k ★），需要能在 CPU 跑的小模型才能 Demo"
-  },
   {
    "name": "cocoindex-code",
    "url": "https://github.com/cocoindex-io/cocoindex-code",
@@ -280,11 +264,29 @@
    "url": "https://github.com/iamajmeena/neonclipping",
    "domain": "多媒體",
    "why": "貼連結出直式字幕短片（AGPL-3.0）；需要連得到 YouTube"
+  },
+  {
+   "name": "Indra OCR",
+   "url": "https://github.com/datalab-to/indra",
+   "domain": "AI 模型與推論",
+   "why": "1M 參數、CPU 就能跑的 OCR（程式 Apache-2.0，模型 OpenRAIL-M 有使用限制），10 月建立 2.1k 星；可接本集補掃描檔"
+  },
+  {
+   "name": "weavon",
+   "url": "https://github.com/weavon/weavon",
+   "domain": "生產力・知識管理・桌面 App",
+   "why": "Rust 重寫的 Pandoc 相容轉檔器（MIT/Apache），11 月建立 1.3k 星；可試編 WASM 做瀏覽器轉檔"
+  },
+  {
+   "name": "Jantt",
+   "url": "https://github.com/AhmadHassan-BTed/Jantt",
+   "domain": "生產力・知識管理・桌面 App",
+   "why": "免費開源甘特圖與路線圖（MIT），8 月底建立 6.2k 星"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-14T07:54:25+08:00",
- "nextHint": "第 016 集：生產力或桌面 App，找一個這個月剛發布、全世界在討論的新工具，做成能帶走結果的原型",
+ "lastRunAt": "2026-12-15T08:08:29+08:00",
+ "nextHint": "第 017 集：AI 模型或創意程式，找一個這個月剛發布、CPU 就能跑的新模型，做成能帶走結果的原型",
  "feedback": {},
  "starNotes": []
 }

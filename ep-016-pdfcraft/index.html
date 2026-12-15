@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #016｜PDF 上的黑框底下還有字嗎？寄出前在瀏覽器裡檢查並真的刪掉（PdfCraft）</title>
+<meta name="description" content="9 月底誕生、2.3 萬星的純 Rust PDF 編輯器 PdfCraft 內建「找假塗黑」引擎。我們把它編成 WebAssembly 做成「塗黑健檢」：丟進 PDF 就標出黑框底下還讀得到的字，一鍵真的刪掉再下載，檔案不上傳。">
+<meta property="og:title" content="開源探索誌 #016｜PDF 上的黑框底下還有字嗎？寄出前在瀏覽器裡檢查並真的刪掉（PdfCraft）">
+<meta property="og:description" content="9 月底誕生、2.3 萬星的純 Rust PDF 編輯器 PdfCraft 內建「找假塗黑」引擎。我們把它編成 WebAssembly 做成「塗黑健檢」：丟進 PDF 就標出黑框底下還讀得到的字，一鍵真的刪掉再下載，檔案不上傳。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-016-pdfcraft/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-016-pdfcraft/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 6 組：色1 #264653、色2 #2a9d8f、色3 #e9c46a、色4 #f4a261、色5 #e76f51。重點色＝第 2 色、舞台＝第 3 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#008074,#2a9d8f);
+  --accent-ink:light-dark(#007469,#3aa99a);
+  --accent-soft:light-dark(#d3f3ed,#0a332d);
+  --stage:light-dark(#f3edde,#2f291a);
+  --pal-1:light-dark(#264653,#557785);
+  --pal-1-ink:light-dark(#264653,#789ba9);
+  --pal-1-soft:light-dark(#e1eef3,#212d33);
+  --pal-1-mark:light-dark(#cfeaf6,#264653);
+  --pal-2:light-dark(#23988b,#2a9d8f);
+  --pal-2-ink:light-dark(#00776c,#36a697);
+  --pal-2-soft:light-dark(#d3f3ed,#0a332d);
+  --pal-2-mark:light-dark(#abf6e9,#005951);
+  --pal-3:light-dark(#a88424,#e9c46a);
+  --pal-3-ink:light-dark(#856500,#e9c46a);
+  --pal-3-soft:light-dark(#f5ead1,#352a0e);
+  --pal-3-mark:light-dark(#fee2a1,#614900);
+  --pal-4:light-dark(#c47633,#f4a261);
+  --pal-4-ink:light-dark(#a25603,#f4a261);
+  --pal-4-soft:light-dark(#fee6d5,#3c2514);
+  --pal-4-mark:light-dark(#ffddc5,#713f11);
+  --pal-5:light-dark(#db6547,#e76f51);
+  --pal-5-ink:light-dark(#b74427,#ea7253);
+  --pal-5-soft:light-dark(#ffe4dd,#3f231c);
+  --pal-5-mark:light-dark(#ffdbd2,#763929);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 公文與塗黑：黑色墨條、修正液、麥克筆劃掉、X 光看片。假塗黑就是「畫了一條黑框，字還躺在下面」，拿到看片燈下就透出來。
+   COLOR:   SlideHelper 第 6 組。青綠（第 2 色）＝透出來的字、按鈕與「已真的刪掉」；珊瑚紅（第 5 色）＝還讀得到的洩漏；深藍灰（第 1 色）＝真塗黑的墨塊；黃（第 3 色）＝公文紙舞台。
+   TYPE:    系列字型不變。透出來的原文用宋體斜放在黑框上，像 X 光片上的字；其他都是內文黑體。
+   LAYOUT:  product（草稿 A 改）：原型佔第一屏，左邊是頁面預覽（看片燈），右邊是洩漏清單與「真的刪掉」按鈕，手機上清單在預覽下面。唯一大膽的地方：預覽上的「透視」開關，把黑框底下的字直接印在框上。
+   CHECKED: 沒有奶油底＋赤陶色（舞台是公文黃但重點是青綠）、沒有卡片側邊色條、沒有漸層、沒有全大寫小標與「·」串字、連結不加箭頭、不用 01／02 假編號；只有一個動態（透視時字浮現），尊重 reduced-motion。 */
+#demo [hidden]{display:none!important}
+#demo{padding-top:8px;padding-bottom:8px}
+.demo-stage{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding-top:clamp(16px,3vw,28px);padding-bottom:clamp(16px,3vw,28px);padding-left:clamp(16px,3vw,28px);padding-right:clamp(16px,3vw,28px)}
+.demo-name{font-family:var(--head);font-size:clamp(24px,3vw,30px);line-height:1.3;margin:0}
+.demo-pitch{margin:4px 0 0;font-size:16px}
+.demo-why{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.demo-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:stretch;margin-top:16px}
+.demo-drop{display:grid;place-items:center;text-align:center;min-height:96px;padding-top:12px;padding-bottom:12px;padding-left:14px;padding-right:14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-size:16px}
+.demo-drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.demo-drop b{display:block;font-size:17px}
+.demo-drop small{color:var(--mute);font-size:14px}
+.demo-side{display:grid;gap:8px;align-content:start;min-width:12em}
+#demo input[type=password]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;padding-top:9px;padding-bottom:9px;padding-left:10px;padding-right:10px;min-height:44px;width:100%;box-sizing:border-box}
+#demo label.pw{display:grid;gap:3px;font-size:14px;color:var(--mute)}
+#demo :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px;border-radius:10px;border:1px solid var(--accent-ink);background:var(--bg);color:var(--accent-ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.demo-btn.go{background:var(--accent-ink);color:var(--bg)}
+.demo-btn:disabled{opacity:.5;cursor:not-allowed}
+.demo-status{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.demo-err{margin:8px 0 0;color:var(--risk);font-weight:600;font-size:15px}
+.demo-out{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,28px);margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.demo-viewbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.demo-viewbar .lab{font-size:14px;color:var(--mute)}
+.demo-xray{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-top:6px;padding-bottom:6px;padding-left:12px;padding-right:12px;border-radius:22px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.demo-xray[aria-pressed=true]{background:var(--pal-1);color:var(--bg);border-color:var(--pal-1)}
+.demo-pages{display:grid;gap:14px;max-height:560px;overflow:auto;padding-top:12px;padding-bottom:12px;padding-left:12px;padding-right:12px;background:var(--pal-1-soft);border-radius:10px}
+.demo-page{position:relative;margin:0 auto;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.demo-page canvas{display:block;width:100%;height:auto}
+.demo-page .pno{position:absolute;right:6px;bottom:6px;font-size:13px;color:var(--mute);background:var(--bg);padding:0 6px;border-radius:4px}
+.demo-hit{position:absolute;min-height:0;min-width:0;border:2px dashed var(--pal-5);border-radius:2px;cursor:pointer;background:transparent;padding:0}
+.demo-hit.sel{box-shadow:0 0 0 3px var(--pal-5-mark)}
+.demo-hit .see{position:absolute;left:-2px;top:-2px;font-family:var(--head);font-weight:700;font-size:13px;line-height:1.25;color:var(--pal-5-ink);background:var(--bg);border:1px solid var(--pal-5);padding-top:1px;padding-bottom:1px;padding-left:5px;padding-right:5px;border-radius:3px;white-space:nowrap;opacity:0;pointer-events:none;z-index:1}
+.xray .demo-hit .see{opacity:1}
+.demo-hit .no{position:absolute;right:-10px;top:-10px;min-width:20px;height:20px;border-radius:10px;background:var(--pal-5-ink);color:var(--bg);font-family:var(--disp);font-weight:800;font-size:13px;line-height:20px;text-align:center;pointer-events:none}
+.demo-hit.done .no{background:var(--pal-2-ink)}
+.demo-hit::after{content:"";position:absolute;inset:-3px}
+.demo-list .n{font-family:var(--disp);font-weight:800;color:var(--pal-5-ink);margin-right:4px}
+.pwbox summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:32px;display:flex;align-items:center}
+.pwbox label{margin-top:4px}
+@media (prefers-reduced-motion:no-preference){.demo-hit .see{transition:opacity .25s ease-out}}
+.demo-hit.done{border-style:solid;border-color:var(--pal-2)}
+.demo-verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin:0 0 12px}
+.demo-count{font-family:var(--disp);font-weight:800;font-size:44px;line-height:1;color:var(--pal-5-ink)}
+.demo-count.ok{color:var(--pal-2-ink)}
+.demo-verdict p{margin:0;font-size:16px}
+.demo-list{display:grid;gap:6px;margin:0;padding:0;list-style:none;max-height:360px;overflow:auto}
+.demo-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding-top:8px;padding-bottom:8px;padding-left:10px;padding-right:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.demo-list li.sel{border-color:var(--pal-5)}
+.demo-list input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--accent)}
+.demo-list label{display:grid;gap:2px;font-size:15px;cursor:pointer;min-height:28px}
+.demo-list .k{font-size:13px;color:var(--mute)}
+.demo-list .t{overflow-wrap:anywhere}
+.demo-list .t mark{background:var(--pal-5-mark);color:var(--ink);padding:0 2px;border-radius:2px}
+.demo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.demo-done{margin:12px 0 0;padding-top:10px;padding-bottom:10px;padding-left:12px;padding-right:12px;background:var(--accent-soft);border-radius:8px;font-size:15px}
+.demo-done b{font-family:var(--disp);font-weight:800;font-size:20px}
+.demo-todo{margin:16px 0 0;font-size:14px;color:var(--mute)}
+.demo-todo b{color:var(--ink)}
+.demo-todo span{display:inline-block;margin-right:6px;margin-bottom:4px;padding:0 8px;border:1px solid var(--line);border-radius:12px}
+@media(max-width:760px){.demo-in{grid-template-columns:minmax(0,1fr)}.demo-out{grid-template-columns:minmax(0,1fr)}.demo-out>div:last-child{order:-1}.demo-pages{max-height:440px}.demo-list{max-height:none}.demo-stage{display:flex;flex-direction:column}.demo-stage>.demo-why{order:5;margin-top:12px}.demo-stage>.demo-todo{order:6}.demo-in{margin-top:12px}.demo-hit .see{display:none}}
+/* 圖 */
+.ep-sec h2{max-width:24em}
+.layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,28px);margin:6px 0 0}
+.layers .col h3{margin:0 0 8px;font-size:17px}
+.layer{position:relative;min-height:48px;margin:0 0 6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);display:flex;align-items:center;padding-top:10px;padding-bottom:10px;padding-left:12px;padding-right:12px;font-size:15px;box-sizing:border-box}
+.layer .tag{position:absolute;right:8px;top:-9px;font-size:13px;background:var(--bg);padding:0 4px;color:var(--mute)}
+.layer .ink{display:inline-block;height:22px;background:var(--pal-1);border-radius:2px;width:9.5em}
+.layer .gone{color:var(--mute);letter-spacing:.1em}
+.layer.copy{background:var(--pal-5-soft);border-color:var(--pal-5)}
+.layer.copy.ok{background:var(--pal-2-soft);border-color:var(--pal-2)}
+.layer b{font-family:var(--head)}
+.grid11{width:100%;border-collapse:collapse;font-size:15px}
+.grid11 th,.grid11 td{padding-top:6px;padding-bottom:6px;padding-left:6px;padding-right:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.grid11 th{font-size:14px;color:var(--mute);font-weight:600}
+.mk{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}
+.mk i{display:inline-block;width:14px;height:14px}
+.mk.y i{border-radius:50%;background:var(--pal-2)}
+.mk.miss i{background:var(--pal-5);transform:rotate(45deg) scale(.8)}
+.mk.fp i{border:2px solid var(--pal-4);box-sizing:border-box}
+.score{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:16px}
+.score b{font-family:var(--disp);font-weight:800;font-size:28px}
+.fixbar{display:grid;gap:8px;margin:6px 0}
+.fixbar div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.fixbar .bar{position:relative;height:24px}
+.fixbar .bar i{position:absolute;top:0;bottom:0;left:0;border-radius:3px}
+.fixbar .bar span{position:absolute;top:0;line-height:24px;white-space:nowrap;font-family:var(--disp);font-weight:800}
+.ep-note ul,.gaps{margin:0;padding-left:1.2em}
+.ideas-h{margin-top:32px}
+@media(max-width:600px){.layers{grid-template-columns:minmax(0,1fr)}.grid11 .why{display:none}}
+</style>
+<script src="redcheck.js"></script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">016</p><p class="meta">2026-12-15　<br>生產力・知識管理・桌面 App　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>PDF 上的黑框底下，<wbr>字還在嗎？寄出前查清楚</h1>
+    <p class="dek">很多<dfn>塗黑</dfn><span class="gloss">（把機密字句遮掉）</span>只是蓋上黑框，字還在檔案裡，一複製就跑出來。</p>
+      <!-- 本集主角卡：填好 meta.json 後跑 `oss.py card` 自動插在這裡（名字、連結、星數、授權），不要手寫 --></div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>PdfCraft</p><a class="open" href="https://github.com/storytold/pdfcraft">看原始碼</a>
+        <p class="what">開源 PDF 閱讀與編輯器（用 Rust 程式語言寫的）</p>
+        <p class="facts"><span><b>★ 2.3 萬</b> GitHub 星</span><span>MIT OR Apache-2.0：可免費商用；ArtCraft 商標不能用</span></p>
+        <p class="src">storytold/pdfcraft（星數 2026-12-15 查）</p>
+        <p class="also">搭配：<a href="https://github.com/mozilla/pdf.js">pdf.js</a>（把 PDF 頁面畫在網頁上）、<a href="https://github.com/freelawproject/x-ray">x-ray</a>（法律資料庫做的假塗黑檢查）</p>
+        <p class="why"><b>新在哪</b>9/30 建立，兩個半月 2.3 萬星、8 千人複製去改，12/2 發 0.23.2 版，幾乎每天出測試版（2026-09-30）</p>
+      </aside>
+      <!-- subject:end -->
+    
+    
+    
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：塗黑健檢">
+  <div class="demo-stage">
+    <p class="demo-name">塗黑健檢</p>
+    <p class="demo-pitch">給要寄出 PDF 的人：檢查黑框底下還有沒有字，一鍵真的刪掉，下載乾淨的檔案。</p>
+    <p class="demo-why">為什麼做這個：連最多人用的免費 PDF 工具，塗黑後字都還能複製（熱門工具 Stirling-PDF 的<a href="https://github.com/Stirling-Tools/Stirling-PDF/issues/9316">問題回報 #9316</a>，12/14）。</p>
+    <div class="demo-in">
+      <label class="demo-drop" id="drop" for="file"><span><b>把 PDF 拖到這裡，或點一下選檔</b><small>檔案只在你的瀏覽器裡讀，不會上傳</small></span></label>
+      <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+      <div class="demo-side">
+        <button type="button" class="demo-btn" id="btnSample" disabled>載入範例（離職協議，示意）</button>
+        <details class="pwbox"><summary>PDF 有密碼？</summary><label class="pw">密碼只用來在這台電腦上打開檔案<input type="password" id="pw" autocomplete="current-password"></label></details>
+      </div>
+    </div>
+    <p class="demo-status" id="status" aria-live="polite">第一次要下載約 1.8 MB 的檢查引擎，載入中…</p>
+    <p class="demo-err" id="err" hidden></p>
+    <div class="demo-out" id="out" hidden>
+      <div>
+        <div class="demo-viewbar"><button type="button" class="demo-xray" id="xray" aria-pressed="false">透視：把框底下的字印出來</button><span class="lab" id="viewlab"></span></div>
+        <div class="demo-pages" id="pages"></div>
+      </div>
+      <div>
+        <div class="demo-verdict"><span class="demo-count" id="count">0</span><p id="verdict"></p></div>
+        <ul class="demo-list" id="list"></ul>
+        <div class="demo-actions">
+          <button type="button" class="demo-btn go" id="btnFix" disabled>真的刪掉勾選的字</button>
+          <button type="button" class="demo-btn" id="btnPdf" hidden>下載乾淨的 PDF</button>
+          <button type="button" class="demo-btn" id="btnReport" disabled>下載檢查報告</button>
+        </div>
+        <p class="demo-done" id="done" hidden></p>
+      </div>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b><span>掃描圖片上的塗黑</span><span>用關鍵字自動找要塗的地方</span><span>書籤與附件的清理</span><span>一次多檔</span><span>帳號與雲端</span></p>
+  </div>
+</section>
+
+<section class="wrap ep-sec" id="why">
+  <h2>黑框只是多畫一層圖，字還躺在下面</h2>
+  <figure>
+    <div class="layers" role="img" aria-label="左：假塗黑，頁面上有文字層和一個黑框，複製時拿到的是文字層，所以拿得到原文。右：真塗黑，文字層裡的字被刪掉，只剩黑框，複製時拿不到任何東西。">
+      <div class="col"><h3>假塗黑</h3>
+        <div class="layer"><span class="tag">第 2 層：黑框</span><span class="ink"></span></div>
+        <div class="layer"><span class="tag">第 1 層：文字</span>手機：<b>0912-345-678</b></div>
+        <div class="layer copy"><span class="tag">複製貼上得到</span>手機：<b>0912-345-678</b></div>
+      </div>
+      <div class="col"><h3>真塗黑</h3>
+        <div class="layer"><span class="tag">第 2 層：黑框</span><span class="ink"></span></div>
+        <div class="layer"><span class="tag">第 1 層：文字</span>手機：<span class="gone">（已刪除）</span></div>
+        <div class="layer copy ok"><span class="tag">複製貼上得到</span>手機：</div>
+      </div>
+    </div>
+    <figcaption>PdfCraft 把每個框和底下的字比對：框畫在字之後、深到讓字讀不到（或純白），才算蓋住。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-sec" id="bench">
+  <h2>12 種塗黑樣本：PdfCraft 判對 10 種，老牌工具 x-ray 判對 8 種</h2>
+  <figure>
+    <p class="score"><span><b>10</b> / 12　PdfCraft</span><span><b>8</b> / 12　x-ray</span></p>
+    <div class="scroll"><table class="grid11">
+      <thead><tr><th>樣本</th><th>答案</th><th>PdfCraft</th><th>x-ray</th><th class="why">說明</th></tr></thead>
+      <tbody>
+      <tr><td>黑框蓋住</td><td>洩漏</td><td><span class="mk y"><i></i>判對</span></td><td><span class="mk y"><i></i>判對</span></td><td class="why">畫在字之後的黑色矩形</td></tr>
+      <tr><td>黑框蓋住（中文）</td><td>洩漏</td><td><span class="mk y"><i></i>判對</span></td><td><span class="mk y"><i></i>判對</span></td><td class="why">同上，中文字</td></tr>
+      <tr><td>白框蓋住</td><td>洩漏</td><td><span class="mk y"><i></i>判對</span></td><td><span class="mk y"><i></i>判對</span></td><td class="why">修正液式，字看不見但還在</td></tr>
+      <tr><td>粗黑線劃掉</td><td>洩漏</td><td><span class="mk y"><i></i>判對</span></td><td><span class="mk miss"><i></i>漏抓</span></td><td class="why">像麥克筆劃過去</td></tr>
+      <tr><td>黑底白字標題</td><td>沒事</td><td><span class="mk y"><i></i>判對</span></td><td><span class="mk y"><i></i>判對</span></td><td class="why">黑框先畫，字在上面看得見</td></tr>
+      <tr><td>表格淺灰底</td><td>沒事</td><td><span class="mk y"><i></i>判對</span></td><td><span class="mk y"><i></i>判對</span></td><td class="why">底色先畫，字在上面看得見</td></tr>
+      <tr><td>淺灰框蓋住</td><td>洩漏</td><td><span class="mk miss"><i></i>漏抓</span></td><td><span class="mk y"><i></i>判對</span></td><td class="why">淺灰不透明框畫在字後面，字完全看不見</td></tr>
+      <tr><td>黑色螢光筆</td><td>洩漏</td><td><span class="mk y"><i></i>判對</span></td><td><span class="mk miss"><i></i>漏抓</span></td><td class="why">螢光筆標記（另外貼上去的）設成不透明黑</td></tr>
+      <tr><td>黑色方框註解</td><td>洩漏</td><td><span class="mk y"><i></i>判對</span></td><td><span class="mk y"><i></i>判對</span></td><td class="why">另外貼上去的實心黑方框</td></tr>
+      <tr><td>忘了按套用</td><td>洩漏</td><td><span class="mk y"><i></i>判對</span></td><td><span class="mk miss"><i></i>漏抓</span></td><td class="why">塗黑分「標記、套用」兩步，只做了第一步</td></tr>
+      <tr><td>真的塗黑</td><td>沒事</td><td><span class="mk y"><i></i>判對</span></td><td><span class="mk y"><i></i>判對</span></td><td class="why">對照組：字已刪除</td></tr>
+      <tr><td>掃描檔＋隱形文字</td><td>洩漏</td><td><span class="mk miss"><i></i>漏抓</span></td><td><span class="mk miss"><i></i>漏抓</span></td><td class="why">黑框燒在圖片裡，底下還有一層看不見、能複製的辨識文字（掃描時電腦從圖上認出來的字）</td></tr>
+      </tbody>
+    </table></div>
+    <p class="demo-why"><span class="mk y"><i></i>判對</span>　<span class="mk miss"><i></i>漏抓</span>　兩個工具都沒有誤報</p>
+    <figcaption>樣本是我們自己做的（每種一頁，內容虛構），各用兩個工具檢查一次，看它說的跟答案一不一樣（<a href="lab/compare.py">compare.py</a>、<a href="lab/compare.json">原始輸出</a>）。<dfn>x-ray</dfn><span class="gloss">（美國非營利法律資料庫 Free Law Project 做的檢查工具，0.4.0 版）</span>看不懂粗線、螢光筆和沒套用的標記；PdfCraft 只把「深到讓字讀不到」的框算蓋住，所以漏了淺灰框。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-sec" id="fix">
+  <h2>真的刪掉後，<span style="white-space:nowrap">7 個</span>洩漏樣本的祕密都複製不出來</h2>
+  <figure>
+    <div class="fixbar" role="img" aria-label="抓到的 7 個洩漏樣本，真塗黑之前 7 個都複製得到祕密，之後 0 個；旁邊的公開文字 7 個都還在；再檢查一次 0 處洩漏">
+      <div><span>刪掉之前，複製得到祕密</span><span class="bar"><i style="width:100%;background:var(--pal-5-ink)"></i><span style="left:8px;color:var(--bg)">7 / 7</span></span></div>
+      <div><span>刪掉之後，複製得到祕密</span><span class="bar"><i style="width:3px;background:var(--pal-2)"></i><span style="left:12px">0 / 7</span></span></div>
+      <div><span>旁邊的公開文字還在</span><span class="bar"><i style="width:100%;background:var(--pal-2-ink)"></i><span style="left:8px;color:var(--bg)">7 / 7</span></span></div>
+    </div>
+    <figcaption>真塗黑是把字從檔案裡刪掉，換另一套程式（PyMuPDF）來讀也讀不到：PdfCraft 把框底下的字、線條和另外貼上去的標記一起刪掉，只留黑框（<a href="lab/fix_check.py">fix_check.py</a>、<a href="lab/fix_check.json">原始輸出</a>）。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-sec ep-note" id="note">
+  <h2>要注意</h2>
+  <ul>
+    <li><b>沒找到，不代表安全。</b>淺灰色的不透明框它不算「蓋住」（見上表），掃描檔（整頁是圖片）上的塗黑它也看不懂。</li>
+    <li>框只蓋到一半的圖片，「真的刪掉」會整張拿掉（原專案的<a href="https://github.com/storytold/pdfcraft/issues/283">問題回報 #283</a>）。下載後請先打開看一次。</li>
+    <li>樣本只有 12 種、都是自製的，還沒有拿大量真實文件（法院、政府）統計準確度。</li>
+  </ul>
+</section>
+
+<section class="wrap ep-sec" data-section="ideas" id="ideas">
+  <h2>離真正的產品還差什麼</h2>
+  <ul class="gaps">
+    <li>淺灰框：檢查規則要加上「不透明的框畫在字後面，不管顏色都算蓋住」，再看會不會亂報。</li>
+    <li>刪除前預覽：先畫出「會被刪掉的字和圖」給人確認，再動手。</li>
+  </ul>
+  <h2 class="ideas-h">可以拿它做什麼</h2>
+  <div class="idea"><h3>寄信前自動健檢<span class="effort">一個月</span></h3><p>Gmail／Outlook 外掛：附件是 PDF 就先在本機檢查，有假塗黑就擋下來；賣給律師事務所和 HR，檔案不離開電腦是賣點。</p></div>
+  <div class="idea"><h3>公開文件發布前的關卡<span class="effort">一個週末</span></h3><p>PdfCraft 附的指令工具本來就能自動檢查，有假塗黑就回報失敗；接進網站或 GitHub 的自動檢查流程，文件上架前就擋下。</p></div>
+  <div class="idea"><h3>掃描檔也能查<span class="effort">一個月</span></h3><p>掃描檔常藏一層看不見、能複製的辨識文字；接上一般電腦就能跑的文字辨識（例如 <a href="https://github.com/datalab-to/indra">Indra OCR</a>），比對圖上是黑、底下有字的地方。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details id="research"><summary><b>原型怎麼決定的</b><span>9 個來源、3 個構想，選了塗黑健檢</span></summary><div class="body">
+    <p>讀了 PdfCraft、Stirling-PDF、x-ray 的 issue 與說明，加上 Epstein 檔案事件的報導、Acrobat 價目與線上塗黑工具的搜尋結果。整理出四個需求：塗黑後不知道有沒有真的刪掉、不想上傳機密檔、檢查工具只給工程師用、掃描檔最麻煩。</p>
+    <table class="stack"><thead><tr><th>構想</th><th>給誰用來做什麼</th><th>依據</th><th>需求／做得出來／想玩</th></tr></thead><tbody>
+      <tr><td><b>塗黑健檢（選）</b></td><td>寄出前檢查黑框底下還有沒有字，一鍵真的刪掉</td><td>Stirling-PDF #9316、#7564、x-ray、Epstein 報導、線上工具</td><td>5／5／5</td></tr>
+      <tr><td>收件 X 光批次掃描</td><td>一次掃一批收到的 PDF，列出可讀的假塗黑</td><td>x-ray、Epstein 報導</td><td>3／4／4</td></tr>
+      <tr><td>塗黑 CI 關卡</td><td>發布流程裡擋下有假塗黑的 PDF</td><td>Stirling-PDF #9316、PdfCraft #6781</td><td>3／3／2</td></tr>
+    </tbody></table>
+    <p>選塗黑健檢：需求最普遍，PdfCraft 同時有「找」和「刪」兩個引擎，而且能整個在瀏覽器跑，正好回答「不想上傳」。批次掃描比較像幫人挖別人的祕密，不適合當主角。完整紀錄（含來源怎麼讀的）：<a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+  </div></details>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>怎麼編成 WebAssembly、12 個樣本、瀏覽器與原生版對答案</span></summary><div class="body">
+    <p>2026-12-15 在雲端工作區（2 核 CPU）實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-016-pdfcraft/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    <ul>
+      <li>原始碼：PdfCraft commit <code>f3b1cdd</code>（2026-12-14），只用其中 4 個套件（audit、redact、annot、cos），加上約 100 行的包裝（<a href="lab/wrap/src/lib.rs">lib.rs</a>）。Rust 1.97 編譯：原生版約 1 分鐘，<dfn>WebAssembly</dfn><span class="gloss">（讓編譯好的程式在瀏覽器裡跑的格式）</span>版約 3 分鐘，5,047,536 位元組（gzip 後 1,821,155）。</li>
+      <li>對答案：12 個樣本的檢查結果與真塗黑後的檔案大小，瀏覽器版和原生版 12／12 逐筆相同（<a href="lab/parity.py">parity.py</a>、<a href="lab/parity.json">parity.json</a>）。</li>
+      <li id="timing">範例檔（2 頁）在 Chromium 裡：檢查一次中位數 1.6 毫秒，真塗黑加重新檢查 9.9 毫秒（headless Chromium 160，各跑 3 次，<a href="lab/browser_timing.json">browser_timing.json</a>）；第一次打開要先下載約 1.8 MB 的引擎。</li>
+      <li>x-ray 0.4.0（PyPI）、PyMuPDF 1.24.14、reportlab 5.1.3 做樣本與對照。</li>
+    </ul>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>在自己電腦用 PdfCraft 的命令列檢查</span></summary><div class="body">
+    <p>PdfCraft 的命令列工具內建同一個檢查，有假塗黑就回傳失敗，適合放進腳本：</p>
+    <div class="codehead"><span>從原始碼編譯並檢查（要 Rust 1.95 以上）</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+    <pre id="c1">git clone https://github.com/storytold/pdfcraft
+cd pdfcraft
+cargo run --release -p pdfcraft-cli -- audit 你的檔案.pdf</pre>
+    <p>本集沒有實測這個命令列（編整個專案太久），實測的是同一個檢查函式 <code>audit_redactions</code>，見實測紀錄。不想編譯：<a href="https://github.com/freelawproject/x-ray">x-ray</a> 用 <code>pip install x-ray</code> 就能裝，但抓得比較少。</p>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>MIT／Apache-2.0 可商用；跟 Acrobat、x-ray、線上工具比較</span></summary><div class="body">
+    <p><b>授權：</b>程式碼是 MIT 或 Apache-2.0 二選一（2026-12-15 讀 repo 的 LICENSE-MIT、LICENSE-APACHE 原文），可免費商用；但 ArtCraft 的名稱與標誌是商標，改過的版本不能用（<code>docs/brand/LICENSE-brand.txt</code>）。pdf.js 是 Apache-2.0。</p>
+    <p><b>成熟度：</b>專案 9 月 30 日才建立，版號 0.23，作者自己列出的弱項包括編輯既有文字、非拉丁文字的辨識、網頁版不能列印。檢查引擎的說明裡直接寫了它看不到的情況：半透明的框、斜的線、包在可重複使用圖形區塊（form XObject）裡的字；另有問題回報指出圖片底下的字也看不到；本集另外發現淺灰的不透明框也不算（它看的是框和字的對比）（<a href="https://github.com/storytold/pdfcraft/issues/3117">#3117</a>、<a href="https://github.com/storytold/pdfcraft/issues/3218">#3218</a>）。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>費用</th><th>要上傳嗎</th><th>能檢查假塗黑嗎</th></tr></thead><tbody>
+      <tr><td>Adobe Acrobat Pro</td><td>美國年繳 US$239.88</td><td>不用（桌面軟體）</td><td>有塗黑與「移除隱藏資訊」，本集沒有實測</td></tr>
+      <tr><td>線上塗黑工具（Smallpdf、PDF24…）</td><td>免費或訂閱</td><td>多半要</td><td>只塗黑，搜尋結果沒找到檢查功能</td></tr>
+      <tr><td>x-ray</td><td>免費（BSD-2-Clause）</td><td>不用</td><td>可以，要會用 Python；本集樣本判對 8/12</td></tr>
+      <tr><td>本集原型（PdfCraft）</td><td>免費</td><td>不用</td><td>可以，判對 10/12，還能直接真塗黑</td></tr>
+    </tbody></table>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>同樣「檔案不上傳」的前幾集</span></summary><div class="body">
+    <ul>
+      <li><a href="../ep-001-rembg/">第 001 集 rembg</a>：同樣把專案搬進瀏覽器，照片不上傳就能去背。</li>
+      <li><a href="../ep-015-data-brokers/">第 015 集 f*ck_data_brokers</a>：一個刪別人手上的個資，這集是別讓自己的文件漏出個資，可以一起用。</li>
+      <li><a href="https://github.com/datalab-to/indra">Indra OCR</a>：CPU 就能跑的文字辨識，可以補上這集抓不到的掃描檔。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>15 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/storytold/pdfcraft">storytold/pdfcraft</a>：README、LICENSE、crates/audit 與 crates/redact 原始碼（2026-12-15 clone，commit f3b1cdd）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:storytold/pdfcraft">GitHub API</a>：23,272 星、8,057 fork、建立於 2026-09-30（2026-12-15 查）</li>
+    <li><a href="https://github.com/storytold/pdfcraft/blob/main/crates/audit/src/lib.rs">pdfcraft-audit 說明</a>：怎麼判斷「蓋住」、已知看不到的情況</li>
+    <li><a href="https://github.com/storytold/pdfcraft/blob/main/crates/redact/src/lib.rs">pdfcraft-redact 說明</a>：塗黑會刪掉什麼</li>
+    <li><a href="https://github.com/storytold/pdfcraft/issues/3117">PdfCraft #3117</a>、<a href="https://github.com/storytold/pdfcraft/issues/3218">#3218</a>、<a href="https://github.com/storytold/pdfcraft/issues/283">#283</a>：檢查與塗黑的已知限制（2026-10）</li>
+    <li><a href="https://github.com/storytold/pdfcraft/issues/5745">PdfCraft #5745</a>、<a href="https://github.com/storytold/pdfcraft/issues/6781">#6781</a>：使用者回報（2026-11）</li>
+    <li><a href="https://github.com/Stirling-Tools/Stirling-PDF/issues/9316">Stirling-PDF #9316</a>（2026-12-14）、<a href="https://github.com/Stirling-Tools/Stirling-PDF/issues/7564">#7564</a>（2026-08-18，9/25 已在 v3.0.0 修好）</li>
+    <li><a href="https://github.com/freelawproject/x-ray">freelawproject/x-ray</a>：README、841 星（2026-12-15 查）；PyPI x-ray 0.4.0</li>
+    <li><a href="https://daringfireball.net/linked/2025/12/23/trump-doj-pdf-redactions">Daring Fireball</a> 等多家媒體：Epstein 檔案的塗黑可以複製（2025-12-23，經搜尋摘要讀取，網站本身連不到）</li>
+    <li><a href="https://www.adobe.com/acrobat/pricing.html">Adobe Acrobat 價目</a>：Pro 美國年繳 US$239.88（2026-12-15 經搜尋摘要讀取）</li>
+    <li><a href="https://smallpdf.com/redact-pdf">Smallpdf</a>、<a href="https://tools.pdf24.org/en/redact-pdf">PDF24</a>：線上塗黑工具（2026-12-15 搜尋）</li>
+    <li><a href="https://github.com/mozilla/pdf.js">pdf.js</a> 6.4.299（npm pdfjs-dist）：原型的頁面預覽</li>
+    <li><a href="https://github.com/wasm-bindgen/wasm-bindgen">wasm-bindgen</a> 0.2.129：瀏覽器與 WebAssembly 之間的接線</li>
+    <li><a href="https://pypi.org/project/PyMuPDF/">PyMuPDF</a> 1.24.14：做樣本與獨立抽字</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 精選配色第 6 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>016</i>開源探索誌｜PdfCraft</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-15。範例文件的人名、號碼、金額都是虛構的。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+
+<script>
+{
+// 共用小工具：保留
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+// ↓ 本集的 Demo 程式：PdfCraft（WebAssembly）找假塗黑、真塗黑；pdf.js 畫頁面
+{
+const $=id=>document.getElementById(id);
+const KIND={"covered-text":"黑框或黑色螢光筆蓋住","hidden-under-white":"白色蓋住（修正液式）","unapplied-mark":"標了塗黑但沒按套用"};
+let pdfjs=null,engine=null,cur=null,worker=null; // cur={name,bytes,findings,fixed,report}
+const status=t=>{$("status").textContent=t};
+const err=t=>{$("err").hidden=!t;$("err").textContent=t||""};
+const ready=(async()=>{
+  const wasmUrl=new URL("redcheck_bg.wasm",location.href).href;
+  await wasm_bindgen({module_or_path:wasmUrl});engine=wasm_bindgen;
+  pdfjs=await import(new URL("../vendor/pdfjs-dist-6.4.299/pdf.min.mjs",location.href).href);
+  pdfjs.GlobalWorkerOptions.workerSrc=new URL("../vendor/pdfjs-dist-6.4.299/pdf.worker.min.mjs",location.href).href;
+  worker=new pdfjs.PDFWorker();await worker.promise;
+  status("引擎準備好了。拖進一份 PDF，或先載入範例看看。");
+  $("btnSample").disabled=false;
+})().catch(e=>{err("檢查引擎載入失敗："+e.message+"。請重新整理頁面；瀏覽器要支援 WebAssembly。");throw e});
+window.__qaReady=ready;
+window.__pdfText=async b64=>{await ready;const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));const d=await pdfjs.getDocument({worker,data:bin}).promise;let t="";for(let i=1;i<=d.numPages;i++){const c=await (await d.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join("")+"\n"}return t};
+
+async function render(bytes,findings,doneSet){
+  const box=$("pages");box.textContent="";
+  let doc;
+  try{doc=await pdfjs.getDocument({worker,data:bytes.slice(),password:$("pw").value||undefined,cMapUrl:new URL("../vendor/pdfjs-dist-6.4.299/cmaps/",location.href).href,cMapPacked:true}).promise}
+  catch(e){$("viewlab").textContent="預覽畫不出來（"+e.message+"），檢查結果仍然有效";return}
+  const n=Math.min(doc.numPages,30);
+  $("viewlab").textContent=doc.numPages>30?`只預覽前 30 頁（共 ${doc.numPages} 頁）`:`${doc.numPages} 頁`;
+  const width=Math.max(240,box.clientWidth-8);
+  for(let i=1;i<=n;i++){
+    const page=await doc.getPage(i);const vp0=page.getViewport({scale:1});const scale=width/vp0.width;const vp=page.getViewport({scale});
+    const dpr=Math.min(2,window.devicePixelRatio||1);
+    const wrap=document.createElement("div");wrap.className="demo-page";wrap.style.width=vp.width+"px";
+    const cv=document.createElement("canvas");cv.width=Math.round(vp.width*dpr);cv.height=Math.round(vp.height*dpr);cv.setAttribute("aria-label",`第 ${i} 頁預覽`);cv.setAttribute("role","img");
+    wrap.append(cv);const pno=document.createElement("span");pno.className="pno";pno.textContent=`第 ${i} 頁`;wrap.append(pno);
+    box.append(wrap);
+    await page.render({canvasContext:cv.getContext("2d"),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;
+    findings.forEach((f,idx)=>{if(f.page!==i)return;
+      const T=vp.transform,P=(x,y)=>[T[0]*x+T[2]*y+T[4],T[1]*x+T[3]*y+T[5]];const [x0,y0]=P(f.rect[0],f.rect[1]),[x1,y1]=P(f.rect[2],f.rect[3]);
+      const b=document.createElement("button");b.type="button";b.className="demo-hit"+(doneSet&&doneSet.has(idx)?" done":"");b.dataset.i=idx;
+      Object.assign(b.style,{left:Math.min(x0,x1)-2+"px",top:Math.min(y0,y1)-2+"px",width:Math.abs(x1-x0)+4+"px",height:Math.abs(y1-y0)+4+"px"});
+      b.setAttribute("aria-label",`第 ${i} 頁的洩漏：${f.covered_text||"（不允許複製，看不到內容）"}`);
+      const s=document.createElement("span");s.className="see";s.textContent=f.covered_text||"（檔案設定不允許複製）";const no=document.createElement("span");no.className="no";no.textContent=idx+1;b.append(s,no);
+      b.addEventListener("click",()=>pick(idx));wrap.append(b);
+    });
+  }
+}
+function pick(idx){
+  document.querySelectorAll(".demo-hit,.demo-list li").forEach(e=>e.classList.toggle("sel",+e.dataset.i===idx));
+  const li=document.querySelector(`.demo-list li[data-i="${idx}"]`);if(li)li.scrollIntoView({block:"nearest"});
+}
+function showList(findings,fixed){
+  const ul=$("list");ul.textContent="";
+  findings.forEach((f,idx)=>{
+    const li=document.createElement("li");li.dataset.i=idx;
+    const id="f"+idx;const cb=document.createElement("input");cb.type="checkbox";cb.id=id;cb.checked=true;cb.disabled=!!fixed;cb.addEventListener("change",syncFix);
+    const lab=document.createElement("label");lab.htmlFor=id;
+    const k=document.createElement("span");k.className="k";const nn=document.createElement("span");nn.className="n";nn.textContent=idx+1;k.append(nn,`第 ${f.page} 頁｜${KIND[f.kind]||f.kind}`);
+    const t=document.createElement("span");t.className="t";const m=document.createElement("mark");m.textContent=f.covered_text||"（檔案設定不允許複製，看不到內容）";t.append("底下還讀得到：",m);
+    lab.append(k,t);li.append(cb,lab);li.addEventListener("click",()=>pick(idx));ul.append(li);
+  });
+}
+function syncFix(){const n=document.querySelectorAll("#list input:checked").length;$("btnFix").disabled=!n||!!cur?.fixed;$("btnFix").textContent=n?`真的刪掉勾選的 ${n} 處`:"先勾選要刪的地方"}
+function verdict(n,after){
+  $("count").textContent=n;$("count").classList.toggle("ok",n===0);
+  $("verdict").textContent=after?(n===0?"再檢查一次：0 處還讀得到。可以下載了。":`再檢查一次：還有 ${n} 處讀得到（沒勾選的那幾處）。`)
+    :(n===0?"沒找到假塗黑。注意：掃描檔（整頁是圖片）上的塗黑看不出來。":`處還讀得到：框蓋住了，字還在檔案裡，複製就拿得到。`);
+}
+async function check(name,bytes){
+  err("");await ready;cur={name,bytes,findings:[],fixed:null,report:null};
+  $("btnPdf").hidden=true;$("done").hidden=true;
+  status(`正在檢查「${name}」（${(bytes.length/1024).toFixed(0)} KB）…`);
+  await new Promise(r=>setTimeout(r,30));
+  const t0=performance.now();let res;
+  try{res=JSON.parse(engine.audit(bytes,$("pw").value))}catch(e){res={ok:false,error:String(e)}}
+  const ms=performance.now()-t0;
+  if(!res.ok){$("out").hidden=true;
+    const pw=/password|encrypt/i.test(res.error||"");
+    err(pw?"這份 PDF 有密碼。請展開「PDF 有密碼？」填入密碼，再選一次檔案。":`讀不懂這份檔案（${res.stage||"?"}：${res.error}）。請確認是 PDF，或用其他程式另存一次再試。`);
+    status("");return}
+  cur.findings=res.findings;cur.auditMs=ms;
+  $("out").hidden=false;showList(res.findings,false);verdict(res.findings.length,false);
+  $("btnReport").disabled=false;syncFix();
+  status(`檢查完成，用了 ${ms<1000?ms.toFixed(0)+" 毫秒":(ms/1000).toFixed(1)+" 秒"}。${res.findings.length?"點框或清單可以對照；打開「透視」看框底下的字。":""}`);
+  await render(bytes,res.findings);
+  window.__lastCheck={n:res.findings.length,ms};
+}
+async function fix(){
+  if(!cur||cur.fixed)return;
+  const picks=[...document.querySelectorAll("#list input:checked")].map(c=>+c.closest("li").dataset.i);
+  status("正在真的刪掉，並重新檢查一次…");$("btnFix").disabled=true;await new Promise(r=>setTimeout(r,30));
+  const t0=performance.now();const out=engine.fix(cur.bytes,$("pw").value,picks.join(","));const rep=JSON.parse(engine.last_report());const ms=performance.now()-t0;
+  if(!rep.ok||!out.length){err(`刪除失敗（${rep.stage||"?"}：${rep.error}）。原檔沒有被改動。`);status("");syncFix();return}
+  cur.fixed=out;cur.report=rep;cur.picks=picks;cur.fixMs=ms;
+  const after=rep.after.findings||[];
+  showList(cur.findings,true);verdict(after.length,true);
+  $("done").hidden=false;$("done").innerHTML="";
+  const b=document.createElement("b");b.textContent=rep.glyphs_removed;
+  $("done").append("刪掉了 ",b,` 個字、${rep.paths_removed} 條線、${rep.annotations_removed} 個註解`+(rep.images_removed+rep.images_cleared?`、${rep.images_removed+rep.images_cleared} 張圖（請打開確認）`:"")+`；檔案從 ${(cur.bytes.length/1024).toFixed(0)} KB 變 ${(out.length/1024).toFixed(0)} KB。`);
+  $("btnPdf").hidden=false;$("btnFix").textContent="已刪除";
+  status(`完成，用了 ${ms<1000?ms.toFixed(0)+" 毫秒":(ms/1000).toFixed(1)+" 秒"}。預覽換成刪除後的檔案：實線框是已經真的塗黑的地方。`);
+  await render(out,cur.findings,new Set(picks));
+  window.__lastFix={after:after.length,glyphs:rep.glyphs_removed,ms};
+}
+function save(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const base=()=>(cur?.name||"document.pdf").replace(/\.pdf$/i,"");
+$("btnPdf").addEventListener("click",()=>{if(cur?.fixed)save(new Blob([cur.fixed],{type:"application/pdf"}),base()+"-redacted.pdf")});
+$("btnReport").addEventListener("click",()=>{if(!cur)return;
+  const L=[`塗黑健檢報告`,`檔案：${cur.name}（${cur.bytes.length} 位元組）`,`時間：${new Date().toLocaleString("zh-TW")}`,`檢查引擎：PdfCraft（storytold/pdfcraft，commit f3b1cdd）pdfcraft-audit，在瀏覽器裡執行，檔案沒有上傳`,``,`找到 ${cur.findings.length} 處還讀得到的字：`];
+  cur.findings.forEach((f,i)=>L.push(`  ${i+1}. 第 ${f.page} 頁｜${KIND[f.kind]||f.kind}｜位置 [${f.rect.map(v=>v.toFixed(1)).join(", ")}]｜底下：${f.covered_text}`));
+  if(cur.report){const r=cur.report;L.push("",`已真塗黑：第 ${cur.picks.map(i=>i+1).join("、")} 處`,`刪掉 ${r.glyphs_removed} 個字、${r.paths_removed} 條線、${r.annotations_removed} 個註解、圖片 ${r.images_removed+r.images_cleared} 張、中繼資料 ${r.metadata_removed} 項`,`刪除後重新檢查：${(r.after.findings||[]).length} 處讀得到`,`輸出檔：${base()}-redacted.pdf（${cur.fixed.length} 位元組）`)}
+  else L.push("","尚未真塗黑。");
+  L.push("","注意：掃描檔（整頁是圖片）上的塗黑、半透明的框、圖片底下的字，這個檢查看不到。");
+  save(new Blob([L.join("\n")+"\n"],{type:"text/plain;charset=utf-8"}),base()+"-塗黑健檢.txt")});
+$("btnFix").addEventListener("click",fix);
+$("xray").addEventListener("click",()=>{const on=$("xray").getAttribute("aria-pressed")!=="true";$("xray").setAttribute("aria-pressed",on);$("pages").classList.toggle("xray",on)});
+const readFile=async f=>{if(!f)return;if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){err("請選 PDF 檔（.pdf）。");return}
+  if(f.size>60*1024*1024){err("檔案超過 60 MB，原型先不處理這麼大的檔案。");return}
+  await check(f.name,new Uint8Array(await f.arrayBuffer()))};
+$("file").addEventListener("change",e=>readFile(e.target.files[0]));
+const drop=$("drop");
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>readFile(e.dataTransfer.files[0]));
+drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click()}});drop.tabIndex=0;drop.setAttribute("role","button");
+const loadSample=async()=>{$("btnSample").disabled=true;status("載入範例…");
+  try{const r=await fetch("sample-agreement.pdf");await check("離職協議-示意.pdf",new Uint8Array(await r.arrayBuffer()))}catch(e){err("範例載入失敗："+e.message)}
+  $("btnSample").disabled=false};
+$("btnSample").addEventListener("click",loadSample);
+ready.then(()=>{if(!cur)loadSample().then(()=>{if(cur&&cur.name.startsWith("離職協議")){$("xray").setAttribute("aria-pressed","true");$("pages").classList.add("xray")}if(cur&&cur.name.startsWith("離職協議"))status("下面是範例（虛構的離職協議）：5 處塗黑只是蓋住，已打開「透視」讓你看到框底下的字。換成你自己的 PDF 試試。")})});
+}
+}
+</script>
+</body>
+</html>

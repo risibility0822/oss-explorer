@@ -894,5 +894,78 @@
   "lab": "ep-015-data-brokers/lab",
   "thumb": "ep-015-data-brokers/og.jpg",
   "createdAt": "2026-12-14T07:54:25+08:00"
+ },
+ {
+  "no": 16,
+  "id": "ep-016",
+  "date": "2026-12-15",
+  "title": "PDF 上的黑框底下還有字嗎？寄出前在瀏覽器裡檢查並真的刪掉（PdfCraft）",
+  "oneliner": "9 月底誕生、2.3 萬星的純 Rust PDF 編輯器 PdfCraft 內建「找假塗黑」引擎。我們把它編成 WebAssembly 做成「塗黑健檢」：丟進 PDF 就標出黑框底下還讀得到的字，一鍵真的刪掉再下載，檔案不上傳。",
+  "domain": "生產力・知識管理・桌面 App",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "厲害",
+  "resources": [
+   {
+    "name": "storytold/pdfcraft",
+    "url": "https://github.com/storytold/pdfcraft",
+    "license": "MIT OR Apache-2.0",
+    "stars": "23.3k（2026-12-15）",
+    "lang": "Rust",
+    "role": "main",
+    "title": "PdfCraft",
+    "what": "開源 PDF 閱讀與編輯器（用 Rust 程式語言寫的）",
+    "commercial": "可免費商用；ArtCraft 商標不能用"
+   },
+   {
+    "name": "mozilla/pdf.js",
+    "url": "https://github.com/mozilla/pdf.js",
+    "license": "Apache-2.0",
+    "lang": "JavaScript",
+    "role": "support",
+    "title": "pdf.js",
+    "what": "把 PDF 頁面畫在網頁上",
+    "stars": "54.3k（2026-12-15）"
+   },
+   {
+    "name": "freelawproject/x-ray",
+    "url": "https://github.com/freelawproject/x-ray",
+    "license": "BSD-2-Clause",
+    "stars": "841（2026-12-15）",
+    "lang": "Python",
+    "role": "support",
+    "title": "x-ray",
+    "what": "法律資料庫做的假塗黑檢查"
+   }
+  ],
+  "demo": "塗黑健檢：上傳或載入範例 PDF，PdfCraft 的稽核引擎（編成 WebAssembly）在瀏覽器裡找出黑框、白框、粗黑線、黑色螢光筆與沒套用的塗黑標記底下還讀得到的字，在頁面上標出來；一鍵用 PdfCraft 的塗黑引擎真的刪掉、重新檢查一次，下載乾淨的 PDF 與檢查報告",
+  "highlights": [
+   "12 種塗黑樣本：PdfCraft 判對 10 種（漏掉淺灰不透明框、掃描檔），x-ray 判對 8 種（漏掉粗黑線、黑色螢光筆、沒套用的標記、掃描檔），兩邊都沒誤報",
+   "一鍵真塗黑後，抓到的 7 個洩漏樣本用另一套程式（PyMuPDF）抽字，祕密 0 個留下、旁邊的公開文字都還在",
+   "稽核＋塗黑引擎編成 WebAssembly 約 5.0 MB（gzip 後約 1.8 MB），12 個樣本瀏覽器與原生版逐筆相同；Acrobat Pro 要年繳 US$239.88"
+  ],
+  "tags": [
+   "PDF",
+   "塗黑",
+   "隱私",
+   "Rust",
+   "WebAssembly",
+   "文件"
+  ],
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-09-30",
+   "evidence": "https://api.github.com/search/repositories?q=repo:storytold/pdfcraft",
+   "why": "9/30 建立，兩個半月 2.3 萬星、8 千人複製去改，12/2 發 0.23.2 版，幾乎每天出測試版",
+   "version": "0.23.2"
+  },
+  "prototype": {
+   "name": "塗黑健檢",
+   "pitch": "給要寄出 PDF 的人：檢查黑框底下還有沒有字，一鍵真的刪掉"
+  },
+  "path": "ep-016-pdfcraft/",
+  "lab": "ep-016-pdfcraft/lab",
+  "thumb": "ep-016-pdfcraft/og.jpg",
+  "createdAt": "2026-12-15T08:08:29+08:00"
  }
 ]

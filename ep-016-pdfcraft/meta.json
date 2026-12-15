@@ -1,0 +1,299 @@
+{
+ "no": 16,
+ "id": "ep-016",
+ "slug": "ep-016-pdfcraft",
+ "date": "2026-12-15",
+ "title": "PDF 上的黑框底下還有字嗎？寄出前在瀏覽器裡檢查並真的刪掉（PdfCraft）",
+ "oneliner": "9 月底誕生、2.3 萬星的純 Rust PDF 編輯器 PdfCraft 內建「找假塗黑」引擎。我們把它編成 WebAssembly 做成「塗黑健檢」：丟進 PDF 就標出黑框底下還讀得到的字，一鍵真的刪掉再下載，檔案不上傳。",
+ "domain": "生產力・知識管理・桌面 App",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "厲害",
+ "resources": [
+  {
+   "name": "storytold/pdfcraft",
+   "url": "https://github.com/storytold/pdfcraft",
+   "license": "MIT OR Apache-2.0",
+   "stars": "23.3k（2026-12-15）",
+   "lang": "Rust",
+   "role": "main",
+   "title": "PdfCraft",
+   "what": "開源 PDF 閱讀與編輯器（用 Rust 程式語言寫的）",
+   "commercial": "可免費商用；ArtCraft 商標不能用"
+  },
+  {
+   "name": "mozilla/pdf.js",
+   "url": "https://github.com/mozilla/pdf.js",
+   "license": "Apache-2.0",
+   "lang": "JavaScript",
+   "role": "support",
+   "title": "pdf.js",
+   "what": "把 PDF 頁面畫在網頁上",
+   "stars": "54.3k（2026-12-15）"
+  },
+  {
+   "name": "freelawproject/x-ray",
+   "url": "https://github.com/freelawproject/x-ray",
+   "license": "BSD-2-Clause",
+   "stars": "841（2026-12-15）",
+   "lang": "Python",
+   "role": "support",
+   "title": "x-ray",
+   "what": "法律資料庫做的假塗黑檢查"
+  }
+ ],
+ "demo": "塗黑健檢：上傳或載入範例 PDF，PdfCraft 的稽核引擎（編成 WebAssembly）在瀏覽器裡找出黑框、白框、粗黑線、黑色螢光筆與沒套用的塗黑標記底下還讀得到的字，在頁面上標出來；一鍵用 PdfCraft 的塗黑引擎真的刪掉、重新檢查一次，下載乾淨的 PDF 與檢查報告",
+ "highlights": [
+  "12 種塗黑樣本：PdfCraft 判對 10 種（漏掉淺灰不透明框、掃描檔），x-ray 判對 8 種（漏掉粗黑線、黑色螢光筆、沒套用的標記、掃描檔），兩邊都沒誤報",
+  "一鍵真塗黑後，抓到的 7 個洩漏樣本用另一套程式（PyMuPDF）抽字，祕密 0 個留下、旁邊的公開文字都還在",
+  "稽核＋塗黑引擎編成 WebAssembly 約 5.0 MB（gzip 後約 1.8 MB），12 個樣本瀏覽器與原生版逐筆相同；Acrobat Pro 要年繳 US$239.88"
+ ],
+ "tags": [
+  "PDF",
+  "塗黑",
+  "隱私",
+  "Rust",
+  "WebAssembly",
+  "文件"
+ ],
+ "ideas": [
+  {
+   "title": "寄信前自動健檢",
+   "pitch": "Gmail／Outlook 外掛：附件是 PDF 就先在本機跑一次稽核，有假塗黑就擋下來提醒",
+   "effort": "一個月",
+   "value": "律師事務所、HR、公關按人頭月費；檔案不離開電腦是賣點"
+  },
+  {
+   "title": "公開文件發布前的關卡",
+   "pitch": "政府或企業的文件發布流程加一步 pdfcraft-cli audit，有假塗黑就不准上架",
+   "effort": "一個週末",
+   "value": "原專案就有這個指令；包成 GitHub Action 給開源社群"
+  },
+  {
+   "title": "掃描檔也能查",
+   "pitch": "接上 CPU 就能跑的文字辨識（例如 Indra OCR），比對「圖片上是黑的、隱形文字層還有字」的地方",
+   "effort": "一個月",
+   "value": "補上本集原型唯一的大漏洞，法律與政府文件最常見的就是掃描檔"
+  }
+ ],
+ "sources": [
+  "https://github.com/storytold/pdfcraft",
+  "https://api.github.com/search/repositories?q=repo:storytold/pdfcraft",
+  "https://github.com/storytold/pdfcraft/blob/main/crates/audit/src/lib.rs",
+  "https://github.com/storytold/pdfcraft/blob/main/crates/redact/src/lib.rs",
+  "https://github.com/storytold/pdfcraft/issues/3117",
+  "https://github.com/storytold/pdfcraft/issues/3218",
+  "https://github.com/storytold/pdfcraft/issues/5745",
+  "https://github.com/storytold/pdfcraft/issues/6781",
+  "https://github.com/Stirling-Tools/Stirling-PDF/issues/9316",
+  "https://github.com/Stirling-Tools/Stirling-PDF/issues/7564",
+  "https://github.com/freelawproject/x-ray",
+  "https://www.adobe.com/acrobat/pricing.html",
+  "https://daringfireball.net/linked/2025/12/23/trump-doj-pdf-redactions",
+  "https://github.com/mozilla/pdf.js",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "Indra OCR",
+   "url": "https://github.com/datalab-to/indra",
+   "domain": "AI 模型與推論",
+   "why": "1M 參數、CPU 就能跑的 OCR（程式 Apache-2.0，模型 OpenRAIL-M 有使用限制），10 月建立 2.1k 星；可接本集補掃描檔"
+  },
+  {
+   "name": "weavon",
+   "url": "https://github.com/weavon/weavon",
+   "domain": "生產力・知識管理・桌面 App",
+   "why": "Rust 重寫的 Pandoc 相容轉檔器（MIT/Apache），11 月建立 1.3k 星；可試編 WASM 做瀏覽器轉檔"
+  },
+  {
+   "name": "Jantt",
+   "url": "https://github.com/AhmadHassan-BTed/Jantt",
+   "domain": "生產力・知識管理・桌面 App",
+   "why": "免費開源甘特圖與路線圖（MIT），8 月底建立 6.2k 星"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 017 集：AI 模型或創意程式，找一個這個月剛發布、CPU 就能跑的新模型，做成能帶走結果的原型",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 6,
+  "accent": 2,
+  "stage": 3,
+  "colors": [
+   "#264653",
+   "#2a9d8f",
+   "#e9c46a",
+   "#f4a261",
+   "#e76f51"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "公文紙配 X 光：青綠＝透出來的字與按鈕，珊瑚紅＝還讀得到的洩漏，深藍灰＝真塗黑墨塊",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "最強的是丟進一份 PDF 就看到黑框底下的字被標出來、再一鍵刪掉，原型佔第一屏"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-09-30",
+  "evidence": "https://api.github.com/search/repositories?q=repo:storytold/pdfcraft",
+  "why": "9/30 建立，兩個半月 2.3 萬星、8 千人複製去改，12/2 發 0.23.2 版，幾乎每天出測試版",
+  "version": "0.23.2"
+ },
+ "prototype": {
+  "name": "塗黑健檢",
+  "pitch": "給要寄出 PDF 的人：檢查黑框底下還有沒有字，一鍵真的刪掉",
+  "who": "要把塗黑過的 PDF 寄出或公開的人：律師助理、HR、記者、公務員、一般人",
+  "job": "確認塗黑真的刪掉了字，不是只蓋上一個框；沒刪掉就補救，留下證明",
+  "flow": [
+   "輸入：拖進自己的 PDF（或載入範例），有密碼可以輸入",
+   "結果：每頁標出還讀得到的字（黑框、白框、粗黑線、黑色螢光筆、沒套用的標記），列出底下的原文",
+   "帶走：一鍵真塗黑後重新檢查，下載乾淨的 PDF 和一份檢查報告（.txt）"
+  ],
+  "output": [
+   "download"
+  ],
+  "notDone": [
+   "掃描圖片上的塗黑",
+   "用關鍵字或電話、Email 格式自動找要塗黑的地方",
+   "書籤、附件、中繼資料的完整清理",
+   "批次多檔",
+   "帳號與雲端存檔"
+  ],
+  "gaps": [
+   "淺灰不透明框與掃描檔：淺灰框它不算蓋住，掃描圖上的塗黑＋隱形辨識文字也抓不到（#3117），要改規則並接文字辨識",
+   "真實文件的準確度：目前只有 12 個自製樣本，沒有大量真實 PDF 的統計",
+   "塗黑會整張刪掉部分被蓋住的圖片（原專案 issue #283），要先預覽給使用者確認"
+  ],
+  "why": "假塗黑一再上國際新聞，熱門開源工具也有同樣 bug；檢查工具只有 Python 版，線上工具要上傳機密檔。PdfCraft 有找與刪兩個引擎，能整個在瀏覽器跑。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/9316",
+    "date": "2026-12-14",
+    "title": "Stirling-PDF：area redaction still leaves covered text extractable",
+    "signal": "最熱門的開源 PDF 工具，塗黑 API 畫了黑框、回應成功，字卻還能複製；先前兩個修正都沒合併"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/7564",
+    "date": "2026-08-18",
+    "title": "Stirling-PDF：Redaction Still Contains Readable Text Copy/Paste",
+    "signal": "一般使用者用自動塗黑後，輸出的字還能複製貼上，自己沒有辦法事先發現"
+   },
+   {
+    "id": "E3",
+    "type": "issue",
+    "url": "https://github.com/storytold/pdfcraft/issues/5745",
+    "date": "2026-11-02",
+    "title": "PdfCraft：Redacting selected text on a scanned PDF blacks out the whole page",
+    "signal": "真的有人拿 PdfCraft 塗黑掃描檔，掃描檔＋OCR 層是難點"
+   },
+   {
+    "id": "E4",
+    "type": "issue",
+    "url": "https://github.com/storytold/pdfcraft/issues/6781",
+    "date": "2026-11-09",
+    "title": "PdfCraft：redact not working correct",
+    "signal": "有人為了塗黑才裝 PdfCraft，套用後整頁變白：需要套用後再檢查一次"
+   },
+   {
+    "id": "E5",
+    "type": "competitor",
+    "url": "https://github.com/freelawproject/x-ray",
+    "date": "2026-11-20",
+    "title": "freelawproject/x-ray",
+    "signal": "法律資料庫多年在法院文件看到大量假塗黑才做的檢查工具，但只有 Python 命令列"
+   },
+   {
+    "id": "E6",
+    "type": "article",
+    "url": "https://daringfireball.net/linked/2025/12/23/trump-doj-pdf-redactions",
+    "date": "2025-12-23",
+    "title": "Epstein 檔案的塗黑可以複製貼上（多家媒體報導）",
+    "signal": "美國司法部公開的文件，部分黑框下的字被網友複製出來，連政府都會犯"
+   },
+   {
+    "id": "E7",
+    "type": "competitor",
+    "url": "https://www.adobe.com/acrobat/pricing.html",
+    "date": "2026-12-15",
+    "title": "Adobe Acrobat Pro 價目",
+    "signal": "正式的塗黑功能在 Acrobat Pro，美國頁年繳 US$239.88"
+   },
+   {
+    "id": "E8",
+    "type": "search",
+    "url": "https://smallpdf.com/redact-pdf",
+    "date": "2026-12-15",
+    "title": "線上塗黑工具搜尋結果（Smallpdf、PDF24 等）",
+    "signal": "線上工具多半要上傳檔案；搜不到免費、不上傳、能檢查假塗黑的網頁"
+   },
+   {
+    "id": "E9",
+    "type": "article",
+    "url": "https://dev.to/giscarunir/a-black-rectangle-is-not-pdf-redaction-a-reproducible-test-1jkf",
+    "date": "2026-12-15",
+    "title": "A black rectangle is not PDF redaction: a reproducible test",
+    "signal": "開發者社群反覆在教「黑框不是塗黑」，常見檢查法是拖曳選字、複製貼上"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "塗黑健檢",
+    "pitch": "要寄出 PDF 的人：檢查黑框底下還有沒有字，一鍵真的刪掉",
+    "evidence": [
+     "E1",
+     "E2",
+     "E5",
+     "E6",
+     "E8"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 5,
+     "wow": 5
+    },
+    "picked": true
+   },
+   {
+    "name": "收件 X 光批次掃描",
+    "pitch": "記者、研究者：一次掃一批收到的 PDF，列出可讀的假塗黑",
+    "evidence": [
+     "E5",
+     "E6"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 4
+    },
+    "picked": false
+   },
+   {
+    "name": "塗黑 CI 關卡",
+    "pitch": "法務與工程團隊：發布流程裡擋下有假塗黑的 PDF",
+    "evidence": [
+     "E1",
+     "E4"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 3,
+     "wow": 2
+    },
+    "picked": false
+   }
+  ]
+ }
+}

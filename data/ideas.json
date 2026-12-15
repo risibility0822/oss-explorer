@@ -518,5 +518,35 @@
   "effort": "一個週末",
   "value": "送出 PR 給原專案，或做成中文版網頁吸引台灣使用者",
   "starred": false
+ },
+ {
+  "id": "ep-016-1",
+  "episode": "ep-016",
+  "no": 16,
+  "title": "寄信前自動健檢",
+  "pitch": "Gmail／Outlook 外掛：附件是 PDF 就先在本機跑一次稽核，有假塗黑就擋下來提醒",
+  "effort": "一個月",
+  "value": "律師事務所、HR、公關按人頭月費；檔案不離開電腦是賣點",
+  "starred": false
+ },
+ {
+  "id": "ep-016-2",
+  "episode": "ep-016",
+  "no": 16,
+  "title": "公開文件發布前的關卡",
+  "pitch": "政府或企業的文件發布流程加一步 pdfcraft-cli audit，有假塗黑就不准上架",
+  "effort": "一個週末",
+  "value": "原專案就有這個指令；包成 GitHub Action 給開源社群",
+  "starred": false
+ },
+ {
+  "id": "ep-016-3",
+  "episode": "ep-016",
+  "no": 16,
+  "title": "掃描檔也能查",
+  "pitch": "接上 CPU 就能跑的文字辨識（例如 Indra OCR），比對「圖片上是黑的、隱形文字層還有字」的地方",
+  "effort": "一個月",
+  "value": "補上本集原型唯一的大漏洞，法律與政府文件最常見的就是掃描檔",
+  "starred": false
  }
 ]

@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-14T07:54:25+08:00</updated>
+  <updated>2026-12-15T08:08:29+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#016｜PDF 上的黑框底下還有字嗎？寄出前在瀏覽器裡檢查並真的刪掉（PdfCraft）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-016-pdfcraft/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-016-pdfcraft/</id>
+    <updated>2026-12-15T08:08:29+08:00</updated>
+    <category term="生產力・知識管理・桌面 App"/>
+    <summary>9 月底誕生、2.3 萬星的純 Rust PDF 編輯器 PdfCraft 內建「找假塗黑」引擎。我們把它編成 WebAssembly 做成「塗黑健檢」：丟進 PDF 就標出黑框底下還讀得到的字，一鍵真的刪掉再下載，檔案不上傳。</summary>
+  </entry>
   <entry>
     <title>#015｜看懂資料仲介的推託回信，下一封當場寫好（f*ck_data_brokers）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-015-data-brokers/"/>

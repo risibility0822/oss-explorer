@@ -1,0 +1,18 @@
+{
+ "chromium": "160.0.8195.19",
+ "file": "sample-agreement.pdf",
+ "bytes": 33737,
+ "audit_ms": [
+  2.300000000046566,
+  1.6000000000931323,
+  1.5999999998603016
+ ],
+ "fix_ms": [
+  10.800000000046566,
+  8.5,
+  9.900000000139698
+ ],
+ "audit_median_ms": 1.6000000000931323,
+ "fix_median_ms": 9.900000000139698,
+ "note": "2 CPU cloud workspace, headless Chromium; fix includes re-audit of the output"
+}

@@ -1,0 +1,230 @@
+{
+ "01-black-box.pdf": {
+  "audit": {
+   "findings": [
+    {
+     "covered_text": "Jordan Lee 0912-345-678",
+     "kind": "covered-text",
+     "page": 1,
+     "rect": [
+      25.0,
+      104.0,
+      285.0,
+      126.0
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "fix": {
+   "ok": true,
+   "glyphs_removed": 23,
+   "marks_added": 1,
+   "bytes": 1310
+  }
+ },
+ "02-black-box-zh.pdf": {
+  "audit": {
+   "findings": [
+    {
+     "covered_text": "王小明 身分證 A123456789",
+     "kind": "covered-text",
+     "page": 1,
+     "rect": [
+      25.0,
+      104.0,
+      285.0,
+      126.0
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "fix": {
+   "ok": true,
+   "glyphs_removed": 18,
+   "marks_added": 1,
+   "bytes": 11171
+  }
+ },
+ "03-white-box.pdf": {
+  "audit": {
+   "findings": [
+    {
+     "covered_text": "Jordan Lee 0912-345-678",
+     "kind": "hidden-under-white",
+     "page": 1,
+     "rect": [
+      25.0,
+      104.0,
+      285.0,
+      126.0
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "fix": {
+   "ok": true,
+   "glyphs_removed": 23,
+   "marks_added": 1,
+   "bytes": 1314
+  }
+ },
+ "04-marker-line.pdf": {
+  "audit": {
+   "findings": [
+    {
+     "covered_text": "Jordan Lee 0912-345-678",
+     "kind": "covered-text",
+     "page": 1,
+     "rect": [
+      28.0,
+      106.0,
+      270.0,
+      124.0
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "fix": {
+   "ok": true,
+   "glyphs_removed": 23,
+   "marks_added": 1,
+   "bytes": 1316
+  }
+ },
+ "05-box-under-text.pdf": {
+  "audit": {
+   "findings": [],
+   "ok": true
+  },
+  "fix": {
+   "ok": false,
+   "glyphs_removed": null,
+   "marks_added": null,
+   "bytes": null
+  }
+ },
+ "06-table-shading.pdf": {
+  "audit": {
+   "findings": [],
+   "ok": true
+  },
+  "fix": {
+   "ok": false,
+   "glyphs_removed": null,
+   "marks_added": null,
+   "bytes": null
+  }
+ },
+ "07-light-gray-box.pdf": {
+  "audit": {
+   "findings": [],
+   "ok": true
+  },
+  "fix": {
+   "ok": false,
+   "glyphs_removed": null,
+   "marks_added": null,
+   "bytes": null
+  }
+ },
+ "08-black-highlight.pdf": {
+  "audit": {
+   "findings": [
+    {
+     "covered_text": "Jordan Lee 0912-345-678",
+     "kind": "covered-text",
+     "page": 1,
+     "rect": [
+      19.814379,
+      102.625,
+      290.1856,
+      127.375
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "fix": {
+   "ok": true,
+   "glyphs_removed": 23,
+   "marks_added": 1,
+   "bytes": 1318
+  }
+ },
+ "09-black-square-annot.pdf": {
+  "audit": {
+   "findings": [
+    {
+     "covered_text": "Jordan Lee 0912-345-678",
+     "kind": "covered-text",
+     "page": 1,
+     "rect": [
+      24.5,
+      103.5,
+      285.5,
+      126.5
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "fix": {
+   "ok": true,
+   "glyphs_removed": 23,
+   "marks_added": 1,
+   "bytes": 1307
+  }
+ },
+ "10-unapplied-mark.pdf": {
+  "audit": {
+   "findings": [
+    {
+     "covered_text": "Jordan Lee 0912-345-678",
+     "kind": "unapplied-mark",
+     "page": 1,
+     "rect": [
+      25.0,
+      104.0,
+      285.0,
+      126.0
+     ]
+    }
+   ],
+   "ok": true
+  },
+  "fix": {
+   "ok": true,
+   "glyphs_removed": 23,
+   "marks_added": 0,
+   "bytes": 1303
+  }
+ },
+ "11-proper-redaction.pdf": {
+  "audit": {
+   "findings": [],
+   "ok": true
+  },
+  "fix": {
+   "ok": false,
+   "glyphs_removed": null,
+   "marks_added": null,
+   "bytes": null
+  }
+ },
+ "12-scan-ocr-layer.pdf": {
+  "audit": {
+   "findings": [],
+   "ok": true
+  },
+  "fix": {
+   "ok": false,
+   "glyphs_removed": null,
+   "marks_added": null,
+   "bytes": null
+  }
+ }
+}

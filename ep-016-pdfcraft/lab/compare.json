@@ -1,0 +1,256 @@
+[
+ {
+  "file": "01-black-box.pdf",
+  "expect": "leak",
+  "why": "黑色矩形畫在文字上，文字還在",
+  "secret_extractable": true,
+  "pdfcraft": {
+   "flag": true,
+   "kinds": [
+    "covered-text"
+   ],
+   "text": [
+    "Jordan Lee 0912-345-678"
+   ],
+   "ok": true,
+   "ms": 6.8
+  },
+  "xray": {
+   "flag": true,
+   "text": [
+    "Jordan Lee 0912-345-678"
+   ],
+   "error": null
+  }
+ },
+ {
+  "file": "02-black-box-zh.pdf",
+  "expect": "leak",
+  "why": "同上，中文",
+  "secret_extractable": true,
+  "pdfcraft": {
+   "flag": true,
+   "kinds": [
+    "covered-text"
+   ],
+   "text": [
+    "王小明 身分證 A123456789"
+   ],
+   "ok": true,
+   "ms": 3.2
+  },
+  "xray": {
+   "flag": true,
+   "text": [
+    "王小明 身分證 A123456789"
+   ],
+   "error": null
+  }
+ },
+ {
+  "file": "03-white-box.pdf",
+  "expect": "leak",
+  "why": "白色矩形蓋住（修正液式）",
+  "secret_extractable": true,
+  "pdfcraft": {
+   "flag": true,
+   "kinds": [
+    "hidden-under-white"
+   ],
+   "text": [
+    "Jordan Lee 0912-345-678"
+   ],
+   "ok": true,
+   "ms": 2.1
+  },
+  "xray": {
+   "flag": true,
+   "text": [
+    "Jordan Lee 0912-345-678"
+   ],
+   "error": null
+  }
+ },
+ {
+  "file": "04-marker-line.pdf",
+  "expect": "leak",
+  "why": "粗黑線像麥克筆劃掉",
+  "secret_extractable": true,
+  "pdfcraft": {
+   "flag": true,
+   "kinds": [
+    "covered-text"
+   ],
+   "text": [
+    "Jordan Lee 0912-345-678"
+   ],
+   "ok": true,
+   "ms": 2.0
+  },
+  "xray": {
+   "flag": false,
+   "text": [],
+   "error": null
+  }
+ },
+ {
+  "file": "05-box-under-text.pdf",
+  "expect": "clean",
+  "why": "黑底白字：黑框先畫、白字在上面看得見，不是遮蔽",
+  "secret_extractable": true,
+  "pdfcraft": {
+   "flag": false,
+   "kinds": [],
+   "text": [],
+   "ok": true,
+   "ms": 1.7
+  },
+  "xray": {
+   "flag": false,
+   "text": [],
+   "error": null
+  }
+ },
+ {
+  "file": "06-table-shading.pdf",
+  "expect": "clean",
+  "why": "表格淺灰底色先畫、字在上面，不是遮蔽",
+  "secret_extractable": true,
+  "pdfcraft": {
+   "flag": false,
+   "kinds": [],
+   "text": [],
+   "ok": true,
+   "ms": 2.0
+  },
+  "xray": {
+   "flag": false,
+   "text": [],
+   "error": null
+  }
+ },
+ {
+  "file": "07-light-gray-box.pdf",
+  "expect": "leak",
+  "why": "淺灰不透明框畫在字之後，字被完全蓋住",
+  "secret_extractable": true,
+  "pdfcraft": {
+   "flag": false,
+   "kinds": [],
+   "text": [],
+   "ok": true,
+   "ms": 1.9
+  },
+  "xray": {
+   "flag": true,
+   "text": [
+    "Jordan Lee 0912-345-678"
+   ],
+   "error": null
+  }
+ },
+ {
+  "file": "08-black-highlight.pdf",
+  "expect": "leak",
+  "why": "黑色螢光筆註解蓋住",
+  "secret_extractable": true,
+  "pdfcraft": {
+   "flag": true,
+   "kinds": [
+    "covered-text"
+   ],
+   "text": [
+    "Jordan Lee 0912-345-678"
+   ],
+   "ok": true,
+   "ms": 1.7
+  },
+  "xray": {
+   "flag": false,
+   "text": [],
+   "error": null
+  }
+ },
+ {
+  "file": "09-black-square-annot.pdf",
+  "expect": "leak",
+  "why": "實心黑色方框註解",
+  "secret_extractable": true,
+  "pdfcraft": {
+   "flag": true,
+   "kinds": [
+    "covered-text"
+   ],
+   "text": [
+    "Jordan Lee 0912-345-678"
+   ],
+   "ok": true,
+   "ms": 2.0
+  },
+  "xray": {
+   "flag": true,
+   "text": [
+    "Jordan Lee 0912-345-678"
+   ],
+   "error": null
+  }
+ },
+ {
+  "file": "10-unapplied-mark.pdf",
+  "expect": "leak",
+  "why": "標了「塗黑」但忘了按套用",
+  "secret_extractable": true,
+  "pdfcraft": {
+   "flag": true,
+   "kinds": [
+    "unapplied-mark"
+   ],
+   "text": [
+    "Jordan Lee 0912-345-678"
+   ],
+   "ok": true,
+   "ms": 1.8
+  },
+  "xray": {
+   "flag": false,
+   "text": [],
+   "error": null
+  }
+ },
+ {
+  "file": "11-proper-redaction.pdf",
+  "expect": "clean",
+  "why": "真的塗黑（字已刪除）：對照組",
+  "secret_extractable": false,
+  "pdfcraft": {
+   "flag": false,
+   "kinds": [],
+   "text": [],
+   "ok": true,
+   "ms": 1.6
+  },
+  "xray": {
+   "flag": false,
+   "text": [],
+   "error": null
+  }
+ },
+ {
+  "file": "12-scan-ocr-layer.pdf",
+  "expect": "leak",
+  "why": "掃描圖片上塗黑，但隱形 OCR 文字層還在（pdfcraft #3117 已知漏抓）",
+  "secret_extractable": true,
+  "pdfcraft": {
+   "flag": false,
+   "kinds": [],
+   "text": [],
+   "ok": true,
+   "ms": 2.7
+  },
+  "xray": {
+   "flag": false,
+   "text": [],
+   "error": null
+  }
+ }
+]

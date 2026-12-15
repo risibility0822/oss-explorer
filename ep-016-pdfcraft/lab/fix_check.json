@@ -1,0 +1,134 @@
+[
+ {
+  "file": "01-black-box.pdf",
+  "ok": true,
+  "marks_added": 1,
+  "glyphs_removed": 23,
+  "after_findings": 0,
+  "secret_left": false,
+  "public_kept": true,
+  "in_bytes": 1432,
+  "out_bytes": 1310
+ },
+ {
+  "file": "02-black-box-zh.pdf",
+  "ok": true,
+  "marks_added": 1,
+  "glyphs_removed": 18,
+  "after_findings": 0,
+  "secret_left": false,
+  "public_kept": true,
+  "in_bytes": 12342,
+  "out_bytes": 11171
+ },
+ {
+  "file": "03-white-box.pdf",
+  "ok": true,
+  "marks_added": 1,
+  "glyphs_removed": 23,
+  "after_findings": 0,
+  "secret_left": false,
+  "public_kept": true,
+  "in_bytes": 1440,
+  "out_bytes": 1314
+ },
+ {
+  "file": "04-marker-line.pdf",
+  "ok": true,
+  "marks_added": 1,
+  "glyphs_removed": 23,
+  "after_findings": 0,
+  "secret_left": false,
+  "public_kept": true,
+  "in_bytes": 1438,
+  "out_bytes": 1316
+ },
+ {
+  "file": "05-box-under-text.pdf",
+  "ok": false,
+  "marks_added": null,
+  "glyphs_removed": null,
+  "after_findings": 0,
+  "secret_left": false,
+  "public_kept": false,
+  "in_bytes": 1437,
+  "out_bytes": null
+ },
+ {
+  "file": "06-table-shading.pdf",
+  "ok": false,
+  "marks_added": null,
+  "glyphs_removed": null,
+  "after_findings": 0,
+  "secret_left": false,
+  "public_kept": false,
+  "in_bytes": 1438,
+  "out_bytes": null
+ },
+ {
+  "file": "07-light-gray-box.pdf",
+  "ok": false,
+  "marks_added": null,
+  "glyphs_removed": null,
+  "after_findings": 0,
+  "secret_left": false,
+  "public_kept": false,
+  "in_bytes": 1438,
+  "out_bytes": null
+ },
+ {
+  "file": "08-black-highlight.pdf",
+  "ok": true,
+  "marks_added": 1,
+  "glyphs_removed": 23,
+  "after_findings": 0,
+  "secret_left": false,
+  "public_kept": true,
+  "in_bytes": 1772,
+  "out_bytes": 1318
+ },
+ {
+  "file": "09-black-square-annot.pdf",
+  "ok": true,
+  "marks_added": 1,
+  "glyphs_removed": 23,
+  "after_findings": 0,
+  "secret_left": false,
+  "public_kept": true,
+  "in_bytes": 1627,
+  "out_bytes": 1307
+ },
+ {
+  "file": "10-unapplied-mark.pdf",
+  "ok": true,
+  "marks_added": 0,
+  "glyphs_removed": 23,
+  "after_findings": 0,
+  "secret_left": false,
+  "public_kept": true,
+  "in_bytes": 1584,
+  "out_bytes": 1303
+ },
+ {
+  "file": "11-proper-redaction.pdf",
+  "ok": false,
+  "marks_added": null,
+  "glyphs_removed": null,
+  "after_findings": 0,
+  "secret_left": false,
+  "public_kept": false,
+  "in_bytes": 1854,
+  "out_bytes": null
+ },
+ {
+  "file": "12-scan-ocr-layer.pdf",
+  "ok": false,
+  "marks_added": null,
+  "glyphs_removed": null,
+  "after_findings": 0,
+  "secret_left": false,
+  "public_kept": false,
+  "in_bytes": 465947,
+  "out_bytes": null
+ }
+]
