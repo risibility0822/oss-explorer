@@ -1,0 +1,40 @@
+{
+ "checked": "2026-12-15",
+ "files": [
+  {
+   "label": "tiny-voca（本集，含念字工具）",
+   "repo": "n4ze3m/tiny-voca",
+   "path": "gguf/tiny-voca-js.gguf",
+   "bytes": 7988384,
+   "url": "https://huggingface.co/n4ze3m/tiny-voca/blob/main/gguf/tiny-voca-js.gguf"
+  },
+  {
+   "label": "tiny-voca ONNX",
+   "repo": "n4ze3m/tiny-voca",
+   "path": "onnx/model.onnx",
+   "bytes": 21386372,
+   "url": "https://huggingface.co/n4ze3m/tiny-voca/blob/main/onnx/model.onnx"
+  },
+  {
+   "label": "Kitten TTS nano 0.2",
+   "repo": "KittenML/kitten-tts-nano-0.2",
+   "path": "kitten_tts_nano_v0_2.onnx",
+   "bytes": 23804156,
+   "url": "https://huggingface.co/KittenML/kitten-tts-nano-0.2/blob/main/kitten_tts_nano_v0_2.onnx"
+  },
+  {
+   "label": "Piper（lessac medium）",
+   "repo": "rhasspy/piper-voices",
+   "path": "en/en_US/lessac/medium/en_US-lessac-medium.onnx",
+   "bytes": 63201294,
+   "url": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx"
+  },
+  {
+   "label": "Kokoro-82M（最小的 q8f16）",
+   "repo": "onnx-community/Kokoro-82M-v1.0-ONNX",
+   "path": "onnx/model_q8f16.onnx",
+   "bytes": 86033585,
+   "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/blob/main/onnx/model_q8f16.onnx"
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "chromium": "160.0.8195.19",
+ "medianComputeMs": 5032.599999999977,
+ "audioSeconds": 24.565333333333335,
+ "realtimeFactor": 4.881240975506389,
+ "allIdentical": true,
+ "rows": [
+  {
+   "id": "lh_001",
+   "seconds": 3.296,
+   "ms": 731.8999999999069
+  },
+  {
+   "id": "lh_002",
+   "seconds": 3.3066666666666666,
+   "ms": 665.7000000000698
+  },
+  {
+   "id": "lh_003",
+   "seconds": 3.04,
+   "ms": 653.7000000000698
+  },
+  {
+   "id": "lh_004",
+   "seconds": 2.496,
+   "ms": 526.6999999999534
+  },
+  {
+   "id": "lh_005",
+   "seconds": 2.2506666666666666,
+   "ms": 461.79999999993015
+  },
+  {
+   "id": "lh_006",
+   "seconds": 3.488,
+   "ms": 684.3000000000466
+  },
+  {
+   "id": "lh_007",
+   "seconds": 3.1893333333333334,
+   "ms": 612.0999999999767
+  },
+  {
+   "id": "lh_008",
+   "seconds": 3.498666666666667,
+   "ms": 696.4000000000233
+  }
+ ],
+ "runs": [
+  {
+   "run": 1,
+   "audioSeconds": 24.565333333333335,
+   "computeMs": 4842.199999999953,
+   "wallMs": 4886.099999999977,
+   "rows": [
+    {
+     "id": "lh_001",
+     "seconds": 3.296,
+     "ms": 683,
+     "phonemes": [
+      "s t ˈɔːɹ m z <sp> k ˈʌ m ɪ ŋ <sp> ˈɪ n .",
+      "b ˈoʊ l t <sp> ð ə <sp> d ˈoːɹ <sp> æ n d <sp> h ˈɛ l p <sp> m ˌiː <sp> l ˈaɪ t <sp> ð ə <sp> l ˈæ m p ."
+     ]
+    },
+    {
+     "id": "lh_002",
+     "seconds": 3.3066666666666666,
+     "ms": 622.9000000000233,
+     "phonemes": [
+      "ð ə <sp> l ˈæ m p <sp> h ˈæ z ə n t <sp> b ˈɜː n d <sp> ɪ n <sp> t w ˈɛ n t i <sp> j ˈɪɹ z .",
+      "w ˌaɪ <sp> n ˈaʊ ?"
+     ]
+    },
+    {
+     "id": "lh_003",
+     "seconds": 3.04,
+     "ms": 639.8000000000466,
+     "phonemes": [
+      "b ɪ k ˈʌ z <sp> ɐ <sp> ʃ ˈɪ p <sp> ɪ z <sp> ˈaʊ t <sp> ð ˈɛɹ , æ n d <sp> k ˈæ p t ɪ n <sp> ˈiː s ˈoʊ l d <sp> ɪ z <sp> ˈɔ n <sp> ɪ t ."
+     ]
+    },
+    {
+     "id": "lh_004",
+     "seconds": 2.496,
+     "ms": 516.7000000000698,
+     "phonemes": [
+      "j uː <sp> t ˈoʊ l d <sp> m ˌiː <sp> ʃ iː <sp> d ɹ ˈaʊ n d <sp> ˈɔ f <sp> k ˈɔː ɹ ə w ˌɪ k <sp> p ˈɔɪ n t !"
+     ]
+    },
+    {
+     "id": "lh_005",
+     "seconds": 2.2506666666666666,
+     "ms": 444.19999999995343,
+     "phonemes": [
+      "aɪ <sp> t ˈoʊ l d <sp> j uː <sp> w ʌ t <sp> ð ə <sp> h ˈɑːɹ b ɚ <sp> m ˈæ s t ɚ <sp> t ˈoʊ l d <sp> m ˌiː ."
+     ]
+    },
+    {
+     "id": "lh_006",
+     "seconds": 3.488,
+     "ms": 663.3999999999069,
+     "phonemes": [
+      "l ˈaɪ t h aʊ s , ð ɪ s <sp> ɪ z <sp> ð ə <sp> k ˈɛ s t ɹ əl .",
+      "w iː <sp> s ˈiː <sp> j ʊɹ <sp> l ˈaɪ t .",
+      "ˈoʊ v ɚ ."
+     ]
+    },
+    {
+     "id": "lh_007",
+     "seconds": 3.1893333333333334,
+     "ms": 600.5,
+     "phonemes": [
+      "ʃ iː z <sp> ɐ l ˈaɪ v .",
+      "h ˈæ n d <sp> m ˌiː <sp> ð ə <sp> ɹ ˈeɪ d ɪ ˌoʊ , k w ˈɪ k l i !"
+     ]
+    },
+    {
+     "id": "lh_008",
+     "seconds": 3.498666666666667,
+     "ms": 671.6999999999534,
+     "phonemes": [
+      "ɹ ᵻ p ˈiː t , w iː <sp> ɑːɹ <sp> t ˈeɪ k ɪ ŋ <sp> ˌɔ n <sp> w ˈɔː ɾ ɚ .",
+      "ɹ ᵻ k w ˈɛ s t <sp> ɐ <sp> t ˈoʊ <sp> æ t <sp> f ˈɜː s t <sp> l ˈaɪ t ."
+     ]
+    }
+   ],
+   "zipFiles": [
+    "lh_001.wav",
+    "lh_002.wav",
+    "lh_003.wav",
+    "lh_004.wav",
+    "lh_005.wav",
+    "lh_006.wav",
+    "lh_007.wav",
+    "lh_008.wav",
+    "lines.csv",
+    "README.txt"
+   ],
+   "identicalToNode": {
+    "lh_001.wav": true,
+    "lh_002.wav": true,
+    "lh_003.wav": true,
+    "lh_004.wav": true,
+    "lh_005.wav": true,
+    "lh_006.wav": true,
+    "lh_007.wav": true,
+    "lh_008.wav": true
+   },
+   "csvHead": [
+    "id,speaker,voice,pitch,speed,seconds,text",
+    "lh_001,KEEPER,M2,0,1,3.296,Storm's coming in. Bolt the door and help me light the lamp.",
+    "lh_002,MIRA,F2,0,1,3.307,The lamp hasn't burned in twenty years. Why now?"
+   ]
+  },
+  {
+   "run": 2,
+   "audioSeconds": 24.565333333333335,
+   "computeMs": 5032.599999999977,
+   "wallMs": 5081.599999999977,
+   "rows": [
+    {
+     "id": "lh_001",
+     "seconds": 3.296,
+     "ms": 731.8999999999069,
+     "phonemes": [
+      "s t ˈɔːɹ m z <sp> k ˈʌ m ɪ ŋ <sp> ˈɪ n .",
+      "b ˈoʊ l t <sp> ð ə <sp> d ˈoːɹ <sp> æ n d <sp> h ˈɛ l p <sp> m ˌiː <sp> l ˈaɪ t <sp> ð ə <sp> l ˈæ m p ."
+     ]
+    },
+    {
+     "id": "lh_002",
+     "seconds": 3.3066666666666666,
+     "ms": 665.7000000000698,
+     "phonemes": [
+      "ð ə <sp> l ˈæ m p <sp> h ˈæ z ə n t <sp> b ˈɜː n d <sp> ɪ n <sp> t w ˈɛ n t i <sp> j ˈɪɹ z .",
+      "w ˌaɪ <sp> n ˈaʊ ?"
+     ]
+    },
+    {
+     "id": "lh_003",
+     "seconds": 3.04,
+     "ms": 653.7000000000698,
+     "phonemes": [
+      "b ɪ k ˈʌ z <sp> ɐ <sp> ʃ ˈɪ p <sp> ɪ z <sp> ˈaʊ t <sp> ð ˈɛɹ , æ n d <sp> k ˈæ p t ɪ n <sp> ˈiː s ˈoʊ l d <sp> ɪ z <sp> ˈɔ n <sp> ɪ t ."
+     ]
+    },
+    {
+     "id": "lh_004",
+     "seconds": 2.496,
+     "ms": 526.6999999999534,
+     "phonemes": [
+      "j uː <sp> t ˈoʊ l d <sp> m ˌiː <sp> ʃ iː <sp> d ɹ ˈaʊ n d <sp> ˈɔ f <sp> k ˈɔː ɹ ə w ˌɪ k <sp> p ˈɔɪ n t !"
+     ]
+    },
+    {
+     "id": "lh_005",
+     "seconds": 2.2506666666666666,
+     "ms": 461.79999999993015,
+     "phonemes": [
+      "aɪ <sp> t ˈoʊ l d <sp> j uː <sp> w ʌ t <sp> ð ə <sp> h ˈɑːɹ b ɚ <sp> m ˈæ s t ɚ <sp> t ˈoʊ l d <sp> m ˌiː ."
+     ]
+    },
+    {
+     "id": "lh_006",
+     "seconds": 3.488,
+     "ms": 684.3000000000466,
+     "phonemes": [
+      "l ˈaɪ t h aʊ s , ð ɪ s <sp> ɪ z <sp> ð ə <sp> k ˈɛ s t ɹ əl .",
+      "w iː <sp> s ˈiː <sp> j ʊɹ <sp> l ˈaɪ t .",
+      "ˈoʊ v ɚ ."
+     ]
+    },
+    {
+     "id": "lh_007",
+     "seconds": 3.1893333333333334,
+     "ms": 612.0999999999767,
+     "phonemes": [
+      "ʃ iː z <sp> ɐ l ˈaɪ v .",
+      "h ˈæ n d <sp> m ˌiː <sp> ð ə <sp> ɹ ˈeɪ d ɪ ˌoʊ , k w ˈɪ k l i !"
+     ]
+    },
+    {
+     "id": "lh_008",
+     "seconds": 3.498666666666667,
+     "ms": 696.4000000000233,
+     "phonemes": [
+      "ɹ ᵻ p ˈiː t , w iː <sp> ɑːɹ <sp> t ˈeɪ k ɪ ŋ <sp> ˌɔ n <sp> w ˈɔː ɾ ɚ .",
+      "ɹ ᵻ k w ˈɛ s t <sp> ɐ <sp> t ˈoʊ <sp> æ t <sp> f ˈɜː s t <sp> l ˈaɪ t ."
+     ]
+    }
+   ],
+   "zipFiles": [
+    "lh_001.wav",
+    "lh_002.wav",
+    "lh_003.wav",
+    "lh_004.wav",
+    "lh_005.wav",
+    "lh_006.wav",
+    "lh_007.wav",
+    "lh_008.wav",
+    "lines.csv",
+    "README.txt"
+   ],
+   "identicalToNode": {
+    "lh_001.wav": true,
+    "lh_002.wav": true,
+    "lh_003.wav": true,
+    "lh_004.wav": true,
+    "lh_005.wav": true,
+    "lh_006.wav": true,
+    "lh_007.wav": true,
+    "lh_008.wav": true
+   },
+   "csvHead": [
+    "id,speaker,voice,pitch,speed,seconds,text",
+    "lh_001,KEEPER,M2,0,1,3.296,Storm's coming in. Bolt the door and help me light the lamp.",
+    "lh_002,MIRA,F2,0,1,3.307,The lamp hasn't burned in twenty years. Why now?"
+   ]
+  },
+  {
+   "run": 3,
+   "audioSeconds": 24.565333333333335,
+   "computeMs": 5158.099999999744,
+   "wallMs": 5214.20000000007,
+   "rows": [
+    {
+     "id": "lh_001",
+     "seconds": 3.296,
+     "ms": 744.4000000000233,
+     "phonemes": [
+      "s t ˈɔːɹ m z <sp> k ˈʌ m ɪ ŋ <sp> ˈɪ n .",
+      "b ˈoʊ l t <sp> ð ə <sp> d ˈoːɹ <sp> æ n d <sp> h ˈɛ l p <sp> m ˌiː <sp> l ˈaɪ t <sp> ð ə <sp> l ˈæ m p ."
+     ]
+    },
+    {
+     "id": "lh_002",
+     "seconds": 3.3066666666666666,
+     "ms": 686.1999999999534,
+     "phonemes": [
+      "ð ə <sp> l ˈæ m p <sp> h ˈæ z ə n t <sp> b ˈɜː n d <sp> ɪ n <sp> t w ˈɛ n t i <sp> j ˈɪɹ z .",
+      "w ˌaɪ <sp> n ˈaʊ ?"
+     ]
+    },
+    {
+     "id": "lh_003",
+     "seconds": 3.04,
+     "ms": 657.7999999999302,
+     "phonemes": [
+      "b ɪ k ˈʌ z <sp> ɐ <sp> ʃ ˈɪ p <sp> ɪ z <sp> ˈaʊ t <sp> ð ˈɛɹ , æ n d <sp> k ˈæ p t ɪ n <sp> ˈiː s ˈoʊ l d <sp> ɪ z <sp> ˈɔ n <sp> ɪ t ."
+     ]
+    },
+    {
+     "id": "lh_004",
+     "seconds": 2.496,
+     "ms": 536.8000000000466,
+     "phonemes": [
+      "j uː <sp> t ˈoʊ l d <sp> m ˌiː <sp> ʃ iː <sp> d ɹ ˈaʊ n d <sp> ˈɔ f <sp> k ˈɔː ɹ ə w ˌɪ k <sp> p ˈɔɪ n t !"
+     ]
+    },
+    {
+     "id": "lh_005",
+     "seconds": 2.2506666666666666,
+     "ms": 486,
+     "phonemes": [
+      "aɪ <sp> t ˈoʊ l d <sp> j uː <sp> w ʌ t <sp> ð ə <sp> h ˈɑːɹ b ɚ <sp> m ˈæ s t ɚ <sp> t ˈoʊ l d <sp> m ˌiː ."
+     ]
+    },
+    {
+     "id": "lh_006",
+     "seconds": 3.488,
+     "ms": 713.1999999999534,
+     "phonemes": [
+      "l ˈaɪ t h aʊ s , ð ɪ s <sp> ɪ z <sp> ð ə <sp> k ˈɛ s t ɹ əl .",
+      "w iː <sp> s ˈiː <sp> j ʊɹ <sp> l ˈaɪ t .",
+      "ˈoʊ v ɚ ."
+     ]
+    },
+    {
+     "id": "lh_007",
+     "seconds": 3.1893333333333334,
+     "ms": 626.3999999999069,
+     "phonemes": [
+      "ʃ iː z <sp> ɐ l ˈaɪ v .",
+      "h ˈæ n d <sp> m ˌiː <sp> ð ə <sp> ɹ ˈeɪ d ɪ ˌoʊ , k w ˈɪ k l i !"
+     ]
+    },
+    {
+     "id": "lh_008",
+     "seconds": 3.498666666666667,
+     "ms": 707.2999999999302,
+     "phonemes": [
+      "ɹ ᵻ p ˈiː t , w iː <sp> ɑːɹ <sp> t ˈeɪ k ɪ ŋ <sp> ˌɔ n <sp> w ˈɔː ɾ ɚ .",
+      "ɹ ᵻ k w ˈɛ s t <sp> ɐ <sp> t ˈoʊ <sp> æ t <sp> f ˈɜː s t <sp> l ˈaɪ t ."
+     ]
+    }
+   ],
+   "zipFiles": [
+    "lh_001.wav",
+    "lh_002.wav",
+    "lh_003.wav",
+    "lh_004.wav",
+    "lh_005.wav",
+    "lh_006.wav",
+    "lh_007.wav",
+    "lh_008.wav",
+    "lines.csv",
+    "README.txt"
+   ],
+   "identicalToNode": {
+    "lh_001.wav": true,
+    "lh_002.wav": true,
+    "lh_003.wav": true,
+    "lh_004.wav": true,
+    "lh_005.wav": true,
+    "lh_006.wav": true,
+    "lh_007.wav": true,
+    "lh_008.wav": true
+   },
+   "csvHead": [
+    "id,speaker,voice,pitch,speed,seconds,text",
+    "lh_001,KEEPER,M2,0,1,3.296,Storm's coming in. Bolt the door and help me light the lamp.",
+    "lh_002,MIRA,F2,0,1,3.307,The lamp hasn't burned in twenty years. Why now?"
+   ]
+  }
+ ]
+}

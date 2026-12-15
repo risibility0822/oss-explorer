@@ -1,0 +1,9 @@
+lh_001 WER 0.00 | Storms coming in, bolt the door and help me light the lamp.
+lh_002 WER 0.00 | The lamp hasn't burned in 20 years. Why now?
+lh_003 WER 0.17 | Because a ship is out there, and Captain I sold is on it.
+lh_004 WER 0.25 | You told me she drowned off Cora with point.
+lh_005 WER 0.00 | I told you what the harbor master told me.
+lh_006 WER 0.00 | Lighthouse, this is the Kestrel. We see your light. Over.
+lh_007 WER 0.00 | She's alive? Hand me the radio, quickly.
+lh_008 WER 0.00 | Repeat, we are taking on water. Request a tow at first light.
+overall WER 0.0506 words 79

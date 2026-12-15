@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #017｜8 MB 的配音員：台詞表一句一個 WAV（tiny-voca）</title>
+<meta name="description" content="一個 8 MB、上個月才發布的英文語音模型，在瀏覽器裡把台詞表念成一句一個 WAV 檔，打包帶走。">
+<meta property="og:title" content="開源探索誌 #017｜8 MB 的配音員：台詞表一句一個 WAV（tiny-voca）">
+<meta property="og:description" content="一個 8 MB、上個月才發布的英文語音模型，在瀏覽器裡把台詞表念成一句一個 WAV 檔，打包帶走。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-017-tiny-voca/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-017-tiny-voca/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 97 組：色1 #002e40、色2 #2a5769、色3 #bdcfc7、色4 #fabd4a、色5 #fa9600。重點色＝第 5 色、舞台＝第 3 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#a66200,#fa9600);
+  --accent-ink:light-dark(#955700,#fa9600);
+  --accent-soft:light-dark(#fce7d3,#3b2612);
+  --stage:light-dark(#e8efec,#252b28);
+  --pal-1:light-dark(#002e40,#4e788c);
+  --pal-1-ink:light-dark(#002e40,#6e99ae);
+  --pal-1-soft:light-dark(#dfeef6,#1e2e36);
+  --pal-1-mark:light-dark(#c9ebfc,#002e40);
+  --pal-2:light-dark(#2a5769,#4b798b);
+  --pal-2-ink:light-dark(#2a5769,#6b99ac);
+  --pal-2-soft:light-dark(#deeef6,#1d2e35);
+  --pal-2-mark:light-dark(#c7ebfb,#265365);
+  --pal-3:light-dark(#7c8c85,#bdcfc7);
+  --pal-3-ink:light-dark(#5c6c65,#bdcfc7);
+  --pal-3-soft:light-dark(#e6edea,#272d2a);
+  --pal-3-mark:light-dark(#dbe8e2,#42514b);
+  --pal-4:light-dark(#b37f00,#fabd4a);
+  --pal-4-ink:light-dark(#8a6100,#fabd4a);
+  --pal-4-soft:light-dark(#f8e9d2,#37290f);
+  --pal-4-mark:light-dark(#ffe0ad,#664700);
+  --pal-5:light-dark(#c67600,#fa9600);
+  --pal-5-ink:light-dark(#995900,#fa9600);
+  --pal-5-soft:light-dark(#fce7d3,#3b2612);
+  --pal-5-mark:light-dark(#ffdebf,#6e4108);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 錄音室與配音：台詞本（左邊編號、中間角色、右邊台詞）、場記、混音台的推桿、VU 表的琥珀背光、波形。臨時配音（temp VO）是遊戲業的行話：先放假聲音，真人錄好再換檔。
+   COLOR:   SlideHelper 第 97 組（混音台）。琥珀（第 5 色）＝正在發聲、可按的按鈕；深藍灰（第 1 色）＝波形與角色名；黃（第 4 色）＝念歪的字；淺灰綠（第 3 色）＝錄音間吸音牆當舞台。
+   TYPE:    系列字型不變。台詞本用內文黑體，角色名用粗體大寫英文（劇本慣例，不是小標）；秒數用 Bricolage 數字。
+   LAYOUT:  product（草稿 A 改）：原型佔第一屏，像一份台詞本：左欄貼台詞表與分配聲音，右欄是逐句的「錄好的帶子」清單和打包下載。唯一大膽的地方：每句台詞旁邊畫出它真正的波形，邊播邊走。
+   CHECKED: 沒有奶油底＋赤陶色、沒有卡片側邊色條、沒有漸層、沒有全大寫小標與「·」串字、連結不加箭頭、不用 01／02 假編號（台詞編號是真的順序）；只有播放時的進度一個動態，尊重 reduced-motion。 */
+#demo [hidden]{display:none!important}
+#demo{padding-top:8px;padding-bottom:8px}
+.demo-stage{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding-top:24px;padding-bottom:24px;padding-left:24px;padding-right:24px}
+.demo-name{font-family:var(--head);font-size:clamp(24px,3vw,30px);line-height:1.3;margin:0}
+.demo-pitch{margin:4px 0 0;font-size:16px}
+.demo-why{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.demo-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,28px);margin-top:16px}
+.demo-first{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:0 0 8px}
+.demo-h{font-size:17px;font-weight:700;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.demo-h small{font-weight:400;font-size:14px;color:var(--mute)}
+#demo textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;padding-top:10px;padding-bottom:10px;padding-left:10px;padding-right:10px;resize:vertical}
+#script{min-height:180px}
+#gloss{min-height:64px;margin-top:4px}
+#demo select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;min-height:44px;padding-left:8px;padding-right:8px;max-width:100%}
+#demo :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px;border-radius:10px;border:1px solid var(--accent-ink);background:var(--bg);color:var(--accent-ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.demo-btn.go{background:var(--accent-ink);color:var(--bg)}
+.demo-btn:disabled{background:var(--bg);color:var(--mute);border-color:var(--line);cursor:not-allowed}
+.demo-file{position:relative;overflow:hidden}
+.demo-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.demo-gl{margin-top:12px}
+.demo-cast{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.demo-cast li{display:grid;grid-template-columns:minmax(5em,1fr) auto auto auto;gap:6px;align-items:center;padding-top:6px;padding-bottom:6px;padding-left:10px;padding-right:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.demo-cast .who{font-weight:800;color:var(--pal-1-ink);overflow-wrap:anywhere}
+.demo-cast .who small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.demo-try{min-height:44px;min-width:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;padding-left:10px;padding-right:10px}
+.demo-status{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.demo-err{margin:8px 0 0;color:var(--risk);font-weight:600;font-size:15px}
+.demo-warn{margin:6px 0 0;padding-left:1.1em;font-size:14px;color:var(--mute)}
+.demo-meter{height:8px;border-radius:4px;background:var(--pal-3-soft);margin-top:8px;overflow:hidden}
+.demo-meter i{display:block;height:100%;width:0;background:var(--accent)}
+.demo-sum{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:0 0 8px;font-size:15px}
+.demo-sum b{font-family:var(--disp);font-weight:800;font-size:28px;color:var(--ink)}
+.demo-takes{display:grid;gap:6px;margin:0;padding:0;list-style:none;max-height:520px;overflow:auto}
+.demo-takes li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding-top:6px;padding-bottom:6px;padding-left:6px;padding-right:8px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.demo-takes li.now{border-color:var(--accent)}
+.demo-takes li.bad{border-style:dashed}
+.demo-play{width:44px;height:44px;border-radius:22px;border:1px solid var(--accent-ink);background:var(--bg);color:var(--accent-ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.demo-play svg{width:16px;height:16px;fill:currentColor}
+.demo-play:disabled{opacity:.4;cursor:default}
+.demo-take{min-width:0}
+.demo-take .l1{display:flex;gap:8px;align-items:baseline;font-size:14px;color:var(--mute)}
+.demo-take .l1 b{color:var(--pal-1-ink);font-weight:800}
+.demo-take .l1 .dur{margin-left:auto;font-family:var(--disp);font-weight:800;color:var(--ink)}
+.demo-take .tx{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.demo-take .tx mark{background:var(--pal-4-mark);color:var(--ink);padding-top:2px;padding-bottom:2px;padding-left:4px;padding-right:4px;border-radius:2px}
+.demo-wave{display:block;width:100%;height:28px;margin-top:2px}
+.demo-wave .w{fill:var(--pal-2)}
+.demo-wave .p{fill:var(--accent)}
+.demo-dl{font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding-left:6px;padding-right:6px;color:var(--accent-ink)}
+.demo-empty{margin:0;padding-top:28px;padding-bottom:28px;padding-left:16px;padding-right:16px;border:1px dashed var(--mute);border-radius:10px;text-align:center;font-size:15px;color:var(--mute);background:var(--bg)}
+.demo-take-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin:0 0 8px}
+.demo-todo{margin:16px 0 0;font-size:14px;color:var(--mute)}
+.demo-todo b{color:var(--ink)}
+.demo-todo span{display:inline-block;margin-right:6px;margin-bottom:4px;padding-top:3px;padding-bottom:3px;padding-left:10px;padding-right:10px;border:1px solid var(--line);border-radius:12px}
+@media(max-width:760px){.demo-stage{padding-top:16px;padding-bottom:16px;padding-left:16px;padding-right:16px}.demo-cols{grid-template-columns:minmax(0,1fr)}.demo-takes{max-height:none}.demo-cast li{grid-template-columns:minmax(0,1fr) auto auto;}.demo-cast .who{grid-column:1/-1}.demo-stage{display:flex;flex-direction:column}.demo-stage>.demo-why{order:5;margin-top:12px}.demo-stage>.demo-todo{order:6}}
+@media (prefers-reduced-motion:no-preference){.demo-meter i{transition:width .2s linear}}
+/* 圖 */
+.ep-sec h2{max-width:24em}
+.sizes{display:grid;gap:8px;margin:6px 0}
+.sizes div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.sizes .bar{position:relative;height:24px}
+.sizes .bar i{position:absolute;top:0;bottom:0;left:0;border-radius:3px;background:var(--pal-2)}
+.sizes .me .bar i{background:var(--pal-1);box-shadow:0 0 0 2px var(--pal-4)}
+.sizes .me span:first-child{font-weight:700}
+.sizes .bar span{position:absolute;top:0;line-height:24px;white-space:nowrap;font-family:var(--disp);font-weight:800}
+.heard{display:grid;gap:6px;margin:6px 0;padding:0;list-style:none}
+.heard li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;font-size:15px;line-height:1.6}
+.heard .who{font-weight:800;color:var(--pal-1-ink);font-size:13px;padding-top:3px}
+.heard s{text-decoration:none;background:var(--pal-4-mark);border-bottom:2px solid var(--pal-4);padding-top:2px;padding-bottom:2px;padding-left:4px;padding-right:4px}
+.heard em{font-style:normal;color:var(--mute);font-size:14px}
+.ipa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 0}
+.ipa div{border:1px solid var(--line);border-radius:8px;padding-top:8px;padding-bottom:8px;padding-left:12px;padding-right:12px;background:var(--bg)}
+.ipa b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.ipa span{font-size:20px;letter-spacing:.04em}
+.ipa mark{background:var(--pal-4-mark);color:var(--ink);padding-top:2px;padding-bottom:2px;padding-left:4px;padding-right:4px;border-radius:2px}
+.speed{display:grid;gap:5px;margin:6px 0}
+.speed div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.speed .bar{position:relative;height:28px}
+.speed .bar b{position:absolute;top:0;line-height:28px;white-space:nowrap;font-family:var(--disp);font-weight:800}
+.speed small{font-size:13px;color:var(--mute);font-family:var(--disp)}
+.speed .bar i{position:absolute;top:0;bottom:0;left:0;border-radius:2px}
+.speed .bar .a{background:var(--pal-3-soft);border:1px solid var(--pal-3)}
+.speed .bar .c{background:var(--pal-1)}
+.speed-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin:4px 0 0}
+.speed-key i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:middle;border-radius:2px}
+.ep-note ul,.gaps{margin:0;padding-left:1.2em}
+.ideas-h{margin-top:32px}
+@media(max-width:600px){.speed div{grid-template-columns:minmax(0,1fr);gap:2px}.ipa{grid-template-columns:minmax(0,1fr)}.sizes div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script src="script-parse.js"></script>
+<script src="vopack.js"></script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">017</p><p class="meta">2026-12-16　<br>AI 模型與推論　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>8 MB 的配音員：貼上英文台詞表，一句一個 WAV 打包帶走</h1>
+    <p class="dek">上個月才發布的英文語音模型，整個只有 8 MB，能直接放進網頁裡跑；每句台詞變成一個 <dfn>WAV</dfn><span class="gloss">（音檔格式）</span>。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>tiny-voca</p><a class="open" href="https://github.com/n4ze3m/tiny-voca">看原始碼</a>
+        <p class="what">8 MB 的英文語音合成模型，一男一女兩個聲音</p>
+        <p class="facts"><span><b>★ 約 1,000</b> GitHub 星</span><span>Apache-2.0：程式和模型檔都可免費商用</span></p>
+        <p class="src">n4ze3m/tiny-voca（星數 2026-12-16 查）</p>
+        <p class="also">搭配：<a href="https://github.com/101arrowz/fflate">fflate</a>（在瀏覽器裡打包 ZIP）、<a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a>（語音辨識，用來檢查念得清不清楚）</p>
+        <p class="why"><b>新在哪</b>11/14 發布、作者自己從頭教出來的語音模型；到 12/16 已下載 4.4 萬次，社群做出約 30 種語言的版本（2026-11-14）</p>
+      </aside>
+      <!-- subject:end -->
+    
+    
+    
+    
+    
+    
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：臨時對白配音包">
+  <div class="demo-stage">
+    <p class="demo-name">臨時對白配音包</p>
+    <p class="demo-pitch">給做遊戲、動畫、App 原型的人：貼上英文台詞表，替每個角色挑聲音，下載一句一個 WAV 的 ZIP，先放進作品裡試聽。</p>
+    <p class="demo-why">為什麼做這個：遊戲開發者常先用電腦合成的「臨時語音」把對白放進作品，聽長短和節奏，真人錄好再換檔（<a href="https://goldfirestudios.com/prototyping-dialogue-with-google-text-to-speech">Goldfire Studios 的做法</a>）。</p>
+    <div class="demo-cols">
+      <div>
+        <div class="demo-first"><p class="demo-h" style="margin:0"><label for="script">1. 台詞表</label><small>每行「編號,角色,台詞」</small></p><button type="button" class="demo-btn" id="btnSample">載入範例（燈塔劇本）</button></div>
+        <textarea id="script" spellcheck="false" placeholder="id,speaker,text&#10;intro_01,HERO,Where is everyone?&#10;intro_02,GUIDE,They left before the storm."></textarea>
+        <div class="demo-row">
+          <span class="demo-btn demo-file"><span>選台詞表檔案（.csv）</span><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" aria-label="選 CSV 檔"></span>
+        </div>
+        <div class="demo-gl"><p class="demo-h" style="margin:0"><label for="gloss">念法替換</label><small>自創名字念歪時，每行寫「原字 = 照這樣念」</small></p>
+          <textarea id="gloss" spellcheck="false" placeholder="Ysolde = Ee-sold"></textarea>
+        </div>
+        <p class="demo-h" style="margin-top:14px">2. 每個角色的聲音<small>只有一男一女，用音高和語速分出更多角色</small></p>
+        <p class="demo-empty" id="castEmpty">貼上台詞表或載入範例後，這裡會列出角色。</p>
+        <ul class="demo-cast" id="cast"></ul>
+        <ul class="demo-warn" id="warn" hidden></ul>
+        <div class="demo-row"><button type="button" class="demo-btn go" id="btnGo" disabled>3. 產生配音</button></div>
+        <p class="demo-status" id="status" aria-live="polite">正在下載 8 MB 的語音模型（只下載一次，之後都在你的瀏覽器裡算）…</p>
+        <div class="demo-meter" aria-hidden="true"><i id="meter"></i></div>
+        <p class="demo-err" id="err" hidden></p>
+      </div>
+      <div>
+        <div class="demo-take-h"><p class="demo-h" style="margin:0">錄好的台詞</p><button type="button" class="demo-btn go" id="btnZip" disabled>下載全部（ZIP）</button></div>
+        <p class="demo-sum" id="sum" hidden></p>
+        <p class="demo-empty" id="takesEmpty">還沒有錄音。先按左邊的「載入範例」，再按「3. 產生配音」，約 5 秒後每句會出現在這裡，有波形、可以試聽和單句下載。</p>
+        <ul class="demo-takes" id="takes"></ul>
+      </div>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b><span>中文和其他語言</span><span>用自己的聲音</span><span>喜怒哀樂等語氣</span><span>直接匯入遊戲引擎</span><span>帳號與雲端存檔</span></p>
+  </div>
+</section>
+
+<section class="wrap ep-sec" id="size">
+  <h2>整個配音員 8 MB，常見的小語音模型要 3 到 11 倍大</h2>
+  <figure>
+    <div class="sizes" role="img" aria-label="下載大小：tiny-voca 網頁版 8.0 MB（含念字工具）；tiny-voca ONNX 版 21.4 MB；Kitten TTS nano 23.8 MB；Piper lessac medium 63.2 MB；Kokoro-82M 最小版 86.0 MB" id="sizeBars"></div>
+    <figcaption>模型下載網站 Hugging Face 上的檔案大小（<a href="lab/out/sizes.json">原始輸出</a>，2026-12-16）。tiny-voca 的 8 MB 含<dfn>念字工具</dfn><span class="gloss">（把拼字轉成發音符號的程式和字典）</span>；其他只算模型檔，通常還要另外載入念字工具。音質沒有比。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-sec" id="heard">
+  <h2>讓 AI 聽寫一遍：<span style="white-space:nowrap">79 個字對了 77 個</span>，錯的都是自創名字</h2>
+  <figure>
+    <ul class="heard" aria-label="Whisper 聽寫範例劇本 8 句的結果，只有兩個字不一樣">
+      <li><span class="who">KEEPER</span><span>Because a ship is out there, and Captain <s>Ysolde</s> is on it. <em>聽成 I sold</em></span></li>
+      <li><span class="who">MIRA</span><span>You told me she drowned off <s>Corrowick</s> Point! <em>聽成 Cora with</em></span></li>
+      <li><span class="who">其他 6 句</span><span>一字不差（撇號和「20／twenty」這種寫法不同不算錯）</span></li>
+    </ul>
+    <div class="ipa" role="img" aria-label="Ysolde 原本念成 I-sold，加上念法替換 Ysolde = Ee-sold 後，第一個音從 aɪ 變成 iː">
+      <div><b>原本：tiny-voca 自己猜的發音符號</b><span><mark>aɪ</mark> s oʊ l d</span>（像 I sold）</div>
+      <div><b>加上念法替換「Ee-sold」後的發音符號</b><span><mark>iː</mark> s oʊ l d</span>（像 Ee-sold）</div>
+    </div>
+    <figcaption>用語音辨識模型 Whisper（小型英文版）聽寫 8 句範例台詞，再跟原文比對（<a href="lab/out/asr_raw.json">原始輸出</a>）。字典裡沒有的名字它只能猜，猜錯就用原型的「念法替換」；替換後 Whisper 聽成「Esold」，念法對了，只是不認得這個名字。只有 8 句，不能代表所有台詞。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-sec" id="speed">
+  <h2 id="speedH">25 秒的台詞，<span style="white-space:nowrap">5 秒算完</span>，跟直接在電腦上跑的結果一模一樣</h2>
+  <figure>
+    <div class="speed" id="speedBars" role="img" aria-label="範例劇本 8 句：念出來共 24.6 秒，在瀏覽器裡算了 5.0 秒"></div>
+        <figcaption id="speedCap">在一台普通的雲端電腦上，用上面的原型錄範例 8 句：1 秒算出約 5 秒語音（三次取中位數）。下載的 8 個 WAV，跟不經過瀏覽器、直接用原專案程式產生的檔案完全相同（<a href="lab/out/browser_bench.json">原始輸出</a>）。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap ep-sec ep-note" id="note">
+  <h2>要注意</h2>
+  <ul>
+    <li><b>只會英文，只有一男一女兩個聲音。</b>中文要用社群另外訓練的版本（例如 <a href="https://github.com/blue-buff/tiny-voca-zh">tiny-voca-zh</a>），這個原型沒接。</li>
+    <li><b>是「臨時」語音。</b>作者說女聲聽起來比預期年輕；上架前請換成真人或更好的聲音。</li>
+      </ul>
+</section>
+
+<section class="wrap ep-sec" data-section="ideas" id="ideas">
+  <h2>離真正的產品還差什麼</h2>
+  <ul class="gaps">
+    <li><b>更多聲音和語氣：</b>要接社群的多聲音版本（例如德英 32 種聲音的版本），或讓人上傳自己的聲音。</li>
+    <li><b>念法字典要能存：</b>現在每次都要重貼念法替換，應該存成專案檔讓整個團隊共用。</li>
+  </ul>
+  <h2 class="ideas-h">可以拿它做什麼</h2>
+  <div class="idea"><h3>Godot／Unity 的臨時配音外掛<span class="effort">一個月</span></h3><p>在 Unity、Godot 這類做遊戲的軟體裡讀對白表，一鍵產生全部語音並接上對白系統，台詞一改就自動重錄；8 MB 的模型可以直接放進外掛，不用網路、不用付錢給語音服務。</p></div>
+  <div class="idea"><h3>App 的離線語音提示<span class="effort">一個週末</span></h3><p>導覽、健身計時、無障礙提示這類固定句子，用同一個流程預先錄好打包進 App；要改句子就重跑一次。</p></div>
+  <div class="idea"><h3>寫劇本時邊寫邊聽<span class="effort">一個週末</span></h3><p>給劇本編輯器加一個按鈕：選一段對白，用不同角色的聲音念出來，寫的當下就聽得到節奏和長短。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details id="research"><summary><b>原型怎麼決定的</b><span>11 個來源、3 個構想，選了臨時對白配音包</span></summary><div class="body">
+    <p>讀了 tiny-voca 的說明和社群作品（朗讀網頁的 Firefox 外掛、讀剪貼簿的 CopySpeech、仿 OpenAI 語音介面的伺服器）、遊戲業用語音合成配臨時語音的文章與工具、線上語音服務的收費，以及英文跟讀練習工具。整理出三個需求：做作品的人需要「先有聲音」再換真人、不想為了臨時語音付月費或上傳劇本、學英文的人想要逐句的慢速範本。</p>
+    <table class="stack"><thead><tr><th>構想</th><th>給誰用來做什麼</th><th>依據</th><th>需求／做得出來／想玩</th></tr></thead><tbody>
+      <tr><td><b>臨時對白配音包（選）</b></td><td>做遊戲、動畫、App 原型的人：台詞表變成一句一個 WAV</td><td>VO_coder、遊戲開發文章、voca-server、線上服務收費</td><td>4／5／5</td></tr>
+      <tr><td>英文跟讀卡</td><td>學英文的人：文章拆句、慢速念、下載 MP3</td><td>跟讀工具搜尋、評測文章</td><td>3／4／3</td></tr>
+      <tr><td>網頁朗讀外掛</td><td>想用聽的讀文章的人</td><td>Tiny Reader、CopySpeech</td><td>3／3／2</td></tr>
+    </tbody></table>
+    <p>選配音包：需求具體（有人專門做過舊工具，遊戲公司也寫過這套做法），而且 tiny-voca 的優點正好對上：小、快、可商用，「臨時」語音也不怕它音色普通。朗讀外掛社群已經有人做了。完整紀錄：<a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+  </div></details>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>怎麼搬進網頁、Whisper 聽寫、瀏覽器與 Node 對答案</span></summary><div class="body">
+    <p>2026-12-16 在雲端工作區（2 核 CPU）實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-017-tiny-voca/lab">lab/ 資料夾</a>，clone 下來就能重跑。</p>
+    <ul id="runList">
+      <li>原始碼：tiny-voca commit <code>8ecb8f2</code>（2026-12-06）的 <code>js/</code> 資料夾，作者用純 JavaScript 重寫的模型與念字工具，沒有改任何一行。我們只加了一個在背景執行緒跑它的包裝（<a href="lab/src/worker.js">worker.js</a>），用 esbuild 打包成 <a href="voca-worker.js">voca-worker.js</a>（約 100 KB）。</li>
+      <li>模型檔：作者放在 Hugging Face 的 <code>gguf/tiny-voca-js.gguf</code>（7,988,384 位元組，SHA-256 開頭 <code>8436ad1c</code>），放在本集資料夾，頁面不會連到其他網站。</li>
+      <li>ZIP：用 fflate 0.8.2（MIT）打包，每句一個 24 kHz 單聲道 16-bit WAV，加上 <code>lines.csv</code>（編號、角色、聲音、秒數、台詞）和 <code>README.txt</code>。</li>
+      <li>速度與對答案：雲端工作區 2 核 CPU、Chromium 160.0.8195.19，原型錄範例 8 句（24.6 秒語音）計算時間三次中位數 5.0 秒，約 4.9 倍速；三次下載的 ZIP 裡 8 個 WAV 都跟 Node 22 跑 <a href="lab/src/lines.mjs">lines.mjs</a> 的輸出逐位元組相同（<a href="lab/browser_check.py">browser_check.py</a>）。作者在 Apple M5 單執行緒用 Node 量到 9.7 倍速。</li>
+      <li>聽寫：faster-whisper 1.2.1、base.en 模型、int8，在 CPU 上跑；整體字錯率 5.1%（名字被聽成兩個字，多算一次），加念法替換後 3.8%（<a href="lab/asr_check.py">asr_check.py</a>）。</li>
+    </ul>
+  </div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>不用裝任何套件，用 Node 念一句話</span></summary><div class="body">
+    <p>只要 Node.js 22 以上（實測 22.23.5）。第一次會從 Hugging Face 下載 8 MB 的模型檔。</p>
+    <div class="codehead"><span>命令列</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">git clone https://github.com/n4ze3m/tiny-voca.git
+cd tiny-voca
+node js/say.mjs "Storm's coming in. Bolt the door." --voice M2 --output storm.wav</pre>
+    <p>實測輸出：<code>storm.wav</code>，念一句約 0.5 秒算完。要整份台詞表，用本集的 <a href="lab/src/lines.mjs">lines.mjs</a>：讀 CSV、依角色套聲音，每句輸出一個 WAV。</p>
+  </div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>Apache-2.0 可商用；跟 Kokoro、Piper、Kitten 比較</span></summary><div class="body">
+    <p><b>授權：</b>程式與權重 Apache-2.0（repo 的 LICENSE 原文），可以商用、可以放進付費產品，要保留授權聲明；訓練資料集是 CC BY 4.0。念字工具的字典來自 CMU 發音字典（BSD 式授權，模型檔內附授權）。訓練聲音由 Qwen3-TTS 合成。</p>
+    <table class="stack"><thead><tr><th>工具</th><th>下載大小</th><th>聲音</th><th>適合</th></tr></thead><tbody>
+      <tr><td>tiny-voca</td><td>8 MB（網頁版，含念字工具）</td><td>英文一男一女</td><td>網頁、離線、臨時語音、小裝置</td></tr>
+      <tr><td>Kitten TTS nano</td><td>24 MB（另需 eSpeak）</td><td>英文數種</td><td>CPU 上的小型應用</td></tr>
+      <tr><td>Piper</td><td>每個聲音 medium 品質約 60 MB</td><td>多語言、近 200 個（2026-12-16）</td><td>智慧家庭、離線助理</td></tr>
+      <tr><td>Kokoro-82M</td><td>86 MB 起</td><td>多語言、50 多個</td><td>品質優先的離線朗讀</td></tr>
+      <tr><td>雲端服務（ElevenLabs 等）</td><td>不用下載</td><td>很多、可複製聲音</td><td>正式上架的語音（要付費、要上傳文字）</td></tr>
+    </tbody></table>
+    <p>限制：作者列出的有只會英文、兩個固定聲音、外國名字和怪拼字常念錯、還沒有串流。</p>
+  </div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>社群移植、同樣「在瀏覽器裡跑模型」的前幾集</span></summary><div class="body">
+    <ul>
+      <li><a href="https://github.com/n4ze3m/tiny-voca#community">tiny-voca 社群清單</a>：已經有 47 個其他語言或聲音的版本、約 30 種語言（含中文、日文、韓文），以及 Rust、C++、ESP32 微控制器版本。</li>
+      <li><a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal/tts.md">llama.cpp 的語音合成</a>：用 llama-tts 也能跑 tiny-voca。</li>
+      <li>跨集組合：<a href="../ep-001-rembg/">第 001 集 rembg</a> 一樣把 AI 模型放進網頁、照片不上傳；<a href="../ep-010-forma/">第 010 集 Forma</a> 做 3D 零件，加上本集的臨時語音，就是一個小遊戲原型的美術和聲音。</li>
+    </ul>
+  </div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>14 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/n4ze3m/tiny-voca">n4ze3m/tiny-voca</a>：README、LICENSE、js/README（commit 8ecb8f2，2026-12-06）；星數 1,035（GitHub API，2026-12-16）</li>
+    <li><a href="https://huggingface.co/n4ze3m/tiny-voca">Hugging Face 模型頁 n4ze3m/tiny-voca</a>：建立於 2026-11-14，下載 44,273、讚 326（2026-12-16）</li>
+    <li><a href="https://github.com/n4ze3m/tiny-voca/blob/main/js/README.md">tiny-voca js/README</a>：純 JavaScript 版、8 MB 單一檔案、8 位元權重的說明</li>
+    <li><a href="https://huggingface.co/KittenML/kitten-tts-nano-0.2">KittenML/kitten-tts-nano-0.2</a>、<a href="https://huggingface.co/rhasspy/piper-voices">rhasspy/piper-voices</a>、<a href="https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX">Kokoro-82M ONNX</a>：檔案大小（2026-12-16）</li>
+    <li><a href="https://github.com/gritfish/vo_coder">gritfish/vo_coder</a>：2017 年的臨時配音工具（試算表＋Google 翻譯朗讀）</li>
+    <li><a href="https://github.com/Jurph/solar/issues/31">Jurph/solar #31</a>：整套對白用語音合成的模擬專案，預設聲音檔先放暫代品再換（2026-03-10）</li>
+    <li><a href="https://goldfirestudios.com/prototyping-dialogue-with-google-text-to-speech">Goldfire Studios：Prototyping dialogue with Google Text-to-Speech</a>：用語音合成做對白原型，真人錄好再換檔（透過搜尋摘要讀取，2026-12-16）</li>
+    <li><a href="https://github.com/GitThisJoel/tiny-reader">Tiny Reader</a>、<a href="https://github.com/ilyaizen/CopySpeech">CopySpeech</a>、<a href="https://github.com/Wereling1992/voca-server">voca-server</a>：社群拿 tiny-voca 做的朗讀工具與伺服器（2026-12-16）</li>
+    <li><a href="https://github.com/blue-buff/tiny-voca-zh">blue-buff/tiny-voca-zh</a>：中文移植（tiny-voca issue #12，2026-11-22）</li>
+    <li><a href="https://andrew.ooo/posts/tiny-voca-review-4-5m-parameter-cpu-text-to-speech/">andrew.ooo：tiny-voca review</a>：適合網頁、資訊站、手機；有聲書建議用更大的模型（透過搜尋摘要讀取）</li>
+    <li><a href="https://alternativeto.net/software/elevenlabs">ElevenLabs 替代品清單</a>、<a href="https://smallest.ai/blog/free-elevenlabs-alternatives-text-to-speech">免費替代品比較</a>：線上服務的收費與免費額度（透過搜尋摘要讀取，廠商說法）</li>
+    <li><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a>：本集用來聽寫檢查的語音辨識（1.2.1）</li>
+    <li><a href="https://github.com/101arrowz/fflate">fflate</a>：瀏覽器裡打包 ZIP（MIT，0.8.2）</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 精選配色第 97 組</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>017</i>開源探索誌｜tiny-voca</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-16。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script>
+{
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+
+// ===== 圖：模型大小（lab/out/sizes.json，2026-12-16） =====
+{const S=[["tiny-voca 網頁版（本集）",7988384,1],["tiny-voca ONNX 版",21386372],["Kitten TTS nano 0.2",23804156],["Piper（lessac medium）",63201294],["Kokoro-82M（最小版）",86033585]];
+ const max=S.at(-1)[1]/0.78;document.getElementById("sizeBars").innerHTML=S.map(([n,b,me])=>`<div class="${me?"me":""}"><span>${esc(n)}</span><span class="bar"><i style="width:${(b/max*100).toFixed(1)}%"></i><span style="left:calc(${(b/max*100).toFixed(1)}% + 6px)">${(b/1e6).toFixed(1)} MB</span></span></div>`).join("");}
+
+// ===== 圖：瀏覽器速度（lab/out/browser_bench.json，填入實測值） =====
+// 2026-12-16 實測：Chromium 160.0.8195.19，範例劇本 8 句，三次取中位數
+const BENCH={"rows": [{"id": "lh_001", "seconds": 3.296, "ms": 732}, {"id": "lh_002", "seconds": 3.307, "ms": 666}, {"id": "lh_003", "seconds": 3.04, "ms": 654}, {"id": "lh_004", "seconds": 2.496, "ms": 527}, {"id": "lh_005", "seconds": 2.251, "ms": 462}, {"id": "lh_006", "seconds": 3.488, "ms": 684}, {"id": "lh_007", "seconds": 3.189, "ms": 612}, {"id": "lh_008", "seconds": 3.499, "ms": 696}]};
+{const el=document.getElementById("speedBars");if(BENCH){const a=BENCH.rows.reduce((x,r)=>x+r.seconds,0),c=BENCH.rows.reduce((x,r)=>x+r.ms,0)/1000;
+ el.innerHTML=[["念出來的長度",a,"a"],["在瀏覽器裡算的時間",c,"c"]].map(([n,v,k])=>`<div><span>${n}</span><span class="bar"><i class="${k}" style="width:${(v/a*70).toFixed(1)}%"></i><b style="left:calc(${(v/a*70).toFixed(1)}% + 8px)">${v.toFixed(1)} 秒</b></span></div>`).join("");}}
+
+// ===== 原型：臨時對白配音包 =====
+const $=id=>document.getElementById(id);
+const P={script:$("script"),gloss:$("gloss"),cast:$("cast"),castEmpty:$("castEmpty"),warn:$("warn"),go:$("btnGo"),status:$("status"),meter:$("meter"),err:$("err"),zip:$("btnZip"),sum:$("sum"),takes:$("takes"),takesEmpty:$("takesEmpty")};
+const VOICES=[["M2","男聲"],["F2","女聲"]];
+const PITCH=[[-0.2,"很低"],[-0.1,"低"],[0,"原本"],[0.1,"高"],[0.2,"很高"]];
+const SPEED=[[0.9,"慢"],[1,"正常"],[1.1,"快"]];
+const PRESET=[{voice:"M2",pitch:0,speed:1},{voice:"F2",pitch:0,speed:1},{voice:"M2",pitch:0.1,speed:1.1},{voice:"F2",pitch:-0.1,speed:0.9},{voice:"M2",pitch:-0.2,speed:0.9},{voice:"F2",pitch:0.2,speed:1.1}];
+let rate=24000,ready=false,rows=[],problems=[],cast={},takes=[],running=0,playing=null;
+const worker=new Worker("voca-worker.js");
+let pending=new Map(),seq=0;
+const ask=msg=>new Promise((res,rej)=>{const key="k"+(++seq);pending.set(key,{res,rej});worker.postMessage({...msg,type:"speak",key})});
+let readyResolve;const readyP=new Promise(r=>readyResolve=r);
+worker.onmessage=({data})=>{
+  if(data.type==="progress"){const pct=data.total?data.got/data.total*100:0;P.meter.style.width=pct.toFixed(0)+"%";P.status.textContent=`正在下載語音模型：${(data.got/1e6).toFixed(1)} / ${(data.total/1e6||8).toFixed(1)} MB（只下載一次，之後都在你的瀏覽器裡算）`;}
+  else if(data.type==="ready"){ready=true;rate=data.rate;P.meter.style.width="0";P.status.textContent=`語音模型準備好了（${(data.bytes/1e6).toFixed(1)} MB，下載 ${(data.downloadMs/1000).toFixed(1)} 秒、載入 ${(data.readyMs/1000).toFixed(1)} 秒）。貼上台詞表或載入範例。`;refresh();readyResolve();}
+  else if(data.type==="spoken"||data.type==="error"){const p=pending.get(data.key);if(!p)return;pending.delete(data.key);data.type==="error"?p.rej(new Error(data.message)):p.res(data);}
+};
+worker.onerror=e=>{P.err.hidden=false;P.err.textContent="語音模型載入失敗："+(e.message||"請重新整理頁面再試一次");};
+worker.postMessage({type:"load",url:new URL("tiny-voca.gguf",location.href).href});
+
+function parse(){
+  const r=VoScript.parseScript(P.script.value);rows=r.rows;problems=P.script.value.trim()?r.problems.slice():[];
+  rows.forEach(x=>{if(/[^\x00-\x7F‘-”—…]/.test(x.text)&&/[㐀-鿿぀-ヿ가-힯]/.test(x.text))problems.push(`「${x.id}」有中日韓文字：tiny-voca 只會英文，這些字會被跳過。`)});
+  const speakers=[...new Set(rows.map(x=>x.speaker))];
+  const next={};speakers.forEach((s,i)=>next[s]=cast[s]||{...PRESET[i%PRESET.length]});cast=next;
+}
+function opt(list,val,fmt){return list.map(([v,l])=>`<option value="${v}"${String(v)===String(val)?" selected":""}>${esc(fmt?fmt(v,l):l)}</option>`).join("")}
+function renderCast(){
+  const speakers=Object.keys(cast);
+  P.castEmpty.hidden=speakers.length>0;
+  P.cast.innerHTML=speakers.map((s,i)=>{const c=cast[s],n=rows.filter(r=>r.speaker===s).length;return `<li data-sp="${esc(s)}"><span class="who">${esc(s)}<small>${n} 句</small></span>
+   <select data-k="voice" aria-label="${esc(s)} 的聲音">${opt(VOICES,c.voice)}</select>
+   <select data-k="pitch" aria-label="${esc(s)} 的音高">${opt(PITCH,c.pitch,(v,l)=>"音高"+l)}</select>
+   <select data-k="speed" aria-label="${esc(s)} 的語速">${opt(SPEED,c.speed,(v,l)=>"語速"+l)}</select></li>`}).join("");
+  P.warn.hidden=!problems.length;P.warn.innerHTML=problems.slice(0,6).map(p=>`<li>${esc(p)}</li>`).join("")+(problems.length>6?`<li>還有 ${problems.length-6} 則提醒。</li>`:"");
+}
+P.cast.addEventListener("change",e=>{const li=e.target.closest("li"),k=e.target.dataset.k;if(!li||!k)return;cast[li.dataset.sp][k]=k==="voice"?e.target.value:+e.target.value;markStale();});
+function markStale(){if(takes.length){P.status.textContent="設定改了：再按一次「產生配音」重錄。";}}
+function refresh(){parse();renderCast();P.go.disabled=!ready||!rows.length||running>0;
+  if(!rows.length&&ready&&P.script.value.trim())P.status.textContent="讀不到台詞：每行用逗號分成「編號,角色,台詞」，或只寫台詞也可以。";}
+let t;P.script.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(refresh,250)});
+P.gloss.addEventListener("input",markStale);
+$("btnSample").addEventListener("click",async()=>{
+  try{const r=await fetch("sample-script.csv");P.script.value=await r.text();P.gloss.value="Ysolde = Ee-sold";cast={};refresh();P.script.scrollTop=0;}
+  catch(e){P.err.hidden=false;P.err.textContent="範例讀取失敗，請重新整理頁面。";}
+});
+$("file").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
+  if(f.size>2e6){P.err.hidden=false;P.err.textContent="檔案超過 2 MB，請只放台詞（編號、角色、台詞三欄）。";return}
+  P.err.hidden=true;P.script.value=await f.text();cast={};refresh();e.target.value="";});
+
+function wavBytes(audio){return new Uint8Array(VoPack.wav(audio,rate))}
+function waveSvg(audio){const W=300,H=28,n=100,step=Math.floor(audio.length/n)||1;let d="";
+  for(let i=0;i<n;i++){let m=0;for(let j=i*step;j<Math.min(audio.length,(i+1)*step);j++){const a=Math.abs(audio[j]);if(a>m)m=a}const h=Math.max(1,m*H);d+=`<rect class="w" x="${(i*W/n).toFixed(1)}" y="${((H-h)/2).toFixed(1)}" width="${(W/n*0.7).toFixed(2)}" height="${h.toFixed(1)}"/>`}
+  return `<svg class="demo-wave" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${d}<rect class="p" x="0" y="0" width="0" height="${H}" opacity=".35"/></svg>`}
+const PLAY='<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>',STOP='<svg viewBox="0 0 16 16"><path d="M3 3h10v10H3z"/></svg>';
+function renderTakes(){
+  P.takesEmpty.hidden=takes.length>0;
+  P.takes.innerHTML=takes.map((k,i)=>`<li data-i="${i}" class="${k.empty?"bad":""}">
+    <button type="button" class="demo-play" data-play="${i}" aria-label="播放 ${esc(k.id)}" ${k.audio?"":"disabled"}>${PLAY}</button>
+    <div class="demo-take"><div class="l1"><b>${esc(k.speaker)}</b><span>${esc(k.id)}</span><span class="dur">${k.audio?(k.seconds.toFixed(1)+" 秒"):"略過"}</span></div>
+    <div class="tx">${k.html}</div>${k.audio?waveSvg(k.audio):`<div class="tx" style="color:var(--risk)">沒有可以念的英文字，這句沒有產生檔案。</div>`}</div>
+    ${k.audio?`<a class="demo-dl" href="${k.url}" download="${esc(k.id)}.wav" aria-label="下載 ${esc(k.id)}.wav">WAV</a>`:"<span></span>"}</li>`).join("");
+}
+function markText(text,list){let h=esc(text);for(const {from} of list){const e=esc(from).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");h=h.replace(new RegExp("(^|[^\\p{L}\\p{N}])("+e+")(?=$|[^\\p{L}\\p{N}])","gu"),'$1<mark title="已套用念法替換">$2</mark>')}return h}
+P.go.addEventListener("click",async()=>{
+  if(running)return;await readyP;parse();if(!rows.length)return;
+  running=1;P.go.disabled=true;P.zip.disabled=true;P.err.hidden=true;stopPlay();
+  takes.forEach(k=>k.url&&URL.revokeObjectURL(k.url));takes=[];renderTakes();P.sum.hidden=true;
+  const gl=VoScript.parseGlossary(P.gloss.value);const t0=performance.now();let ms=0;
+  for(let i=0;i<rows.length;i++){const r=rows[i],c=cast[r.speaker];
+    P.status.textContent=`正在錄第 ${i+1} / ${rows.length} 句：${r.id}`;P.meter.style.width=((i)/rows.length*100).toFixed(0)+"%";
+    try{const out=await ask({text:VoScript.applyGlossary(r.text,gl),voice:c.voice,speed:c.speed,pitch:c.pitch});
+      ms+=out.ms;const k={...r,voice:c.voice,pitch:c.pitch,speed:c.speed,html:markText(r.text,gl),ms:out.ms,phonemes:out.phonemes};
+      if(out.empty){k.empty=true}else{k.audio=out.audio;k.seconds=out.audio.length/rate;k.bytes=wavBytes(out.audio);k.url=URL.createObjectURL(new Blob([k.bytes],{type:"audio/wav"}))}
+      takes.push(k);renderTakes();
+    }catch(e){P.err.hidden=false;P.err.textContent=`第 ${i+1} 句（${r.id}）出錯：${e.message}。改短一點或拿掉特殊符號再試。`;}
+  }
+  const ok=takes.filter(k=>k.audio),sec=ok.reduce((a,k)=>a+k.seconds,0),wall=(performance.now()-t0)/1000;
+  P.meter.style.width="100%";setTimeout(()=>P.meter.style.width="0",600);
+  P.sum.hidden=false;P.sum.innerHTML=`<span><b>${ok.length}</b> 句</span><span><b>${sec.toFixed(1)}</b> 秒語音</span><span>在你的瀏覽器裡算了 <b>${(ms/1000).toFixed(1)}</b> 秒</span>`;
+  P.status.textContent=ok.length?`完成：${ok.length} 句可以試聽或下載${takes.length>ok.length?`，${takes.length-ok.length} 句略過`:""}。按「下載全部（ZIP）」帶走。`:"沒有任何一句可以念：tiny-voca 只會英文。";
+  window.__voLast={sec,ms,wall,rows:takes.map(k=>({id:k.id,seconds:k.seconds||0,ms:k.ms,phonemes:k.phonemes}))};
+  running=0;P.go.disabled=false;P.zip.disabled=!ok.length;
+});
+function csvCell(s){s=String(s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+P.zip.addEventListener("click",()=>{
+  const ok=takes.filter(k=>k.audio);if(!ok.length)return;const files={};
+  ok.forEach(k=>files[k.id+".wav"]=k.bytes);
+  const lines=["id,speaker,voice,pitch,speed,seconds,text",...ok.map(k=>[k.id,k.speaker,k.voice,k.pitch,k.speed,k.seconds.toFixed(3),k.text].map(csvCell).join(","))];
+  files["lines.csv"]=new TextEncoder().encode("﻿"+lines.join("\r\n")+"\r\n");
+  files["README.txt"]=new TextEncoder().encode(["臨時對白配音包（開源探索誌 #017 原型）",`產生時間：${new Date().toISOString()}`,"每句一個 WAV：24 kHz、單聲道、16-bit PCM。lines.csv 列出每個檔案的角色、聲音設定與秒數。","語音由 tiny-voca（https://github.com/n4ze3m/tiny-voca，Apache-2.0）在瀏覽器裡產生，這是臨時語音，上架前請換成正式錄音。",""].join("\r\n"));
+  const zip=VoPack.zipSync(files,{level:0});const url=URL.createObjectURL(new Blob([zip],{type:"application/zip"}));
+  const a=document.createElement("a");a.href=url;a.download="temp-vo-pack.zip";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  P.status.textContent=`已打包 ${ok.length} 個 WAV＋lines.csv＋README.txt（${(zip.length/1e6).toFixed(2)} MB）。`;
+});
+const audioEl=new Audio();let raf=0;
+function stopPlay(){audioEl.pause();cancelAnimationFrame(raf);if(playing!=null){const li=P.takes.querySelector(`li[data-i="${playing}"]`);if(li){li.classList.remove("now");const b=li.querySelector(".demo-play");b.innerHTML=PLAY;const p=li.querySelector(".demo-wave .p");if(p)p.setAttribute("width","0")}}playing=null}
+function tick(){if(playing==null)return;const li=P.takes.querySelector(`li[data-i="${playing}"]`),p=li&&li.querySelector(".demo-wave .p");if(p&&audioEl.duration)p.setAttribute("width",(audioEl.currentTime/audioEl.duration*300).toFixed(1));raf=requestAnimationFrame(tick)}
+audioEl.addEventListener("ended",stopPlay);
+P.takes.addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;const i=+b.dataset.play;
+  if(playing===i){stopPlay();return}stopPlay();const k=takes[i];if(!k||!k.url)return;
+  playing=i;audioEl.src=k.url;audioEl.play().catch(()=>{P.status.textContent="瀏覽器擋住了播放：請再按一次播放鍵。";stopPlay()});
+  const li=b.closest("li");li.classList.add("now");b.innerHTML=STOP;b.setAttribute("aria-label","停止 "+k.id);raf=requestAnimationFrame(tick);});
+window.__qaReady=readyP;
+window.__vo={get takes(){return takes},get rows(){return rows},get cast(){return cast}};
+}
+</script>
+</body>
+</html>

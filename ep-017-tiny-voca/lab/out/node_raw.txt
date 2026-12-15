@@ -1,0 +1,1 @@
+8 lines, 24.50 s audio in 5.29 s (4.6x real time), ready 446 ms

@@ -1,0 +1,323 @@
+{
+ "no": 17,
+ "id": "ep-017",
+ "slug": "ep-017-tiny-voca",
+ "date": "2026-12-16",
+ "title": "8 MB 的配音員：貼上英文台詞表，一句一個 WAV 打包帶走（tiny-voca）",
+ "oneliner": "11 月中發布、只有 450 萬個參數的英文語音模型 tiny-voca，小到能整個放進網頁。我們做成「臨時對白配音包」：貼上台詞表、替角色挑聲音，瀏覽器裡把每句念成 WAV，打包下載。",
+ "domain": "AI 模型與推論",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "好玩",
+ "resources": [
+  {
+   "name": "n4ze3m/tiny-voca",
+   "url": "https://github.com/n4ze3m/tiny-voca",
+   "license": "Apache-2.0",
+   "stars": "1.0k（2026-12-16）",
+   "lang": "Python／JavaScript",
+   "role": "main",
+   "title": "tiny-voca",
+   "what": "8 MB 的英文語音合成模型，一男一女兩個聲音",
+   "commercial": "程式和模型檔都可免費商用"
+  },
+  {
+   "name": "101arrowz/fflate",
+   "url": "https://github.com/101arrowz/fflate",
+   "license": "MIT",
+   "lang": "JavaScript",
+   "role": "support",
+   "title": "fflate",
+   "what": "在瀏覽器裡打包 ZIP",
+   "stars": "3.1k（2026-12-16）"
+  },
+  {
+   "name": "SYSTRAN/faster-whisper",
+   "url": "https://github.com/SYSTRAN/faster-whisper",
+   "license": "MIT",
+   "lang": "Python",
+   "role": "support",
+   "title": "faster-whisper",
+   "what": "語音辨識，用來檢查念得清不清楚",
+   "stars": "27.5k（2026-12-16）"
+  }
+ ],
+ "demo": "臨時對白配音包：貼上或上傳英文台詞表（編號、角色、台詞），替每個角色挑男聲／女聲、音高與語速，可寫念法替換修正自創名字；tiny-voca 在瀏覽器背景執行緒裡逐句合成，每句可試聽、看波形、單句下載，最後打包成一句一個 WAV＋lines.csv 的 ZIP",
+ "highlights": [
+  "網頁版模型檔 8.0 MB（含念字工具）；Kitten nano 23.8 MB、Piper 63.2 MB、Kokoro 最小版 86.0 MB",
+  "Whisper base.en 聽寫範例 8 句：79 個字只有 2 個沒聽對，都是自創名字；Ysolde 加念法替換後第一個音從 aɪ 變 iː",
+  "瀏覽器裡 24.6 秒語音 5.0 秒算完（2 核雲端機器，三次中位數），ZIP 裡 8 個 WAV 與 Node 命令列版逐位元組相同"
+ ],
+ "tags": [
+  "語音合成",
+  "TTS",
+  "遊戲開發",
+  "瀏覽器 AI",
+  "臨時配音",
+  "離線"
+ ],
+ "ideas": [
+  {
+   "title": "Godot／Unity 的臨時配音外掛",
+   "pitch": "在編輯器裡讀對白表，一鍵產生全部語音並接上對白系統，模型直接放進外掛",
+   "effort": "一個月",
+   "value": "獨立遊戲開發者付一次買斷；不用網路、不用付語音服務月費是賣點"
+  },
+  {
+   "title": "App 的離線語音提示",
+   "pitch": "導覽、健身計時、無障礙提示這類固定句子，用同一個流程預先錄好打包進 App",
+   "effort": "一個週末",
+   "value": "省掉雲端語音的費用與延遲，App 離線也能說話"
+  },
+  {
+   "title": "寫劇本時邊寫邊聽",
+   "pitch": "給劇本寫作軟體（例如 Fountain 格式的編輯器）加一個按鈕：選一段對白，用不同角色的聲音念出來，聽節奏和長短",
+   "effort": "一個週末",
+   "value": "編劇與遊戲文案在寫的當下就能聽到台詞；開源編輯器的外掛可以先做免費版累積使用者"
+  }
+ ],
+ "sources": [
+  "https://github.com/n4ze3m/tiny-voca",
+  "https://api.github.com/search/repositories?q=repo:n4ze3m/tiny-voca",
+  "https://huggingface.co/n4ze3m/tiny-voca",
+  "https://github.com/n4ze3m/tiny-voca/blob/main/js/README.md",
+  "https://huggingface.co/KittenML/kitten-tts-nano-0.2",
+  "https://huggingface.co/rhasspy/piper-voices",
+  "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+  "https://github.com/gritfish/vo_coder",
+  "https://github.com/Jurph/solar/issues/31",
+  "https://goldfirestudios.com/prototyping-dialogue-with-google-text-to-speech",
+  "https://github.com/GitThisJoel/tiny-reader",
+  "https://github.com/ilyaizen/CopySpeech",
+  "https://github.com/Wereling1992/voca-server",
+  "https://github.com/blue-buff/tiny-voca-zh",
+  "https://andrew.ooo/posts/tiny-voca-review-4-5m-parameter-cpu-text-to-speech/",
+  "https://alternativeto.net/software/elevenlabs",
+  "https://github.com/SYSTRAN/faster-whisper",
+  "https://github.com/101arrowz/fflate",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "OCRia-nano",
+   "url": "https://huggingface.co/llamaindex/OCRia-nano",
+   "domain": "AI 模型與推論",
+   "why": "LlamaIndex 11 月發布的 CPU OCR（ONNX，約 50 MB）；授權有營收門檻與競品限制，可做授權陷阱專題"
+  },
+  {
+   "name": "cohere-transcribe-2.0-nano",
+   "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+   "domain": "AI 模型與推論",
+   "why": "12/4 發布的 4.6 億參數語音辨識（Apache-2.0，14 種語言含中文），可跟本集接成「念→聽」"
+  },
+  {
+   "name": "newmean-ai/pii",
+   "url": "https://github.com/newmean-ai/pii",
+   "domain": "隱私・安全・網路",
+   "why": "送進 LLM 前遮個資的小模型（2.6–15.5 MB、54 語言，Apache-2.0），10 月底建立"
+  },
+  {
+   "name": "living-ascii",
+   "url": "https://github.com/yusen-dev/living-ascii",
+   "domain": "好玩・怪奇・創意程式・藝術",
+   "why": "把靜態圖片變成會飄動的 ASCII 動畫（MIT，895 星，11 月建立）"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 018 集：好玩・創意程式或資料庫，挑一個這兩週剛冒出來的全球熱門新專案，做成能帶走結果的原型",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 97,
+  "accent": 5,
+  "stage": 3,
+  "colors": [
+   "#002e40",
+   "#2a5769",
+   "#bdcfc7",
+   "#fabd4a",
+   "#fa9600"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "錄音室混音台：深藍灰面板、VU 表琥珀背光（第 5 色）＝發聲與按鈕，淺灰綠吸音牆當舞台",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "最強的是貼上台詞、幾秒就能試聽並下載整包 WAV，原型佔第一屏"
+ },
+ "novelty": {
+  "kind": "new-model",
+  "date": "2026-11-14",
+  "evidence": "https://huggingface.co/api/models/n4ze3m/tiny-voca?expand[]=createdAt",
+  "why": "11/14 發布、作者自己從頭教出來的語音模型；到 12/16 已下載 4.4 萬次，社群做出約 30 種語言的版本",
+  "version": "0.2.0"
+ },
+ "prototype": {
+  "name": "臨時對白配音包",
+  "pitch": "給做遊戲、動畫的人：貼上英文台詞表，每句變成 WAV 打包帶走",
+  "who": "做遊戲、動畫、App 原型的獨立開發者與小團隊（調查：VO_coder、Goldfire Studios）",
+  "job": "真人錄音之前，先把整份對白放進作品裡聽長短和節奏，之後換成正式錄音",
+  "flow": [
+   "輸入：貼上或上傳台詞表（編號,角色,台詞），或載入範例劇本",
+   "結果：替每個角色挑聲音、音高、語速，逐句合成，可試聽、看波形、修正念錯的名字",
+   "帶走：單句下載 WAV，或下載整包 ZIP（每句一個 WAV＋lines.csv＋README）"
+  ],
+  "output": [
+   "download"
+  ],
+  "notDone": [
+   "中文和其他語言",
+   "用自己的聲音",
+   "喜怒哀樂等語氣",
+   "直接匯入遊戲引擎",
+   "帳號與雲端存檔"
+  ],
+  "gaps": [
+   "只有兩個聲音，靠音高撐四五個角色就到底，要接社群的多聲音版本或聲音上傳",
+   "念法替換要能存成專案字典，團隊共用"
+  ],
+  "why": "遊戲業本來就用語音合成配臨時語音，舊工具要裝一堆東西還靠別人的服務；tiny-voca 8 MB 能整個放進網頁、可商用，「臨時」也不怕聲音普通。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "competitor",
+    "url": "https://github.com/gritfish/vo_coder",
+    "date": "2017-08-14",
+    "title": "gritfish/vo_coder",
+    "signal": "專門從試算表批次產生臨時配音的工具，要裝 Node.js、Grunt，靠 Google 翻譯朗讀"
+   },
+   {
+    "id": "E2",
+    "type": "other",
+    "url": "https://github.com/Jurph/solar/issues/31",
+    "date": "2026-03-10",
+    "title": "Jurph/solar #31：替換預設參考聲音檔",
+    "signal": "整套對白都用語音合成的模擬專案，聲音檔也是先放複製來的暫代品、之後再換：聲音檔要能隨時替換"
+   },
+   {
+    "id": "E3",
+    "type": "dependents",
+    "url": "https://github.com/GitThisJoel/tiny-reader",
+    "date": "2026-11-19",
+    "title": "Tiny Reader（Firefox 外掛）",
+    "signal": "社群用 tiny-voca 做瀏覽器朗讀：重點是在本機跑、文字不離開電腦"
+   },
+   {
+    "id": "E4",
+    "type": "dependents",
+    "url": "https://github.com/ilyaizen/CopySpeech",
+    "date": "2026-03-20",
+    "title": "CopySpeech（repo 建立日，之後加入 tiny-voca）",
+    "signal": "剪貼簿朗讀工具把 tiny-voca 設成預設本機引擎：小模型適合當預設"
+   },
+   {
+    "id": "E5",
+    "type": "dependents",
+    "url": "https://github.com/Wereling1992/voca-server",
+    "date": "2026-11-18",
+    "title": "voca-server",
+    "signal": "包成仿 OpenAI 語音介面的伺服器：想用免費離線的東西取代付費語音服務"
+   },
+   {
+    "id": "E6",
+    "type": "issue",
+    "url": "https://github.com/n4ze3m/tiny-voca/issues/12",
+    "date": "2026-11-22",
+    "title": "tiny-voca #12 中文版本",
+    "signal": "中文使用者自己訓練了中文版：只會英文是最大的限制"
+   },
+   {
+    "id": "E7",
+    "type": "other",
+    "url": "https://huggingface.co/n4ze3m/tiny-voca",
+    "date": "2026-11-14",
+    "title": "Hugging Face 模型頁",
+    "signal": "一個月下載 4.4 萬次，有 8 MB 的網頁版單一檔案，能直接放進網頁"
+   },
+   {
+    "id": "E8",
+    "type": "article",
+    "url": "https://goldfirestudios.com/prototyping-dialogue-with-google-text-to-speech",
+    "date": "2026-12-16",
+    "title": "Goldfire Studios：Prototyping dialogue with Google TTS（查詢日，原文日期未讀到）",
+    "signal": "遊戲公司用語音合成把每句台詞存成檔案做對白原型，真人錄好再換檔（搜尋摘要）"
+   },
+   {
+    "id": "E9",
+    "type": "competitor",
+    "url": "https://alternativeto.net/software/elevenlabs",
+    "date": "2026-12-16",
+    "title": "線上語音服務的收費與免費額度",
+    "signal": "ElevenLabs 每月 5–22 美元起，免費網站限字數、要上傳文字（搜尋摘要，廠商說法）"
+   },
+   {
+    "id": "E10",
+    "type": "review",
+    "url": "https://andrew.ooo/posts/tiny-voca-review-4-5m-parameter-cpu-text-to-speech/",
+    "date": "2026-12-16",
+    "title": "andrew.ooo：tiny-voca review",
+    "signal": "建議用在一個清楚英文聲音就夠的地方，有聲書要選更大的模型（搜尋摘要）"
+   },
+   {
+    "id": "E11",
+    "type": "search",
+    "url": "https://ondoku3.com/en/post/shadowing/",
+    "date": "2026-12-16",
+    "title": "英文跟讀練習工具搜尋",
+    "signal": "學英文的人想要逐句慢速範本，多數工具要上網、有字數限制（搜尋摘要）"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "臨時對白配音包",
+    "pitch": "做遊戲、動畫的人：台詞表變成一句一個 WAV，打包下載",
+    "evidence": [
+     "E1",
+     "E5",
+     "E8",
+     "E9"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 5,
+     "wow": 5
+    },
+    "picked": true
+   },
+   {
+    "name": "英文跟讀卡",
+    "pitch": "學英文的人：文章拆句、慢速念、下載音檔",
+    "evidence": [
+     "E10",
+     "E11"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 3
+    },
+    "picked": false
+   },
+   {
+    "name": "網頁朗讀外掛",
+    "pitch": "想用聽的讀文章的人：選取文字就念",
+    "evidence": [
+     "E3",
+     "E4"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 3,
+     "wow": 2
+    },
+    "picked": false
+   }
+  ]
+ }
+}

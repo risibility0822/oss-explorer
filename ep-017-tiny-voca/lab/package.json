@@ -1,0 +1,6 @@
+{
+  "name": "ep-017-tiny-voca-lab",
+  "private": true,
+  "description": "打包本集原型用到的程式：tiny-voca js/（commit 8ecb8f2，不另裝套件）、fflate、esbuild",
+  "devDependencies": { "esbuild": "0.25.12", "fflate": "0.8.2" }
+}

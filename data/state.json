@@ -1,7 +1,7 @@
 {
- "episodeCount": 16,
+ "episodeCount": 17,
  "domainCounts": {
-  "AI 模型與推論": 1,
+  "AI 模型與推論": 2,
   "好玩・怪奇・創意程式・藝術": 1,
   "AI 應用與 Agent 框架": 1,
   "開發者工具": 2,
@@ -17,12 +17,12 @@
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "地圖與地理空間",
   "硬體・IoT・嵌入式・機器人",
   "開發者工具",
   "科學・數學・生醫・氣候",
   "隱私・安全・網路",
-  "生產力・知識管理・桌面 App"
+  "生產力・知識管理・桌面 App",
+  "AI 模型與推論"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -40,33 +40,10 @@
   "https://github.com/pithings/unkernel",
   "https://github.com/tangency-labs/fieldcraft",
   "https://github.com/gary23w/f-ck_data_brokers",
-  "https://github.com/storytold/pdfcraft"
+  "https://github.com/storytold/pdfcraft",
+  "https://github.com/n4ze3m/tiny-voca"
  ],
  "pool": [
-  {
-   "name": "cocoindex-code",
-   "url": "https://github.com/cocoindex-io/cocoindex-code",
-   "domain": "開發者工具",
-   "why": "輕量 AST 程式碼搜尋 CLI，給 coding agent 用（Apache-2.0，3.0k ★）"
-  },
-  {
-   "name": "pooled",
-   "url": "https://github.com/Nehanth/pooled",
-   "domain": "AI 應用與 Agent 框架",
-   "why": "瀏覽器 P2P 合力跑大模型（MIT，666 ★）"
-  },
-  {
-   "name": "Tracr",
-   "url": "https://github.com/google-deepmind/tracr",
-   "domain": "AI 模型與推論",
-   "why": "把 RASP 程式編譯成 transformer 權重，可跟 handwired 做組合技"
-  },
-  {
-   "name": "TOON",
-   "url": "https://github.com/toon-format/toon",
-   "domain": "開發者工具",
-   "why": "給 LLM 的精簡資料格式（MIT，25.7k ★），可以做格式 vs 小模型準確度的實驗"
-  },
   {
    "name": "LLMLingua",
    "url": "https://github.com/microsoft/LLMLingua",
@@ -282,11 +259,35 @@
    "url": "https://github.com/AhmadHassan-BTed/Jantt",
    "domain": "生產力・知識管理・桌面 App",
    "why": "免費開源甘特圖與路線圖（MIT），8 月底建立 6.2k 星"
+  },
+  {
+   "name": "OCRia-nano",
+   "url": "https://huggingface.co/llamaindex/OCRia-nano",
+   "domain": "AI 模型與推論",
+   "why": "LlamaIndex 11 月發布的 CPU OCR（ONNX，約 50 MB）；授權有營收門檻與競品限制，可做授權陷阱專題"
+  },
+  {
+   "name": "cohere-transcribe-2.0-nano",
+   "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+   "domain": "AI 模型與推論",
+   "why": "12/4 發布的 4.6 億參數語音辨識（Apache-2.0，14 種語言含中文），可跟本集接成「念→聽」"
+  },
+  {
+   "name": "newmean-ai/pii",
+   "url": "https://github.com/newmean-ai/pii",
+   "domain": "隱私・安全・網路",
+   "why": "送進 LLM 前遮個資的小模型（2.6–15.5 MB、54 語言，Apache-2.0），10 月底建立"
+  },
+  {
+   "name": "living-ascii",
+   "url": "https://github.com/yusen-dev/living-ascii",
+   "domain": "好玩・怪奇・創意程式・藝術",
+   "why": "把靜態圖片變成會飄動的 ASCII 動畫（MIT，895 星，11 月建立）"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-15T08:08:29+08:00",
- "nextHint": "第 017 集：AI 模型或創意程式，找一個這個月剛發布、CPU 就能跑的新模型，做成能帶走結果的原型",
+ "lastRunAt": "2026-12-16T07:50:41+08:00",
+ "nextHint": "第 018 集：好玩・創意程式或資料庫，挑一個這兩週剛冒出來的全球熱門新專案，做成能帶走結果的原型",
  "feedback": {},
  "starNotes": []
 }

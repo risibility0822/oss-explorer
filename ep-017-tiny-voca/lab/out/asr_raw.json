@@ -1,0 +1,83 @@
+{
+ "model": "faster-whisper base.en int8",
+ "overall_wer": 0.0506,
+ "words": 79,
+ "rows": [
+  {
+   "diff": [],
+   "id": "lh_001",
+   "speaker": "KEEPER",
+   "text": "Storm's coming in. Bolt the door and help me light the lamp.",
+   "spoken": "Storm's coming in. Bolt the door and help me light the lamp.",
+   "heard": "Storms coming in, bolt the door and help me light the lamp.",
+   "wer": 0.0
+  },
+  {
+   "diff": [],
+   "id": "lh_002",
+   "speaker": "MIRA",
+   "text": "The lamp hasn't burned in twenty years. Why now?",
+   "spoken": "The lamp hasn't burned in twenty years. Why now?",
+   "heard": "The lamp hasn't burned in 20 years. Why now?",
+   "wer": 0.0
+  },
+  {
+   "diff": [
+    "ysolde"
+   ],
+   "id": "lh_003",
+   "speaker": "KEEPER",
+   "text": "Because a ship is out there, and Captain Ysolde is on it.",
+   "spoken": "Because a ship is out there, and Captain Ysolde is on it.",
+   "heard": "Because a ship is out there, and Captain I sold is on it.",
+   "wer": 0.1667
+  },
+  {
+   "diff": [
+    "corrowick"
+   ],
+   "id": "lh_004",
+   "speaker": "MIRA",
+   "text": "You told me she drowned off Corrowick Point!",
+   "spoken": "You told me she drowned off Corrowick Point!",
+   "heard": "You told me she drowned off Cora with point.",
+   "wer": 0.25
+  },
+  {
+   "diff": [],
+   "id": "lh_005",
+   "speaker": "KEEPER",
+   "text": "I told you what the harbor master told me.",
+   "spoken": "I told you what the harbor master told me.",
+   "heard": "I told you what the harbor master told me.",
+   "wer": 0.0
+  },
+  {
+   "diff": [],
+   "id": "lh_006",
+   "speaker": "PILOT",
+   "text": "Lighthouse, this is the Kestrel. We see your light. Over.",
+   "spoken": "Lighthouse, this is the Kestrel. We see your light. Over.",
+   "heard": "Lighthouse, this is the Kestrel. We see your light. Over.",
+   "wer": 0.0
+  },
+  {
+   "diff": [],
+   "id": "lh_007",
+   "speaker": "MIRA",
+   "text": "She's alive. Hand me the radio, quickly!",
+   "spoken": "She's alive. Hand me the radio, quickly!",
+   "heard": "She's alive? Hand me the radio, quickly.",
+   "wer": 0.0
+  },
+  {
+   "diff": [],
+   "id": "lh_008",
+   "speaker": "PILOT",
+   "text": "Repeat, we are taking on water. Request a tow at first light.",
+   "spoken": "Repeat, we are taking on water. Request a tow at first light.",
+   "heard": "Repeat, we are taking on water. Request a tow at first light.",
+   "wer": 0.0
+  }
+ ]
+}

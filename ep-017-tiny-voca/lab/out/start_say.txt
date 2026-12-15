@@ -1,0 +1,2 @@
+storm.wav: 2.22 s of audio in 0.53 s, 4.2 times real time
+file read in 645 ms, model and phonemizer ready in 441 ms

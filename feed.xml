@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-15T08:08:29+08:00</updated>
+  <updated>2026-12-16T07:50:41+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#017｜8 MB 的配音員：貼上英文台詞表，一句一個 WAV 打包帶走（tiny-voca）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-017-tiny-voca/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-017-tiny-voca/</id>
+    <updated>2026-12-16T07:50:41+08:00</updated>
+    <category term="AI 模型與推論"/>
+    <summary>11 月中發布、只有 450 萬個參數的英文語音模型 tiny-voca，小到能整個放進網頁。我們做成「臨時對白配音包」：貼上台詞表、替角色挑聲音，瀏覽器裡把每句念成 WAV，打包下載。</summary>
+  </entry>
   <entry>
     <title>#016｜PDF 上的黑框底下還有字嗎？寄出前在瀏覽器裡檢查並真的刪掉（PdfCraft）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-016-pdfcraft/"/>
