@@ -62,3 +62,5 @@
 - 2026-12-15：自製測試樣本要先渲染看一眼再定答案：樣本 06 原本以為是「表格淺灰底」，其實淺灰不透明框畫在字之後把字蓋住了，答案標反；改正後反而找到 PdfCraft 的真漏洞（只把對比低於 3 的框算蓋住）。
 - 2026-12-16：純 JavaScript 寫的小模型（tiny-voca js/）不用 onnxruntime：放 Web Worker 裡直接 esbuild 打包、模型檔放本集資料夾即可；固定 seed 時瀏覽器與 Node 輸出逐位元組相同，可當最強的對答案。faster-whisper 1.2.1 配新版 PyAV 會在 decode_audio 丟 metadata_errors TypeError，自己用 wave＋scipy resample_poly 讀 WAV 傳 numpy 陣列即可。
 - 2026-12-16：impeccable 會把 padding 用 clamp() 的容器誤判 cramped-padding，Demo 舞台的 padding 寫固定 px（手機用 media query 另設）就消失。原型的選單預設值一定要在選項清單裡（角色語速 1.1 不在 0.85/1/1.15 清單時，畫面顯示「慢」但實際是快）。
+- 2026-12-17：把 iframe 裡的 WebGL canvas 交給 mediabunny 的 CanvasSource 會丟「canvas must be an HTMLCanvasElement」（跨頁面的 instanceof 失敗）；每格先 drawImage 到本頁的 2D canvas 再交給它。headless Chromium 能編 H.264 但不能編 AAC，音軌用 Opus。papercraft harness 的 restart()+step()+renderAudio() 就是現成的逐格錄影介面，720×720 六秒影片在無 GPU 環境約 160 秒。
+- 2026-12-17：環境裡 WebFetch 連不到大多數第三方網站（explainx.ai、ai-heartland.com、community.adobe.com 都 ENOTFOUND），原型調查只能直接讀 GitHub API，其他靠 WebSearch 摘要；issue 要看作者是誰，廠商來提案的不能當使用者需求。
