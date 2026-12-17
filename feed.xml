@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-16T07:50:41+08:00</updated>
+  <updated>2026-12-17T08:16:33+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#018｜打一句祝福，變成從紙面立起來的立體卡影片（papercraft）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-018-papercraft/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-018-papercraft/</id>
+    <updated>2026-12-17T08:16:33+08:00</updated>
+    <category term="好玩・怪奇・創意程式・藝術"/>
+    <summary>papercraft 是上個月才開源的「紙模型」程式工具包。這集用它做了紙上立體卡：選主題、打祝福語，卡片在瀏覽器裡一片片立起來，連紙聲一起下載成 MP4。</summary>
+  </entry>
   <entry>
     <title>#017｜8 MB 的配音員：貼上英文台詞表，一句一個 WAV 打包帶走（tiny-voca）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-017-tiny-voca/"/>

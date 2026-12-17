@@ -1,8 +1,8 @@
 {
- "episodeCount": 17,
+ "episodeCount": 18,
  "domainCounts": {
   "AI 模型與推論": 2,
-  "好玩・怪奇・創意程式・藝術": 1,
+  "好玩・怪奇・創意程式・藝術": 2,
   "AI 應用與 Agent 框架": 1,
   "開發者工具": 2,
   "資料庫與後端基礎設施": 1,
@@ -17,12 +17,12 @@
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "硬體・IoT・嵌入式・機器人",
   "開發者工具",
   "科學・數學・生醫・氣候",
   "隱私・安全・網路",
   "生產力・知識管理・桌面 App",
-  "AI 模型與推論"
+  "AI 模型與推論",
+  "好玩・怪奇・創意程式・藝術"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -41,21 +41,10 @@
   "https://github.com/tangency-labs/fieldcraft",
   "https://github.com/gary23w/f-ck_data_brokers",
   "https://github.com/storytold/pdfcraft",
-  "https://github.com/n4ze3m/tiny-voca"
+  "https://github.com/n4ze3m/tiny-voca",
+  "https://github.com/xikhar/papercraft"
  ],
  "pool": [
-  {
-   "name": "LLMLingua",
-   "url": "https://github.com/microsoft/LLMLingua",
-   "domain": "AI 應用與 Agent 框架",
-   "why": "微軟的提示壓縮（MIT，6.9k ★），長文字壓縮，可跟 Headroom 對照"
-  },
-  {
-   "name": "QwenPaw",
-   "url": "https://github.com/agentscope-ai/QwenPaw",
-   "domain": "AI 應用與 Agent 框架",
-   "why": "自架個人 AI 助手（Apache-2.0，38.2k ★），需要能接本機模型才能 Demo"
-  },
   {
    "name": "Biome",
    "url": "https://github.com/biomejs/biome",
@@ -283,11 +272,23 @@
    "url": "https://github.com/yusen-dev/living-ascii",
    "domain": "好玩・怪奇・創意程式・藝術",
    "why": "把靜態圖片變成會飄動的 ASCII 動畫（MIT，895 星，11 月建立）"
+  },
+  {
+   "name": "HKUDS/Game-Anything",
+   "url": "https://github.com/HKUDS/Game-Anything",
+   "domain": "AI 應用與 Agent 框架",
+   "why": "12/6 建立、8k 星，把任何教材變成瀏覽器小遊戲的 agent 框架（MIT）"
+  },
+  {
+   "name": "google/anneal",
+   "url": "https://github.com/google/anneal",
+   "domain": "開發者工具",
+   "why": "Google 11/24 開源，用 Lean 4 形式化驗證 Rust 程式"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-16T07:50:41+08:00",
- "nextHint": "第 018 集：好玩・創意程式或資料庫，挑一個這兩週剛冒出來的全球熱門新專案，做成能帶走結果的原型",
+ "lastRunAt": "2026-12-17T08:16:33+08:00",
+ "nextHint": "第 019 集：AI 應用或資料庫，挑一個這兩週剛冒出來的全球熱門新專案，做成能帶走結果的原型",
  "feedback": {},
  "starNotes": []
 }

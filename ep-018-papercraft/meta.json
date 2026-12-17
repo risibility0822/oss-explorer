@@ -1,0 +1,306 @@
+{
+ "no": 18,
+ "id": "ep-018",
+ "slug": "ep-018-papercraft",
+ "date": "2026-12-17",
+ "title": "打一句祝福，變成從紙面立起來的立體卡影片（papercraft）",
+ "oneliner": "papercraft 是上個月才開源的「紙模型」程式工具包。這集用它做了紙上立體卡：選主題、打祝福語，卡片在瀏覽器裡一片片立起來，連紙聲一起下載成 MP4。",
+ "domain": "好玩・怪奇・創意程式・藝術",
+ "format": "組合技",
+ "tier": "新星",
+ "lens": "商業潛力",
+ "resources": [
+  {
+   "name": "xikhar/papercraft",
+   "url": "https://github.com/xikhar/papercraft",
+   "license": "MIT",
+   "stars": "4.8k（2026-12-17）",
+   "lang": "JavaScript",
+   "role": "main",
+   "title": "papercraft",
+   "what": "讓網頁 3D 看起來像立體書卡紙的工具包",
+   "commercial": "可免費商用"
+  },
+  {
+   "name": "mrdoob/three.js",
+   "url": "https://github.com/mrdoob/three.js",
+   "license": "MIT",
+   "lang": "JavaScript",
+   "role": "support",
+   "title": "three.js",
+   "what": "網頁 3D 繪圖",
+   "stars": "121.4k（2026-12-17）"
+  },
+  {
+   "name": "Vanilagy/mediabunny",
+   "url": "https://github.com/Vanilagy/mediabunny",
+   "license": "MPL-2.0",
+   "lang": "TypeScript",
+   "role": "support",
+   "title": "mediabunny",
+   "what": "在瀏覽器裡把畫面和聲音壓成 MP4",
+   "stars": "7.7k（2026-12-17）"
+  }
+ ],
+ "demo": "紙上立體卡：選主題（生日／冬日／海邊）、打祝福語和收件人，卡片在瀏覽器裡一片片立起來；下載含紙聲的 6 秒 MP4、PNG，或複製分享連結。",
+ "highlights": [
+  "三個主題各 17–27 片紙，從打開到場景就緒約 6 秒（沒有顯示卡的機器，三次中位數）",
+  "一支 720×720、6 秒的 MP4 約 0.96 MB，含 27 聲合成的翻紙聲，全部在瀏覽器裡做完",
+  "沒有顯示卡時做一支影片要 161.7 秒（三次中位數），比影片本身長 27 倍"
+ ],
+ "tags": [
+  "papercraft",
+  "立體書",
+  "three.js",
+  "WebCodecs",
+  "賀卡",
+  "創意程式"
+ ],
+ "ideas": [
+  {
+   "title": "婚禮、滿月的立體電子喜帖",
+   "pitch": "把新人照片做成紙片、地圖印在地上，打開連結就看到整座小鎮立起來",
+   "effort": "一個月",
+   "value": "照張數收費，比印實體立體卡便宜"
+  },
+  {
+   "title": "產品網站的「立體書」首頁",
+   "pitch": "把 App 的功能做成會立起來的紙片當首頁主視覺",
+   "effort": "一個週末",
+   "value": "比一般插圖更讓人停下來看，可接設計案"
+  },
+  {
+   "title": "立體繪本的分鏡預覽",
+   "pitch": "童書作者先用紙片排出每一頁的立體場景，錄成短片給出版社或募資頁看",
+   "effort": "一個月",
+   "value": "省下打樣實體立體書的成本，募資頁有會動的樣本"
+  }
+ ],
+ "sources": [
+  "https://github.com/xikhar/papercraft",
+  "https://github.com/xikhar/papercraft/issues/1",
+  "https://github.com/xikhar/papercraft/issues/9",
+  "https://github.com/xikhar/papercraft/pull/10",
+  "https://github.com/mrdoob/three.js",
+  "https://github.com/Vanilagy/mediabunny",
+  "https://www.renderforest.com/free-animated-ecards",
+  "https://www.capterra.com/p/141544/Renderforest/pricing/",
+  "https://paperanimator.com/pricing",
+  "https://www.etsy.com/listing/4300402407",
+  "https://alternativeto.net/software/sincerely-cards/about/",
+  "https://community.adobe.com/t5/creative-cloud-services-discussions/animated-card/m-p/12478584",
+  "https://tympanus.net/codrops/discover/papercraft/"
+ ],
+ "poolAdd": [
+  {
+   "name": "baidu/Unlimited-SVG",
+   "url": "https://github.com/baidu/Unlimited-SVG",
+   "domain": "前端・設計・UI・字體・圖示",
+   "why": "百度 11/25 開源的圖片轉 SVG 模型（MIT），要大型模型推論，等有小版本再做"
+  },
+  {
+   "name": "HKUDS/Game-Anything",
+   "url": "https://github.com/HKUDS/Game-Anything",
+   "domain": "AI 應用與 Agent 框架",
+   "why": "12/6 建立、8k 星，把任何教材變成瀏覽器小遊戲的 agent 框架（MIT）"
+  },
+  {
+   "name": "google/anneal",
+   "url": "https://github.com/google/anneal",
+   "domain": "開發者工具",
+   "why": "Google 11/24 開源，用 Lean 4 形式化驗證 Rust 程式"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 019 集：AI 應用或資料庫，挑一個這兩週剛冒出來的全球熱門新專案，做成能帶走結果的原型",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 122,
+  "accent": 5,
+  "stage": 3,
+  "colors": [
+   "#324472",
+   "#2693a1",
+   "#efa517",
+   "#e86d1f",
+   "#a41410"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "立體書常見的手工紙色：藏青、湖綠、芥黃、橘、朱紅，正好是卡紙的顏色",
+  "url": "https://slidehelper.com"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-11-21",
+  "evidence": "https://api.github.com/search/repositories?q=repo:xikhar/papercraft",
+  "why": "11/21 才建立，12/16 發 0.8.0；給 AI 寫程式工具用的立體書風格技能",
+  "version": "0.8.0"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "GitHub 近 30 天新專案",
+  "source": "趨勢雷達：GitHub 近 30 天新專案（依星數）",
+  "url": "https://github.com/xikhar/papercraft",
+  "date": "2026-12-17",
+  "traffic": "4,768 星，近 7 天 +761",
+  "why": "趨勢雷達上近 7 天漲 761 星的新專案，正是最熱門的「給 AI 寫程式工具用的技能包」"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "最強的是打一句話就拿到一支會立起來的卡片影片，原型佔第一屏"
+ },
+ "prototype": {
+  "name": "紙上立體卡",
+  "pitch": "給想傳手作感賀卡的人：打一句祝福，下載會立起來的卡片影片",
+  "who": "想傳一張有手作感的電子賀卡、但不會 3D 和剪片的一般人（調查：Adobe 社群提問、Etsy 動態賀卡模板買家）",
+  "job": "做一張有質感、會動的賀卡，存成影片或連結用 LINE、IG 傳出去，不想訂閱或被浮水印",
+  "flow": [
+   "輸入：選主題（生日／冬日小鎮／海邊）、打祝福語與收件人、選光線與影片形狀，或按「載入範例」",
+   "結果：卡片在瀏覽器裡一片片從紙面立起來，可以重播、拖曳轉角度",
+   "帶走：下載含紙聲的 6 秒 MP4（不支援時改 WebM）、PNG 圖片，或複製分享連結"
+  ],
+  "output": [
+   "download",
+   "share-link"
+  ],
+  "notDone": [
+   "上傳自己的照片當紙片",
+   "拖曳擺放",
+   "配樂",
+   "直接寄送與開信追蹤",
+   "帳號與雲端存檔"
+  ],
+  "gaps": [
+   "自己的照片要能變成紙片（papercraft 有 imageCard，缺去背與擺放介面）",
+   "紙片位置是寫死的，使用者不能移動",
+   "沒有寄送與開信追蹤"
+  ],
+  "why": "現成動態賀卡要訂閱或有浮水印，大家習慣存 MP4 傳出去；papercraft 最強的「像真的卡紙、還有紙聲」正好是賀卡要的手作感，而且整支影片能在瀏覽器裡做完。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/xikhar/papercraft/issues/1",
+    "date": "2026-11-22",
+    "title": "deed.page 團隊提案：把做好的場景當成線上連結分享",
+    "signal": "主機服務廠商的提案（非一般使用者）：點出做好的紙場景要給別人看得自己架主機，只當旁證"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/xikhar/papercraft/issues/9",
+    "date": "2026-12-10",
+    "title": "capture.py never becomes ready on software-rendered hosts",
+    "signal": "官方錄影腳本在沒有顯示卡的機器上錄不出影片，想錄影的人卡在環境"
+   },
+   {
+    "id": "E3",
+    "type": "forum",
+    "url": "https://community.adobe.com/t5/creative-cloud-services-discussions/animated-card/m-p/12478584",
+    "date": "2026-12-17",
+    "title": "Adobe 社群：animated card",
+    "signal": "一般人想做能用 email 寄出、打開會動的卡片，找不到簡單工具"
+   },
+   {
+    "id": "E4",
+    "type": "review",
+    "url": "https://www.etsy.com/listing/4300402407",
+    "date": "2026-12-17",
+    "title": "Etsy：Canva 動態賀卡模板",
+    "signal": "現在的做法是買模板改字、下載 MP4 再傳出去，影片是習慣的帶走形式"
+   },
+   {
+    "id": "E5",
+    "type": "competitor",
+    "url": "https://alternativeto.net/software/sincerely-cards/about/",
+    "date": "2026-12-17",
+    "title": "Sincerely.cards",
+    "signal": "已有服務賣瀏覽器裡打開的立體場景卡片，立體卡形式有市場"
+   },
+   {
+    "id": "E6",
+    "type": "competitor",
+    "url": "https://www.renderforest.com/free-animated-ecards",
+    "date": "2026-12-17",
+    "title": "Renderforest 動態賀卡",
+    "signal": "免費版有浮水印、解析度受限，拿掉要訂閱"
+   },
+   {
+    "id": "E7",
+    "type": "competitor",
+    "url": "https://paperanimator.com/pricing",
+    "date": "2026-12-17",
+    "title": "Paper Animator 價格",
+    "signal": "紙張剪貼風動畫用點數收費、1080p 要訂閱：紙感有需求但要付費"
+   },
+   {
+    "id": "E8",
+    "type": "article",
+    "url": "https://tympanus.net/codrops/discover/papercraft/",
+    "date": "2026-12-17",
+    "title": "Codrops 收錄 papercraft",
+    "signal": "設計社群注意到它；它主要給 AI 寫程式工具用，一般人難直接用"
+   },
+   {
+    "id": "E9",
+    "type": "discussion",
+    "url": "https://www.producthunt.com/discussions/72238-create-your-own-digital-greeting-cards-for-designers-artists-and-creators",
+    "date": "2026-12-17",
+    "title": "Product Hunt：自己做數位賀卡",
+    "signal": "創作者想自己做數位賀卡，不想只能用平台模板"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "紙上立體卡",
+    "pitch": "想傳手作感賀卡的人：打字變成會立起來的卡片影片",
+    "evidence": [
+     "E3",
+     "E4",
+     "E6",
+     "E7"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 4,
+     "wow": 5
+    },
+    "picked": true
+   },
+   {
+    "name": "紙片首頁產生器",
+    "pitch": "做網站的人：產品名變成立體書風格首頁 HTML",
+    "evidence": [
+     "E1",
+     "E8"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 3,
+     "wow": 4
+    },
+    "picked": false
+   },
+   {
+    "name": "紙片零件試衣間",
+    "pitch": "用 papercraft 的開發者：挑結構、調參數、複製程式",
+    "evidence": [
+     "E2",
+     "E8"
+    ],
+    "score": {
+     "need": 2,
+     "feasible": 5,
+     "wow": 2
+    },
+    "picked": false
+   }
+  ]
+ }
+}

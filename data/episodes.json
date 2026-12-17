@@ -1040,5 +1040,87 @@
   "lab": "ep-017-tiny-voca/lab",
   "thumb": "ep-017-tiny-voca/og.jpg",
   "createdAt": "2026-12-16T07:50:41+08:00"
+ },
+ {
+  "no": 18,
+  "id": "ep-018",
+  "date": "2026-12-17",
+  "title": "打一句祝福，變成從紙面立起來的立體卡影片（papercraft）",
+  "oneliner": "papercraft 是上個月才開源的「紙模型」程式工具包。這集用它做了紙上立體卡：選主題、打祝福語，卡片在瀏覽器裡一片片立起來，連紙聲一起下載成 MP4。",
+  "domain": "好玩・怪奇・創意程式・藝術",
+  "format": "組合技",
+  "tier": "新星",
+  "lens": "商業潛力",
+  "resources": [
+   {
+    "name": "xikhar/papercraft",
+    "url": "https://github.com/xikhar/papercraft",
+    "license": "MIT",
+    "stars": "4.8k（2026-12-17）",
+    "lang": "JavaScript",
+    "role": "main",
+    "title": "papercraft",
+    "what": "讓網頁 3D 看起來像立體書卡紙的工具包",
+    "commercial": "可免費商用"
+   },
+   {
+    "name": "mrdoob/three.js",
+    "url": "https://github.com/mrdoob/three.js",
+    "license": "MIT",
+    "lang": "JavaScript",
+    "role": "support",
+    "title": "three.js",
+    "what": "網頁 3D 繪圖",
+    "stars": "121.4k（2026-12-17）"
+   },
+   {
+    "name": "Vanilagy/mediabunny",
+    "url": "https://github.com/Vanilagy/mediabunny",
+    "license": "MPL-2.0",
+    "lang": "TypeScript",
+    "role": "support",
+    "title": "mediabunny",
+    "what": "在瀏覽器裡把畫面和聲音壓成 MP4",
+    "stars": "7.7k（2026-12-17）"
+   }
+  ],
+  "demo": "紙上立體卡：選主題（生日／冬日／海邊）、打祝福語和收件人，卡片在瀏覽器裡一片片立起來；下載含紙聲的 6 秒 MP4、PNG，或複製分享連結。",
+  "highlights": [
+   "三個主題各 17–27 片紙，從打開到場景就緒約 6 秒（沒有顯示卡的機器，三次中位數）",
+   "一支 720×720、6 秒的 MP4 約 0.96 MB，含 27 聲合成的翻紙聲，全部在瀏覽器裡做完",
+   "沒有顯示卡時做一支影片要 161.7 秒（三次中位數），比影片本身長 27 倍"
+  ],
+  "tags": [
+   "papercraft",
+   "立體書",
+   "three.js",
+   "WebCodecs",
+   "賀卡",
+   "創意程式"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "GitHub 近 30 天新專案",
+   "source": "趨勢雷達：GitHub 近 30 天新專案（依星數）",
+   "url": "https://github.com/xikhar/papercraft",
+   "date": "2026-12-17",
+   "traffic": "4,768 星，近 7 天 +761",
+   "why": "趨勢雷達上近 7 天漲 761 星的新專案，正是最熱門的「給 AI 寫程式工具用的技能包」"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-11-21",
+   "evidence": "https://api.github.com/search/repositories?q=repo:xikhar/papercraft",
+   "why": "11/21 才建立，12/16 發 0.8.0；給 AI 寫程式工具用的立體書風格技能",
+   "version": "0.8.0"
+  },
+  "prototype": {
+   "name": "紙上立體卡",
+   "pitch": "給想傳手作感賀卡的人：打一句祝福，下載會立起來的卡片影片"
+  },
+  "path": "ep-018-papercraft/",
+  "lab": "ep-018-papercraft/lab",
+  "thumb": "ep-018-papercraft/og.jpg",
+  "createdAt": "2026-12-17T08:16:33+08:00"
  }
 ]
