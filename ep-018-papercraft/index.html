@@ -114,6 +114,8 @@
   .demo-cols{grid-template-columns:1fr}
   .demo-stage{padding-left:14px;padding-right:14px;padding-top:18px;padding-bottom:18px}
   .demo-preview{order:-1}
+  .demo-chip{white-space:nowrap;font-size:14px;padding-left:4px;padding-right:4px}
+  .demo-chip::before{margin-right:4px}
   .ep-trio{grid-template-columns:1fr 1fr;gap:8px}
   .ep-trio>div:first-child{grid-column:1/-1}
   .ep-flow{grid-template-columns:1fr}
@@ -362,9 +364,9 @@ const pc=()=>$("stage").contentWindow&&$("stage").contentWindow.__papercraft;
 const canvas=()=>{try{return $("stage").contentDocument.querySelector("canvas")}catch(e){return null}};
 const setBusy=b=>{st.busy=b;["btnBuild","btnSample"].forEach(id=>$(id).disabled=b);["btnReplay","btnVideo","btnPng","btnLink"].forEach(id=>$(id).disabled=b||!st.built)};
 // 設定改了：提醒重做
-["msg","to","mood","fmt"].forEach(id=>$(id).addEventListener("input",()=>{if(st.built&&JSON.stringify(cfg())!==st.key)setStatus("設定改了：按「3. 做卡片」更新預覽。")}));
+["msg","to","mood","fmt"].forEach(id=>$(id).addEventListener("input",()=>{if(!st.built)setStatus("設定好了：按「3. 做卡片」看它立起來。");else if(JSON.stringify(cfg())!==st.key)setStatus("設定改了：按「3. 做卡片」更新預覽。")}));
 let composing=false;["msg","to"].forEach(id=>{$(id).addEventListener("compositionstart",()=>composing=true);$(id).addEventListener("compositionend",()=>composing=false);$(id).addEventListener("keydown",e=>{if(e.key==="Enter"&&!composing&&!e.isComposing){e.preventDefault();build()}})});
-document.querySelectorAll(".demo-chip").forEach(b=>b.addEventListener("click",()=>{pickTheme(b.dataset.theme);if(st.built)setStatus("換了主題：按「3. 做卡片」更新預覽。")}));
+document.querySelectorAll(".demo-chip").forEach(b=>b.addEventListener("click",()=>{pickTheme(b.dataset.theme);setStatus("選了「"+THEMES[st.theme]+"」：按「3. 做卡片」"+(st.built?"更新預覽。":"看它立起來。"))}));
 
 function waitReady(ms=120000){return new Promise((res,rej)=>{const t0=performance.now();const tick=()=>{const p=pc();if(p&&p.ready)return res(p);if(performance.now()-t0>ms)return rej(new Error("卡片超過 "+Math.round(ms/1000)+" 秒還沒畫好：這台裝置可能沒有顯示卡加速，請換一台電腦或手機再試。"));setTimeout(tick,200)};tick()})}
 let stageErr=null;
