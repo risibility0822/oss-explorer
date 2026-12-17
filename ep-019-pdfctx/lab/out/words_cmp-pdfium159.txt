@@ -1,0 +1,4 @@
+native words 9567 matched 9567 1.0 wasm words 9567
+box max diff 4.3919677734375 median 1.63800048828125 size diff 8859 bold diff 0
+Word(text='This', x0=45.0, top=123.2559814453125, x1=60.11199951171875, bottom=130.656005859375, size=7.4, bold=False)
+Word(text='This', x0=45, top=121.552001953125, x1=60.11199951171875, bottom=130.79998779296875, size=9.2, bold=False)

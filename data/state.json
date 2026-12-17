@@ -1,9 +1,9 @@
 {
- "episodeCount": 18,
+ "episodeCount": 19,
  "domainCounts": {
   "AI 模型與推論": 2,
   "好玩・怪奇・創意程式・藝術": 2,
-  "AI 應用與 Agent 框架": 1,
+  "AI 應用與 Agent 框架": 2,
   "開發者工具": 2,
   "資料庫與後端基礎設施": 1,
   "自架服務 self-hosted": 1,
@@ -17,12 +17,12 @@
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "開發者工具",
   "科學・數學・生醫・氣候",
   "隱私・安全・網路",
   "生產力・知識管理・桌面 App",
   "AI 模型與推論",
-  "好玩・怪奇・創意程式・藝術"
+  "好玩・怪奇・創意程式・藝術",
+  "AI 應用與 Agent 框架"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -42,15 +42,10 @@
   "https://github.com/gary23w/f-ck_data_brokers",
   "https://github.com/storytold/pdfcraft",
   "https://github.com/n4ze3m/tiny-voca",
-  "https://github.com/xikhar/papercraft"
+  "https://github.com/xikhar/papercraft",
+  "https://github.com/StanislavV01/pdfctx"
  ],
  "pool": [
-  {
-   "name": "Biome",
-   "url": "https://github.com/biomejs/biome",
-   "domain": "開發者工具",
-   "why": "前端版的 Ruff：Rust 寫的 JS/TS 檢查與排版（Apache-2.0，26.2k ★），有瀏覽器 wasm，可跟 Prettier 比速度"
-  },
   {
    "name": "tree-sitter",
    "url": "https://github.com/tree-sitter/tree-sitter",
@@ -284,11 +279,17 @@
    "url": "https://github.com/google/anneal",
    "domain": "開發者工具",
    "why": "Google 11/24 開源，用 Lean 4 形式化驗證 Rust 程式"
+  },
+  {
+   "name": "heydeer/slimdeer",
+   "url": "https://github.com/heydeer/slimdeer",
+   "domain": "前端・設計・UI・字體・圖示",
+   "why": "Rust 的 PNG 壓縮（MIT，613★），宣稱比 TinyPNG 小 8–12%，瀏覽器可跑"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-17T08:16:33+08:00",
- "nextHint": "第 019 集：AI 應用或資料庫，挑一個這兩週剛冒出來的全球熱門新專案，做成能帶走結果的原型",
+ "lastRunAt": "2026-12-18T07:56:49+08:00",
+ "nextHint": "第 020 集：資料庫或自架服務，挑一個這兩週剛冒出來的全球新專案，做成能帶走結果的原型",
  "feedback": {},
  "starNotes": []
 }

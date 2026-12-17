@@ -1,0 +1,65 @@
+{
+ "northwind-annual-report-2025": {
+  "queries": 12,
+  "identical_vs_pdfium147": 12,
+  "identical_vs_pdfium159": 12,
+  "top1_same_vs_pdfium159": 12,
+  "blocks": [
+   64,
+   64,
+   64
+  ],
+  "fullTokens": 2014,
+  "pages": 7,
+  "extract_ms": 41,
+  "open_ms": 87,
+  "pack_used_median": 309,
+  "search_ms_median": 1.6,
+  "pdfium": [
+   "147.0.7713.0",
+   "159.0.8149.0@sourcebuild-toolchained"
+  ]
+ },
+ "federal-register-2020-17221": {
+  "queries": 8,
+  "identical_vs_pdfium147": 8,
+  "identical_vs_pdfium159": 0,
+  "top1_same_vs_pdfium159": 0,
+  "blocks": [
+   455,
+   455,
+   561
+  ],
+  "fullTokens": 14834,
+  "pages": 15,
+  "extract_ms": 146,
+  "open_ms": 338,
+  "pack_used_median": 998,
+  "search_ms_median": 3.4,
+  "pdfium": [
+   "147.0.7713.0",
+   "159.0.8149.0@sourcebuild-toolchained"
+  ]
+ },
+ "nics-background-checks-2015-11": {
+  "queries": 4,
+  "identical_vs_pdfium147": 4,
+  "identical_vs_pdfium159": 1,
+  "top1_same_vs_pdfium159": 4,
+  "blocks": [
+   10,
+   10,
+   9
+  ],
+  "fullTokens": 2135,
+  "pages": 1,
+  "extract_ms": 46,
+  "open_ms": 79,
+  "pack_used_median": 213,
+  "search_ms_median": 2.1,
+  "pdfium": [
+   "147.0.7713.0",
+   "159.0.8149.0@sourcebuild-toolchained"
+  ]
+ }
+}

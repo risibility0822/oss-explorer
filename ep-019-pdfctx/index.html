@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #019｜長 PDF 別整份丟給 AI：先在瀏覽器挑出附頁碼的證據段落（pdfctx）</title>
+<meta name="description" content="pdfctx 是上個月才開源、不用 AI 模型的文件搜尋工具。這集把它原封不動搬進網頁：丟一份 PDF、打問題，帶走附頁碼的證據包貼給聊天機器人。">
+<meta property="og:title" content="開源探索誌 #019｜長 PDF 別整份丟給 AI：先在瀏覽器挑出附頁碼的證據段落（pdfctx）">
+<meta property="og:description" content="pdfctx 是上個月才開源、不用 AI 模型的文件搜尋工具。這集把它原封不動搬進網頁：丟一份 PDF、打問題，帶走附頁碼的證據包貼給聊天機器人。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-019-pdfctx/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-019-pdfctx/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 33 組：色1 #083d77、色2 #ebebd3、色3 #f4d35e、色4 #ee964b、色5 #f95738。重點色＝第 1 色、舞台＝第 2 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#083d77,#5487c7);
+  --accent-ink:light-dark(#083d77,#6599db);
+  --accent-soft:light-dark(#dfedff,#1c2c41);
+  --stage:light-dark(#eeeee5,#2a2a22);
+  --pal-1:light-dark(#083d77,#4274b2);
+  --pal-1-ink:light-dark(#083d77,#6396d7);
+  --pal-1-soft:light-dark(#dfedff,#1c2c41);
+  --pal-1-mark:light-dark(#d4e6ff,#193e6c);
+  --pal-2:light-dark(#8b8a75,#ebebd3);
+  --pal-2-ink:light-dark(#6b6a55,#ebebd3);
+  --pal-2-soft:light-dark(#ecece3,#2c2c24);
+  --pal-2-mark:light-dark(#eaebd9,#4f4e3a);
+  --pal-3:light-dark(#a48600,#f4d35e);
+  --pal-3-ink:light-dark(#7f6700,#f4d35e);
+  --pal-3-soft:light-dark(#f3ebd1,#332b0e);
+  --pal-3-mark:light-dark(#fce492,#5d4b00);
+  --pal-4:light-dark(#c87422,#ee964b);
+  --pal-4-ink:light-dark(#a15600,#ee964b);
+  --pal-4-soft:light-dark(#fee6d5,#3c2513);
+  --pal-4-mark:light-dark(#ffddc4,#703f10);
+  --pal-5:light-dark(#f25132,#f95738);
+  --pal-5-ink:light-dark(#cb2800,#ff5c3d);
+  --pal-5-soft:light-dark(#ffe4de,#3f231d);
+  --pal-5-mark:light-dark(#ffdbd3,#76382c);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 查資料的桌面：一疊列印出來的年報、藍色原子筆寫的頁碼、螢光筆劃過的段落、夾在頁邊的便利貼。律師和會計說的「證據頁」「出處」。
+   COLOR:   SlideHelper 第 33 組。藍墨水（第 1 色）＝可以按的東西與頁碼；米白紙（第 2 色）＝原型舞台；螢光黃（第 3 色）＝在原頁面上框出的證據、圖上「找到的那一段」；橘紅（第 5 色）只給框線與「有問題」的格子。
+   TYPE:    系列字型不變。證據段落用內文黑體；頁碼用 Bricolage 數字，像寫在頁邊的編號；token 數也用 Bricolage。
+   LAYOUT:  product（草稿 A 改）：原型佔第一屏，左欄「文件→問題→挑出的段落」，右欄「原頁面預覽＋證據包」，桌機上兩欄對照像攤開的資料夾。唯一大膽的地方：點頁碼就把那一頁畫出來、用螢光黃框出段落，證明頁碼是真的。
+   CHECKED: 沒有奶油底＋赤陶色（紙色來自配色庫，重點色是藍）、沒有卡片側邊色條、沒有漸層、沒有全大寫小標與「·」串字、連結不加箭頭、步驟編號只用在真的有順序的三步；唯一的動態是進度條，尊重 reduced-motion。 */
+#demo [hidden]{display:none!important}
+#demo{padding-top:8px;padding-bottom:8px}
+.demo-stage{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding-top:24px;padding-bottom:24px;padding-left:24px;padding-right:24px}
+.demo-name{font-family:var(--head);font-size:clamp(24px,3vw,30px);line-height:1.3;margin:0}
+.demo-pitch{margin:4px 0 0;font-size:16px;max-width:46em}
+.demo-why{margin:6px 0 0;font-size:15px;color:var(--mute);max-width:52em}
+.demo-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,28px);margin-top:18px;align-items:start}
+.demo-h{font-size:17px;font-weight:700;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.demo-h small{font-weight:400;font-size:14px;color:var(--mute)}
+.demo-step+.demo-step{margin-top:18px}
+.demo-drop{border:1px dashed var(--mute);border-radius:10px;background:var(--bg);padding-top:14px;padding-bottom:14px;padding-left:14px;padding-right:14px}
+.demo-drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.demo-drop p{margin:0 0 10px;font-size:15px;color:var(--mute)}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px;border-radius:10px;border:1px solid var(--accent-ink);background:var(--bg);color:var(--accent-ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.demo-btn.go{background:var(--accent-ink);color:var(--bg)}
+.demo-btn:disabled{background:var(--bg);color:var(--mute);border-color:var(--line);cursor:not-allowed}
+.demo-file{position:relative;overflow:hidden}
+.demo-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#demo :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.demo-status{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.demo-meter{height:6px;border-radius:3px;background:var(--pal-2-soft);margin-top:6px;overflow:hidden}
+.demo-meter i{display:block;height:100%;width:0;background:var(--accent)}
+.demo-err{margin:8px 0 0;color:var(--risk);font-weight:600;font-size:15px}
+.demo-doc{margin:12px 0 0;padding-top:10px;padding-bottom:10px;padding-left:12px;padding-right:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.demo-doc b{display:block;overflow-wrap:anywhere}
+.demo-doc span{font-size:14px;color:var(--mute)}
+.demo-ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#demo input[type=text],#demo select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;min-height:44px;padding-left:10px;padding-right:10px;box-sizing:border-box;max-width:100%}
+#demo input[type=text]{width:100%}
+#demo input[type=text]:disabled{background:var(--pal-2-soft)}
+.demo-tokhint{display:block;font-size:13px;color:var(--mute)}
+.demo-opts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px;font-size:15px}
+.demo-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.demo-chips-l{font-size:14px;color:var(--mute)}
+.demo-chip{min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;padding-left:12px;padding-right:12px;text-align:left}
+.demo-chip:hover{border-color:var(--accent)}
+.demo-empty{margin:0;padding-top:24px;padding-bottom:24px;padding-left:16px;padding-right:16px;border:1px dashed var(--mute);border-radius:10px;text-align:center;font-size:15px;color:var(--mute);background:var(--bg)}
+.demo-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:640px;overflow:auto}
+.demo-sec{font-size:13px;color:var(--mute);margin-top:6px;padding-left:2px}
+.demo-item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding-top:6px;padding-bottom:8px;padding-left:2px;padding-right:10px}
+.demo-item.now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.demo-item.off .demo-tx{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line)}
+.demo-cb{display:grid;place-items:center;min-height:44px;cursor:pointer}
+.demo-cb input{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}
+.demo-item-t{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.demo-pg{min-height:44px;padding-left:10px;padding-right:10px;border-radius:8px;border:1px solid var(--accent-ink);background:var(--bg);color:var(--accent-ink);font-family:var(--disp);font-weight:800;font-size:15px;cursor:pointer}
+.demo-pg:disabled{border-color:var(--line);color:var(--mute);cursor:default}
+.demo-top{font-size:13px;font-weight:700;color:var(--pal-3-ink);background:var(--pal-3-mark);border-radius:4px;padding-top:2px;padding-bottom:2px;padding-left:6px;padding-right:6px}
+.demo-item.top{border-color:var(--pal-3)}
+#previewEmpty{margin-bottom:16px}
+.demo-kind{font-size:13px;color:var(--mute)}
+.demo-tx{margin:4px 0 0;font-size:15px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-line;max-height:9.3em;overflow:auto}
+.demo-preview{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding-top:10px;padding-bottom:10px;padding-left:10px;padding-right:10px;margin-bottom:16px}
+.demo-preview canvas{display:block;max-width:100%;border:1px solid var(--line)}
+.demo-preview p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.demo-hl{color:var(--pal-5);background:var(--pal-3)}
+.demo-sum{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;margin:0 0 6px;font-size:15px}
+.demo-sum b{font-family:var(--disp);font-weight:800;font-size:28px;color:var(--ink)}
+.demo-tok{position:relative;height:14px;border-radius:3px;background:var(--pal-2-soft);border:1px solid var(--line);margin:4px 0 10px}
+.demo-tok i{position:absolute;left:0;top:0;bottom:0;background:var(--pal-3)}
+#out{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:8px;padding-top:10px;padding-bottom:10px;padding-left:10px;padding-right:10px;resize:vertical}
+.demo-copied{font-size:14px;color:var(--ok);margin:6px 0 0;min-height:1.4em}
+.demo-todo{margin:18px 0 0;font-size:14px;color:var(--mute)}
+.demo-todo b{color:var(--ink)}
+.demo-note{display:flex;gap:10px;align-items:center;margin:0 0 8px;font-size:15px;cursor:pointer}
+.demo-note input{flex:none;width:20px;height:20px;accent-color:var(--accent)}
+.demo-take{background:var(--bg);border:1px solid var(--accent);border-radius:10px;padding-top:12px;padding-bottom:6px;padding-left:12px;padding-right:12px}
+#out{min-height:160px}
+
+@media(max-width:899px){.demo-cols{grid-template-columns:minmax(0,1fr)}.demo-list{max-height:none}}
+@media(max-width:600px){.demo-stage{padding-top:16px;padding-bottom:16px;padding-left:14px;padding-right:14px}.demo-ask{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.demo-meter i{transition:width .2s linear}}
+/* 圖 */
+.pipe svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
+.p-box{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.p-orig{fill:var(--pal-1-soft);stroke:var(--pal-1)}
+.p-ours{fill:var(--bg);stroke:var(--accent);stroke-dasharray:6 4;stroke-width:2}
+.p-out{fill:var(--pal-3-mark);stroke:var(--pal-3)}
+.p-t{font-size:18px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.p-s{font-size:16px;fill:var(--mute);text-anchor:middle}
+.p-line{stroke:var(--mute);stroke-width:1.5}
+.p-arrow{fill:var(--mute)}
+.p-brace{fill:none;stroke:var(--mute);stroke-width:1.5}
+.p-side{font-size:16px;fill:var(--mute);text-anchor:middle}
+@media(min-width:900px){.pipe{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:32px;align-items:center}}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0 0;padding:0;list-style:none;counter-reset:f}
+.flow li{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding-top:10px;padding-bottom:10px;padding-left:10px;padding-right:10px;font-size:14px;line-height:1.5}
+.flow li b{display:block;font-size:15px;margin-bottom:2px}
+.flow li.ours{border-style:dashed;border-color:var(--accent)}
+.flow li.orig{background:var(--pal-1-soft)}
+.flow li.out{background:var(--pal-3-soft);border-color:var(--pal-3)}
+.flow-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin:8px 0 0}
+.flow-key i{display:inline-block;width:16px;height:12px;margin-right:4px;vertical-align:middle;border-radius:2px;border:1px solid var(--line)}
+.flow-key .k1{background:var(--pal-1-soft)}
+.flow-key .k2{border:1px dashed var(--accent)}
+.flow-key .k3{background:var(--pal-3-soft);border-color:var(--pal-3)}
+.grid24{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;align-items:center;font-size:14px;margin:6px 0}
+.grid24 .sq{display:flex;flex-wrap:wrap;gap:3px 12px}
+.grid24 .grp{display:flex;flex-wrap:wrap;gap:3px}
+.grid24 .sq i{width:16px;height:16px;border-radius:2px;background:var(--pal-1);display:inline-block}
+.grid24 .sq i.x{background:var(--bg);border:2px solid var(--pal-5)}
+.grid24 .lab{line-height:1.35}
+.grid24 .lab small{display:block;color:var(--mute);font-size:13px}
+.sq-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}
+.sq-key i{width:12px;height:12px;display:inline-block;vertical-align:middle;margin-right:4px;border-radius:2px;background:var(--pal-1)}
+.sq-key i.x{background:var(--bg);border:2px solid var(--pal-5)}
+.tokbars{display:grid;gap:10px;margin:6px 0}
+.tokbars div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.tokbars .bar{position:relative;height:26px}
+.tokbars .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+.tokbars .bar .full{background:var(--pal-2-soft);border:1px solid var(--pal-2)}
+.tokbars .bar .pk{background:var(--pal-3)}
+.tokbars .bar b{position:absolute;top:0;line-height:26px;font-family:var(--disp);font-weight:800;white-space:nowrap}
+.debris{display:flex;flex-wrap:wrap;gap:2px;margin:6px 0}
+.debris i{width:9px;height:12px;display:inline-block;background:var(--pal-1-soft);border:1px solid var(--pal-1)}
+.debris i.j{background:var(--pal-5-soft);border-color:var(--pal-5)}
+.zh{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.zh li{display:grid;grid-template-columns:minmax(0,1fr) 4.5em;gap:8px;font-size:14px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px}
+.zh li b{font-family:var(--disp);font-weight:800;text-align:right}
+.zh li.no b{color:var(--pal-5-ink)}
+.gaps{margin:0;padding-left:1.2em}
+.ideas-h{margin-top:28px;font-size:20px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.grid24{grid-template-columns:minmax(0,1fr)}.tokbars div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">019</p><p class="meta">2026-12-18　<br>AI 應用與 Agent 框架　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>長 PDF 別整份<wbr>丟給&nbsp;AI：<wbr>先在瀏覽器<wbr>挑出附頁碼的<wbr>證據段落</h1>
+    <p class="dek">上個月開源的 pdfctx 不用 AI 模型就能找出段落和頁碼；這集讓它在網頁裡跑，幫你把長 PDF 濃縮成附頁碼的摘錄。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>pdfctx</p><a class="open" href="https://github.com/StanislavV01/pdfctx">看原始碼</a>
+        <p class="what">給 AI 助手用的文件搜尋：段落附頁碼和位置</p>
+        <p class="facts"><span><b>★ 729</b> GitHub 星</span><span>MIT：可免費商用（雲端版另計）</span></p>
+        <p class="src">StanislavV01/pdfctx（星數 2026-12-18 查）</p>
+        <p class="also">搭配：<a href="https://github.com/embedpdf/embed-pdf-viewer/tree/main/packages/pdfium">@embedpdf/pdfium</a>（Chrome 的 PDF 引擎編成網頁版，讀字與畫頁面）、<a href="https://github.com/pyodide/pyodide">Pyodide</a>（在網頁裡跑 Python）</p>
+        <p class="why"><b>新在哪</b>11/27 才建立，12/14 發 0.4.1；不用模型就能讓 AI 助手查年報找頁碼（2026-11-27）</p>
+      </aside>
+      <!-- subject:end -->
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：頁碼證據包">
+  <div class="demo-stage">
+    <p class="demo-name">頁碼證據包</p>
+    <p class="demo-pitch">給用免費 AI 聊天讀長文件的人：挑段落、附頁碼、帶走貼上。</p>
+    <div class="demo-cols">
+      <div>
+        <div class="demo-step">
+          <p class="demo-h">1. 文件<small>PDF 最好；也吃 Word、PowerPoint、HTML、Markdown</small></p>
+          <div class="demo-drop" id="drop">
+            <p>把檔案拖進來，或：</p>
+            <div class="demo-row">
+              <span class="demo-btn go demo-file"><span>選自己的檔案</span><input type="file" id="file" accept=".pdf,.docx,.pptx,.html,.htm,.md,.markdown,.txt,application/pdf" aria-label="選自己的文件"></span>
+              <button type="button" class="demo-btn" id="btnSampleA">範例：虛構年報</button>
+              <button type="button" class="demo-btn" id="btnSampleB">範例：三欄公報</button>
+            </div>
+          </div>
+          <p class="demo-status" id="status" aria-live="polite">正在準備引擎…</p>
+          <div class="demo-meter" aria-hidden="true"><i id="meter"></i></div>
+          <p class="demo-err" id="err" role="alert" hidden></p>
+          <div class="demo-doc" id="docBox" hidden><b id="docName"></b><span id="docFacts"></span></div>
+        </div>
+        <div class="demo-step demo-need-doc">
+          <p class="demo-h"><label for="q">2. 你想問什麼</label><small>用文件裡會出現的英文字最準</small></p>
+          <div class="demo-ask">
+            <input type="text" id="q" placeholder="例如：CEO bonus" autocomplete="off" disabled>
+            <button type="button" class="demo-btn go" id="btnAsk" disabled>找證據</button>
+          </div>
+          <div class="demo-opts">
+            <label for="budget">證據包上限<small class="demo-tokhint">token＝AI 算長度的單位</small></label>
+            <select id="budget"><option value="500">500 token（約一頁）</option><option value="1000" selected>1,000 token（約兩頁）</option><option value="2000">2,000 token</option><option value="4000">4,000 token</option></select>
+          </div>
+          <div class="demo-chips" id="chips" hidden></div>
+        </div>
+        <div class="demo-step demo-take">
+          <p class="demo-h">3. 帶走證據包<small>複製後貼進聊天機器人，再問一次你的問題</small></p>
+          <div id="packSum" hidden>
+            <p class="demo-sum"><span><b id="sumN">0</b> 段</span><span><b id="sumTok">0</b> token</span><span>是全文的 <b id="sumPct">0%</b></span><span>搜尋 <b id="sumMs">0</b> 毫秒</span></p>
+            <div class="demo-tok" aria-hidden="true"><i id="barUsed"></i></div>
+          </div>
+          <div class="demo-row"><button type="button" class="demo-btn go" id="btnCopy" disabled>複製證據包</button><button type="button" class="demo-btn" id="btnDl" disabled>下載 .md 檔</button></div>
+          <p class="demo-copied" id="copied" aria-live="polite"></p>
+        </div>
+        <div class="demo-step">
+          <p class="demo-h">挑出的段落<small>按頁碼看原頁面，取消勾選就不放進證據包</small></p>
+          <p class="demo-empty" id="listEmpty">讀完文件、問一個問題後，pdfctx 挑出的段落會依原文順序列在這裡。</p>
+          <ul class="demo-list" id="list" aria-label="挑出的段落"></ul>
+        </div>
+      </div>
+      <div>
+        <p class="demo-empty" id="previewEmpty">點左邊段落的「第 N 頁」，這裡會畫出原頁面，用螢光黃框出那一段。</p>
+        <div id="previewSlot"><div class="demo-preview" id="preview" hidden><canvas id="pageCanvas" role="img" aria-label="原頁面預覽，框起來的是證據段落"></canvas><p id="previewCap"></p></div></div>
+        <div class="demo-step">
+          <p class="demo-h"><label for="out">證據包內容</label><small>每段前面有〔第 N 頁〕</small></p>
+          <label class="demo-note"><input type="checkbox" id="withNote" checked><span>附上給 AI 的指示（只根據摘錄回答、標出頁碼）</span></label>
+          <textarea id="out" readonly placeholder="問完問題，證據包會出現在這裡。"></textarea>
+        </div>
+      </div>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b>不連任何 AI 服務、中文文件檢索、掃描檔文字辨識、一次多份文件、帳號與存檔。文件只在這個分頁裡，不會上傳；關掉就沒了。</p>
+    <span class="demo-hl" id="hlInk" hidden></span>
+  </div>
+</section>
+
+<section class="wrap tldr" data-section="tldr" id="tldr">
+  <h2>30 秒看懂</h2>
+  <dl>
+    <dt>先說背景</dt><dd>上百頁的報告丟給聊天機器人，常超過它能讀的長度（<a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support">Claude 官方文件</a>：最多 600 頁，有些情況只有 100 頁）；引用的頁碼也不一定對（<a href="https://smallpdf.com/blog/ai-document-accuracy-study">Smallpdf 的測試</a>裡 ChatGPT 有 16% 的引用指向不存在的段落）。</dd>
+    <dt>它是什麼</dt><dd>一個給 <dfn>AI 助手</dfn><span class="gloss">（像 Claude Code 這種會自己呼叫工具的 AI）</span>用的文件搜尋工具：把文件切成段落和表格列、記住頁碼，再用關鍵字計分找相關段落。</dd>
+    <dt>為什麼值得看</dt><dd>不用 AI 模型；作者的實驗裡，AI 助手靠它答題跟讓模型讀過每一頁的 PageIndex 一樣準。</dd>
+    <dt>要注意</dt><dd>中文搜不到、三欄排版會讀亂；換一版 PDF 引擎，段落就切得不一樣。</dd>
+  </dl>
+</section>
+
+<section class="wrap" data-section="how" id="how">
+  <h2>原型裡只有一小塊是我們補的</h2>
+  <figure class="pipe">
+    <svg viewBox="0 0 360 470" role="img" aria-label="流程：你的 PDF 交給 PDFium 讀字，經過本集寫的 130 行替身，交給原封不動的 pdfctx 切段落與計分，最後變成附頁碼的證據包">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="p-arrow"/></marker></defs>
+      <rect x="70" y="8" width="220" height="48" rx="6" class="p-box"/><text x="180" y="39" class="p-t">你的 PDF</text>
+      <line x1="180" y1="56" x2="180" y2="76" class="p-line" marker-end="url(#ah)"/>
+      <rect x="70" y="80" width="220" height="56" rx="6" class="p-box p-orig"/><text x="180" y="104" class="p-t">PDFium 讀字</text><text x="180" y="125" class="p-s">Chrome 的 PDF 引擎</text>
+      <line x1="180" y1="136" x2="180" y2="156" class="p-line" marker-end="url(#ah)"/>
+      <rect x="70" y="160" width="220" height="56" rx="6" class="p-box p-ours"/><text x="180" y="184" class="p-t">130 行替身</text><text x="180" y="205" class="p-s">代替原本的讀字套件</text>
+      <line x1="180" y1="216" x2="180" y2="236" class="p-line" marker-end="url(#ah)"/>
+      <rect x="70" y="240" width="220" height="56" rx="6" class="p-box p-orig"/><text x="180" y="264" class="p-t">切段落、記頁碼</text><text x="180" y="285" class="p-s">標題、表格列、框</text>
+      <line x1="180" y1="296" x2="180" y2="316" class="p-line" marker-end="url(#ah)"/>
+      <rect x="70" y="320" width="220" height="56" rx="6" class="p-box p-orig"/><text x="180" y="344" class="p-t">關鍵字計分</text><text x="180" y="365" class="p-s">BM25＋章節規則</text>
+      <line x1="180" y1="376" x2="180" y2="396" class="p-line" marker-end="url(#ah)"/>
+      <rect x="70" y="400" width="220" height="56" rx="6" class="p-box p-out"/><text x="180" y="424" class="p-t">證據包</text><text x="180" y="445" class="p-s">〔第 6 頁〕…</text>
+      <path d="M300 240 h14 v136 h-14" class="p-brace"/><text x="330" y="312" class="p-side" transform="rotate(90 330 312)">pdfctx 原封不動</text>
+      <path d="M60 80 h-14 v376 h14" class="p-brace"/><text x="30" y="268" class="p-side" transform="rotate(-90 30 268)">全部在你的瀏覽器裡</text>
+    </svg>
+    <figcaption>藍底是原專案（pdfctx 用 <dfn>Pyodide</dfn><span class="gloss">（網頁裡的 Python）</span>執行），虛線框是本集寫的：<dfn>PDFium</dfn><span class="gloss">（Chrome 用來讀 PDF 的引擎，告訴我們每個字在哪、多大、粗不粗）</span>在網頁裡要換一種接法，替身照原樣回答 pdfctx 的提問。<dfn>BM25</dfn><span class="gloss">（看關鍵字出現幾次、多罕見的計分法）</span>不需要 AI 模型。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>網頁版跟原版一模一樣，但結果跟著 PDF 引擎的版本走</h2>
+  <div class="finding"><figure>
+    <div class="grid24" role="img" aria-label="24 題的比較：跟 PDFium 147 版全部相同；跟 159 版只有 13 題相同">
+      <span class="lab">對舊版 PDF 引擎<small>（跟網頁版同一版）</small></span><span class="sq" id="sq147"></span>
+      <span class="lab">對新版 PDF 引擎<small>（現在新安裝會拿到的）</small></span><span class="sq" id="sq159"></span>
+    </div>
+    <p class="sq-key"><span>三組依序：年報、背景調查表、公報</span><span><i></i>搜尋結果前 10 名與證據包都相同</span><span><i class="x"></i>不同</span></p>
+    <figcaption>一格一個問題，依文件分成三組（年報 12、背景調查表 4、公報 8）。舊版是 PDFium 147，新版是 159；背景調查表那 3 題是第 1 名相同、後面名次不同。搜尋前 10 名和證據包段落要全部一樣才算相同。新版 PDFium 把三欄公報切成 561 段（舊版 455 段），名次跟著變。腳本在 lab/。</figcaption>
+  </figure><div><h3>網頁版和裝在電腦上的原版，<wbr>24 題結果完全相同；換成新版 PDFium，<wbr>24 題有 11 題變了（公報 8 題全變）</h3></div></div>
+  <div class="finding"><figure>
+    <div class="tokbars" role="img" aria-label="全文與證據包的 token 數">
+      <div><span>聯邦公報 15 頁</span><span class="bar"><i class="full" style="width:100%"></i><i class="pk" style="width:6.7%"></i><b style="left:calc(6.7% + 8px)">998 ／ 14,834</b></span></div>
+      <div><span>虛構年報 7 頁</span><span class="bar"><i class="full" style="width:13.6%"></i><i class="pk" style="width:2.1%"></i><b style="left:calc(13.6% + 8px)">309 ／ 2,014</b></span></div>
+    </div>
+    <figcaption>黃色是證據包（上限 1,000 <dfn>token</dfn><span class="gloss">（AI 算長度的單位，英文約 4 個字母一個）</span>，各題中位數），灰色是全文。短的年報約七分之一；讀字、整理段落和搜尋的時間記在實測紀錄。</figcaption>
+  </figure><div><h3>長文件的證據包<wbr>約是全文的十五分之一</h3></div></div>
+  <div class="finding"><figure>
+    <div role="img" aria-label="聯邦公報 455 段裡有 110 段只有 1 到 3 個字母">
+      <div class="debris" id="debris"></div>
+    </div>
+    <ul class="zh" aria-label="中文問題的搜尋結果">
+      <li class="no"><span>「押金」</span><b>0 段</b></li>
+      <li class="no"><span>「提前解約」</span><b>0 段</b></li>
+      <li><span>整句照抄「押金為兩個月租金，退租時無息返還。」</span><b>1 段</b></li>
+    </ul>
+    <figcaption>上：聯邦公報 455 段依原文排列，紅框 110 段只有 1–3 個字母（浮水印、跨欄碎片）。下：自製中文租約，pdfctx 的全文搜尋把整串中文當一個詞。腳本：lab/limits.py。</figcaption>
+  </figure><div><h3>要注意：中文要整句一字不差才搜得到，三欄排版有四分之一是碎片</h3></div></div>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>離真正的產品還差三件事</h2>
+  <ul class="gaps">
+    <li><b>中文切詞</b>：換成能切中文的分詞（例如每三個字一組）。</li>
+    <li><b>掃描檔</b>：原版能接 Tesseract 文字辨識，瀏覽器版還沒有。</li>
+    <li><b>排版清理</b>：三欄與浮水印要先清掉，不然混進碎片。</li>
+  </ul>
+  <h3 class="ideas-h">也可以拿它做</h3>
+  <div class="idea"><h3>年報數字對照表<span class="effort">一個週末</span></h3><p>幾家公司的年報丟進去，抓出營收、資本支出，每格附頁碼。</p></div>
+  <div class="idea"><h3>合約條款快查<span class="effort">一個月</span></h3><p>多份合約一起問「終止通知期」，列出每份的條款與頁碼。</p></div>
+  <div class="idea"><h3>上傳前的「瘦身鈕」<span class="effort">一個月</span></h3><p>瀏覽器擴充：在聊天機器人上傳 PDF 前先跳出證據包，只貼摘錄，文件留在本機。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>瀏覽器版和原生 pdfctx 的對答案、PDFium 版本、速度</span></summary><div class="body">
+    <p>2026-12-18 在雲端工作區（2 核、無 GPU）實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-019-pdfctx/lab">lab/ 資料夾</a>，用法寫在 lab/README.md。</p>
+    <ul>
+      <li>版本：pdfctx 0.4.1（commit ec3e6fa，2026-12-14）、Pyodide 314.0.8、@embedpdf/pdfium 2.15.1（PDFium WASM）、pypdfium2 5.6.0（PDFium 147.0.7713）與 5.15.2（PDFium 159.0.8149）。</li>
+      <li>對答案：<code>lab/browser_pack.mjs</code> 在 Node 裡跑跟網頁一樣的引擎，<code>lab/native_pack.py</code> 跑原生 pdfctx；<code>lab/compare.py</code> 比對搜尋前 10 名與證據包挑的段落編號。147 版：24／24 相同；159 版：13／24 相同（年報 12／12、背景調查表 1／4、公報 0／8）。</li>
+      <li>為什麼是 147：逐字比對發現兩版 PDFium 讀出的詞完全一樣（9,567 個），但字的外框不同（第一個詞的字高 7.4 與 9.2 點，見 <code>lab/out/words_cmp-*.txt</code>），pdfctx 用字高判斷標題和分行，所以段落切法跟著變。把 pypdfium2 4.30、5.0、5.6、5.10、5.13、5.15 都裝起來看第一個字的外框（<code>lab/out/pdfium_sweep.jsonl</code>），5.0 和 5.6（PDFium 143、147）跟 WASM 版一樣。</li>
+      <li>速度（Node 22，同一套 WASM）：聯邦公報 15 頁讀字 146 ms、建索引 338 ms；虛構年報 7 頁 41 ms＋87 ms；搜尋中位數 1.6–3.4 ms。瀏覽器第一次要下載約 9 MB（Pyodide 約 6.5 MB、PDFium 約 2.2 MB，皆為壓縮後）。</li>
+      <li>範例文件：虛構年報由 <code>lab/make_sample.py</code> 產生（數字都是編的）；聯邦公報（2020 年波音 737 MAX 適航指令草案）和背景調查表是美國政府文件，取自 pdfctx 自己的測試資料。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>在自己電腦上用原版 pdfctx（實測過）</span></summary><div class="body">
+    <div class="codehead"><span>裝好後對一個資料夾建索引、搜尋</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">pip install pdfctx
+pdfctx index ~/Documents/reports
+pdfctx search "capital expenditure 2025" --db ~/Documents/reports/.pdfctx/index.db</pre>
+    <p>想要跟本集結果一樣，加裝 <code>pip install "pypdfium2==5.6.0"</code>。給 Claude Code 這類 AI 助手用時，作者的說明是用 <code>pdfctx serve &lt;資料夾&gt;</code> 當成 <dfn>MCP</dfn><span class="gloss">（AI 助手呼叫外部工具的共通接頭）</span>伺服器。</p>
+    <div class="codehead"><span>在 Python 裡拿證據包（本集原型用的就是這兩步）</span><button type="button" class="copybtn" data-copy="c2">複製</button></div>
+<pre id="c2">from pathlib import Path
+from pdfctx.library import Library
+lib = Library(Path("index.db"), roots=[Path("reports")])
+pack = lib.context_pack("How much was the CEO bonus?", budget_tokens=1000)
+for s in pack["sections"]:
+    for b in s["blocks"]:
+        print(b["page"], b["text"][:80])</pre></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權、限制與替代品</b><span>MIT 可商用；跟 PageIndex、ChatPDF 的差別</span></summary><div class="body">
+    <p><b>授權</b>：pdfctx 是 MIT（讀過 repo 的 LICENSE 原文），可以免費商用。作者另外在準備付費的雲端版（README 寫 Pro 每月 19 美元），本集沒用到。PDFium 是 BSD-3-Clause，embedpdf 的 WASM 包裝是 MIT，Pyodide 是 MPL-2.0。</p>
+    <p><b>成熟度</b>：誕生 3 週、111 個 commit，其中 35 個以 AI 助手 Claude 的名義提交；沒有外部使用者開的 issue。效能數字都是作者自己量的，FinanceBench 只有 67 題保留題，作者也寫了差距不顯著。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>建索引</th><th>文件在哪</th><th>費用</th></tr></thead><tbody>
+      <tr><td>pdfctx（本集）</td><td>不用模型，幾秒</td><td>自己電腦／瀏覽器</td><td>免費（MIT）</td></tr>
+      <tr><td>PageIndex</td><td>模型讀過每一頁建目錄樹</td><td>看部署方式</td><td>開源，但要付模型費用</td></tr>
+      <tr><td>ChatPDF 這類網站</td><td>對方伺服器處理</td><td>上傳到對方</td><td>免費版每天 2 份、每份 120 頁（第三方整理）</td></tr>
+      <tr><td>直接上傳給聊天機器人</td><td>不用</td><td>上傳到對方</td><td>受頁數與長度上限</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、三個構想、可以搭配的集數</span></summary><div class="body">
+    <p>原型怎麼決定的：看了 10 個來源（Claude Code 的「PDF 太大」錯誤回報、OpenAI 論壇的頁碼抱怨、ChatPDF 價格、PageIndex 等），整理出四個需求、三個構想，選了「證據包」。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ul>
+      <li>沒選的構想：「頁碼核對器」（貼上 AI 的答案，檢查那頁有沒有這句話）、「Agent 可讀度健檢」（看 pdfctx 怎麼切你的 PDF）。</li>
+      <li>跨集組合：<a href="../ep-016-pdfcraft/">第 016 集 PdfCraft</a> 檢查 PDF 黑框底下還有沒有字，跟本集一起用就是「寄出前檢查、收到後找證據」；<a href="../ep-017-tiny-voca/">第 017 集 tiny-voca</a> 一樣是把小工具整個放進網頁跑。</li>
+      <li><a href="https://github.com/VectifyAI/PageIndex">PageIndex</a>：讓模型讀過每一頁建目錄樹的做法，pdfctx 拿它當對照組。</li>
+      <li><a href="https://github.com/embedpdf/embed-pdf-viewer/tree/main/packages/pdfium">@embedpdf/pdfium</a>：把 Chrome 的 PDF 引擎編成 WASM，本集用它讀字和畫頁面。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>12 筆，數字都標了取得日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/StanislavV01/pdfctx">StanislavV01/pdfctx</a>：README、LICENSE（MIT）、FinanceBench 結果、雲端版價格（2026-12-18 讀 commit ec3e6fa）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:StanislavV01/pdfctx">GitHub API</a>：729 顆星、建立於 2026-11-27（2026-12-18 查）</li>
+    <li><a href="https://github.com/StanislavV01/pdfctx/releases">pdfctx releases</a>：v0.4.1，2026-12-14</li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support">Claude 官方文件：PDF support</a>：頁數上限（2026-12-18 查，WebSearch 摘要）</li>
+    <li><a href="https://smallpdf.com/blog/ai-document-accuracy-study">Smallpdf：AI document accuracy study</a>：507 個引用有 79 個指向不存在的段落（2026-12-18 查，WebSearch 摘要）</li>
+    <li><a href="https://claudeissues.com/issue/13518-bug-pdf-too-large-error-persists-and-blocks-all-pdf-reading">Claude Code 回報：PDF too large</a>（2026-12-18 查）</li>
+    <li><a href="https://blog.jztan.com/how-i-built-pdf-mcp-solving-claude-large-pdf-limitations/">jztan：How I built pdf-mcp</a>（2026-12-18 查，WebSearch 摘要）</li>
+    <li><a href="https://toolradar.com/tools/chatpdf">Toolradar：ChatPDF 價格</a>（對方標示 2026-10-05 查價）</li>
+    <li><a href="https://github.com/VectifyAI/PageIndex">VectifyAI/PageIndex</a>（2026-12-18 查）</li>
+    <li><a href="https://www.npmjs.com/package/@embedpdf/pdfium">@embedpdf/pdfium 2.15.1</a>：MIT，PDFium 本體 BSD-3-Clause（2026-12-18 讀 npm 套件內的 LICENSE）</li>
+    <li><a href="https://github.com/pyodide/pyodide">Pyodide 314.0.8</a>：MPL-2.0</li>
+    <li>配色：SlideHelper 精選配色第 33 組（<a href="https://slidehelper.com">slidehelper.com</a>，主人精選）</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>019</i>開源探索誌｜pdfctx</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-18。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script>
+{
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+// 發現一的方格：每格一題（lab/out/compare.json）
+const fill=(id,ok,n)=>{const el=document.getElementById(id);for(let i=0;i<n;i++){const x=document.createElement("i");if(i>=ok)x.className="x";el.append(x)}};
+const grp=(id,ok)=>{const el=document.getElementById(id);[["年報",12],["調查表",4],["公報",8]].forEach(([n,k],j)=>{const g=document.createElement("span");g.className="grp";g.title=n;for(let i=0;i<k;i++){const x=document.createElement("i");if(i>=ok[j])x.className="x";g.append(x)}el.append(g)})};
+grp("sq147",[12,4,8]);grp("sq159",[12,1,0]);
+// 發現三：455 段依原文順序，紅框是只有 1–3 個字母的段落（位置來自 lab/out/limits.json 的 tiny_idx）
+{const J=new Set([29,31,33,37,39,75,77,79,81,83,85,87,89,131,133,135,137,139,141,143,145,150,152,154,156,158,160,184,186,234,236,238,240,242,245,247,257,265,270,272,277,286,293,296,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,314,322,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338,340,348,350,351,352,353,354,355,356,357,358,359,360,361,362,363,364,366,375,377,379,381,383,385,387,397,398,399,442,444,446,448,450,452]),el=document.getElementById("debris");for(let i=0;i<455;i++){const x=document.createElement("i");if(J.has(i))x.className="j";el.append(x)}}
+}
+</script>
+<script src="app.bundle.js"></script>
+</body>
+</html>

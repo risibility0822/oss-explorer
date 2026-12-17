@@ -1,0 +1,307 @@
+{
+ "no": 19,
+ "id": "ep-019",
+ "slug": "ep-019-pdfctx",
+ "date": "2026-12-18",
+ "title": "長 PDF 別整份丟給 AI：先在瀏覽器挑出附頁碼的證據段落（pdfctx）",
+ "oneliner": "pdfctx 是上個月才開源、不用 AI 模型的文件搜尋工具。這集把它原封不動搬進網頁：丟一份 PDF、打問題，帶走附頁碼的證據包貼給聊天機器人。",
+ "domain": "AI 應用與 Agent 框架",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "厲害",
+ "resources": [
+  {
+   "name": "StanislavV01/pdfctx",
+   "url": "https://github.com/StanislavV01/pdfctx",
+   "license": "MIT",
+   "stars": "729（2026-12-18）",
+   "lang": "Python",
+   "role": "main",
+   "title": "pdfctx",
+   "what": "給 AI 助手用的文件搜尋：段落附頁碼和位置",
+   "commercial": "可免費商用（雲端版另計）"
+  },
+  {
+   "name": "embedpdf/embed-pdf-viewer",
+   "url": "https://github.com/embedpdf/embed-pdf-viewer/tree/main/packages/pdfium",
+   "license": "MIT（PDFium 本體 BSD-3-Clause）",
+   "stars": "",
+   "lang": "C++／WASM",
+   "role": "support",
+   "what": "Chrome 的 PDF 引擎編成網頁版，讀字與畫頁面",
+   "title": "@embedpdf/pdfium"
+  },
+  {
+   "name": "pyodide/pyodide",
+   "url": "https://github.com/pyodide/pyodide",
+   "license": "MPL-2.0",
+   "stars": "",
+   "lang": "Python／WASM",
+   "role": "support",
+   "what": "在網頁裡跑 Python",
+   "title": "Pyodide"
+  }
+ ],
+ "demo": "頁碼證據包：上傳 PDF（或載入範例）、打一個問題，pdfctx 在瀏覽器裡挑出相關段落，點頁碼看原頁面框出的位置，再複製或下載附頁碼的證據包。",
+ "highlights": [
+  "瀏覽器版（PDFium WASM＋Pyodide）和原生 pdfctx 在 3 份文件、24 個問題上搜尋結果完全相同",
+  "換成現在 pip 會裝到的 PDFium 159，三欄聯邦公報被切成 561 段（原本 455 段），8 題全部不同",
+  "長文件的證據包約是全文的十五分之一（聯邦公報 998／14,834 token），搜尋一次約 2–3 毫秒；中文短詞搜不到"
+ ],
+ "tags": [
+  "pdfctx",
+  "PDF",
+  "Pyodide",
+  "PDFium",
+  "WASM",
+  "AI agent"
+ ],
+ "ideas": [
+  {
+   "title": "上傳前的「瘦身鈕」",
+   "pitch": "瀏覽器擴充功能：在聊天機器人上傳 PDF 前先跳出證據包，只貼摘錄、文件留在本機",
+   "effort": "一個月",
+   "value": "合約、病歷這類不想上傳的文件也能問 AI；可做成付費擴充"
+  },
+  {
+   "title": "年報數字對照表",
+   "pitch": "把幾家公司的年報丟進去，用 pdfctx 的指標擷取抓出營收、資本支出，每格附頁碼",
+   "effort": "一個週末",
+   "value": "給投資社團、研究助理用，比手抄快、可回頭核對"
+  },
+  {
+   "title": "合約條款快查",
+   "pitch": "一次放進多份合約，問「終止通知期」就列出每份合約的條款原文與頁碼",
+   "effort": "一個月",
+   "value": "小事務所、採購人員的內部工具，文件不出公司"
+  }
+ ],
+ "sources": [
+  "https://github.com/StanislavV01/pdfctx",
+  "https://api.github.com/search/repositories?q=repo:StanislavV01/pdfctx",
+  "https://github.com/StanislavV01/pdfctx/releases",
+  "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+  "https://smallpdf.com/blog/ai-document-accuracy-study",
+  "https://claudeissues.com/issue/13518-bug-pdf-too-large-error-persists-and-blocks-all-pdf-reading",
+  "https://blog.jztan.com/how-i-built-pdf-mcp-solving-claude-large-pdf-limitations/",
+  "https://toolradar.com/tools/chatpdf",
+  "https://github.com/VectifyAI/PageIndex",
+  "https://www.npmjs.com/package/@embedpdf/pdfium",
+  "https://github.com/pyodide/pyodide",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "weavon/weavon",
+   "url": "https://github.com/weavon/weavon",
+   "domain": "開發者工具",
+   "why": "11/9 誕生的 Rust 版 Pandoc（MIT／Apache-2.0，1.3k★），可編成 WASM 做瀏覽器轉檔"
+  },
+  {
+   "name": "heydeer/slimdeer",
+   "url": "https://github.com/heydeer/slimdeer",
+   "domain": "前端・設計・UI・字體・圖示",
+   "why": "Rust 的 PNG 壓縮（MIT，613★），宣稱比 TinyPNG 小 8–12%，瀏覽器可跑"
+  },
+  {
+   "name": "HKUDS/Game-Anything",
+   "url": "https://github.com/HKUDS/Game-Anything",
+   "domain": "AI 應用與 Agent 框架",
+   "why": "12/6 建立、8.2k★，要雲端模型金鑰才跑得動，暫不選"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 020 集：資料庫或自架服務，挑一個這兩週剛冒出來的全球新專案，做成能帶走結果的原型",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 33,
+  "accent": 1,
+  "stage": 2,
+  "colors": [
+   "#083d77",
+   "#ebebd3",
+   "#f4d35e",
+   "#ee964b",
+   "#f95738"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "查資料的桌面：藍墨水＝按鈕與頁碼，米白紙＝舞台，螢光黃＝框出的證據",
+  "url": "https://slidehelper.com"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-11-27",
+  "evidence": "https://api.github.com/search/repositories?q=repo:StanislavV01/pdfctx",
+  "why": "11/27 才建立，12/14 發 0.4.1；不用模型就能讓 AI 助手查年報找頁碼",
+  "version": "0.4.1"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "最強的是丟一份 PDF 就拿到附頁碼的證據包，原型佔第一屏"
+ },
+ "prototype": {
+  "name": "頁碼證據包",
+  "pitch": "給用免費 AI 聊天讀長文件的人：先挑出附頁碼的段落再貼給 AI",
+  "who": "用 ChatGPT、Claude 等聊天機器人讀年報、法規、合約的一般人（調查：PDF 太大錯誤回報、OpenAI 論壇頁碼抱怨）",
+  "job": "問一份長文件的問題，拿到能回頭核對頁碼的答案，不超過聊天機器人的長度上限",
+  "flow": [
+   "輸入：上傳或拖進 PDF／Word／PowerPoint／HTML／Markdown，或載入範例；打一個英文問題、選證據包上限",
+   "結果：pdfctx 挑出的段落依原文順序列出，附章節、頁碼與相關度名次；點頁碼看原頁面上框出的位置，可取消勾選",
+   "帶走：複製證據包，或下載 .md 檔，貼進任何聊天機器人"
+  ],
+  "output": [
+   "copy",
+   "download"
+  ],
+  "notDone": [
+   "連接 AI 服務",
+   "中文文件檢索",
+   "掃描檔文字辨識",
+   "一次多份文件",
+   "帳號與存檔"
+  ],
+  "gaps": [
+   "中文切詞：FTS5 預設把整串中文當一個詞",
+   "掃描檔要文字辨識（Tesseract WASM）",
+   "三欄排版與浮水印要先清理"
+  ],
+  "why": "最多來源指向「長 PDF 塞不進聊天機器人」和「頁碼對不上」兩件事；證據包同時解決，而且正是 pdfctx 的 search 與 context_pack 在做的事。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://claudeissues.com/issue/13518-bug-pdf-too-large-error-persists-and-blocks-all-pdf-reading",
+    "date": "2026-04-18",
+    "title": "[BUG] \"PDF too large\" error persists and blocks all PDF reading",
+    "signal": "開發工具情境：大 PDF 直接觸發大小上限錯誤，之後整段對話讀不了 PDF（2026-04 關閉）"
+   },
+   {
+    "id": "E2",
+    "type": "forum",
+    "url": "https://community.openai.com/t/help-with-pdf-based-chatbot-and-hallucination-issues/858872",
+    "date": "2026-12-18",
+    "title": "Help with PDF-Based Chatbot and hallucination issues",
+    "signal": "做 PDF 問答的人抱怨回答給錯頁碼、漏資料（日期為查詢日）"
+   },
+   {
+    "id": "E3",
+    "type": "forum",
+    "url": "https://axebps-redlib.hf.space/r/ChatGPT/comments/1ke0wx6/chatgpt_is_scanning_the_docs_and_completly",
+    "date": "2026-12-18",
+    "title": "r/ChatGPT：ChatGPT is scanning the docs and completely…",
+    "signal": "使用者上傳 PDF 後，回答內容整段是編出來的（日期為查詢日）"
+   },
+   {
+    "id": "E4",
+    "type": "article",
+    "url": "https://blog.jztan.com/how-i-built-pdf-mcp-solving-claude-large-pdf-limitations/",
+    "date": "2026-12-18",
+    "title": "How I built pdf-mcp: solving Claude's large PDF limitations",
+    "signal": "開發者為了繞過頁數上限，自己寫工具先搜尋、只送相關頁（日期為查詢日）"
+   },
+   {
+    "id": "E5",
+    "type": "competitor",
+    "url": "https://toolradar.com/tools/chatpdf",
+    "date": "2026-10-05",
+    "title": "ChatPDF 價格整理",
+    "signal": "免費版每天 2 份、每份 120 頁，付費約 19.99 美元／月，文件要上傳"
+   },
+   {
+    "id": "E6",
+    "type": "competitor",
+    "url": "https://github.com/VectifyAI/PageIndex",
+    "date": "2026-12-18",
+    "title": "VectifyAI/PageIndex",
+    "signal": "現有不用向量的做法要讓模型讀過每一頁建目錄樹；pdfctx README 量到它每題約 7.9 秒（日期為查詢日）"
+   },
+   {
+    "id": "E7",
+    "type": "other",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+    "date": "2026-12-18",
+    "title": "Claude 官方文件：PDF support",
+    "signal": "官方上限：一次最多 600 頁，context 不到 100 萬 token 時 100 頁；密的 PDF 更早塞滿（日期為查詢日）"
+   },
+   {
+    "id": "E8",
+    "type": "article",
+    "url": "https://smallpdf.com/blog/ai-document-accuracy-study",
+    "date": "2026-12-18",
+    "title": "Smallpdf：AI document accuracy study",
+    "signal": "ChatGPT 507 個引用有 79 個指向不存在的段落（日期為查詢日）"
+   },
+   {
+    "id": "E9",
+    "type": "other",
+    "url": "https://github.com/StanislavV01/pdfctx",
+    "date": "2026-12-14",
+    "title": "pdfctx README",
+    "signal": "不用模型建索引，搜尋約 50 ms，agent 平均 2.2 次呼叫答一題"
+   },
+   {
+    "id": "E10",
+    "type": "dependents",
+    "url": "https://lobehub.com/mcp/stanislavv01-pdfctx",
+    "date": "2026-12-18",
+    "title": "LobeHub MCP 目錄：pdfctx",
+    "signal": "已收進 MCP 目錄，給 Claude Code、Cursor 一行指令加入（日期為查詢日）"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "頁碼證據包",
+    "pitch": "先挑出附頁碼的段落再貼給聊天機器人",
+    "evidence": [
+     "E1",
+     "E4",
+     "E7",
+     "E2",
+     "E5"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "頁碼核對器",
+    "pitch": "貼上 AI 的答案與頁碼，檢查那頁有沒有這句話",
+    "evidence": [
+     "E2",
+     "E3",
+     "E8"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 3,
+     "wow": 4
+    },
+    "picked": false
+   },
+   {
+    "name": "Agent 可讀度健檢",
+    "pitch": "看 pdfctx 怎麼切你的 PDF，匯出索引",
+    "evidence": [
+     "E9",
+     "E10",
+     "E4"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 5,
+     "wow": 3
+    },
+    "picked": false
+   }
+  ]
+ }
+}

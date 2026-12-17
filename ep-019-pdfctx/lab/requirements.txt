@@ -1,0 +1,3 @@
+pdfctx==0.4.1
+pypdfium2==5.6.0   # PDFium 147：跟瀏覽器版（@embedpdf/pdfium 2.15.1）同一代；另一組對照用 5.15.2（PDFium 159）
+reportlab==5.1.3   # 產生範例 PDF

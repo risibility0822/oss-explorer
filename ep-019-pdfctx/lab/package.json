@@ -1,0 +1,7 @@
+{
+  "name": "ep-019-pdfctx-lab",
+  "private": true,
+  "description": "第 019 集的瀏覽器引擎與對答案腳本",
+  "dependencies": { "@embedpdf/pdfium": "2.15.1" },
+  "devDependencies": { "esbuild": "0.25.0" }
+}
