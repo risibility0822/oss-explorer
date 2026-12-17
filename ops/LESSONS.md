@@ -64,3 +64,5 @@
 - 2026-12-16：impeccable 會把 padding 用 clamp() 的容器誤判 cramped-padding，Demo 舞台的 padding 寫固定 px（手機用 media query 另設）就消失。原型的選單預設值一定要在選項清單裡（角色語速 1.1 不在 0.85/1/1.15 清單時，畫面顯示「慢」但實際是快）。
 - 2026-12-17：把 iframe 裡的 WebGL canvas 交給 mediabunny 的 CanvasSource 會丟「canvas must be an HTMLCanvasElement」（跨頁面的 instanceof 失敗）；每格先 drawImage 到本頁的 2D canvas 再交給它。headless Chromium 能編 H.264 但不能編 AAC，音軌用 Opus。papercraft harness 的 restart()+step()+renderAudio() 就是現成的逐格錄影介面，720×720 六秒影片在無 GPU 環境約 160 秒。
 - 2026-12-17：環境裡 WebFetch 連不到大多數第三方網站（explainx.ai、ai-heartland.com、community.adobe.com 都 ENOTFOUND），原型調查只能直接讀 GitHub API，其他靠 WebSearch 摘要；issue 要看作者是誰，廠商來提案的不能當使用者需求。
+- 2026-12-18：瀏覽器跑 pypdfium2 依賴的 Python 套件：用 @embedpdf/pdfium（PDFium WASM）在 JS 抽每個字的 Unicode／loose box／字重／字型名，再寫一個回答同樣呼叫的 pypdfium2 替身給 Pyodide（typed array 經 py.toPy 變 memoryview，不用 JSON）。對答案時本機要用同一代 PDFium：embedpdf 2.15.1 ≈ pypdfium2 5.0–5.6（PDFium 143–147）；新版 PDFium 159 的 loose box 字高不同，pdfctx 會切出不同段落（455 vs 561 段）。
+- 2026-12-18：pdfctx（SQLite FTS5 unicode61）中文短詞完全搜不到，只有整句一字不差才命中；三欄政府公報會讀亂、浮水印字母變成段落（455 段裡 110 段）。挑範例文件時先跑一次看證據包像不像樣。Pyodide 的 unpackArchive 在 Node 要傳 Uint8Array，傳 Buffer 會 wasm 崩潰。
