@@ -1,11 +1,11 @@
 {
- "episodeCount": 19,
+ "episodeCount": 20,
  "domainCounts": {
   "AI 模型與推論": 2,
   "好玩・怪奇・創意程式・藝術": 2,
   "AI 應用與 Agent 框架": 2,
   "開發者工具": 2,
-  "資料庫與後端基礎設施": 1,
+  "資料庫與後端基礎設施": 2,
   "自架服務 self-hosted": 1,
   "開放資料集": 1,
   "隱私・安全・網路": 2,
@@ -17,12 +17,12 @@
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "科學・數學・生醫・氣候",
   "隱私・安全・網路",
   "生產力・知識管理・桌面 App",
   "AI 模型與推論",
   "好玩・怪奇・創意程式・藝術",
-  "AI 應用與 Agent 框架"
+  "AI 應用與 Agent 框架",
+  "資料庫與後端基礎設施"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -43,27 +43,10 @@
   "https://github.com/storytold/pdfcraft",
   "https://github.com/n4ze3m/tiny-voca",
   "https://github.com/xikhar/papercraft",
-  "https://github.com/StanislavV01/pdfctx"
+  "https://github.com/StanislavV01/pdfctx",
+  "https://github.com/renruyi/edge-search"
  ],
  "pool": [
-  {
-   "name": "tree-sitter",
-   "url": "https://github.com/tree-sitter/tree-sitter",
-   "domain": "開發者工具",
-   "why": "編輯器與 coding agent 用的增量語法解析（MIT，27.6k ★），web-tree-sitter 可在瀏覽器即時畫語法樹"
-  },
-  {
-   "name": "rpbouman/huey",
-   "url": "https://github.com/rpbouman/huey",
-   "domain": "資料庫與後端基礎設施",
-   "why": "DuckDB-WASM 樞紐分析表，MIT，639★（2026-11-30）"
-  },
-  {
-   "name": "tobilg/polyglot",
-   "url": "https://github.com/tobilg/polyglot",
-   "domain": "資料庫與後端基礎設施",
-   "why": "Rust/wasm 的 SQL 方言互轉，MIT，1.0k★（2026-11-30）"
-  },
   {
    "name": "simonw/datasette-lite",
    "url": "https://github.com/simonw/datasette-lite",
@@ -285,11 +268,29 @@
    "url": "https://github.com/heydeer/slimdeer",
    "domain": "前端・設計・UI・字體・圖示",
    "why": "Rust 的 PNG 壓縮（MIT，613★），宣稱比 TinyPNG 小 8–12%，瀏覽器可跑"
+  },
+  {
+   "name": "luxir-search/luxir",
+   "url": "https://github.com/luxir-search/luxir",
+   "domain": "資料庫與後端基礎設施",
+   "why": "Solr 原作者的新搜尋引擎（C++，Apache-2.0，274★，2026-09 建立），12/21 上 HN 首頁；要伺服器，可做自架搜尋實測"
+  },
+  {
+   "name": "kividbio/kividb",
+   "url": "https://github.com/kividbio/kividb",
+   "domain": "資料庫與後端基礎設施",
+   "why": "Rust 寫的 Redis／Valkey 相容替代品，含全文與向量搜尋（AGPL-3.0，1.4k★，2026-10 建立）"
+  },
+  {
+   "name": "hugues31/duckpad",
+   "url": "https://github.com/hugues31/duckpad",
+   "domain": "資料庫與後端基礎設施",
+   "why": "視覺化 DuckDB 資料管線（MIT，470★，2026-10 建立）"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-18T07:56:49+08:00",
- "nextHint": "第 020 集：資料庫或自架服務，挑一個這兩週剛冒出來的全球新專案，做成能帶走結果的原型",
+ "lastRunAt": "2026-12-21T07:53:04+08:00",
+ "nextHint": "第 021 集：開放資料或地圖，挑一個這兩週剛冒出來的全球新專案，做成能帶走結果的原型",
  "feedback": {},
  "starNotes": []
 }

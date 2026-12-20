@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-18T07:56:49+08:00</updated>
+  <updated>2026-12-21T07:53:04+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#020｜中文站內搜尋不用伺服器：丟進文章，下載一包就能搜（edge-search）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-020-edge-search/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-020-edge-search/</id>
+    <updated>2026-12-21T07:53:04+08:00</updated>
+    <category term="資料庫與後端基礎設施"/>
+    <summary>在瀏覽器裡把你的文章建成搜尋索引，健檢中文搜得準不準，下載一包放上靜態網站，讀者的瀏覽器自己搜。</summary>
+  </entry>
   <entry>
     <title>#019｜長 PDF 別整份丟給 AI：先在瀏覽器挑出附頁碼的證據段落（pdfctx）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-019-pdfctx/"/>

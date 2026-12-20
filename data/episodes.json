@@ -1195,5 +1195,77 @@
   "lab": "ep-019-pdfctx/lab",
   "thumb": "ep-019-pdfctx/og.jpg",
   "createdAt": "2026-12-18T07:56:49+08:00"
+ },
+ {
+  "no": 20,
+  "id": "ep-020",
+  "date": "2026-12-21",
+  "title": "中文站內搜尋不用伺服器：丟進文章，下載一包就能搜（edge-search）",
+  "oneliner": "在瀏覽器裡把你的文章建成搜尋索引，健檢中文搜得準不準，下載一包放上靜態網站，讀者的瀏覽器自己搜。",
+  "domain": "資料庫與後端基礎設施",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "好玩",
+  "resources": [
+   {
+    "name": "renruyi/edge-search",
+    "url": "https://github.com/renruyi/edge-search",
+    "license": "MIT",
+    "stars": "201（2026-12-21）",
+    "lang": "TypeScript",
+    "role": "main",
+    "title": "edge-search",
+    "what": "全文搜尋：網站主機上、讀者瀏覽器裡都能跑",
+    "commercial": "可免費商用"
+   },
+   {
+    "name": "luxir-search/luxir",
+    "url": "https://github.com/luxir-search/luxir",
+    "license": "Apache-2.0",
+    "stars": "274（2026-12-21）",
+    "lang": "C++",
+    "role": "support",
+    "title": "Luxir",
+    "what": "今天上 HN 的新搜尋引擎（要伺服器）"
+   }
+  ],
+  "demo": "中文站內搜尋打包器：放進文章（或載入本站 19 集），在瀏覽器建索引、試搜、健檢，下載 site-search.zip 放上網站。",
+  "highlights": [
+   "每兩個字一組把本站 120 個隨機中文片段的 470 組「片段→文章」全部找回，照詞切只找回 57%",
+   "模擬 Android 把查詢逐字切開時，照詞切只剩 17%；每兩個字一組不靠瀏覽器切詞，不受影響",
+   "代價：索引大 38%（130→179 KB），只打一個字時只找回 19%"
+  ],
+  "tags": [
+   "全文搜尋",
+   "靜態網站",
+   "中文切詞",
+   "Cloudflare",
+   "TypeScript",
+   "瀏覽器"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "Solr 作者的新搜尋引擎 Luxir 登上 HN 首頁",
+   "source": "Hacker News 首頁",
+   "url": "https://news.ycombinator.com/item?id=50979538",
+   "date": "2026-12-21",
+   "traffic": "92 分",
+   "why": "HN 正在聊新的搜尋引擎；這集看另一條路：搜尋不要伺服器"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-12-03",
+   "evidence": "https://api.github.com/search/repositories?q=repo:renruyi/edge-search",
+   "why": "12/3 才公開，12/20 發 0.5.1；同一套搜尋跑在伺服器、Node 和瀏覽器",
+   "version": "0.5.1"
+  },
+  "prototype": {
+   "name": "中文站內搜尋打包器",
+   "pitch": "給中文部落格、文件站作者：丟進文章，下載一包讓讀者在瀏覽器裡搜"
+  },
+  "path": "ep-020-edge-search/",
+  "lab": "ep-020-edge-search/lab",
+  "thumb": "ep-020-edge-search/og.jpg",
+  "createdAt": "2026-12-21T07:53:04+08:00"
  }
 ]

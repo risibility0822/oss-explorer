@@ -638,5 +638,35 @@
   "effort": "一個月",
   "value": "小事務所、採購人員的內部工具，文件不出公司",
   "starred": false
+ },
+ {
+  "id": "ep-020-1",
+  "episode": "ep-020",
+  "no": 20,
+  "title": "Hugo／Astro 外掛版",
+  "pitch": "建站時自動把文章餵給 edge-search，輸出同樣的 search/ 資料夾，不用手動打包。",
+  "effort": "一個週末",
+  "value": "中文靜態站的站內搜尋，開源外掛帶顧問或主題銷售",
+  "starred": false
+ },
+ {
+  "id": "ep-020-2",
+  "episode": "ep-020",
+  "no": 20,
+  "title": "單字補救索引",
+  "pitch": "另存一份「字→文章」的小索引，只打一個字時改查它，補上每兩個字一組最大的洞。",
+  "effort": "一個週末",
+  "value": "讓中文搜尋同時滿足片段與單字，貢獻回上游",
+  "starred": false
+ },
+ {
+  "id": "ep-020-3",
+  "episode": "ep-020",
+  "no": 20,
+  "title": "文件站搜尋健檢服務",
+  "pitch": "貼網址抓 sitemap，跑同樣的三種方式健檢，給 Pagefind 站長一份搜不到的片段清單。",
+  "effort": "一個月",
+  "value": "一次性報告或訂閱，賣給有中文文件的 SaaS",
+  "starred": false
  }
 ]

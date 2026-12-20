@@ -1,0 +1,6 @@
+{
+  "name": "ep-020-edge-search-lab",
+  "private": true,
+  "description": "edge-search v0.5.1（commit 7c0e0d4，從原始碼打包）",
+  "devDependencies": { "esbuild": "0.25.12", "stemmer": "2.0.1" }
+}

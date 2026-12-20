@@ -1,0 +1,303 @@
+{
+ "no": 20,
+ "id": "ep-020",
+ "slug": "ep-020-edge-search",
+ "date": "2026-12-21",
+ "title": "中文站內搜尋不用伺服器：丟進文章，下載一包就能搜（edge-search）",
+ "oneliner": "在瀏覽器裡把你的文章建成搜尋索引，健檢中文搜得準不準，下載一包放上靜態網站，讀者的瀏覽器自己搜。",
+ "domain": "資料庫與後端基礎設施",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "好玩",
+ "layout": {
+  "kind": "product",
+  "why": "最強的是丟進文章就能試搜、下載一包帶走，原型佔第一屏"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-12-03",
+  "evidence": "https://api.github.com/search/repositories?q=repo:renruyi/edge-search",
+  "why": "12/3 才公開，12/20 發 0.5.1；同一套搜尋跑在伺服器、Node 和瀏覽器",
+  "version": "0.5.1"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "Solr 作者的新搜尋引擎 Luxir 登上 HN 首頁",
+  "source": "Hacker News 首頁",
+  "url": "https://news.ycombinator.com/item?id=50979538",
+  "date": "2026-12-21",
+  "traffic": "92 分",
+  "why": "HN 正在聊新的搜尋引擎；這集看另一條路：搜尋不要伺服器"
+ },
+ "resources": [
+  {
+   "name": "renruyi/edge-search",
+   "url": "https://github.com/renruyi/edge-search",
+   "license": "MIT",
+   "stars": "201（2026-12-21）",
+   "lang": "TypeScript",
+   "role": "main",
+   "title": "edge-search",
+   "what": "全文搜尋：網站主機上、讀者瀏覽器裡都能跑",
+   "commercial": "可免費商用"
+  },
+  {
+   "name": "luxir-search/luxir",
+   "url": "https://github.com/luxir-search/luxir",
+   "license": "Apache-2.0",
+   "stars": "274（2026-12-21）",
+   "lang": "C++",
+   "role": "support",
+   "title": "Luxir",
+   "what": "今天上 HN 的新搜尋引擎（要伺服器）"
+  }
+ ],
+ "demo": "中文站內搜尋打包器：放進文章（或載入本站 19 集），在瀏覽器建索引、試搜、健檢，下載 site-search.zip 放上網站。",
+ "highlights": [
+  "每兩個字一組把本站 120 個隨機中文片段的 470 組「片段→文章」全部找回，照詞切只找回 57%",
+  "模擬 Android 把查詢逐字切開時，照詞切只剩 17%；每兩個字一組不靠瀏覽器切詞，不受影響",
+  "代價：索引大 38%（130→179 KB），只打一個字時只找回 19%"
+ ],
+ "tags": [
+  "全文搜尋",
+  "靜態網站",
+  "中文切詞",
+  "Cloudflare",
+  "TypeScript",
+  "瀏覽器"
+ ],
+ "prototype": {
+  "name": "中文站內搜尋打包器",
+  "pitch": "給中文部落格、文件站作者：丟進文章，下載一包讓讀者在瀏覽器裡搜",
+  "who": "用 Hugo、Hexo、Astro 等靜態網站寫中文內容的作者（調查：Hugo 論壇、Pagefind 與 MiniSearch 的中文 issue）",
+  "job": "幫網站加上中文找得準的站內搜尋，不付月費、不架伺服器",
+  "flow": [
+   "輸入：放進 .md／.txt／.html／.csv／.json 檔，或載入本站 19 集當範例；選中文處理方式",
+   "結果：瀏覽器建好索引，立刻試搜（螢光標出命中、分類篩選、錯字建議）；健檢顯示三種方式各找回幾成",
+   "帶走：下載 site-search.zip：可直接打開的 search.html、索引、搜尋框程式、三行嵌入碼"
+  ],
+  "output": [
+   "download"
+  ],
+  "notDone": [
+   "爬取網站",
+   "增量更新",
+   "帳號與雲端存檔",
+   "自動部署到 Cloudflare",
+   "搜尋框外觀設定"
+  ],
+  "gaps": [
+   "要自己匯出文章檔：還不會讀網站的文章清單檔（sitemap）自己抓",
+   "文章一改就要整包重做；大網站要把索引拆成小塊放雲端",
+   "搜尋框只有一種外觀，還不能配合網站的樣式"
+  ],
+  "why": "最多來源指向中文站內搜尋要嘛付費、要嘛加建置步驟、要嘛中文搜不準；打包器把不用伺服器、各裝置一致的中文切詞和下載前健檢放在一起。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/Pagefind/pagefind/issues/987",
+    "date": "2025-12-15",
+    "title": "Pagefind #987 Support fuzzy substring search for CJK",
+    "signal": "中文讀者期待有這串字就找得到，跨詞片段（段簡）找不到；v1.5.0 改瀏覽器端切查詢後關閉，詞內片段仍不支援"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/Pagefind/pagefind/issues/1455",
+    "date": "2026-12-04",
+    "title": "Pagefind #1455 Android: Incorrect Chinese segmentation breaks exact phrase search",
+    "signal": "Android 的 Chromium 把中文逐字切開，跟桌機切法不同，片語搜尋失效"
+   },
+   {
+    "id": "E3",
+    "type": "issue",
+    "url": "https://github.com/Pagefind/pagefind/issues/1283",
+    "date": "2026-08-15",
+    "title": "Pagefind #1283 searchbox navigates away while an IME composition is in progress",
+    "signal": "用輸入法選字時按 Enter 被當成送出（11 月已修正），搜尋框要處理輸入法"
+   },
+   {
+    "id": "E4",
+    "type": "issue",
+    "url": "https://github.com/lucaong/minisearch/issues/201",
+    "date": "2023-02-01",
+    "title": "MiniSearch #201 how to support Chinese search",
+    "signal": "常用的瀏覽器搜尋函式庫預設不切中文，使用者不知道怎麼辦，issue 至今開著"
+   },
+   {
+    "id": "E5",
+    "type": "issue",
+    "url": "https://github.com/olivernn/lunr.js/issues/91",
+    "date": "2014-05-29",
+    "title": "Lunr.js #91 Chinese and Japanese support",
+    "signal": "老牌 Lunr 從 2014 年就有人問中文，至今靠外掛"
+   },
+   {
+    "id": "E6",
+    "type": "forum",
+    "url": "https://discourse.gohugo.io/t/how-to-implement-the-local-search-for-the-chinese/18348",
+    "date": "2019-04-28",
+    "title": "Hugo 論壇：How to implement the local search for the Chinese",
+    "signal": "靜態網站作者問 Hugo 的站內搜尋資料只支援英文詞，中文怎麼辦（WebSearch 摘要，網站連不到）"
+   },
+   {
+    "id": "E7",
+    "type": "competitor",
+    "url": "https://github.com/Pagefind/pagefind/blob/main/docs/content/docs/multilingual.md",
+    "date": "2026-12-21",
+    "title": "Pagefind 文件：Multilingual search",
+    "signal": "主流靜態站搜尋：中文要用 extended 版在建站時切詞，瀏覽器再切一次查詢"
+   },
+   {
+    "id": "E8",
+    "type": "competitor",
+    "url": "https://www.algolia.com/pricing/free-plan",
+    "date": "2026-12-21",
+    "title": "Algolia 免費方案（WebSearch 彙整）",
+    "signal": "雲端搜尋免費方案每月 1 萬次搜尋，到上限要升級付費方案；邊打邊搜每個字都算"
+   },
+   {
+    "id": "E9",
+    "type": "other",
+    "url": "https://github.com/renruyi/edge-search#readme",
+    "date": "2026-12-21",
+    "title": "edge-search README：Powered by",
+    "signal": "README 列出的使用者：110 萬筆職缺搜尋站與影片片段搜尋；瀏覽器模式只能放公開資料"
+   },
+   {
+    "id": "E10",
+    "type": "issue",
+    "url": "https://github.com/Pagefind/pagefind/issues/519",
+    "date": "2023-11-29",
+    "title": "Pagefind #519 Support Search API in Node.js",
+    "signal": "有人想讓同一份索引也能在伺服器端查（13 個讚）"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "中文站內搜尋打包器",
+    "pitch": "給中文部落格、文件站作者：丟進文章，下載一包讓讀者在瀏覽器裡搜",
+    "evidence": [
+     "E1",
+     "E2",
+     "E6",
+     "E7",
+     "E8"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "中文搜尋健檢",
+    "pitch": "給已經用 Pagefind、Lunr 的站長：看哪些片段在不同切詞下搜不到",
+    "evidence": [
+     "E1",
+     "E2",
+     "E4"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 5,
+     "wow": 3
+    },
+    "picked": false
+   },
+   {
+    "name": "CSV 變可搜尋目錄",
+    "pitch": "給整理清單的人：上傳 CSV，下載能篩選能搜尋的單一 HTML",
+    "evidence": [
+     "E8",
+     "E9"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 3
+    },
+    "picked": false
+   }
+  ]
+ },
+ "ideas": [
+  {
+   "title": "Hugo／Astro 外掛版",
+   "pitch": "建站時自動把文章餵給 edge-search，輸出同樣的 search/ 資料夾，不用手動打包。",
+   "effort": "一個週末",
+   "value": "中文靜態站的站內搜尋，開源外掛帶顧問或主題銷售"
+  },
+  {
+   "title": "單字補救索引",
+   "pitch": "另存一份「字→文章」的小索引，只打一個字時改查它，補上每兩個字一組最大的洞。",
+   "effort": "一個週末",
+   "value": "讓中文搜尋同時滿足片段與單字，貢獻回上游"
+  },
+  {
+   "title": "文件站搜尋健檢服務",
+   "pitch": "貼網址抓 sitemap，跑同樣的三種方式健檢，給 Pagefind 站長一份搜不到的片段清單。",
+   "effort": "一個月",
+   "value": "一次性報告或訂閱，賣給有中文文件的 SaaS"
+  }
+ ],
+ "sources": [
+  "https://github.com/renruyi/edge-search",
+  "https://api.github.com/search/repositories?q=repo:renruyi/edge-search",
+  "https://github.com/renruyi/edge-search/blob/main/docs/limitations.md",
+  "https://github.com/renruyi/edge-search/blob/main/LICENSE",
+  "https://news.ycombinator.com/item?id=50979538",
+  "https://github.com/luxir-search/luxir",
+  "https://github.com/Pagefind/pagefind/issues/987",
+  "https://github.com/Pagefind/pagefind/issues/1455",
+  "https://github.com/Pagefind/pagefind/blob/main/docs/content/docs/multilingual.md",
+  "https://www.algolia.com/pricing/free-plan",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "luxir-search/luxir",
+   "url": "https://github.com/luxir-search/luxir",
+   "domain": "資料庫與後端基礎設施",
+   "why": "Solr 原作者的新搜尋引擎（C++，Apache-2.0，274★，2026-09 建立），12/21 上 HN 首頁；要伺服器，可做自架搜尋實測"
+  },
+  {
+   "name": "kividbio/kividb",
+   "url": "https://github.com/kividbio/kividb",
+   "domain": "資料庫與後端基礎設施",
+   "why": "Rust 寫的 Redis／Valkey 相容替代品，含全文與向量搜尋（AGPL-3.0，1.4k★，2026-10 建立）"
+  },
+  {
+   "name": "hugues31/duckpad",
+   "url": "https://github.com/hugues31/duckpad",
+   "domain": "資料庫與後端基礎設施",
+   "why": "視覺化 DuckDB 資料管線（MIT，470★，2026-10 建立）"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 021 集：開放資料或地圖，挑一個這兩週剛冒出來的全球新專案，做成能帶走結果的原型",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 6,
+  "accent": 2,
+  "stage": 3,
+  "colors": [
+   "#264653",
+   "#2a9d8f",
+   "#e9c46a",
+   "#f4a261",
+   "#e76f51"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "搜尋結果頁的世界：深青綠＝找到、按鈕與命中長條；第 3 色黃＝螢光筆標出命中的字；第 5 色磚紅只標『找不到』",
+  "url": "https://slidehelper.com"
+ }
+}

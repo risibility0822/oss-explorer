@@ -1,0 +1,642 @@
+[
+{
+"set": "single",
+"q": "圖"
+},
+{
+"set": "single",
+"q": "字"
+},
+{
+"set": "single",
+"q": "錯"
+},
+{
+"set": "single",
+"q": "星"
+},
+{
+"set": "single",
+"q": "車"
+},
+{
+"set": "single",
+"q": "光"
+},
+{
+"set": "single",
+"q": "音"
+},
+{
+"set": "single",
+"q": "門"
+},
+{
+"set": "single",
+"q": "書"
+},
+{
+"set": "single",
+"q": "雲"
+},
+{
+"set": "words",
+"q": "瀏覽器"
+},
+{
+"set": "words",
+"q": "授權"
+},
+{
+"set": "words",
+"q": "原型"
+},
+{
+"set": "words",
+"q": "模型"
+},
+{
+"set": "words",
+"q": "伺服器"
+},
+{
+"set": "words",
+"q": "下載"
+},
+{
+"set": "words",
+"q": "中文"
+},
+{
+"set": "words",
+"q": "手機"
+},
+{
+"set": "words",
+"q": "資料"
+},
+{
+"set": "words",
+"q": "星數"
+},
+{
+"set": "words",
+"q": "開源"
+},
+{
+"set": "words",
+"q": "商用"
+},
+{
+"set": "words",
+"q": "搜尋"
+},
+{
+"set": "words",
+"q": "壓縮"
+},
+{
+"set": "words",
+"q": "錯誤"
+},
+{
+"set": "words",
+"q": "測試"
+},
+{
+"set": "words",
+"q": "去背"
+},
+{
+"set": "words",
+"q": "電路"
+},
+{
+"set": "words",
+"q": "地圖"
+},
+{
+"set": "words",
+"q": "影片"
+},
+{
+"set": "words",
+"q": "配音"
+},
+{
+"set": "words",
+"q": "字幕"
+},
+{
+"set": "words",
+"q": "隱私"
+},
+{
+"set": "words",
+"q": "檔案"
+},
+{
+"set": "words",
+"q": "網址"
+},
+{
+"set": "words",
+"q": "速度"
+},
+{
+"set": "words",
+"q": "記憶體"
+},
+{
+"set": "words",
+"q": "程式碼"
+},
+{
+"set": "words",
+"q": "使用者"
+},
+{
+"set": "words",
+"q": "工具"
+},
+{
+"set": "random",
+"q": "的那顆就"
+},
+{
+"set": "random",
+"q": "螢光筆和"
+},
+{
+"set": "random",
+"q": "後量"
+},
+{
+"set": "random",
+"q": "在算"
+},
+{
+"set": "random",
+"q": "打一句祝"
+},
+{
+"set": "random",
+"q": "還是"
+},
+{
+"set": "random",
+"q": "在嗎"
+},
+{
+"set": "random",
+"q": "件的結果"
+},
+{
+"set": "random",
+"q": "這個我們"
+},
+{
+"set": "random",
+"q": "預設分"
+},
+{
+"set": "random",
+"q": "另有德州"
+},
+{
+"set": "random",
+"q": "六段轉場"
+},
+{
+"set": "random",
+"q": "黑盒"
+},
+{
+"set": "random",
+"q": "資料含"
+},
+{
+"set": "random",
+"q": "一全"
+},
+{
+"set": "random",
+"q": "地圖說謊"
+},
+{
+"set": "random",
+"q": "方向"
+},
+{
+"set": "random",
+"q": "本來就"
+},
+{
+"set": "random",
+"q": "住的背"
+},
+{
+"set": "random",
+"q": "擎中"
+},
+{
+"set": "random",
+"q": "方法不同"
+},
+{
+"set": "random",
+"q": "只認英文"
+},
+{
+"set": "random",
+"q": "不用網路"
+},
+{
+"set": "random",
+"q": "際執行"
+},
+{
+"set": "random",
+"q": "的共通接"
+},
+{
+"set": "random",
+"q": "樣形"
+},
+{
+"set": "random",
+"q": "先刪掉"
+},
+{
+"set": "random",
+"q": "官方文件"
+},
+{
+"set": "random",
+"q": "以免費商"
+},
+{
+"set": "random",
+"q": "以按月收"
+},
+{
+"set": "random",
+"q": "小抄"
+},
+{
+"set": "random",
+"q": "機上都"
+},
+{
+"set": "random",
+"q": "用電"
+},
+{
+"set": "random",
+"q": "它封存"
+},
+{
+"set": "random",
+"q": "想深入"
+},
+{
+"set": "random",
+"q": "生日派對"
+},
+{
+"set": "random",
+"q": "料夾的商"
+},
+{
+"set": "random",
+"q": "貢獻"
+},
+{
+"set": "random",
+"q": "全開也只"
+},
+{
+"set": "random",
+"q": "每天"
+},
+{
+"set": "random",
+"q": "為什麼"
+},
+{
+"set": "random",
+"q": "沒有正式"
+},
+{
+"set": "random",
+"q": "本集"
+},
+{
+"set": "random",
+"q": "把工具吐"
+},
+{
+"set": "random",
+"q": "預設"
+},
+{
+"set": "random",
+"q": "到寫了"
+},
+{
+"set": "random",
+"q": "上傳"
+},
+{
+"set": "random",
+"q": "廠的加"
+},
+{
+"set": "random",
+"q": "入再展"
+},
+{
+"set": "random",
+"q": "看原始"
+},
+{
+"set": "random",
+"q": "實際"
+},
+{
+"set": "random",
+"q": "原封"
+},
+{
+"set": "random",
+"q": "能做"
+},
+{
+"set": "random",
+"q": "已知限"
+},
+{
+"set": "random",
+"q": "件的寫法"
+},
+{
+"set": "random",
+"q": "你寫信要"
+},
+{
+"set": "random",
+"q": "錄怎麼搬"
+},
+{
+"set": "random",
+"q": "眨一次眼"
+},
+{
+"set": "random",
+"q": "作業系統"
+},
+{
+"set": "random",
+"q": "數加"
+},
+{
+"set": "random",
+"q": "多數人"
+},
+{
+"set": "random",
+"q": "方範例電"
+},
+{
+"set": "random",
+"q": "公開"
+},
+{
+"set": "random",
+"q": "載入範例"
+},
+{
+"set": "random",
+"q": "在自己"
+},
+{
+"set": "random",
+"q": "跨欄碎片"
+},
+{
+"set": "random",
+"q": "字做"
+},
+{
+"set": "random",
+"q": "程式"
+},
+{
+"set": "random",
+"q": "放進你"
+},
+{
+"set": "random",
+"q": "約更好"
+},
+{
+"set": "random",
+"q": "好回覆"
+},
+{
+"set": "random",
+"q": "叫它小"
+},
+{
+"set": "random",
+"q": "片高度的"
+},
+{
+"set": "random",
+"q": "分鐘上"
+},
+{
+"set": "random",
+"q": "要數字的"
+},
+{
+"set": "random",
+"q": "資料"
+},
+{
+"set": "random",
+"q": "已知"
+},
+{
+"set": "random",
+"q": "改存密"
+},
+{
+"set": "random",
+"q": "出圖片"
+},
+{
+"set": "random",
+"q": "遊戲原"
+},
+{
+"set": "random",
+"q": "供線上"
+},
+{
+"set": "random",
+"q": "實測輸"
+},
+{
+"set": "random",
+"q": "誤種"
+},
+{
+"set": "random",
+"q": "頭教"
+},
+{
+"set": "random",
+"q": "主角"
+},
+{
+"set": "random",
+"q": "課本答案"
+},
+{
+"set": "random",
+"q": "起飛越"
+},
+{
+"set": "random",
+"q": "一拖就篩"
+},
+{
+"set": "random",
+"q": "每點差異"
+},
+{
+"set": "random",
+"q": "約每"
+},
+{
+"set": "random",
+"q": "樣是估"
+},
+{
+"set": "random",
+"q": "前輩工具"
+},
+{
+"set": "random",
+"q": "合開"
+},
+{
+"set": "random",
+"q": "密碼學家"
+},
+{
+"set": "random",
+"q": "檢查用回"
+},
+{
+"set": "random",
+"q": "語音合"
+},
+{
+"set": "random",
+"q": "兩種"
+},
+{
+"set": "random",
+"q": "制與替"
+},
+{
+"set": "random",
+"q": "禁止"
+},
+{
+"set": "random",
+"q": "網頁版不"
+},
+{
+"set": "random",
+"q": "覽器"
+},
+{
+"set": "random",
+"q": "聯邦公報"
+},
+{
+"set": "random",
+"q": "什麼都不"
+},
+{
+"set": "random",
+"q": "設會下"
+},
+{
+"set": "random",
+"q": "能把地圖"
+},
+{
+"set": "random",
+"q": "匙變"
+},
+{
+"set": "random",
+"q": "自己篩"
+},
+{
+"set": "random",
+"q": "忙寫"
+},
+{
+"set": "random",
+"q": "供給使用"
+},
+{
+"set": "random",
+"q": "得不一樣"
+},
+{
+"set": "random",
+"q": "幾乎沒限"
+},
+{
+"set": "random",
+"q": "先自己篩"
+},
+{
+"set": "random",
+"q": "以拿它做"
+},
+{
+"set": "random",
+"q": "曳上面"
+},
+{
+"set": "random",
+"q": "者在授權"
+},
+{
+"set": "random",
+"q": "拿到一"
+},
+{
+"set": "random",
+"q": "峰那一刻"
+},
+{
+"set": "random",
+"q": "檢查"
+},
+{
+"set": "random",
+"q": "執行"
+},
+{
+"set": "random",
+"q": "各是樹上"
+}
+]

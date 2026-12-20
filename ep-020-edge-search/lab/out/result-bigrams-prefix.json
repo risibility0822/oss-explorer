@@ -1,0 +1,1480 @@
+{
+ "summary": {
+  "mode": "bigrams",
+  "prefix": true,
+  "docs": 19,
+  "buildMs": 44.5,
+  "snapshotBytes": 360040,
+  "snapshotGzipBytes": 179238,
+  "searchMedianMs": 0.732,
+  "node": "v22.23.5",
+  "sets": {
+   "single": {
+    "queries": 10,
+    "truthPairs": 113,
+    "found": 21,
+    "recall": 0.1858,
+    "extra": 0,
+    "zeroResult": 7
+   },
+   "words": {
+    "queries": 29,
+    "truthPairs": 292,
+    "found": 292,
+    "recall": 1,
+    "extra": 0,
+    "zeroResult": 0
+   },
+   "random": {
+    "queries": 120,
+    "truthPairs": 470,
+    "found": 470,
+    "recall": 1,
+    "extra": 0,
+    "zeroResult": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "set": "single",
+   "q": "圖",
+   "truth": 13,
+   "got": 0,
+   "hit": 0,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "single",
+   "q": "字",
+   "truth": 19,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "single",
+   "q": "錯",
+   "truth": 15,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "single",
+   "q": "星",
+   "truth": 18,
+   "got": 18,
+   "hit": 18,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "single",
+   "q": "車",
+   "truth": 2,
+   "got": 0,
+   "hit": 0,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "single",
+   "q": "光",
+   "truth": 6,
+   "got": 0,
+   "hit": 0,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "single",
+   "q": "音",
+   "truth": 3,
+   "got": 0,
+   "hit": 0,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "single",
+   "q": "門",
+   "truth": 10,
+   "got": 0,
+   "hit": 0,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "single",
+   "q": "書",
+   "truth": 8,
+   "got": 0,
+   "hit": 0,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "single",
+   "q": "雲",
+   "truth": 19,
+   "got": 0,
+   "hit": 0,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "瀏覽器",
+   "truth": 17,
+   "got": 17,
+   "hit": 17,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "授權",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "原型",
+   "truth": 5,
+   "got": 5,
+   "hit": 5,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "模型",
+   "truth": 11,
+   "got": 11,
+   "hit": 11,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "伺服器",
+   "truth": 14,
+   "got": 14,
+   "hit": 14,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "下載",
+   "truth": 14,
+   "got": 14,
+   "hit": 14,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "中文",
+   "truth": 8,
+   "got": 8,
+   "hit": 8,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "手機",
+   "truth": 9,
+   "got": 9,
+   "hit": 9,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "資料",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "星數",
+   "truth": 18,
+   "got": 18,
+   "hit": 18,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "開源",
+   "truth": 15,
+   "got": 15,
+   "hit": 15,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "商用",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "搜尋",
+   "truth": 10,
+   "got": 10,
+   "hit": 10,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "壓縮",
+   "truth": 9,
+   "got": 9,
+   "hit": 9,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "錯誤",
+   "truth": 6,
+   "got": 6,
+   "hit": 6,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "測試",
+   "truth": 11,
+   "got": 11,
+   "hit": 11,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "去背",
+   "truth": 6,
+   "got": 6,
+   "hit": 6,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "電路",
+   "truth": 4,
+   "got": 4,
+   "hit": 4,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "地圖",
+   "truth": 3,
+   "got": 3,
+   "hit": 3,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "影片",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "配音",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "字幕",
+   "truth": 0,
+   "got": 0,
+   "hit": 0,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "隱私",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "檔案",
+   "truth": 16,
+   "got": 16,
+   "hit": 16,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "網址",
+   "truth": 3,
+   "got": 3,
+   "hit": 3,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "速度",
+   "truth": 9,
+   "got": 9,
+   "hit": 9,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "記憶體",
+   "truth": 7,
+   "got": 7,
+   "hit": 7,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "程式碼",
+   "truth": 8,
+   "got": 8,
+   "hit": 8,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "使用者",
+   "truth": 8,
+   "got": 8,
+   "hit": 8,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "words",
+   "q": "工具",
+   "truth": 18,
+   "got": 18,
+   "hit": 18,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "的那顆就",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "螢光筆和",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "後量",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "在算",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "打一句祝",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "還是",
+   "truth": 5,
+   "got": 5,
+   "hit": 5,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "在嗎",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "件的結果",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "這個我們",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "預設分",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "另有德州",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "六段轉場",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "黑盒",
+   "truth": 5,
+   "got": 5,
+   "hit": 5,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "資料含",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "一全",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "地圖說謊",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "方向",
+   "truth": 3,
+   "got": 3,
+   "hit": 3,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "本來就",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "住的背",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "擎中",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "方法不同",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "只認英文",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "不用網路",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "際執行",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "的共通接",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "樣形",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "先刪掉",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "官方文件",
+   "truth": 3,
+   "got": 3,
+   "hit": 3,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "以免費商",
+   "truth": 6,
+   "got": 6,
+   "hit": 6,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "以按月收",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "小抄",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "機上都",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "用電",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "它封存",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "想深入",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "生日派對",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "料夾的商",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "貢獻",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "全開也只",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "每天",
+   "truth": 4,
+   "got": 4,
+   "hit": 4,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "為什麼",
+   "truth": 16,
+   "got": 16,
+   "hit": 16,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "沒有正式",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "本集",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "把工具吐",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "預設",
+   "truth": 12,
+   "got": 12,
+   "hit": 12,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "到寫了",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "上傳",
+   "truth": 10,
+   "got": 10,
+   "hit": 10,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "廠的加",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "入再展",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "看原始",
+   "truth": 18,
+   "got": 18,
+   "hit": 18,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "實際",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "原封",
+   "truth": 3,
+   "got": 3,
+   "hit": 3,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "能做",
+   "truth": 5,
+   "got": 5,
+   "hit": 5,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "已知限",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "件的寫法",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "你寫信要",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "錄怎麼搬",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "眨一次眼",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "作業系統",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "數加",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "多數人",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "方範例電",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "公開",
+   "truth": 11,
+   "got": 11,
+   "hit": 11,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "載入範例",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "在自己",
+   "truth": 5,
+   "got": 5,
+   "hit": 5,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "跨欄碎片",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "字做",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "程式",
+   "truth": 18,
+   "got": 18,
+   "hit": 18,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "放進你",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "約更好",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "好回覆",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "叫它小",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "片高度的",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "分鐘上",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "要數字的",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "資料",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "已知",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "改存密",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "出圖片",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "遊戲原",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "供線上",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "實測輸",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "誤種",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "頭教",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "主角",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "課本答案",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "起飛越",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "一拖就篩",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "每點差異",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "約每",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "樣是估",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "前輩工具",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "合開",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "密碼學家",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "檢查用回",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "語音合",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "兩種",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "制與替",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "禁止",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "網頁版不",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "覽器",
+   "truth": 17,
+   "got": 17,
+   "hit": 17,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "聯邦公報",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "什麼都不",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "設會下",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "能把地圖",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "匙變",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "自己篩",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "忙寫",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "供給使用",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "得不一樣",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "幾乎沒限",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "先自己篩",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "以拿它做",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "曳上面",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "者在授權",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "拿到一",
+   "truth": 2,
+   "got": 2,
+   "hit": 2,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "峰那一刻",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "檢查",
+   "truth": 14,
+   "got": 14,
+   "hit": 14,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "執行",
+   "truth": 19,
+   "got": 19,
+   "hit": 19,
+   "extra": 0,
+   "fallback": false
+  },
+  {
+   "set": "random",
+   "q": "各是樹上",
+   "truth": 1,
+   "got": 1,
+   "hit": 1,
+   "extra": 0,
+   "fallback": false
+  }
+ ]
+}
