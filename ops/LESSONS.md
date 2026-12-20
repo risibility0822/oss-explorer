@@ -66,3 +66,5 @@
 - 2026-12-17：環境裡 WebFetch 連不到大多數第三方網站（explainx.ai、ai-heartland.com、community.adobe.com 都 ENOTFOUND），原型調查只能直接讀 GitHub API，其他靠 WebSearch 摘要；issue 要看作者是誰，廠商來提案的不能當使用者需求。
 - 2026-12-18：瀏覽器跑 pypdfium2 依賴的 Python 套件：用 @embedpdf/pdfium（PDFium WASM）在 JS 抽每個字的 Unicode／loose box／字重／字型名，再寫一個回答同樣呼叫的 pypdfium2 替身給 Pyodide（typed array 經 py.toPy 變 memoryview，不用 JSON）。對答案時本機要用同一代 PDFium：embedpdf 2.15.1 ≈ pypdfium2 5.0–5.6（PDFium 143–147）；新版 PDFium 159 的 loose box 字高不同，pdfctx 會切出不同段落（455 vs 561 段）。
 - 2026-12-18：pdfctx（SQLite FTS5 unicode61）中文短詞完全搜不到，只有整句一字不差才命中；三欄政府公報會讀亂、浮水印字母變成段落（455 段裡 110 段）。挑範例文件時先跑一次看證據包像不像樣。Pyodide 的 unpackArchive 在 Node 要傳 Uint8Array，傳 Buffer 會 wasm 崩潰。
+- 2026-12-21：edge-search 的 MemoryIndex 是第一次搜尋時才建索引：要比較『建索引時的切法』和『查詢時的切法』（例如模擬 Android 逐字切），一定要先搜一次讓索引建好，再改切詞；模擬也要用包住 Intl.Segmenter 的方式，把查詢改寫成加引號的逐字片語結果不同（22 vs 38/292）。
+- 2026-12-21：瀏覽器搜尋框邊打邊搜時預設會自動補完最後一個詞（prefix），所以『黑盒』在照詞切也能補成『黑盒子』找到；要展示照詞切漏抓，挑補完也救不回的片段（例如『覽器』）。手機版用 display:contents＋order 重排兩欄時，子元素要加 min-width:0，不然橫捲的按鈕列會把整頁撐到 2000px 寬。
