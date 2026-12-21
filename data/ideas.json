@@ -668,5 +668,35 @@
   "effort": "一個月",
   "value": "一次性報告或訂閱，賣給有中文文件的 SaaS",
   "starred": false
+ },
+ {
+  "id": "ep-021-1",
+  "episode": "ep-021",
+  "no": 21,
+  "title": "錄影軟體的自動音效",
+  "pitch": "錄影時記下每次點擊和打字的時間，匯出時用 SFX Kit 的對點直接配好音，不必事後看畫面猜。",
+  "effort": "一個月",
+  "value": "當成 macOS 錄影工具的付費功能；Recordly 與 Cap 的使用者都許過願",
+  "starred": false
+ },
+ {
+  "id": "ep-021-2",
+  "episode": "ep-021",
+  "no": 21,
+  "title": "程式做影片的音效外掛",
+  "pitch": "用 Remotion 這類程式產生的影片本來就知道每個動作的時間，外掛讀動作清單、查表配音。",
+  "effort": "一個週末",
+  "value": "開源外掛帶流量，品牌音效包與批次輸出收費",
+  "starred": false
+ },
+ {
+  "id": "ep-021-3",
+  "episode": "ep-021",
+  "no": 21,
+  "title": "品牌音效包",
+  "pitch": "從 320 個音挑出 5 個、調成同一種個性，附使用時機說明，團隊每支影片聽起來都一樣。",
+  "effort": "一個週末",
+  "value": "一次性費用，賣給常出產品影片的 SaaS 團隊",
+  "starred": false
  }
 ]

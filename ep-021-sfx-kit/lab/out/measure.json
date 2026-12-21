@@ -1,0 +1,319 @@
+{
+ "C": {
+  "scanMs": 2653,
+  "found": 6,
+  "total": 8,
+  "extra": [
+   {
+    "t": 0.367,
+    "kind": "appear",
+    "area": 0.0017
+   },
+   {
+    "t": 5.833,
+    "kind": "grow",
+    "area": 0.0351
+   }
+  ],
+  "maxOffMs": 0,
+  "rows": [
+   {
+    "t": 0.7,
+    "kind": "appear",
+    "what": "打字開始後的提示框",
+    "found": 0.7,
+    "foundKind": "appear",
+    "sound": "pop-large-in",
+    "offMs": 0
+   },
+   {
+    "t": 1.7,
+    "kind": "appear",
+    "what": "完成徽章",
+    "found": 1.7,
+    "foundKind": "appear",
+    "sound": "click-button-medium",
+    "offMs": 0
+   },
+   {
+    "t": 2.6,
+    "kind": "cut",
+    "what": "切到圖表",
+    "found": 2.6,
+    "foundKind": "appear",
+    "sound": "pop-large-in",
+    "offMs": 0
+   },
+   {
+    "t": 3.4,
+    "kind": "grow",
+    "what": "折線畫出（3.4–4.6）",
+    "found": null,
+    "foundKind": null,
+    "sound": null,
+    "offMs": null
+   },
+   {
+    "t": 5.2,
+    "kind": "appear",
+    "what": "數字落定",
+    "found": 5.2,
+    "foundKind": "appear",
+    "sound": "click-button-medium",
+    "offMs": 0
+   },
+   {
+    "t": 6.05,
+    "kind": "move",
+    "what": "卡片翻頁滑走（5.8–6.3）",
+    "found": null,
+    "foundKind": null,
+    "sound": null,
+    "offMs": null
+   },
+   {
+    "t": 7,
+    "kind": "appear",
+    "what": "通知",
+    "found": 7,
+    "foundKind": "appear",
+    "sound": "pop-medium-in",
+    "offMs": 0
+   },
+   {
+    "t": 7.9,
+    "kind": "cut",
+    "what": "切到結尾",
+    "found": 7.9,
+    "foundKind": "cut",
+    "sound": "sting-warm-short",
+    "offMs": 0
+   }
+  ],
+  "export": {
+   "ms": 453,
+   "encoder": "FFmpeg AAC（WASM）",
+   "acodec": "aac",
+   "packets": 270,
+   "bytes": 3781078
+  },
+  "audioLagMs": 0,
+  "videoPackets": 270,
+  "identicalPackets": 270
+ },
+ "B": {
+  "scanMs": 2566,
+  "found": 9,
+  "total": 9,
+  "extra": [],
+  "maxOffMs": 22,
+  "rows": [
+   {
+    "t": 0.9,
+    "kind": "cut",
+    "what": "切到清單",
+    "found": 0.9,
+    "foundKind": "appear",
+    "sound": "pop-medium-in",
+    "offMs": 0
+   },
+   {
+    "t": 1.85,
+    "kind": "move",
+    "what": "清單往上捲（1.5–2.2）",
+    "found": 1.867,
+    "foundKind": "move",
+    "sound": "whoosh-medium-soft",
+    "offMs": 17
+   },
+   {
+    "t": 2.9,
+    "kind": "appear",
+    "what": "對話框跳出",
+    "found": 2.9,
+    "foundKind": "appear",
+    "sound": "pop-large-in",
+    "offMs": 0
+   },
+   {
+    "t": 3.7,
+    "kind": "appear",
+    "what": "按鈕按下",
+    "found": 3.7,
+    "foundKind": "appear",
+    "sound": "click-button-medium",
+    "offMs": 0
+   },
+   {
+    "t": 4.3,
+    "kind": "cut",
+    "what": "切到地圖",
+    "found": 4.3,
+    "foundKind": "cut",
+    "sound": "reverse-whoosh-medium-soft",
+    "offMs": 0
+   },
+   {
+    "t": 5.4,
+    "kind": "move",
+    "what": "地圖放大（5.0–5.8）",
+    "found": 5.378,
+    "foundKind": "move",
+    "sound": "whoosh-medium-soft",
+    "offMs": -22
+   },
+   {
+    "t": 6.5,
+    "kind": "appear",
+    "what": "圖釘出現",
+    "found": 6.5,
+    "foundKind": "appear",
+    "sound": "click-button-medium",
+    "offMs": 0
+   },
+   {
+    "t": 7.1,
+    "kind": "appear",
+    "what": "訊息氣泡",
+    "found": 7.1,
+    "foundKind": "appear",
+    "sound": "click-button-medium",
+    "offMs": 0
+   },
+   {
+    "t": 8,
+    "kind": "cut",
+    "what": "切到結尾",
+    "found": 8,
+    "foundKind": "cut",
+    "sound": "sting-warm-short",
+    "offMs": 0
+   }
+  ],
+  "export": {
+   "ms": 474,
+   "encoder": "FFmpeg AAC（WASM）",
+   "acodec": "aac",
+   "packets": 270,
+   "bytes": 235244
+  },
+  "audioLagMs": 0,
+  "videoPackets": 270,
+  "identicalPackets": 270
+ },
+ "A": {
+  "scanMs": 2630,
+  "found": 9,
+  "total": 10,
+  "extra": [
+   {
+    "t": 5.767,
+    "kind": "grow",
+    "area": 0.0073
+   }
+  ],
+  "maxOffMs": 43,
+  "rows": [
+   {
+    "t": 0.6,
+    "kind": "appear",
+    "what": "標題出現",
+    "found": 0.6,
+    "foundKind": "appear",
+    "sound": "pop-medium-in",
+    "offMs": 0
+   },
+   {
+    "t": 1.8,
+    "kind": "cut",
+    "what": "切到 App 畫面",
+    "found": 1.8,
+    "foundKind": "cut",
+    "sound": "reverse-whoosh-medium-soft",
+    "offMs": 0
+   },
+   {
+    "t": 2.85,
+    "kind": "move",
+    "what": "側欄滑進來（2.6–3.1）",
+    "found": 2.893,
+    "foundKind": "move",
+    "sound": "whoosh-fast-soft",
+    "offMs": 43
+   },
+   {
+    "t": 3.8,
+    "kind": "appear",
+    "what": "按鈕按下、變色",
+    "found": 3.8,
+    "foundKind": "appear",
+    "sound": "click-button-medium",
+    "offMs": 0
+   },
+   {
+    "t": 4.4,
+    "kind": "appear",
+    "what": "卡片 1",
+    "found": 4.4,
+    "foundKind": "appear",
+    "sound": "tone-step-1",
+    "offMs": 0
+   },
+   {
+    "t": 4.7,
+    "kind": "appear",
+    "what": "卡片 2",
+    "found": 4.7,
+    "foundKind": "appear",
+    "sound": "tone-step-2",
+    "offMs": 0
+   },
+   {
+    "t": 5,
+    "kind": "appear",
+    "what": "卡片 3",
+    "found": 5,
+    "foundKind": "appear",
+    "sound": "tone-step-3",
+    "offMs": 0
+   },
+   {
+    "t": 5.6,
+    "kind": "grow",
+    "what": "長條長高（5.6–6.8）",
+    "found": null,
+    "foundKind": null,
+    "sound": null,
+    "offMs": null
+   },
+   {
+    "t": 7.2,
+    "kind": "appear",
+    "what": "完成打勾",
+    "found": 7.2,
+    "foundKind": "appear",
+    "sound": "click-button-medium",
+    "offMs": 0
+   },
+   {
+    "t": 8.1,
+    "kind": "cut",
+    "what": "切到結尾標誌",
+    "found": 8.1,
+    "foundKind": "cut",
+    "sound": "sting-warm-short",
+    "offMs": 0
+   }
+  ],
+  "export": {
+   "ms": 548,
+   "encoder": "FFmpeg AAC（WASM）",
+   "acodec": "aac",
+   "packets": 288,
+   "bytes": 184327
+  },
+  "audioLagMs": 0,
+  "videoPackets": 288,
+  "identicalPackets": 288
+ }
+}

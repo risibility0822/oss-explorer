@@ -68,3 +68,5 @@
 - 2026-12-18：pdfctx（SQLite FTS5 unicode61）中文短詞完全搜不到，只有整句一字不差才命中；三欄政府公報會讀亂、浮水印字母變成段落（455 段裡 110 段）。挑範例文件時先跑一次看證據包像不像樣。Pyodide 的 unpackArchive 在 Node 要傳 Uint8Array，傳 Buffer 會 wasm 崩潰。
 - 2026-12-21：edge-search 的 MemoryIndex 是第一次搜尋時才建索引：要比較『建索引時的切法』和『查詢時的切法』（例如模擬 Android 逐字切），一定要先搜一次讓索引建好，再改切詞；模擬也要用包住 Intl.Segmenter 的方式，把查詢改寫成加引號的逐字片語結果不同（22 vs 38/292）。
 - 2026-12-21：瀏覽器搜尋框邊打邊搜時預設會自動補完最後一個詞（prefix），所以『黑盒』在照詞切也能補成『黑盒子』找到；要展示照詞切漏抓，挑補完也救不回的片段（例如『覽器』）。手機版用 display:contents＋order 重排兩欄時，子元素要加 min-width:0，不然橫捲的按鈕列會把整頁撐到 2000px 寬。
+- 2026-12-22：配音效類 Demo：不要拿最響處當對點，SFX Kit 的 sync.at 才是；canvas 讀 CSS 變數時 light-dark() 不會解析，要先設到元素的 color 再讀 getComputedStyle。mediabunny 用 EncodedPacketSink＋EncodedVideoPacketSource 可以只換音軌、畫面封包原樣搬；headless Chromium 沒有 AAC 編碼，@mediabunny/aac-encoder 用 esbuild --splitting 延後載入就好，偏移實測 0 毫秒。
+- 2026-12-22：引用授權或爭議 issue 前先查 state 與 closed_at（Walzer #3 早已結案，差點寫成未解決）。lab/node_modules 用符號連結時 .gitignore 的 node_modules/ 擋不到，打包完要刪掉。Demo 停在指定影格要等 seeked 再算載入完成，不然截圖是空白。

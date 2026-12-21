@@ -1,0 +1,47 @@
+{
+ "video": "video-C.mp4",
+ "fps": 30,
+ "dur": 9,
+ "truth": [
+  {
+   "t": 0.7,
+   "kind": "appear",
+   "what": "打字開始後的提示框"
+  },
+  {
+   "t": 1.7,
+   "kind": "appear",
+   "what": "完成徽章"
+  },
+  {
+   "t": 2.6,
+   "kind": "cut",
+   "what": "切到圖表"
+  },
+  {
+   "t": 3.4,
+   "kind": "grow",
+   "what": "折線畫出（3.4–4.6）"
+  },
+  {
+   "t": 5.2,
+   "kind": "appear",
+   "what": "數字落定"
+  },
+  {
+   "t": 6.05,
+   "kind": "move",
+   "what": "卡片翻頁滑走（5.8–6.3）"
+  },
+  {
+   "t": 7,
+   "kind": "appear",
+   "what": "通知"
+  },
+  {
+   "t": 7.9,
+   "kind": "cut",
+   "what": "切到結尾"
+  }
+ ]
+}

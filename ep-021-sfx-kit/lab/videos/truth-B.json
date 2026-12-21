@@ -1,0 +1,52 @@
+{
+ "video": "video-B.mp4",
+ "fps": 30,
+ "dur": 9,
+ "truth": [
+  {
+   "t": 0.9,
+   "kind": "cut",
+   "what": "切到清單"
+  },
+  {
+   "t": 1.85,
+   "kind": "move",
+   "what": "清單往上捲（1.5–2.2）"
+  },
+  {
+   "t": 2.9,
+   "kind": "appear",
+   "what": "對話框跳出"
+  },
+  {
+   "t": 3.7,
+   "kind": "appear",
+   "what": "按鈕按下"
+  },
+  {
+   "t": 4.3,
+   "kind": "cut",
+   "what": "切到地圖"
+  },
+  {
+   "t": 5.4,
+   "kind": "move",
+   "what": "地圖放大（5.0–5.8）"
+  },
+  {
+   "t": 6.5,
+   "kind": "appear",
+   "what": "圖釘出現"
+  },
+  {
+   "t": 7.1,
+   "kind": "appear",
+   "what": "訊息氣泡"
+  },
+  {
+   "t": 8,
+   "kind": "cut",
+   "what": "切到結尾"
+  }
+ ]
+}

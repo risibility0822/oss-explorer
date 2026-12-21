@@ -1,0 +1,57 @@
+{
+ "video": "video-A.mp4",
+ "fps": 30,
+ "dur": 9.6,
+ "truth": [
+  {
+   "t": 0.6,
+   "kind": "appear",
+   "what": "標題出現"
+  },
+  {
+   "t": 1.8,
+   "kind": "cut",
+   "what": "切到 App 畫面"
+  },
+  {
+   "t": 2.85,
+   "kind": "move",
+   "what": "側欄滑進來（2.6–3.1）"
+  },
+  {
+   "t": 3.8,
+   "kind": "appear",
+   "what": "按鈕按下、變色"
+  },
+  {
+   "t": 4.4,
+   "kind": "appear",
+   "what": "卡片 1"
+  },
+  {
+   "t": 4.7,
+   "kind": "appear",
+   "what": "卡片 2"
+  },
+  {
+   "t": 5,
+   "kind": "appear",
+   "what": "卡片 3"
+  },
+  {
+   "t": 5.6,
+   "kind": "grow",
+   "what": "長條長高（5.6–6.8）"
+  },
+  {
+   "t": 7.2,
+   "kind": "appear",
+   "what": "完成打勾"
+  },
+  {
+   "t": 8.1,
+   "kind": "cut",
+   "what": "切到結尾標誌"
+  }
+ ]
+}

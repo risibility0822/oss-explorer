@@ -1,5 +1,5 @@
 {
- "episodeCount": 20,
+ "episodeCount": 21,
  "domainCounts": {
   "AI 模型與推論": 2,
   "好玩・怪奇・創意程式・藝術": 2,
@@ -10,19 +10,19 @@
   "開放資料集": 1,
   "隱私・安全・網路": 2,
   "前端・設計・UI・字體・圖示": 1,
-  "多媒體": 1,
+  "多媒體": 2,
   "地圖與地理空間": 1,
   "硬體・IoT・嵌入式・機器人": 1,
   "科學・數學・生醫・氣候": 1,
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "隱私・安全・網路",
   "生產力・知識管理・桌面 App",
   "AI 模型與推論",
   "好玩・怪奇・創意程式・藝術",
   "AI 應用與 Agent 框架",
-  "資料庫與後端基礎設施"
+  "資料庫與後端基礎設施",
+  "多媒體"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -44,27 +44,10 @@
   "https://github.com/n4ze3m/tiny-voca",
   "https://github.com/xikhar/papercraft",
   "https://github.com/StanislavV01/pdfctx",
-  "https://github.com/renruyi/edge-search"
+  "https://github.com/renruyi/edge-search",
+  "https://github.com/wyzowl/sfx-kit"
  ],
  "pool": [
-  {
-   "name": "simonw/datasette-lite",
-   "url": "https://github.com/simonw/datasette-lite",
-   "domain": "資料庫與後端基礎設施",
-   "why": "Pyodide 跑 Datasette，Apache-2.0，420★"
-  },
-  {
-   "name": "talivia-group/talivia",
-   "url": "https://github.com/talivia-group/talivia",
-   "domain": "自架服務 self-hosted",
-   "why": "自架的網站分析＋營收歸因，MIT，2.1k★（2026-12-01）"
-  },
-  {
-   "name": "Higangssh/homebutler",
-   "url": "https://github.com/Higangssh/homebutler",
-   "domain": "自架服務 self-hosted",
-   "why": "單一 Go 執行檔，只告訴你伺服器哪裡變了，MIT，412★（2026-12-01）"
-  },
   {
    "name": "goposta/posta",
    "url": "https://github.com/goposta/posta",
@@ -286,11 +269,29 @@
    "url": "https://github.com/hugues31/duckpad",
    "domain": "資料庫與後端基礎設施",
    "why": "視覺化 DuckDB 資料管線（MIT，470★，2026-10 建立）"
+  },
+  {
+   "name": "DominikScholz/walzer",
+   "url": "https://github.com/DominikScholz/walzer",
+   "domain": "多媒體",
+   "why": "用幾行 JavaScript 寫歌、WASM 播放（MIT，997★，2026-12-07 建立）；授權爭議（issue #3）已在 12/8 移除相關程式後結案"
+  },
+  {
+   "name": "ybouane/flashraw",
+   "url": "https://github.com/ybouane/flashraw",
+   "domain": "多媒體",
+   "why": "Rust 相機 RAW 解碼，有 WASM（MIT／Apache-2.0，145★，2026-10-02 建立），可做瀏覽器 RAW 轉檔"
+  },
+  {
+   "name": "gregbell/unlab",
+   "url": "https://github.com/gregbell/unlab",
+   "domain": "隱私・安全・網路",
+   "why": "整個 Linux 網路實驗室跑在瀏覽器分頁（MIT，185★，2026-11-22 建立）"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-21T07:53:04+08:00",
- "nextHint": "第 021 集：開放資料或地圖，挑一個這兩週剛冒出來的全球新專案，做成能帶走結果的原型",
+ "lastRunAt": "2026-12-22T07:44:08+08:00",
+ "nextHint": "第 022 集：地圖、開放資料或自架服務，挑一個最近兩個月的全球新專案，做成能帶走結果的原型",
  "feedback": {},
  "starNotes": []
 }

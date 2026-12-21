@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #021｜無聲的示範影片，自動配上對準的音效（SFX Kit）</title>
+<meta name="description" content="放進無聲的產品示範影片，瀏覽器找出畫面變化的時刻，配上免費音效並對準該響的那一刻，下載配好的影片。">
+<meta property="og:title" content="開源探索誌 #021｜無聲的示範影片，自動配上對準的音效（SFX Kit）">
+<meta property="og:description" content="放進無聲的產品示範影片，瀏覽器找出畫面變化的時刻，配上免費音效並對準該響的那一刻，下載配好的影片。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-021-sfx-kit/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-021-sfx-kit/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 124 組：色1 #26547c、色2 #ef476f、色3 #ffd166、色4 #06d6a0、色5 #8b7097。重點色＝第 2 色、舞台＝第 1 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#d62c5c,#ef476f);
+  --accent-ink:light-dark(#c6144f,#ff5b7e);
+  --accent-soft:light-dark(#ffe3e6,#3f2226);
+  --stage:light-dark(#e2effb,#1f2b36);
+  --pal-1:light-dark(#26547c,#4876a0);
+  --pal-1-ink:light-dark(#26547c,#6797c2);
+  --pal-1-soft:light-dark(#dceefe,#1c2d3d);
+  --pal-1-mark:light-dark(#d0e8ff,#225078);
+  --pal-2:light-dark(#ef476f,#ef476f);
+  --pal-2-ink:light-dark(#c91b52,#fd557a);
+  --pal-2-soft:light-dark(#ffe3e6,#3f2226);
+  --pal-2-mark:light-dark(#ffdade,#763641);
+  --pal-3:light-dark(#ac8200,#ffd166);
+  --pal-3-ink:light-dark(#846300,#ffd166);
+  --pal-3-soft:light-dark(#f6ead1,#352a0e);
+  --pal-3-mark:light-dark(#ffe1a0,#624900);
+  --pal-4:light-dark(#009b73,#06d6a0);
+  --pal-4-ink:light-dark(#007757,#06d6a0);
+  --pal-4-soft:light-dark(#d6f3e6,#113226);
+  --pal-4-mark:light-dark(#90fed3,#005b43);
+  --pal-5:light-dark(#8b7097,#8b7097);
+  --pal-5-ink:light-dark(#795e85,#a489b1);
+  --pal-5-soft:light-dark(#f1e7f6,#312736);
+  --pal-5-mark:light-dark(#f2dbfc,#5b4266);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 影片後期的配音台：時間軸、波形、對點的直線、音量表的綠黃紅。
+   COLOR:   SlideHelper 第 124 組，正好是音量表：深藍＝機器面板與波形，綠＝準時，黃＝提早的那一段，桃紅＝指針與「現在選的這個」、也標遲到。
+   TYPE:    系列字型不變；時刻用 Bricolage 等寬數字，像時間碼。
+   LAYOUT:  product（草稿 A 改）：左影片、右編輯，下面一整條時間軸。唯一大膽的地方：時間軸，每個音效畫成真的波形，用直線插在該對準的時刻上。
+   CHECKED: 沒有奶油底＋赤陶、沒有近黑底＋螢光、沒有側邊色條與漸層、沒有全大寫小標與「·」串字、沒有箭頭連結、沒有進場動畫。 */
+#demo [hidden]{display:none!important}
+#demo{padding-top:8px;padding-bottom:8px}
+.demo-stage{--mk-ink:var(--ink);--mk-mute:var(--mute);--mk-hot:var(--accent);--mk-wave:var(--pal-1);--mk-lead:var(--pal-3);--mk-soft:var(--accent-soft);background:var(--stage);border:1px solid var(--line);border-radius:14px;padding-top:22px;padding-bottom:22px;padding-left:24px;padding-right:24px}
+.demo-name{font-family:var(--head);font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.3;margin:0}
+.demo-pitch{margin:2px 0 12px;font-size:16px;max-width:46em}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.demo-drop{border-radius:10px;border:1px dashed var(--mute);background:var(--bg);padding-top:10px;padding-bottom:10px;padding-left:12px;padding-right:12px}
+.demo-drop.over{border-color:var(--accent);background:var(--accent-soft)}
+#sx-src{font-size:14px;color:var(--mute);margin:0}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px;border-radius:10px;border:1px solid var(--accent-ink);background:var(--bg);color:var(--accent-ink);font-size:16px;font-weight:700;cursor:pointer}
+.demo-btn.go{background:var(--accent-ink);color:var(--bg)}
+.demo-btn.play{background:var(--pal-1-ink);border-color:var(--pal-1-ink);color:var(--bg)}
+.demo-btn:disabled{background:var(--bg);color:var(--mute);border-color:var(--line);cursor:not-allowed}
+.demo-file{position:relative;overflow:hidden}
+.demo-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#demo :focus-visible,.demo-file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+#sx-status{margin:8px 0 0;font-size:15px;color:var(--mute);min-height:1.7em;max-width:none}
+#sx-done{margin:8px 0 0;font-size:15px;max-width:none}
+#sx-done:empty{display:none}
+#sx-status[data-kind=err],#sx-done[data-kind=err]{color:var(--risk);font-weight:600}
+#sx-status[data-kind=ok]{color:var(--ink)}
+.demo-cols{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:12px 24px;margin-top:8px;align-items:start}
+#sx-video{display:block;width:100%;max-height:360px;background:var(--pal-1-soft);border-radius:8px}
+.demo-time,.demo-opts{grid-column:1 / -1}
+.demo-hint i{display:inline-block;width:14px;height:10px;border-radius:2px;background:var(--pal-3);margin-right:4px}
+#sx-line{display:block;width:100%;height:190px;background:var(--bg);border:1px solid var(--line);border-radius:8px;touch-action:pan-y}
+.demo-hint{font-size:14px;color:var(--mute);margin:4px 0 0;max-width:none}
+.demo-edit{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding-top:12px;padding-bottom:12px;padding-left:14px;padding-right:14px}
+.demo-edit p{margin:0}
+#sx-when{font-family:var(--disp);font-weight:800;font-size:30px;line-height:1.1;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+#sx-why{font-size:15px}
+#sx-lead{font-size:14px;color:var(--mute);margin-top:6px}
+.demo-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;margin-bottom:8px}
+.demo-pick label{font-size:14px;color:var(--mute)}
+.demo-pick select{display:block;width:100%;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink);padding-left:8px;padding-right:8px}
+.demo-small{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;padding-left:10px;padding-right:10px;cursor:pointer}
+.demo-vol{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-top:4px}
+.demo-vol input{flex:1;accent-color:var(--accent)}
+#sx-dbv{min-width:4em;text-align:right;font-variant-numeric:tabular-nums}
+#sx-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#sx-list button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:14px;padding-left:10px;padding-right:10px;cursor:pointer}
+#sx-list button b{font-family:var(--disp);margin-right:6px;font-variant-numeric:tabular-nums}
+#sx-list button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.demo-opts{display:flex;flex-wrap:wrap;gap:0 20px;font-size:15px}
+.demo-opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.demo-opts input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--accent)}
+.demo-sens{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:44px;font-size:15px}
+.demo-sens span{font-size:14px;color:var(--mute)}
+.demo-sens input{width:110px;accent-color:var(--accent)}
+.nb{white-space:nowrap}
+.demo-take{margin-top:12px}
+.demo-todo{margin:12px 0 0;font-size:14px;color:var(--mute);max-width:none}
+@media(max-width:760px){.dek{margin-bottom:14px}.demo-pick{grid-template-columns:minmax(0,1fr)}.demo-stage{padding-top:14px;padding-bottom:14px;padding-left:12px;padding-right:12px}.demo-cols{grid-template-columns:minmax(0,1fr)}.demo-time{grid-row:2;grid-column:1}#sx-video{max-height:240px}#sx-line{height:170px}#sx-list{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#sx-list button{flex:none}.demo-take .demo-btn.go{width:100%}#sx-src{flex-basis:100%}}
+/* 圖 1：兩種放法 */
+.place svg{display:block;width:100%;height:auto}
+.pic-a{fill:var(--pal-5-soft);stroke:var(--line)}.pic-b{fill:var(--pal-1-ink)}
+.f-t,.f-l,.f-late,.f-ok{font-size:16px;fill:var(--ink)}.f-t.on{fill:var(--bg)}
+.f-l{font-weight:700}.f-late{fill:var(--accent-ink);font-weight:700}.f-ok{fill:var(--pal-4-ink);font-weight:700}
+.w-lead{fill:var(--pal-3)}.w-after{fill:var(--pal-1)}.w-late{fill:var(--accent)}
+.cut{stroke:var(--ink);stroke-width:2}.dim{stroke:var(--accent-ink);stroke-width:1.5;fill:none}
+/* 圖 2 */
+.late{display:grid;grid-template-columns:5.2em minmax(0,1fr) 4.6em;gap:8px 10px;align-items:center;font-size:15px}
+.late .t{height:18px}.late .t i{display:block;height:100%;border-radius:2px}
+.late .bad{background:var(--accent)}.late .good{background:var(--pal-4)}
+.late .v{text-align:right;font-family:var(--disp);font-weight:800}
+/* 圖 3 */
+.truth p{display:flex;justify-content:space-between;gap:12px;margin:14px 0 4px;font-size:15px;max-width:none}
+.truth b{font-family:var(--disp);font-weight:800;font-size:18px}
+.tl{position:relative;height:34px;background:var(--stage);border-radius:4px}
+.tl i,.key i{position:absolute;box-sizing:border-box}
+.tl .hit{top:4px;bottom:4px;width:4px;margin-left:-2px;background:var(--pal-4)}
+.tl .miss{top:4px;bottom:4px;width:10px;margin-left:-5px;border:2px dashed var(--accent)}
+.tl .extra{bottom:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--pal-1)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute);margin:10px 0 0}
+.key i{position:static;display:inline-block;vertical-align:-2px;margin-right:6px}
+.key .hit{width:4px;height:16px;background:var(--pal-4)}.key .miss{width:10px;height:16px;border:2px dashed var(--accent)}.key .extra{width:10px;height:10px;border-radius:50%;background:var(--pal-1);vertical-align:0}
+#why .place{max-width:420px;margin-top:20px}
+.gaps{margin:0;padding-left:1.2em}
+.ideas-h{margin-top:28px;font-size:20px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">021</p><p class="meta">2026-12-22　<br>多媒體　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>無聲的示範影片，<wbr>自動配上<wbr>對準的音效</h1>
+    <p class="dek">放進影片，瀏覽器找出畫面變化的時刻，配上免費音效，讓該響的那一下剛好落在畫面上。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>SFX Kit</p><a class="open" href="https://github.com/wyzowl/sfx-kit">看原始碼</a>
+        <p class="what">320 個音效，每個都標好該對準哪一刻</p>
+        <p class="facts"><span><b>★ 700</b> GitHub 星</span><span>CC0-1.0：可免費商用，不必標作者</span></p>
+        <p class="src">wyzowl/sfx-kit（星數 2026-12-22 查）</p>
+        <p class="also">搭配：<a href="https://github.com/Vanilagy/mediabunny">mediabunny</a>（在瀏覽器裡拆開、重組影片）</p>
+        <p class="why"><b>新在哪</b>10/19 公開 1.0.0：320 個音效都附「該對準哪一刻」的資料（2026-10-19）</p>
+      </aside>
+      <!-- subject:end -->
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：無聲影片配音台">
+  <div class="demo-stage" id="sx-app">
+    <p class="demo-name">無聲影片配音台</p>
+    <p class="demo-pitch">給自己做產品示範影片的人：找出畫面變化，配好音效，下載影片。</p>
+    <div class="demo-drop" id="sx-drop"><div class="demo-row">
+      <span class="demo-btn go demo-file"><span>選自己的影片</span><input type="file" id="sx-file" accept="video/*,.mp4,.mov,.webm,.mkv" aria-label="選自己的影片"></span>
+      <button type="button" class="demo-btn" id="sx-sample">用範例影片</button>
+      <p id="sx-src">可以拖進來。影片留在瀏覽器裡，不會上傳</p>
+    </div></div>
+    <p id="sx-status" role="status">載入音效清單…</p>
+    <div id="sx-work" hidden>
+      <div class="demo-cols">
+        <div>
+          <video id="sx-video" playsinline preload="auto"></video>
+          <div class="demo-row" style="margin-top:8px"><button type="button" class="demo-btn play" id="sx-play" disabled>播放</button><button type="button" class="demo-btn" id="sx-add" disabled>在目前位置加音效</button></div>
+        </div>
+        <div class="demo-edit">
+          <p id="sx-none">時間軸上還沒有音效。點時間軸移到想要的位置，再按「在目前位置加音效」。</p>
+          <div id="sx-edit" hidden>
+            <p id="sx-when">0:00.00</p>
+            <p id="sx-why"></p>
+            <div class="demo-pick"><label>種類<select id="sx-cat"></select></label><label>音效<select id="sx-sound"></select></label></div>
+            <div class="demo-row"><button type="button" class="demo-small" id="sx-hear">試聽</button><button type="button" class="demo-small" id="sx-early">早一格畫面</button><button type="button" class="demo-small" id="sx-late">晚一格畫面</button><button type="button" class="demo-small" id="sx-del">刪除</button></div>
+            <label class="demo-vol">音量<input type="range" id="sx-db" min="-18" max="6" step="1" value="0"><span id="sx-dbv">原音量</span></label>
+            <p id="sx-lead"></p>
+          </div>
+        </div>
+        <div class="demo-time">
+          <canvas id="sx-line" role="img" aria-label="時間軸：上半是畫面變化量，下半是每個音效的波形；可以拖動"></canvas>
+          <p class="demo-hint">山形＝畫面變了多少。直線＝要對準的時刻，<span style="white-space:nowrap"><i></i>黃色＝提早播的那一段</span>。左右拖可以移動。</p>
+          <label class="demo-sens">靈敏度<span>少一點</span><input type="range" id="sx-sens" min="0.25" max="4" step="0.25" value="1"><span>多一點</span></label>
+          <div id="sx-list" role="group" aria-label="音效清單"></div>
+        </div>
+          <div class="demo-opts">
+            <label><input type="checkbox" id="sx-align" checked>對準該響的那一刻（關掉＝從開頭直接放）</label>
+            <label id="sx-voicebox" hidden><input type="checkbox" id="sx-voice">影片有旁白，音效壓低</label>
+          </div>
+      </div>
+      <div class="demo-row demo-take"><button type="button" class="demo-btn go" id="sx-mp4" disabled>下載配好音效的影片</button><button type="button" class="demo-btn" id="sx-wav" disabled>只要聲音檔</button><button type="button" class="demo-btn" id="sx-csv" disabled>時間表</button></div>
+      <p id="sx-done" role="status"></p>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b>背景音樂、辨認畫面內容、變速貼合動作長度、雲端存檔。</p>
+  </div>
+</section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>音效放得準，靠的是一個數字</h2>
+  <p>自己錄產品示範影片的人，常要在剪輯時一個一個手動補點擊聲，<a href="https://github.com/webadderallorg/Recordly/issues/443">很花時間</a>。難的不是找音效，是對時間：很多音檔不是一開頭就該碰到畫面。</p>
+  <p>SFX Kit 替 320 個音效都量好了<dfn>對點</dfn><span class="gloss">（音檔裡第幾秒該碰到畫面）</span>。原型只要做一個減法：開始播的時間＝畫面變化的時刻－對點。呼嘯類的對點是最響處；打字、滑動則是動作開始的那一刻。</p>
+  <figure class="place"><svg viewBox="0 0 360 292" role="img" aria-label="同一個倒吸呼嘯：從音檔開頭直接放，最響處晚 0.68 秒；提早 0.68 秒播，最響處正好落在換畫面的時候">
+<rect class="pic-a" x="4" y="4" width="176" height="28"/><rect class="pic-b" x="180" y="4" width="176" height="28"/><text class="f-t" x="92" y="24" text-anchor="middle">前一個畫面</text><text class="f-t on" x="268" y="24" text-anchor="middle">後一個畫面</text>
+<text class="f-l" x="4" y="62">從開頭直接放</text><rect class="w-late" x="180.0" y="92.5" width="4.9" height="3.0"/><rect class="w-late" x="186.2" y="92.5" width="4.9" height="3.0"/><rect class="w-late" x="192.3" y="92.5" width="4.9" height="3.0"/><rect class="w-late" x="198.4" y="92.5" width="4.9" height="3.0"/><rect class="w-late" x="204.6" y="92.5" width="4.9" height="3.0"/><rect class="w-late" x="210.8" y="92.5" width="4.9" height="3.0"/><rect class="w-late" x="216.9" y="92.5" width="4.9" height="3.0"/><rect class="w-late" x="223.1" y="92.5" width="4.9" height="3.0"/><rect class="w-late" x="229.2" y="92.5" width="4.9" height="3.0"/><rect class="w-late" x="235.3" y="91.2" width="4.9" height="5.6"/><rect class="w-late" x="241.5" y="91.2" width="4.9" height="5.6"/><rect class="w-late" x="247.6" y="91.2" width="4.9" height="5.6"/><rect class="w-late" x="253.8" y="91.2" width="4.9" height="5.6"/><rect class="w-late" x="259.9" y="91.2" width="4.9" height="5.6"/><rect class="w-late" x="266.1" y="88.4" width="4.9" height="11.1"/><rect class="w-late" x="272.2" y="85.7" width="4.9" height="16.7"/><rect class="w-late" x="278.4" y="85.7" width="4.9" height="16.7"/><rect class="w-late" x="284.6" y="82.9" width="4.9" height="22.2"/><rect class="w-late" x="290.7" y="80.1" width="4.9" height="27.8"/><rect class="w-late" x="296.9" y="74.6" width="4.9" height="38.9"/><rect class="w-late" x="303.0" y="74.6" width="4.9" height="38.9"/><rect class="w-late" x="309.1" y="74.6" width="4.9" height="38.9"/><rect class="w-late" x="315.3" y="69.0" width="4.9" height="50.0"/><rect class="w-late" x="321.4" y="91.2" width="4.9" height="5.6"/><rect class="w-late" x="327.6" y="92.5" width="4.9" height="3.0"/><rect class="w-late" x="333.8" y="92.5" width="4.9" height="3.0"/><rect class="w-late" x="339.9" y="92.5" width="4.9" height="3.0"/><rect class="w-late" x="346.0" y="92.5" width="4.9" height="3.0"/><path class="dim" d="M180 128H316M180 122v12M316 122v12"/><text class="f-late" x="188" y="152">最響處晚 0.68 秒</text>
+<text class="f-l" x="4" y="196">照對點提早放</text><rect class="w-lead" x="44.2" y="228.5" width="4.9" height="3.0"/><rect class="w-lead" x="50.3" y="228.5" width="4.9" height="3.0"/><rect class="w-lead" x="56.5" y="228.5" width="4.9" height="3.0"/><rect class="w-lead" x="62.6" y="228.5" width="4.9" height="3.0"/><rect class="w-lead" x="68.8" y="228.5" width="4.9" height="3.0"/><rect class="w-lead" x="74.9" y="228.5" width="4.9" height="3.0"/><rect class="w-lead" x="81.1" y="228.5" width="4.9" height="3.0"/><rect class="w-lead" x="87.2" y="228.5" width="4.9" height="3.0"/><rect class="w-lead" x="93.4" y="228.5" width="4.9" height="3.0"/><rect class="w-lead" x="99.5" y="227.2" width="4.9" height="5.6"/><rect class="w-lead" x="105.7" y="227.2" width="4.9" height="5.6"/><rect class="w-lead" x="111.8" y="227.2" width="4.9" height="5.6"/><rect class="w-lead" x="118.0" y="227.2" width="4.9" height="5.6"/><rect class="w-lead" x="124.1" y="227.2" width="4.9" height="5.6"/><rect class="w-lead" x="130.3" y="224.4" width="4.9" height="11.1"/><rect class="w-lead" x="136.4" y="221.7" width="4.9" height="16.7"/><rect class="w-lead" x="142.6" y="221.7" width="4.9" height="16.7"/><rect class="w-lead" x="148.8" y="218.9" width="4.9" height="22.2"/><rect class="w-lead" x="154.9" y="216.1" width="4.9" height="27.8"/><rect class="w-lead" x="161.0" y="210.6" width="4.9" height="38.9"/><rect class="w-lead" x="167.2" y="210.6" width="4.9" height="38.9"/><rect class="w-lead" x="173.3" y="210.6" width="4.9" height="38.9"/><rect class="w-after" x="179.5" y="205.0" width="4.9" height="50.0"/><rect class="w-after" x="185.6" y="227.2" width="4.9" height="5.6"/><rect class="w-after" x="191.8" y="228.5" width="4.9" height="3.0"/><rect class="w-after" x="197.9" y="228.5" width="4.9" height="3.0"/><rect class="w-after" x="204.1" y="228.5" width="4.9" height="3.0"/><rect class="w-after" x="210.2" y="228.5" width="4.9" height="3.0"/><text class="f-ok" x="188" y="280">最響處剛好</text>
+<path class="cut" d="M180 0V288"/></svg>
+    <figcaption>同一個「倒吸呼嘯」放在換畫面的地方。從音檔開頭直接放會晚 0.68 秒，提早播才會剛好。在上面的原型關掉「對準該響的那一刻」，可以聽到差別。</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>實測：哪些音要對，哪些變化抓得到</h2>
+  <div class="finding"><figure><div class="late"><span>倒吸呼嘯</span><span class="t"><i class="bad" style="width:97.3%"></i></span><span class="v">0.68 秒</span><span>標誌片頭</span><span class="t"><i class="bad" style="width:77.6%"></i></span><span class="v">0.54 秒</span><span>上升下降</span><span class="t"><i class="bad" style="width:75.1%"></i></span><span class="v">0.53 秒</span><span>呼嘯</span><span class="t"><i class="bad" style="width:29.9%"></i></span><span class="v">0.21 秒</span><span>咻與拉鍊</span><span class="t"><i class="bad" style="width:10.9%"></i></span><span class="v">0.08 秒</span><span>按鈕開關</span><span class="t"><i class="good" style="width:1.4%"></i></span><span class="v">0.01 秒</span><span>啵</span><span class="t"><i class="good" style="width:1.6%"></i></span><span class="v">0.01 秒</span><span>鍵盤</span><span class="t"><i class="good" style="width:1.3%"></i></span><span class="v">0.01 秒</span></div>
+    <figcaption>每一類把對點從小排到大，取正中間的值；28 類中取 8 類。對點是作者標的；我們另外量了呼嘯、撞擊這類「最響就是對點」的 39 個音，36 個相差不到 0.01 秒。</figcaption>
+  </figure><div><h3>320 個音效有 <span class="nb">85 個，</span><wbr>直接放會晚<wbr>超過一格</h3><p>一格是影片的一張畫面，1/30 秒。按鈕聲、鍵盤聲幾乎怎麼放都行。呼嘯、上升音、片頭音不行。</p></div></div>
+  <div class="finding"><figure><div class="truth"><p>記帳 App（調整規則用）<b>9／10</b></p><div class="tl"><i class="hit" style="left:6.2%"></i><i class="hit" style="left:18.8%"></i><i class="hit" style="left:29.7%"></i><i class="hit" style="left:39.6%"></i><i class="hit" style="left:45.8%"></i><i class="hit" style="left:49.0%"></i><i class="hit" style="left:52.1%"></i><i class="miss" style="left:58.3%"></i><i class="hit" style="left:75.0%"></i><i class="hit" style="left:84.4%"></i><i class="extra" style="left:60.1%"></i></div><p>旅行 App（沒看過的）<b>9／9</b></p><div class="tl"><i class="hit" style="left:10.0%"></i><i class="hit" style="left:20.6%"></i><i class="hit" style="left:32.2%"></i><i class="hit" style="left:41.1%"></i><i class="hit" style="left:47.8%"></i><i class="hit" style="left:60.0%"></i><i class="hit" style="left:72.2%"></i><i class="hit" style="left:78.9%"></i><i class="hit" style="left:88.9%"></i></div><p>報表，加上顆粒雜訊（沒看過的）<b>6／8</b></p><div class="tl"><i class="hit" style="left:7.8%"></i><i class="hit" style="left:18.9%"></i><i class="hit" style="left:28.9%"></i><i class="miss" style="left:37.8%"></i><i class="hit" style="left:57.8%"></i><i class="miss" style="left:67.2%"></i><i class="hit" style="left:77.8%"></i><i class="hit" style="left:87.8%"></i><i class="extra" style="left:4.1%"></i><i class="extra" style="left:64.8%"></i></div></div><p class="key"><span><i class="hit"></i>抓到</span><span><i class="miss"></i>漏掉或差太多</span><span><i class="extra"></i>多抓的</span></p>
+    <figcaption>三支影片都是我們自己畫的，所以知道每個變化的正確時間；誤差 0.1 秒內才算抓到。真實的螢幕錄影沒有測，結果可能較差。</figcaption>
+  </figure><div><h3>27 個畫面變化<wbr>抓到 <span class="nb">24 個，</span><wbr>漏的是<wbr>移動和長高</h3><p>突然出現的最準。慢慢長高的長條、淺色卡片在淺色底上滑走，會抓錯時間或漏掉。</p></div></div>
+</section>
+
+<section class="wrap" data-section="parts" id="parts">
+  <h2>換上聲音，畫質不變</h2>
+  <p>本集寫的偵測逐格比較畫面、找出時刻；SFX Kit 給音效和對點；mediabunny 在瀏覽器裡拆開影片、裝進聲音，畫面原樣搬過去。</p>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意</h2>
+  <ul class="gaps">
+    <li>原型只看得出「哪裡變了」，看不懂「變了什麼」。打勾和按鈕都會配成點擊聲，要自己換。</li>
+    <li>這些音效全是用程式合成的，不是錄音。</li>
+    <li>音效不是越多越好，建議只留 3 到 5 種。只在 Chrome 系列瀏覽器測過，沒測 Safari 和實體手機。</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>離真正的產品還差三件事</h2>
+  <ol class="gaps">
+    <li>知道使用者按了什麼：錄影時就記下滑鼠和鍵盤，比事後看畫面猜準得多。</li>
+    <li>音樂和音效一起放時，音樂要會自動變小聲。</li>
+    <li>一次處理很多支影片，並記住品牌慣用的那幾個音。</li>
+  </ol>
+  <h3 class="ideas-h">也可以拿它做</h3>
+  <div class="idea"><h3>錄影軟體的自動音效<span class="effort">一個月</span></h3><p>錄影時記下每次點擊和打字，匯出時直接配好音。已經有人向 Recordly 和 Cap 許願。</p></div>
+  <div class="idea"><h3>程式做影片的音效外掛<span class="effort">一個週末</span></h3><p>用程式產生的影片本來就知道每個動作的時間，不用偵測，直接查表配音。</p></div>
+  <div class="idea"><h3>品牌音效包<span class="effort">一個週末</span></h3><p>挑出 5 個音、調成同一種個性，團隊每支影片聽起來都一樣。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>對點、偵測、輸出影片三項量測，附腳本與原始輸出</span></summary><div class="body">
+    <p>2026-12-22 在雲端工作區（2 核、無顯示卡）用 Chromium 實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-021-sfx-kit/lab">lab/ 資料夾</a>，用法在 lab/README.md。</p>
+    <ul>
+      <li>版本：SFX Kit 1.0.0（2026-10-20 的最新版本）、mediabunny 1.66.8、@mediabunny/aac-encoder 1.66.8、esbuild 0.28.2。</li>
+      <li>對點（<code>lab/out/sync.json</code>）：320 個音裡，對點晚於 1/30 秒的 85 個、晚於 0.1 秒的 53 個、晚於 0.5 秒的 21 個，最長 3.98 秒（4 秒的上升音）。</li>
+      <li>自己量最響的位置（5 毫秒視窗的能量）跟作者標的最響位置比：差距中位數 5 毫秒，255 個在 10 毫秒內，269 個在 1/30 秒內。其餘多半是連續聲，有好幾個差不多響的地方。</li>
+      <li>偵測（<code>lab/out/measure.json</code>）：A 9／10、B 9／9、C 6／8；抓到的最多差 43 毫秒。規則只用 A 調整，B、C 沒有拿來調。圖上算錯的 3 個：A 的長條晚 0.17 秒才抓到；C 的卡片抓在開始滑的那一刻，比標準答案早 0.22 秒；C 的折線完全漏掉。C 另外多抓了一個打字。「抓到」只算時間：7 次換畫面裡有 2 次（B 的 0.9 秒、C 的 2.6 秒）被當成有東西出現，配了啵聲。</li>
+      <li>輸出：三支影片共 828 個畫面封包，輸出前後逐一比對，全部相同。MP4 解出來的聲音跟混音原檔比，偏移 0 毫秒。範例影片約半秒匯出，找時刻約 2.5 秒（三支同時跑，各一次）。</li>
+      <li>這台 Chromium 沒有內建 AAC 編碼，所以用 mediabunny 附的 FFmpeg 編碼器（1.1 MB，按下載時才載入）。</li>
+      <li>音效檔從 24 位元 WAV 轉成 16 位元 FLAC，67 MB 變 14 MB，用到哪個才下載哪個。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>不用原型，自己用 ffmpeg 對準一個音效（實測過）</span></summary><div class="body">
+    <div class="codehead"><span>在影片第 1.8 秒換畫面的地方配一個倒吸呼嘯</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">git clone --depth 1 https://github.com/wyzowl/sfx-kit
+S=reverse-whoosh-medium-soft
+AT=$(python3 -c "import json;print(next(s['sync']['at'] for s in json.load(open('sfx-kit/sounds.json'))['sounds'] if s['id']=='$S'))")
+MS=$(python3 -c "print(round((1.8-$AT)*1000))")
+ffmpeg -i demo.mp4 -i sfx-kit/sounds/reverse-whooshes/$S.wav \
+  -filter_complex "[1:a]adelay=$MS:all=1,apad[a]" \
+  -map 0:v -map "[a]" -c:v copy -c:a aac -shortest out.mp4</pre></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>音效 CC0 可商用；跟訂閱制音效庫、錄影軟體的差別</span></summary><div class="body">
+    <p><b>授權</b>：SFX Kit 是 CC0（讀過 LICENSE 原文），可以商用、可以改、不必標作者。mediabunny 是 MPL-2.0，可以商用，改了它的檔案要公開那些檔案。AAC 編碼器裡的 FFmpeg 是 LGPL 2.1 以上。</p>
+    <p><b>成熟度</b>：SFX Kit 由影片製作公司 Wyzowl 發布，只有兩次提交，發布後兩個月沒有更新。README 說明音效和產生音效的程式是用 Claude 做的，由 Wyzowl 逐一聽過；產生音效的程式沒有放進 repo。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>怎麼對時間</th><th>費用</th><th>停付之後</th></tr></thead><tbody>
+      <tr><td>SFX Kit＋本集原型</td><td>找變化、用對點自動對</td><td>免費</td><td>沒有這個問題</td></tr>
+      <tr><td>Epidemic Sound</td><td>自己在剪輯軟體裡拖</td><td>年付每月約 9.99 美元，月付更貴（第三方整理）</td><td>新影片不能再用</td></tr>
+      <tr><td>FocuSee 等錄影軟體</td><td>錄影時記下點擊，配點擊聲</td><td>付費，各網站寫的價格不一</td><td>本集沒查</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、沒選的構想、可以搭配的集數</span></summary><div class="body">
+    <p>原型怎麼決定的：查了 9 個來源（4 個讀了原文，5 個只看搜尋摘要），整理出三個需求、三個構想。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ul>
+      <li>沒選的構想：「音效對點表」（只查表、不碰影片）和「按鍵音效試聽台」（給做 App 介面的人挑按鈕聲）。</li>
+      <li>跨集組合：<a href="../ep-018-papercraft/">第 018 集 papercraft</a> 做的立體卡影片可以丟進來配音效；<a href="../ep-017-tiny-voca/">第 017 集 tiny-voca</a> 做的旁白先放進影片，再勾「影片有旁白」。</li>
+      <li><a href="https://github.com/DominikScholz/walzer">Walzer</a>：用幾行程式寫背景音樂的新專案，可以替影片加配樂，這集沒接。Tidal Cycles 作者曾<a href="https://github.com/DominikScholz/walzer/issues/3">質疑部分程式的來源</a>，Walzer 作者移除那些程式後，issue 已在 2026-12-08 結案，現在是 MIT。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>12 筆，都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/wyzowl/sfx-kit">wyzowl/sfx-kit</a>：README、GUIDE、sounds.json、LICENSE（2026-12-22 讀）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:wyzowl/sfx-kit">GitHub API</a>：700 顆星、建立於 2026-10-19（2026-12-22 查）</li>
+    <li><a href="https://github.com/Vanilagy/mediabunny">Vanilagy/mediabunny</a>：7,675 顆星、MPL-2.0（2026-12-22 查）</li>
+    <li><a href="https://www.npmjs.com/package/@mediabunny/aac-encoder">@mediabunny/aac-encoder</a>：說明與 FFmpeg 授權（2026-12-22 讀套件內 README）</li>
+    <li><a href="https://github.com/webadderallorg/Recordly/issues/443">Recordly #443</a>：想要自動對準的點擊與打字聲（2026-05-08）</li>
+    <li><a href="https://github.com/siddharthvaddem/openscreen/issues/310">OpenScreen #310</a>：想在錄影裡加旁白與音樂（2026-04-03）</li>
+    <li><a href="https://github.com/CapSoftware/Cap/issues/527">Cap #527</a>：想要點擊聲（2025-05-09）</li>
+    <li><a href="https://github.com/CapSoftware/Cap/issues/2340">Cap #2340</a>：一條音軌只能放一個音檔（2026-09-23）</li>
+    <li><a href="https://www.clueso.io/cluebooks/making-tasteful-screen-recording-videos--using-sound-effects-sparingly">Clueso：音效要省著用</a>、<a href="https://screenpal.com/blog/creative-sound-effects">ScreenPal：選 3 到 5 種</a>（2026-12-22，搜尋摘要）</li>
+    <li><a href="https://recurdash.com/subscription-pricing/epidemic-sound">Epidemic Sound 價格</a>（第三方整理，標示 2026-07-31 查核；2026-12-22，搜尋摘要）</li>
+    <li><a href="https://focusee.imobie.com/features/auto-zoom-and-cursor-animation.htm">FocuSee 游標設定</a>（2026-12-22，搜尋摘要）</li>
+    <li>配色：SlideHelper 精選配色第 124 組（<a href="https://slidehelper.com">slidehelper.com</a>）</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>021</i>開源探索誌｜SFX Kit</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-22。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script type="module" src="app/app.js"></script>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+</body>
+</html>

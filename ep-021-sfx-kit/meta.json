@@ -1,0 +1,284 @@
+{
+ "no": 21,
+ "id": "ep-021",
+ "slug": "ep-021-sfx-kit",
+ "date": "2026-12-22",
+ "title": "無聲的示範影片，自動配上對準的音效（SFX Kit）",
+ "oneliner": "放進無聲的產品示範影片，瀏覽器找出畫面變化的時刻，配上免費音效並對準該響的那一刻，下載配好的影片。",
+ "domain": "多媒體",
+ "format": "組合技",
+ "tier": "新星",
+ "lens": "商業潛力",
+ "resources": [
+  {
+   "name": "wyzowl/sfx-kit",
+   "url": "https://github.com/wyzowl/sfx-kit",
+   "license": "CC0-1.0",
+   "stars": "700（2026-12-22）",
+   "lang": "音效與 JSON 資料",
+   "role": "main",
+   "title": "SFX Kit",
+   "what": "320 個音效，每個都標好該對準哪一刻",
+   "commercial": "可免費商用，不必標作者"
+  },
+  {
+   "name": "Vanilagy/mediabunny",
+   "url": "https://github.com/Vanilagy/mediabunny",
+   "license": "MPL-2.0",
+   "stars": "7.7k（2026-12-22）",
+   "lang": "TypeScript",
+   "role": "support",
+   "title": "mediabunny",
+   "what": "在瀏覽器裡拆開、重組影片",
+   "commercial": "可商用"
+  }
+ ],
+ "demo": "無聲影片配音台：放進影片，自動找出畫面變化並配好音效，在時間軸上試聽、換音、拖動，下載 MP4、音軌或時間表。",
+ "highlights": [
+  "320 個音效有 85 個，檔頭直接對上去會晚超過一格畫面，倒吸呼嘯類的中位數晚 0.68 秒",
+  "三支測試影片的 27 個畫面變化抓到 24 個，漏的是移動和長高",
+  "輸出時畫面不重新壓縮：828 個畫面封包前後完全相同，聲音偏移 0 毫秒"
+ ],
+ "tags": [
+  "音效",
+  "影片",
+  "瀏覽器",
+  "CC0",
+  "產品示範",
+  "剪輯"
+ ],
+ "ideas": [
+  {
+   "title": "錄影軟體的自動音效",
+   "pitch": "錄影時記下每次點擊和打字的時間，匯出時用 SFX Kit 的對點直接配好音，不必事後看畫面猜。",
+   "effort": "一個月",
+   "value": "當成 macOS 錄影工具的付費功能；Recordly 與 Cap 的使用者都許過願"
+  },
+  {
+   "title": "程式做影片的音效外掛",
+   "pitch": "用 Remotion 這類程式產生的影片本來就知道每個動作的時間，外掛讀動作清單、查表配音。",
+   "effort": "一個週末",
+   "value": "開源外掛帶流量，品牌音效包與批次輸出收費"
+  },
+  {
+   "title": "品牌音效包",
+   "pitch": "從 320 個音挑出 5 個、調成同一種個性，附使用時機說明，團隊每支影片聽起來都一樣。",
+   "effort": "一個週末",
+   "value": "一次性費用，賣給常出產品影片的 SaaS 團隊"
+  }
+ ],
+ "sources": [
+  "https://github.com/wyzowl/sfx-kit",
+  "https://api.github.com/search/repositories?q=repo:wyzowl/sfx-kit",
+  "https://github.com/wyzowl/sfx-kit/blob/main/GUIDE.md",
+  "https://github.com/Vanilagy/mediabunny",
+  "https://www.npmjs.com/package/@mediabunny/aac-encoder",
+  "https://github.com/webadderallorg/Recordly/issues/443",
+  "https://github.com/siddharthvaddem/openscreen/issues/310",
+  "https://github.com/CapSoftware/Cap/issues/527",
+  "https://github.com/CapSoftware/Cap/issues/2340",
+  "https://recurdash.com/subscription-pricing/epidemic-sound",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "DominikScholz/walzer",
+   "url": "https://github.com/DominikScholz/walzer",
+   "domain": "多媒體",
+   "why": "用幾行 JavaScript 寫歌、WASM 播放（MIT，997★，2026-12-07 建立）；授權爭議（issue #3）已在 12/8 移除相關程式後結案"
+  },
+  {
+   "name": "ybouane/flashraw",
+   "url": "https://github.com/ybouane/flashraw",
+   "domain": "多媒體",
+   "why": "Rust 相機 RAW 解碼，有 WASM（MIT／Apache-2.0，145★，2026-10-02 建立），可做瀏覽器 RAW 轉檔"
+  },
+  {
+   "name": "gregbell/unlab",
+   "url": "https://github.com/gregbell/unlab",
+   "domain": "隱私・安全・網路",
+   "why": "整個 Linux 網路實驗室跑在瀏覽器分頁（MIT，185★，2026-11-22 建立）"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 022 集：地圖、開放資料或自架服務，挑一個最近兩個月的全球新專案，做成能帶走結果的原型",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 124,
+  "accent": 2,
+  "stage": 1,
+  "colors": [
+   "#26547c",
+   "#ef476f",
+   "#ffd166",
+   "#06d6a0",
+   "#8b7097"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "音量表的顏色：深藍是機器面板與波形，綠＝準時、黃＝提早、桃紅＝指針與現在選的那個",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "最強的是丟進影片就聽得到成品，時間軸就是說明圖，原型佔第一屏"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-10-19",
+  "evidence": "https://api.github.com/search/repositories?q=repo:wyzowl/sfx-kit",
+  "why": "10/19 公開 1.0.0：320 個音效都附「該對準哪一刻」的資料",
+  "version": "1.0.0"
+ },
+ "prototype": {
+  "name": "無聲影片配音台",
+  "pitch": "給自己做產品示範影片的人：找出畫面變化，配好音效，下載影片",
+  "who": "用螢幕錄影做產品示範、教學的獨立開發者與小團隊（調查：Recordly、OpenScreen、Cap 的使用者）",
+  "job": "讓無聲的示範影片有對準畫面的音效，不必開剪輯軟體一個一個拖",
+  "flow": [
+   "輸入：放進自己的影片（MP4、MOV、WebM），或用範例影片",
+   "結果：自動找出畫面變化、各配一個音效；時間軸上試聽、換音、拖動、刪除",
+   "帶走：下載配好音效的影片，或只要聲音檔（WAV）、時間表（CSV）"
+  ],
+  "output": [
+   "download"
+  ],
+  "notDone": [
+   "背景音樂",
+   "辨認畫面內容",
+   "變速貼合動作長度",
+   "雲端存檔"
+  ],
+  "gaps": [
+   "不知道使用者按了什麼：錄影時就要記下滑鼠和鍵盤",
+   "沒有背景音樂，也不會在音效響起時自動變小聲",
+   "一次只處理一支，記不住品牌慣用的音"
+  ],
+  "why": "最多來源指向同一件事：補音效要手動對時間。SFX Kit 剛好附了對點，瀏覽器又能不重新壓縮就換音軌，整個流程走得完。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/webadderallorg/Recordly/issues/443",
+    "date": "2026-05-08",
+    "title": "Recordly #443 Auto-add synced click & typing sound effects",
+    "signal": "錄影做教學的人手動補點擊、打字聲很花時間，想要自動、對準到格、匯出時直接配好"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/siddharthvaddem/openscreen/issues/310",
+    "date": "2026-04-03",
+    "title": "OpenScreen #310 Add sound options",
+    "signal": "想加旁白、音樂（不是音效），不想為了聲音再開另一個剪輯軟體；issue 已關閉"
+   },
+   {
+    "id": "E3",
+    "type": "issue",
+    "url": "https://github.com/CapSoftware/Cap/issues/527",
+    "date": "2025-05-09",
+    "title": "Cap #527 Add click sound",
+    "signal": "使用者只要求一件事：滑鼠點擊時配點擊聲"
+   },
+   {
+    "id": "E4",
+    "type": "issue",
+    "url": "https://github.com/CapSoftware/Cap/issues/2340",
+    "date": "2026-09-23",
+    "title": "Cap #2340 Multiple audio clips per audio track",
+    "signal": "一條音軌只能放一個音檔，影片裡要放幾個短音效就很難用"
+   },
+   {
+    "id": "E5",
+    "type": "forum",
+    "url": "https://community.adobe.com/t5/premiere-pro-discussions/can-i-auto-add-a-sound-effect-between-all-clips-like-adding-a-video-transition-between-all-clips/td-p/14378922",
+    "date": "2024-01-01",
+    "title": "Adobe 論壇：Can I auto-add a sound effect between all clips（搜尋摘要）",
+    "signal": "專業剪輯軟體的使用者也想在每個切換處自動放音效；得到的回答是要手動"
+   },
+   {
+    "id": "E6",
+    "type": "article",
+    "url": "https://davinciresolve21.com/blog/how-to-add-whoosh-effects-in-davinci-resolve",
+    "date": "2026-12-22",
+    "title": "How to Add Whoosh Effects in DaVinci Resolve 21（搜尋摘要）",
+    "signal": "教學要人放大波形、把最響處對到畫面，不能只看檔案的左邊緣"
+   },
+   {
+    "id": "E7",
+    "type": "article",
+    "url": "https://www.clueso.io/cluebooks/making-tasteful-screen-recording-videos--using-sound-effects-sparingly",
+    "date": "2026-12-22",
+    "title": "Clueso：Using sound effects sparingly（搜尋摘要）",
+    "signal": "螢幕錄影的音效少即是多，不要每次點擊都配音：要能快速刪掉建議"
+   },
+   {
+    "id": "E8",
+    "type": "competitor",
+    "url": "https://recurdash.com/subscription-pricing/epidemic-sound",
+    "date": "2026-07-31",
+    "title": "Epidemic Sound 價格整理（第三方，搜尋摘要）",
+    "signal": "訂閱制音效庫年付每月約 9.99 美元；停訂後新影片不能再用，對時間仍要自己來"
+   },
+   {
+    "id": "E9",
+    "type": "competitor",
+    "url": "https://focusee.imobie.com/features/auto-zoom-and-cursor-animation.htm",
+    "date": "2026-12-22",
+    "title": "FocuSee 游標設定（搜尋摘要）",
+    "signal": "付費錄影軟體已有點擊聲，但只有用它錄的影片能用，既有影片幫不上"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "無聲影片配音台",
+    "pitch": "給自己做產品示範影片的人：找出畫面變化，配好音效，下載影片",
+    "evidence": [
+     "E1",
+     "E4",
+     "E5",
+     "E6"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 4,
+     "wow": 5
+    },
+    "picked": true
+   },
+   {
+    "name": "音效對點表",
+    "pitch": "給剪輯師：輸入時刻，查出每個音效該從哪裡開始放",
+    "evidence": [
+     "E5",
+     "E6"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 5,
+     "wow": 2
+    },
+    "picked": false
+   },
+   {
+    "name": "按鍵音效試聽台",
+    "pitch": "給做 App 介面的人：在假介面上試按鈕聲，打包帶走",
+    "evidence": [
+     "E3",
+     "E7"
+    ],
+    "score": {
+     "need": 2,
+     "feasible": 5,
+     "wow": 3
+    },
+    "picked": false
+   }
+  ]
+ }
+}

@@ -1267,5 +1267,69 @@
   "lab": "ep-020-edge-search/lab",
   "thumb": "ep-020-edge-search/og.jpg",
   "createdAt": "2026-12-21T07:53:04+08:00"
+ },
+ {
+  "no": 21,
+  "id": "ep-021",
+  "date": "2026-12-22",
+  "title": "無聲的示範影片，自動配上對準的音效（SFX Kit）",
+  "oneliner": "放進無聲的產品示範影片，瀏覽器找出畫面變化的時刻，配上免費音效並對準該響的那一刻，下載配好的影片。",
+  "domain": "多媒體",
+  "format": "組合技",
+  "tier": "新星",
+  "lens": "商業潛力",
+  "resources": [
+   {
+    "name": "wyzowl/sfx-kit",
+    "url": "https://github.com/wyzowl/sfx-kit",
+    "license": "CC0-1.0",
+    "stars": "700（2026-12-22）",
+    "lang": "音效與 JSON 資料",
+    "role": "main",
+    "title": "SFX Kit",
+    "what": "320 個音效，每個都標好該對準哪一刻",
+    "commercial": "可免費商用，不必標作者"
+   },
+   {
+    "name": "Vanilagy/mediabunny",
+    "url": "https://github.com/Vanilagy/mediabunny",
+    "license": "MPL-2.0",
+    "stars": "7.7k（2026-12-22）",
+    "lang": "TypeScript",
+    "role": "support",
+    "title": "mediabunny",
+    "what": "在瀏覽器裡拆開、重組影片",
+    "commercial": "可商用"
+   }
+  ],
+  "demo": "無聲影片配音台：放進影片，自動找出畫面變化並配好音效，在時間軸上試聽、換音、拖動，下載 MP4、音軌或時間表。",
+  "highlights": [
+   "320 個音效有 85 個，檔頭直接對上去會晚超過一格畫面，倒吸呼嘯類的中位數晚 0.68 秒",
+   "三支測試影片的 27 個畫面變化抓到 24 個，漏的是移動和長高",
+   "輸出時畫面不重新壓縮：828 個畫面封包前後完全相同，聲音偏移 0 毫秒"
+  ],
+  "tags": [
+   "音效",
+   "影片",
+   "瀏覽器",
+   "CC0",
+   "產品示範",
+   "剪輯"
+  ],
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-10-19",
+   "evidence": "https://api.github.com/search/repositories?q=repo:wyzowl/sfx-kit",
+   "why": "10/19 公開 1.0.0：320 個音效都附「該對準哪一刻」的資料",
+   "version": "1.0.0"
+  },
+  "prototype": {
+   "name": "無聲影片配音台",
+   "pitch": "給自己做產品示範影片的人：找出畫面變化，配好音效，下載影片"
+  },
+  "path": "ep-021-sfx-kit/",
+  "lab": "ep-021-sfx-kit/lab",
+  "thumb": "ep-021-sfx-kit/og.jpg",
+  "createdAt": "2026-12-22T07:44:08+08:00"
  }
 ]

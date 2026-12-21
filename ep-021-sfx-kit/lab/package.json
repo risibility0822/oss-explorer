@@ -1,0 +1,12 @@
+{
+ "name": "ep-021-lab",
+ "private": true,
+ "dependencies": {
+  "mediabunny": "1.66.8",
+  "@mediabunny/aac-encoder": "1.66.8"
+ },
+ "devDependencies": {
+  "esbuild": "0.28.2",
+  "playwright": "1.63.0"
+ }
+}
