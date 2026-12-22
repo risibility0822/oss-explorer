@@ -70,3 +70,5 @@
 - 2026-12-21：瀏覽器搜尋框邊打邊搜時預設會自動補完最後一個詞（prefix），所以『黑盒』在照詞切也能補成『黑盒子』找到；要展示照詞切漏抓，挑補完也救不回的片段（例如『覽器』）。手機版用 display:contents＋order 重排兩欄時，子元素要加 min-width:0，不然橫捲的按鈕列會把整頁撐到 2000px 寬。
 - 2026-12-22：配音效類 Demo：不要拿最響處當對點，SFX Kit 的 sync.at 才是；canvas 讀 CSS 變數時 light-dark() 不會解析，要先設到元素的 color 再讀 getComputedStyle。mediabunny 用 EncodedPacketSink＋EncodedVideoPacketSource 可以只換音軌、畫面封包原樣搬；headless Chromium 沒有 AAC 編碼，@mediabunny/aac-encoder 用 esbuild --splitting 延後載入就好，偏移實測 0 毫秒。
 - 2026-12-22：引用授權或爭議 issue 前先查 state 與 closed_at（Walzer #3 早已結案，差點寫成未解決）。lab/node_modules 用符號連結時 .gitignore 的 node_modules/ 擋不到，打包完要刪掉。Demo 停在指定影格要等 seeked 再算載入完成，不然截圖是空白。
+- 2026-12-23：npm 的 zigzag-embroidery/editor 是現成的繡花引擎（WASM 約 7 MB、gzip 2.9 MB），不必打包，module worker 直接 import 就能用；缺字會照繡 NO GLYPH 且不警告，要自己讀字型的 cmap 檢查。
+- 2026-12-23：量『最小可用尺寸』時要記真正的量（高就是高，不要取寬高較大值），並檢查警告是否隨尺寸忽有忽無；例子要跟原型自己的答案對得上。『找最小值』的按鈕調整後要重查整份名單，前面過關的可能又不過。
