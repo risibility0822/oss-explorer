@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #022｜名字繡成多大才不會糊，貼上名單就知道（ZigZag）</title>
+<meta name="description" content="貼一份名單，瀏覽器把每個名字變成繡花機讀得懂的檔案，太小會糊的先告訴你，再一次打包下載。">
+<meta property="og:title" content="開源探索誌 #022｜名字繡成多大才不會糊，貼上名單就知道（ZigZag）">
+<meta property="og:description" content="貼一份名單，瀏覽器把每個名字變成繡花機讀得懂的檔案，太小會糊的先告訴你，再一次打包下載。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-022-zigzag/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-022-zigzag/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 97 組：色1 #002e40、色2 #2a5769、色3 #bdcfc7、色4 #fabd4a、色5 #fa9600。重點色＝第 5 色、舞台＝第 3 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#a66200,#fa9600);
+  --accent-ink:light-dark(#955700,#fa9600);
+  --accent-soft:light-dark(#fce7d3,#3b2612);
+  --stage:light-dark(#e8efec,#252b28);
+  --pal-1:light-dark(#002e40,#4e788c);
+  --pal-1-ink:light-dark(#002e40,#6e99ae);
+  --pal-1-soft:light-dark(#dfeef6,#1e2e36);
+  --pal-1-mark:light-dark(#c9ebfc,#002e40);
+  --pal-2:light-dark(#2a5769,#4b798b);
+  --pal-2-ink:light-dark(#2a5769,#6b99ac);
+  --pal-2-soft:light-dark(#deeef6,#1d2e35);
+  --pal-2-mark:light-dark(#c7ebfb,#265365);
+  --pal-3:light-dark(#7c8c85,#bdcfc7);
+  --pal-3-ink:light-dark(#5c6c65,#bdcfc7);
+  --pal-3-soft:light-dark(#e6edea,#272d2a);
+  --pal-3-mark:light-dark(#dbe8e2,#42514b);
+  --pal-4:light-dark(#b37f00,#fabd4a);
+  --pal-4-ink:light-dark(#8a6100,#fabd4a);
+  --pal-4-soft:light-dark(#f8e9d2,#37290f);
+  --pal-4-mark:light-dark(#ffe0ad,#664700);
+  --pal-5:light-dark(#c67600,#fa9600);
+  --pal-5-ink:light-dark(#995900,#fa9600);
+  --pal-5-soft:light-dark(#fce7d3,#3b2612);
+  --pal-5-mark:light-dark(#ffdebf,#6e4108);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 工作服上的繡名：丹寧布、橘黃縫線、名牌、製作單、10 mm 比例尺。
+   COLOR:   SlideHelper 第 97 組＝牛仔褲：深藍是丹寧布，橘黃是縫線（也標現在選的名字），灰綠當工作桌。
+   TYPE:    系列字型不變；「字多大」直接用字的大小畫，不畫長條。
+   LAYOUT:  product（草稿 A 改）：左名單、右布面，下面是一片片名牌。唯一大膽的地方：布上的名字是真針跡，一針一針繡出來。
+   CHECKED: 沒有奶油底＋赤陶、沒有近黑底＋螢光、沒有側邊色條與漸層、沒有全大寫小標與「·」串字、沒有箭頭連結、沒有捲動進場動畫。 */
+#demo [hidden]{display:none!important}
+#demo{padding-top:24px;padding-bottom:8px}
+.demo-box{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding-top:20px;padding-bottom:20px;padding-left:22px;padding-right:22px}
+.demo-name{font-family:var(--head);font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.3;margin:0}
+.demo-pitch{margin:2px 0 12px;font-size:16px;max-width:none}
+.demo-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"in stage" "size list" "opt list" "take take";gap:14px 22px;align-items:start}
+.demo-in{grid-area:in}.demo-size{grid-area:size}.demo-see{grid-area:stage}.demo-tags{grid-area:list}.demo-opt{grid-area:opt}.demo-take{grid-area:take;border-top:1px solid var(--line);padding-top:14px}
+.demo-in label,.demo-size label,.demo-opt label{display:block;font-size:15px;font-weight:700}
+#nm-names{display:block;width:100%;height:214px;resize:vertical;border:1px solid var(--mute);border-radius:8px;background:var(--bg);line-height:1.6;padding-top:8px;padding-bottom:8px;padding-left:12px;padding-right:12px;margin-top:4px}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.demo-small{font-size:14px;color:var(--mute);margin:0;max-width:none}
+#nm-stage{display:block;width:100%;height:270px;border-radius:10px}
+#nm-info{font-size:15px;margin:0;flex:1 1 14em;max-width:none}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px;border-radius:10px;border:1px solid var(--pal-1-ink);background:var(--bg);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.demo-btn.go{background:var(--pal-1-ink);color:var(--bg)}
+.demo-btn.hot{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg)}
+.demo-btn:disabled{background:var(--bg);color:var(--mute);border-color:var(--line);cursor:not-allowed}
+#demo :focus-visible,.demo-file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+#nm-verdict{font-size:17px;font-weight:700;margin:0;max-width:none}
+#nm-verdict[data-k=bad],#nm-done[data-k=bad]{color:var(--risk)}
+.demo-say{margin-bottom:10px;min-height:44px}
+#nm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;max-height:430px;overflow-y:auto;padding:3px}
+#nm-list button{display:block;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding-top:6px;padding-bottom:8px;padding-left:6px;padding-right:6px;cursor:pointer}
+#nm-list button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+#nm-list canvas{display:block;width:100%;height:62px;border-radius:4px}
+#nm-list b{display:block;font-size:15px;line-height:1.4;margin-top:6px;padding-left:4px;overflow-wrap:anywhere}
+#nm-list small{display:block;font-size:13px;line-height:1.4;color:var(--mute);padding-left:4px}
+#nm-list [data-st=thin] small,#nm-list [data-st=no] small{color:var(--risk);font-weight:600}
+#nm-list [data-st=ok] small::before{content:"✓ "}#nm-list [data-st=thin] small::before{content:"△ "}#nm-list [data-st=no] small::before{content:"× "}
+.demo-opt{display:grid;gap:12px}
+.demo-opt select{display:block;width:100%;border:1px solid var(--mute);border-radius:8px;background:var(--bg);padding-left:8px;padding-right:8px;margin-top:2px;font-weight:400}
+.demo-size input[type=range]{display:block;width:100%;accent-color:var(--accent)}
+.demo-size label span,.demo-opt label span{font-weight:400;color:var(--mute);font-size:14px}
+#nm-threads{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#nm-threads button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px;cursor:pointer;padding-left:9px;padding-right:9px}
+#nm-threads button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#nm-threads i{width:18px;height:18px;border-radius:50%;border:1px solid var(--mute)}
+.demo-file{position:relative;overflow:hidden;font-size:15px;font-weight:600}
+.demo-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.demo-take select{border:1px solid var(--mute);border-radius:8px;background:var(--bg);padding-left:8px;padding-right:8px;max-width:100%}
+.demo-chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.demo-chk input{width:20px;height:20px;min-height:0;accent-color:var(--accent)}
+#nm-total{margin:0 0 8px}#nm-done{font-size:15px;font-weight:600;margin:8px 0 0;max-width:none}#nm-done:empty{display:none}
+.demo-todo{margin:12px 0 0;font-size:14px;color:var(--mute);max-width:none}
+@media(max-width:760px){.dek{margin-bottom:12px}.demo-box{padding-top:14px;padding-bottom:14px;padding-left:12px;padding-right:12px}.demo-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "size" "in" "list" "take" "opt";grid-template-rows:none}#nm-names{height:122px}#nm-stage{height:170px}#nm-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:290px}.demo-take .demo-btn.go{width:100%}}
+/* 圖：真針跡 */
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pics img,.steps img{display:block;width:100%;height:auto;border-radius:8px}
+.pics p,.steps p{font-size:15px;font-weight:700;margin:6px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr);gap:8px}}
+.sizes{--mm:5.4px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--pal-1);padding-bottom:10px}
+.sizes span{text-align:center}.sizes i{display:block;font-style:normal;font-weight:700;line-height:1.1;color:var(--pal-1-ink)}
+.sizes b{display:block;font-family:var(--disp);font-size:18px;font-weight:800;line-height:1.3}.sizes small{font-size:13px;color:var(--mute)}
+.sizes .en i{color:var(--accent-ink)}
+@media(max-width:600px){.sizes{--mm:3.6px;gap:6px}}
+.gaps{margin:0;padding-left:1.2em}.gaps li{margin:6px 0;max-width:62ch}
+.ideas-h{margin-top:28px;font-size:20px}
+.nb{white-space:nowrap}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">022</p><p class="meta">2026-12-23　<br>設計　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>名字繡成<wbr>多大<wbr>才不會糊，<wbr>貼上名單<wbr>就知道</h1>
+    <p class="dek">貼一份名單，每個名字各變成一個繡花機讀得懂的檔案；筆畫太細會糊的，下載前就告訴你。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>ZigZag</p><a class="open" href="https://github.com/simpsoka/zigzag">看原始碼</a>
+        <p class="what">把圖和文字變成繡花針跡的軟體</p>
+        <p class="facts"><span><b>★ 約 1,500</b> GitHub 星</span><span>Apache-2.0：可免費商用</span></p>
+        <p class="src">simpsoka/zigzag（星數 2026-12-23 查）</p>
+        <p class="also">搭配：<a href="https://github.com/justfont/open-huninn-font">粉圓體</a>（圓潤的開源中文字型）</p>
+        <p class="why"><b>新在哪</b>兩個月前才公開的新專案，已有瀏覽器版引擎（2026-10-30）</p>
+      </aside>
+      <!-- subject:end -->
+    
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：名單繡字機">
+  <div class="demo-box">
+    <p class="demo-name">名單繡字機</p>
+    <p class="demo-pitch">給要繡一整批名字的人：貼名單，看哪個會糊，打包下載繡花檔。</p>
+    <div class="demo-grid">
+      <div class="demo-in">
+        <label for="nm-names">名單</label>
+        <textarea id="nm-names" spellcheck="false" placeholder="一行一個名字"></textarea>
+        <div class="demo-row" style="margin-top:6px"><button type="button" class="demo-btn" id="nm-sample" data-boot disabled>載入範例</button><p class="demo-small" id="nm-count">一行一個，最多 100 個</p></div>
+        <p class="demo-small">名單留在你的瀏覽器裡，不會上傳。</p>
+      </div>
+      <div class="demo-see">
+        <canvas id="nm-stage" role="img" aria-label="目前選的名字，一針一針繡在布上"></canvas>
+        <div class="demo-row" style="margin-top:8px"><p id="nm-info">這裡會看到名字一針一針繡出來。</p><button type="button" class="demo-btn" id="nm-play" disabled>再繡一次</button></div>
+      </div>
+      <div class="demo-size"><label>字高<input type="range" id="nm-size" min="6" max="40" step="0.5" value="10"><span id="nm-sizev"></span></label></div>
+      <div class="demo-tags">
+        <div class="demo-row demo-say"><p id="nm-verdict" role="status">下載刺繡引擎和字型，約 6 MB…</p><button type="button" class="demo-btn hot" id="nm-fix" hidden>找出最小能繡的字高</button></div>
+        <div id="nm-list" role="group" aria-label="每個名字的繡片"></div>
+      </div>
+      <div class="demo-opt">
+        <div><label style="margin-bottom:0">線色</label><div id="nm-threads" role="group" aria-label="線色"></div></div>
+        <label>布料<select id="nm-fabric"><option value="standard">斜紋布、牛仔、布章</option><option value="light-woven">襯衫、薄棉布</option><option value="performance-knit">Polo 衫、運動布</option><option value="knit">針織、毛帽、刷毛</option><option value="pile">毛巾、絨毛</option><option value="structured-cap">硬挺帽子</option><option value="thin-cap">薄棉帽</option><option value="leather">皮革</option></select></label>
+        <label>繡框（夾布的框，選你有的）<select id="nm-hoop"><option value="100x100">100 × 100 mm</option><option value="180x130">180 × 130 mm</option><option value="260x160">260 × 160 mm</option></select></label>
+        <label>字型<select id="nm-font"></select></label>
+        <div class="demo-row"><span class="demo-btn demo-file"><span>用自己的字型檔</span><input type="file" id="nm-own" accept=".ttf,.otf,.ttc" aria-label="用自己的字型檔（TTF、OTF）" data-boot disabled></span><p class="demo-small" id="nm-fontmsg" role="status">TTF 或 OTF</p></div>
+        <label>機器速度（只用來估時間）<input type="range" id="nm-speed" min="300" max="1000" step="50" value="600" style="display:block;width:100%;accent-color:var(--accent)"><span id="nm-speedv">每分鐘 600 針</span></label>
+      </div>
+      <div class="demo-take">
+        <p class="demo-small" id="nm-total"></p>
+        <div class="demo-row">
+          <label class="demo-small">你的機器 <select id="nm-fmt"><option value="pes">Brother、Baby Lock（PES）</option><option value="dst">多數商用機（DST）</option><option value="jef">Janome、Elna（JEF）</option><option value="exp">Bernina、Melco（EXP）</option><option value="vp3">Husqvarna、Pfaff（VP3）</option></select></label>
+          <button type="button" class="demo-btn go" id="nm-zip" disabled>下載繡花檔（ZIP）</button>
+          <button type="button" class="demo-btn" id="nm-one" disabled>只下載這一個</button>
+        </div>
+        <div class="demo-row"><label class="demo-chk"><input type="checkbox" id="nm-plain">檔名只用編號（機器讀不到中文檔名時）</label></div>
+        <p id="nm-done" role="status"></p>
+      </div>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b>直接傳到繡花機、加圖案或外框、一框排多個名字、每個名字用不同顏色、帳號與雲端存檔。</p>
+  </div>
+</section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>繡花機看不懂字，只看得懂針要落在哪</h2>
+  <p>繡制服、球衣、聖誕襪，最煩的是同一件事重複三十遍。2019 年就有人在免費軟體 Ink/Stitch 許願：<a href="https://github.com/inkstitch/inkstitch/issues/552">餵一份檔案，吐出一批繡花檔</a>，2025 年才做出來。商用軟體 Wilcom 把名單功能當加購賣，<a href="https://sewingmachine.com/products/wilcom-advanced-team-names-add-on">經銷商標價 399 美元</a>。</p>
+  <p>ZigZag 把筆畫換算成幾百到幾千個落針點，檢查問題，寫成各牌機器的檔案。原型補上名單、試大小、檢查缺字和打包。</p>
+  <figure><div class="steps"><div><img src="fig-step1.webp" width="720" height="260" alt="一條細線從左走到右，右端開始出現左右來回的線" loading="lazy"><p>先走一條打底線</p></div><div><img src="fig-step2.webp" width="720" height="260" alt="右半邊已被左右來回的線蓋滿，左半邊還是細線" loading="lazy"><p>回頭左右來回，把它蓋住</p></div><div><img src="fig-step3.webp" width="720" height="260" alt="整個一字被線蓋滿" loading="lazy"><p>一筆完成，195 針</p></div></div>
+    <figcaption>一個「一」字的真實針跡。筆畫越細，來回的線越短；ZigZag 把 <span class="nb">1 mm</span> 當底線，更細就警告邊緣會毛。</figcaption></figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>中文名字要繡得比英文大</h2>
+  <div class="finding"><figure><div class="sizes"><span class="en"><i style="font-size:calc(8.5 * var(--mm))">A</i><b>8.5</b><small>大寫英文</small></span><span><i lang="zh-Hant" style="font-size:calc(10.8 * var(--mm))">王</i><b>10.8</b><small>4 劃</small></span><span><i lang="zh-Hant" style="font-size:calc(14.1 * var(--mm))">李</i><b>14.1</b><small>7 劃</small></span><span><i lang="zh-Hant" style="font-size:calc(14.8 * var(--mm))">蘇</i><b>14.8</b><small>20 劃</small></span><span><i lang="zh-Hant" style="font-size:calc(17.8 * var(--mm))">詹</i><b>17.8</b><small>13 劃</small></span></div>
+    <figcaption>每個字照「ZigZag 不再警告的最小字高」的比例畫，單位 mm。用粉圓體，50 個常見姓氏由我們自選，換字型結果會不同。原型是整個名字一起算，所以「詹子晴」會比單獨一個「詹」寬鬆。</figcaption></figure>
+  <div><h3>50 個姓氏要 <span class="nb">11 到 18 mm，</span><wbr>筆畫多<wbr>不一定要大</h3><p>「詹」13 劃，要 17.8 mm；「蘇」20 劃，14.8 mm 就夠。ZigZag 看的是有多少筆畫不到 1 mm 粗；筆畫多通常要大一點，例外也不少。</p></div></div>
+  <div class="finding"><figure><div class="pics"><div><img src="fig-small.webp" width="720" height="600" alt="小的詹字，言部的橫線擠成一團" loading="lazy"><p>高 11 mm</p></div><div><img src="fig-large.webp" width="720" height="600" alt="大的詹字，筆畫較粗，但言部的橫線仍然貼在一起" loading="lazy"><p>高 18 mm，不再警告</p></div></div>
+    <figcaption>兩張同比例。ZigZag 只抱怨筆畫太細，沒有提醒「言」的橫線黏在一起，要自己看圖。</figcaption></figure>
+  <div><h3>沒有警告，<wbr>不等於<wbr>一定好看</h3><p>「詹」放大到 18 mm，警告消失了，「言」的幾條橫線還是貼著。遇到這種字，再放大或換細一點的字型。</p></div></div>
+  <div class="finding"><figure><img src="fig-tofu.webp" width="720" height="600" alt="繡出來的是一個長方框，裡面直寫著 NO GLYPH" loading="lazy" style="display:block;width:100%;max-width:260px;height:auto;border-radius:8px">
+    <figcaption>輸入上面是「土」的吉，ZigZag 照樣排了 783 針，繡出 NO GLYPH（沒有這個字）。韓文、表情符號各試一個，也一樣。</figcaption></figure>
+  <div><h3>字型沒有的字，<wbr>會繡成<wbr>一個框</h3><p>ZigZag 沒有提醒缺字，所以原型會先查字型，把缺字的名字擋下來，不放進下載。</p></div></div>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意</h2>
+  <ul class="gaps">
+    <li>我們沒有繡花機，<b>沒有真的繡過</b>。圖是照針跡畫的，布的拉扯、線的鬆緊都沒算；整批開工前先試繡一個。</li>
+    <li>時間只算下針，實際會更久。只在 Chrome 類的瀏覽器測過，沒測 Safari。</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>離真正的產品還差三件事</h2>
+  <ol class="gaps">
+    <li>實繡校準：每種布、每種字型繡一輪，把 <span class="nb">1 mm</span> 換成真的量出來的底線。</li>
+    <li>一框排好幾個名字，少換幾次布。</li>
+    <li>名字搭配隊徽、外框，一起套版。</li>
+  </ol>
+  <h3 class="ideas-h">也可以拿它做</h3>
+  <div class="idea"><h3>繡字店的自助下單頁<span class="effort">一個月</span></h3><p>客人貼名單、當場看到哪個會糊、自己確認大小；店家收到的就是能上機的檔案。</p></div>
+  <div class="idea"><h3>適合刺繡的中文字型<span class="effort">一個月</span></h3><p>測出哪些字會糊，把那幾百個字的橫畫減細、拉開，做成繡字專用字型來賣。</p></div>
+  <div class="idea"><h3>電商的繡字預覽外掛<span class="effort">一個月</span></h3><p>買家打名字，馬上看到繡在布上的樣子，比印刷字預覽更接近成品。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>最小字高、跟官方程式比對、缺字、布料，附腳本與原始輸出</span></summary><div class="body">
+    <p>2026-12-23 在雲端工作區（4 核、無顯示卡）實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-022-zigzag/lab">lab/ 資料夾</a>，用法在 lab/README.md。</p>
+    <ul>
+      <li>版本：npm 套件 zigzag-embroidery 0.1.27（官方發行、未修改）、jf open 粉圓 2.1、pyembroidery 1.5.1。</li>
+      <li>最小字高（<code>lab/out/minsize_*.json</code>）：每個字從字級 4 開始，每次加 0.5，連續三級都沒有警告才算數，記第一級的高度。50 個姓氏最小「王」10.8 mm、中位數 13.6 mm、最大「詹」17.8 mm；16 mm 以下的有 47 個。筆畫數和最小字高的相關係數 0.72：有關係，但例外不少。高度量的是筆畫外框。大寫英文 26 個字母的中位數是 8.5 mm。</li>
+      <li>「翁」最特別：字級 11 就沒有警告，11.5 又有，12 沒有，12.5 又有，13 起才穩定。所以原型放大之後會把整份名單重查一次。</li>
+      <li>一整個名字會合起來算比例，所以名字的底線可能和單字不同。範例 8 個名字在字級 10 有 5 個被警告，字級 13 全部過關（<code>lab/out/cases.json</code>）。</li>
+      <li>跟官方 Linux 版 0.1.27 比對：瀏覽器版引擎在 Node 產生 5 個名字、5 種格式共 25 個檔案，逐位元組相同（<code>lab/out/parity.txt</code>）。pyembroidery 讀回，五種格式的針數與尺寸一致。</li>
+      <li>布料會改變針數：同樣的「鄭雅婷」字級 14，斜紋布 1,817 針，毛巾 2,159 針，皮革 1,540 針。</li>
+      <li>畫面上的線寬固定 0.4 mm、反光照線的方向算，是示意；落針位置是真的。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>用幾行 JavaScript 把一個名字變成 PES（實測過）</span></summary><div class="body">
+    <div class="codehead"><span>Node 18 以上；字型換成你自己的 TTF</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">npm init -y &amp;&amp; npm install zigzag-embroidery@0.1.27
+curl -LO https://raw.githubusercontent.com/justfont/open-huninn-font/master/font/jf-openhuninn-2.1.ttf
+cat &gt; name.mjs &lt;&lt;'EOF'
+import { readFileSync, writeFileSync } from "node:fs";
+import init, { Studio, add_font, font_families } from "zigzag-embroidery/editor";
+const wasm = "node_modules/zigzag-embroidery/editor/zigzag_editor_bg.wasm";
+await init({ module_or_path: readFileSync(wasm) });
+add_font(readFileSync("jf-openhuninn-2.1.ttf"));
+const s = new Studio();
+s.add_text("林小美", JSON.parse(font_families())[0], 14, "satin", "#feba35", 0, 0);
+console.log(JSON.parse(s.plan()).issues);   // 空的就是沒有警告
+writeFileSync("name.pes", s.export("pes"));
+EOF
+node name.mjs</pre></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>可以商用；跟 Ink/Stitch、Wilcom、Hatch 的差別</span></summary><div class="body">
+    <p><b>授權</b>：ZigZag 是 Apache-2.0（讀過 LICENSE 原文），可以商用、可以改，要保留授權與 NOTICE。粉圓體和 Dancing Script 是 SIL OFL 1.1，可以商用、不能單獨拿字型檔來賣。用自己的字型繡商品前，先看那套字型的授權。</p>
+    <p><b>成熟度</b>：repo 建立不到兩個月，已有 304 筆提交、20 個作者信箱（2026-12-22）。提交紀錄裡有 Claude、Codex，程式有 AI 參與。更新很快，介面可能會變，正式使用請鎖定版本。官方也有<a href="https://app.zigzag.diy">瀏覽器版編輯器</a>，單件設計用那個更完整。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>一次繡一批名字</th><th>中文</th><th>費用</th></tr></thead><tbody>
+      <tr><td>本集原型＋ZigZag</td><td>可以，會先擋太小和缺字的</td><td>用一般 TTF 字型</td><td>免費</td></tr>
+      <tr><td>Ink/Stitch</td><td>可以，從 Inkscape 另存成批次 ZIP</td><td>要先有它格式的繡字字型；<a href="https://github.com/inkstitch/inkstitch/issues/3813">漢字自動產生還在許願</a></td><td>免費（GPL-3.0）</td></tr>
+      <tr><td>Wilcom Team Names Advanced</td><td>可以，從 TXT、CSV 匯入</td><td>本集沒查</td><td>加購 399 美元，另需主程式（經銷商標價）</td></tr>
+      <tr><td>Hatch Digitizer 4</td><td>本集沒查</td><td>本集沒查</td><td>定價 1,199 美元（搜尋摘要）</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、沒選的構想、可以搭配的集數</span></summary><div class="body">
+    <p>原型怎麼決定的：查了 10 個來源（6 個用 API 讀了原文，4 個只看搜尋摘要），整理出三個需求、三個構想。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ul>
+      <li>ZigZag 的起點：作者 Kathy Korevec 約 300 美元的繡花機，進階功能要付訂閱費，<a href="https://itsfoss.com/news/zigzag-embroidery-software/">於是自己寫了一個</a>。</li>
+      <li>沒選的構想：「標誌試繡台」（上傳標誌看能不能繡）和「布章拼盤」（一框排多個布章）。</li>
+      <li>跨集組合：<a href="../ep-001-rembg/">第 001 集 rembg</a> 先把照片去背，再丟進 ZigZag 描成色塊，可以做成寵物布章（這條沒有實測）。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/simpsoka/zigzag">simpsoka/zigzag</a>：README、LICENSE、NOTICE、wasm/README、docs/stitch-limits（2026-12-23 讀）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:simpsoka/zigzag">GitHub API</a>：1,505 顆星、建立於 2026-10-30（2026-12-23 查）</li>
+    <li><a href="https://www.npmjs.com/package/zigzag-embroidery">zigzag-embroidery 0.1.27</a>（npm，2026-12-23 查）</li>
+    <li><a href="https://github.com/justfont/open-huninn-font">jf open 粉圓 2.1</a>：LICENSE（2026-12-23 讀）</li>
+    <li><a href="https://github.com/inkstitch/inkstitch/issues/552">Ink/Stitch #552</a>：想從一份檔案產生多個 DST（2019-10-09）；由 <a href="https://github.com/inkstitch/inkstitch/pull/3589">#3589</a> 完成（2025-03-21 合併）</li>
+    <li><a href="https://github.com/inkstitch/inkstitch/pull/3617">Ink/Stitch #3617</a>：批次檔名改用編號，避開特殊字元（2025-03-28）</li>
+    <li><a href="https://github.com/inkstitch/inkstitch/issues/3813">Ink/Stitch #3813</a>：希望自動產生漢字的繡法（2025-06-20）</li>
+    <li><a href="https://github.com/simpsoka/zigzag/issues/97">ZigZag #97</a>：工坊想更順地批次做布章（2026-12-11 提出，已結案）</li>
+    <li><a href="https://github.com/simpsoka/zigzag/issues/100">ZigZag #100</a>：嫌付費軟體貴又難用（2026-12-14）</li>
+    <li><a href="https://sewingmachine.com/products/wilcom-advanced-team-names-add-on">Wilcom Team Names Advanced</a> 經銷商標價（2026-12-23，搜尋摘要）</li>
+    <li><a href="https://hatchembroidery.com/pricing">Hatch 定價</a>（2026-12-23，搜尋摘要）</li>
+    <li><a href="https://itsfoss.com/news/zigzag-embroidery-software/">It's FOSS 的報導</a>（2026-12-23，搜尋摘要）</li>
+    <li>筆畫數：<a href="https://www.npmjs.com/package/hanzi-writer-data">hanzi-writer-data</a>（2026-12-23）</li>
+    <li>配色：SlideHelper 精選配色第 97 組（<a href="https://slidehelper.com">slidehelper.com</a>）</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>022</i>開源探索誌｜ZigZag</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-23。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script type="module" src="app/app.js"></script>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+</body>
+</html>

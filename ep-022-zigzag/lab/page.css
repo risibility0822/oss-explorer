@@ -1,0 +1,64 @@
+/* ===== 本集設計 =====
+   SUBJECT: 工作服上的繡名：丹寧布、橘黃縫線、名牌、製作單、10 mm 比例尺。
+   COLOR:   SlideHelper 第 97 組＝牛仔褲：深藍是丹寧布，橘黃是縫線（也標現在選的名字），灰綠當工作桌。
+   TYPE:    系列字型不變；「字多大」直接用字的大小畫，不畫長條。
+   LAYOUT:  product（草稿 A 改）：左名單、右布面，下面是一片片名牌。唯一大膽的地方：布上的名字是真針跡，一針一針繡出來。
+   CHECKED: 沒有奶油底＋赤陶、沒有近黑底＋螢光、沒有側邊色條與漸層、沒有全大寫小標與「·」串字、沒有箭頭連結、沒有捲動進場動畫。 */
+#demo [hidden]{display:none!important}
+#demo{padding-top:24px;padding-bottom:8px}
+.demo-box{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding-top:20px;padding-bottom:20px;padding-left:22px;padding-right:22px}
+.demo-name{font-family:var(--head);font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.3;margin:0}
+.demo-pitch{margin:2px 0 12px;font-size:16px;max-width:none}
+.demo-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"in stage" "size list" "opt list" "take take";gap:14px 22px;align-items:start}
+.demo-in{grid-area:in}.demo-size{grid-area:size}.demo-see{grid-area:stage}.demo-tags{grid-area:list}.demo-opt{grid-area:opt}.demo-take{grid-area:take;border-top:1px solid var(--line);padding-top:14px}
+.demo-in label,.demo-size label,.demo-opt label{display:block;font-size:15px;font-weight:700}
+#nm-names{display:block;width:100%;height:214px;resize:vertical;border:1px solid var(--mute);border-radius:8px;background:var(--bg);line-height:1.6;padding-top:8px;padding-bottom:8px;padding-left:12px;padding-right:12px;margin-top:4px}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.demo-small{font-size:14px;color:var(--mute);margin:0;max-width:none}
+#nm-stage{display:block;width:100%;height:270px;border-radius:10px}
+#nm-info{font-size:15px;margin:0;flex:1 1 14em;max-width:none}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px;border-radius:10px;border:1px solid var(--pal-1-ink);background:var(--bg);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.demo-btn.go{background:var(--pal-1-ink);color:var(--bg)}
+.demo-btn.hot{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg)}
+.demo-btn:disabled{background:var(--bg);color:var(--mute);border-color:var(--line);cursor:not-allowed}
+#demo :focus-visible,.demo-file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+#nm-verdict{font-size:17px;font-weight:700;margin:0;max-width:none}
+#nm-verdict[data-k=bad],#nm-done[data-k=bad]{color:var(--risk)}
+.demo-say{margin-bottom:10px;min-height:44px}
+#nm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;max-height:430px;overflow-y:auto;padding:3px}
+#nm-list button{display:block;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding-top:6px;padding-bottom:8px;padding-left:6px;padding-right:6px;cursor:pointer}
+#nm-list button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+#nm-list canvas{display:block;width:100%;height:62px;border-radius:4px}
+#nm-list b{display:block;font-size:15px;line-height:1.4;margin-top:6px;padding-left:4px;overflow-wrap:anywhere}
+#nm-list small{display:block;font-size:13px;line-height:1.4;color:var(--mute);padding-left:4px}
+#nm-list [data-st=thin] small,#nm-list [data-st=no] small{color:var(--risk);font-weight:600}
+#nm-list [data-st=ok] small::before{content:"✓ "}#nm-list [data-st=thin] small::before{content:"△ "}#nm-list [data-st=no] small::before{content:"× "}
+.demo-opt{display:grid;gap:12px}
+.demo-opt select{display:block;width:100%;border:1px solid var(--mute);border-radius:8px;background:var(--bg);padding-left:8px;padding-right:8px;margin-top:2px;font-weight:400}
+.demo-size input[type=range]{display:block;width:100%;accent-color:var(--accent)}
+.demo-size label span,.demo-opt label span{font-weight:400;color:var(--mute);font-size:14px}
+#nm-threads{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#nm-threads button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px;cursor:pointer;padding-left:9px;padding-right:9px}
+#nm-threads button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#nm-threads i{width:18px;height:18px;border-radius:50%;border:1px solid var(--mute)}
+.demo-file{position:relative;overflow:hidden;font-size:15px;font-weight:600}
+.demo-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.demo-take select{border:1px solid var(--mute);border-radius:8px;background:var(--bg);padding-left:8px;padding-right:8px;max-width:100%}
+.demo-chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.demo-chk input{width:20px;height:20px;min-height:0;accent-color:var(--accent)}
+#nm-total{margin:0 0 8px}#nm-done{font-size:15px;font-weight:600;margin:8px 0 0;max-width:none}#nm-done:empty{display:none}
+.demo-todo{margin:12px 0 0;font-size:14px;color:var(--mute);max-width:none}
+@media(max-width:760px){.dek{margin-bottom:12px}.demo-box{padding-top:14px;padding-bottom:14px;padding-left:12px;padding-right:12px}.demo-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "size" "in" "list" "take" "opt";grid-template-rows:none}#nm-names{height:122px}#nm-stage{height:170px}#nm-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:290px}.demo-take .demo-btn.go{width:100%}}
+/* 圖：真針跡 */
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pics img,.steps img{display:block;width:100%;height:auto;border-radius:8px}
+.pics p,.steps p{font-size:15px;font-weight:700;margin:6px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr);gap:8px}}
+.sizes{--mm:5.4px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--pal-1);padding-bottom:10px}
+.sizes span{text-align:center}.sizes i{display:block;font-style:normal;font-weight:700;line-height:1.1;color:var(--pal-1-ink)}
+.sizes b{display:block;font-family:var(--disp);font-size:18px;font-weight:800;line-height:1.3}.sizes small{font-size:13px;color:var(--mute)}
+.sizes .en i{color:var(--accent-ink)}
+@media(max-width:600px){.sizes{--mm:3.6px;gap:6px}}
+.gaps{margin:0;padding-left:1.2em}.gaps li{margin:6px 0;max-width:62ch}
+.ideas-h{margin-top:28px;font-size:20px}
+.nb{white-space:nowrap}

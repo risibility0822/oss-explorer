@@ -1,0 +1,298 @@
+{
+ "no": 22,
+ "id": "ep-022",
+ "slug": "ep-022-zigzag",
+ "date": "2026-12-23",
+ "title": "名字繡成多大才不會糊，貼上名單就知道（ZigZag）",
+ "oneliner": "貼一份名單，瀏覽器把每個名字變成繡花機讀得懂的檔案，太小會糊的先告訴你，再一次打包下載。",
+ "domain": "前端・設計・UI・字體・圖示",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "厲害",
+ "resources": [
+  {
+   "name": "simpsoka/zigzag",
+   "url": "https://github.com/simpsoka/zigzag",
+   "license": "Apache-2.0",
+   "stars": "1.5k（2026-12-23）",
+   "lang": "Rust",
+   "role": "main",
+   "title": "ZigZag",
+   "what": "把圖和文字變成繡花針跡的軟體",
+   "commercial": "可免費商用"
+  },
+  {
+   "name": "justfont/open-huninn-font",
+   "url": "https://github.com/justfont/open-huninn-font",
+   "license": "OFL-1.1",
+   "stars": "1.4k（2026-12-23）",
+   "lang": "字型",
+   "role": "support",
+   "title": "粉圓體",
+   "what": "圓潤的開源中文字型",
+   "commercial": "可商用"
+  }
+ ],
+ "demo": "名單繡字機：貼上名單，看每個名字一針一針繡出來，找出全部都清楚的最小字高，下載 PES、DST 等繡花檔和製作單。",
+ "highlights": [
+  "50 個常見姓氏要 11 到 18 mm 高才不會太細，大寫英文只要約 8.5 mm",
+  "「詹」13 劃要 17.8 mm，「蘇」20 劃只要 14.8 mm：筆畫多通常要大一點，但例外不少",
+  "瀏覽器版引擎產生的 25 個繡花檔，跟官方 Linux 版逐位元組相同"
+ ],
+ "tags": [
+  "刺繡",
+  "字型",
+  "Rust",
+  "WebAssembly",
+  "批次",
+  "中文"
+ ],
+ "ideas": [
+  {
+   "title": "繡字店的自助下單頁",
+   "pitch": "客人貼名單，當場看到哪個名字會糊、自己確認大小，店家直接收到能上機的檔案和製作單。",
+   "effort": "一個月",
+   "value": "向繡字店、制服廠收月費；省下來回校稿的時間"
+  },
+  {
+   "title": "適合刺繡的中文字型",
+   "pitch": "用引擎測出哪些字會糊，把那幾百個字的橫畫減細、拉開，做成繡字專用字型。",
+   "effort": "一個月",
+   "value": "字型一次買斷，賣給繡字店和手作賣家；實繡樣本就是廣告"
+  },
+  {
+   "title": "電商的繡字預覽外掛",
+   "pitch": "買家在商品頁打名字，馬上看到繡在布上的針跡，下單後自動產生繡花檔。",
+   "effort": "一個月",
+   "value": "Shopify 外掛月費；減少客製商品的退貨"
+  }
+ ],
+ "sources": [
+  "https://github.com/inkstitch/inkstitch/issues/552",
+  "https://github.com/inkstitch/inkstitch/pull/3617",
+  "https://github.com/simpsoka/zigzag/issues/97",
+  "https://github.com/simpsoka/zigzag/issues/100",
+  "https://github.com/inkstitch/inkstitch/issues/3813",
+  "https://github.com/simpsoka/zigzag/issues/173",
+  "https://sewingmachine.com/products/wilcom-advanced-team-names-add-on",
+  "https://hatchembroidery.com/pricing",
+  "https://embroiderylegacy.com/?p=240720",
+  "https://itsfoss.com/news/zigzag-embroidery-software/",
+  "https://github.com/simpsoka/zigzag",
+  "https://api.github.com/search/repositories?q=repo:simpsoka/zigzag",
+  "https://www.npmjs.com/package/zigzag-embroidery",
+  "https://github.com/justfont/open-huninn-font",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "antfu/furifont",
+   "url": "https://github.com/antfu/furifont",
+   "domain": "前端・設計・UI・字體・圖示",
+   "why": "會自己標假名的日文字型（MIT，455★，2026-10-12 建立），不用 JavaScript"
+  },
+  {
+   "name": "marselnenaj/tachyon",
+   "url": "https://github.com/marselnenaj/tachyon",
+   "domain": "地圖與地理空間",
+   "why": "單一執行檔的全球地址查詢（MIT，451★，2026-12-09 建立），要下載大型圖資"
+  },
+  {
+   "name": "Belluxx/Aleph",
+   "url": "https://github.com/Belluxx/Aleph",
+   "domain": "地圖與地理空間",
+   "why": "把衛星影像、地形、街景交給語言模型（MIT，1.1k★，2026-09-19 建立）"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 023 集（熱門話題日）：從全球開發者正在討論的新專案挑一個，做成能帶走結果的原型",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 97,
+  "accent": 5,
+  "stage": 3,
+  "colors": [
+   "#002e40",
+   "#2a5769",
+   "#bdcfc7",
+   "#fabd4a",
+   "#fa9600"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "牛仔布工作服：深藍是丹寧布，橘黃是牛仔褲的縫線，也標現在選的名字",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "最強的是名字真的一針一針繡出來，原型佔第一屏，圖都用同一份針跡"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-10-30",
+  "evidence": "https://api.github.com/search/repositories?q=repo:simpsoka/zigzag",
+  "why": "兩個月前才公開的新專案，已有瀏覽器版引擎",
+  "version": "0.1.27"
+ },
+ "prototype": {
+  "name": "名單繡字機",
+  "pitch": "給要繡一整批名字的人：貼名單，看哪個會糊，打包下載繡花檔",
+  "who": "要替一批人繡名字的人：接制服單的小店、工坊、球隊與班級（調查：Ink/Stitch、ZigZag 使用者）",
+  "job": "不用一個一個打字存檔，也不會繡完才發現字糊了",
+  "flow": [
+   "輸入：貼上名單，選字高、線色、布料、字型",
+   "結果：每個名字的針跡、哪個會糊、最小能繡的字高",
+   "帶走：一包繡花檔（PES、DST、JEF、EXP、VP3）和製作單"
+  ],
+  "output": [
+   "download"
+  ],
+  "notDone": [
+   "直接傳到繡花機",
+   "加圖案或外框",
+   "一框排多個名字",
+   "每個名字不同顏色",
+   "帳號與雲端存檔"
+  ],
+  "gaps": [
+   "沒有實繡校準，1 mm 的底線是引擎給的",
+   "一框只繡一個名字，換布次數多",
+   "不能搭配隊徽和外框套版"
+  ],
+  "why": "批次繡名字有人許願、有人當加購賣 399 美元，ZigZag 又剛好有瀏覽器版引擎。中文字多大才清楚沒人整理，可以直接算。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/inkstitch/inkstitch/issues/552",
+    "date": "2019-10-09",
+    "title": "Ink/Stitch #552 (Command Line) Extension for Batch Lettering",
+    "signal": "使用者想餵一份檔案，自動產生一批文字的 DST；2025 年 3 月才做出來"
+   },
+   {
+    "id": "E2",
+    "type": "discussion",
+    "url": "https://github.com/inkstitch/inkstitch/pull/3617",
+    "date": "2025-03-28",
+    "title": "Ink/Stitch #3617 Batch lettering: output file name",
+    "signal": "批次輸出的檔名用編號加簡單字元，避開特殊字元惹的麻煩"
+   },
+   {
+    "id": "E3",
+    "type": "issue",
+    "url": "https://github.com/simpsoka/zigzag/issues/97",
+    "date": "2026-12-11",
+    "title": "ZigZag #97 Support batch patches",
+    "signal": "工坊志工一次要做很多片，逐片停下來很不順，想要批次流程"
+   },
+   {
+    "id": "E4",
+    "type": "issue",
+    "url": "https://github.com/simpsoka/zigzag/issues/100",
+    "date": "2026-12-14",
+    "title": "ZigZag #100 Contributing.md",
+    "signal": "家裡有好幾台繡花機的人，覺得現有付費軟體貴、舊、難用"
+   },
+   {
+    "id": "E5",
+    "type": "issue",
+    "url": "https://github.com/inkstitch/inkstitch/issues/3813",
+    "date": "2025-06-20",
+    "title": "Ink/Stitch #3813 Create a generative font plugin",
+    "signal": "想用漢字筆順資料自動產生繡字，表示漢字現在不好做"
+   },
+   {
+    "id": "E6",
+    "type": "issue",
+    "url": "https://github.com/simpsoka/zigzag/issues/173",
+    "date": "2026-12-21",
+    "title": "ZigZag #173 Additional Features List",
+    "signal": "拿 PE-Design 11 逐項比對，3–6 mm 小字專用字型列為待討論"
+   },
+   {
+    "id": "E7",
+    "type": "competitor",
+    "url": "https://sewingmachine.com/products/wilcom-advanced-team-names-add-on",
+    "date": "2026-12-23",
+    "title": "Wilcom Advanced Team Names 加購（搜尋摘要）",
+    "signal": "名單功能是另外加購，經銷商標價 399 美元"
+   },
+   {
+    "id": "E8",
+    "type": "competitor",
+    "url": "https://hatchembroidery.com/pricing",
+    "date": "2026-12-23",
+    "title": "Hatch 定價（搜尋摘要）",
+    "signal": "家用專業軟體定價 1,199 美元，偶爾繡名字的人很難下手"
+   },
+   {
+    "id": "E9",
+    "type": "article",
+    "url": "https://embroiderylegacy.com/?p=240720",
+    "date": "2026-12-23",
+    "title": "Small Embroidery Fonts: 5 Tips（搜尋摘要）",
+    "signal": "小字繡不清楚是常見問題，教學都在講最小字高，但只談英文字母"
+   },
+   {
+    "id": "E10",
+    "type": "article",
+    "url": "https://itsfoss.com/news/zigzag-embroidery-software/",
+    "date": "2026-12-23",
+    "title": "It's FOSS：ZigZag 報導（搜尋摘要）",
+    "signal": "300 美元的繡花機，進階功能要訂閱，作者因此自己寫軟體"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "名單繡字機",
+    "pitch": "給要繡一整批名字的人：貼名單，看哪個會糊，打包下載繡花檔",
+    "evidence": [
+     "E1",
+     "E2",
+     "E5",
+     "E7",
+     "E9"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "標誌試繡台",
+    "pitch": "給想繡標誌的小店：上傳標誌，看哪裡太細、要幾針",
+    "evidence": [
+     "E4",
+     "E8"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 4
+    },
+    "picked": false
+   },
+   {
+    "name": "布章拼盤",
+    "pitch": "給工坊：把很多片布章排進一框，一次繡完",
+    "evidence": [
+     "E3",
+     "E6"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 3,
+     "wow": 3
+    },
+    "picked": false
+   }
+  ]
+ }
+}

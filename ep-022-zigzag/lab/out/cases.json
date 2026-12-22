@@ -1,0 +1,525 @@
+{
+ "missing": [
+  {
+   "text": "𠮷",
+   "size": 20,
+   "stitches": 783,
+   "thread_m": 1.1,
+   "trims": 8,
+   "bounds": [
+    -4.75,
+    -14.23,
+    4.75,
+    14.27
+   ],
+   "issues": [
+    "Sewn as a fill, not satin",
+    "26% of this satin is under 1.0 mm"
+   ]
+  },
+  {
+   "text": "한",
+   "size": 20,
+   "stitches": 783,
+   "thread_m": 1.1,
+   "trims": 8,
+   "bounds": [
+    -4.75,
+    -14.23,
+    4.75,
+    14.27
+   ],
+   "issues": [
+    "Sewn as a fill, not satin",
+    "26% of this satin is under 1.0 mm"
+   ]
+  },
+  {
+   "text": "😀",
+   "size": 20,
+   "stitches": 783,
+   "thread_m": 1.1,
+   "trims": 8,
+   "bounds": [
+    -4.75,
+    -14.23,
+    4.75,
+    14.27
+   ],
+   "issues": [
+    "Sewn as a fill, not satin",
+    "26% of this satin is under 1.0 mm"
+   ]
+  }
+ ],
+ "fabric": [
+  {
+   "fabric": "Standard (twill, denim, patches)",
+   "text": "鄭雅婷",
+   "size": 14,
+   "stitches": 1817,
+   "thread_m": 2.941,
+   "trims": 10,
+   "bounds": [
+    -29.57,
+    -9.04,
+    29.53,
+    9.15
+   ],
+   "issues": []
+  },
+  {
+   "fabric": "Light woven (shirts, quilting cotton)",
+   "text": "鄭雅婷",
+   "size": 14,
+   "stitches": 1764,
+   "thread_m": 2.854,
+   "trims": 9,
+   "bounds": [
+    -29.57,
+    -9.04,
+    29.53,
+    9.16
+   ],
+   "issues": []
+  },
+  {
+   "fabric": "Thin cotton cap (unstructured)",
+   "text": "鄭雅婷",
+   "size": 14,
+   "stitches": 1764,
+   "thread_m": 2.854,
+   "trims": 9,
+   "bounds": [
+    -29.57,
+    -9.04,
+    29.53,
+    9.16
+   ],
+   "issues": []
+  },
+  {
+   "fabric": "Structured cap (buckram front)",
+   "text": "鄭雅婷",
+   "size": 14,
+   "stitches": 1817,
+   "thread_m": 2.95,
+   "trims": 10,
+   "bounds": [
+    -29.57,
+    -9.04,
+    29.53,
+    9.17
+   ],
+   "issues": []
+  },
+  {
+   "fabric": "Knit (beanie, jersey, fleece)",
+   "text": "鄭雅婷",
+   "size": 14,
+   "stitches": 2075,
+   "thread_m": 3.377,
+   "trims": 5,
+   "bounds": [
+    -29.57,
+    -9.04,
+    29.53,
+    9.16
+   ],
+   "issues": []
+  },
+  {
+   "fabric": "Performance knit (polo, athletic)",
+   "text": "鄭雅婷",
+   "size": 14,
+   "stitches": 1932,
+   "thread_m": 3.144,
+   "trims": 5,
+   "bounds": [
+    -29.57,
+    -9.04,
+    29.53,
+    9.16
+   ],
+   "issues": []
+  },
+  {
+   "fabric": "Towel and high pile (terry, sherpa)",
+   "text": "鄭雅婷",
+   "size": 14,
+   "stitches": 2159,
+   "thread_m": 3.511,
+   "trims": 5,
+   "bounds": [
+    -29.57,
+    -9.04,
+    29.53,
+    9.16
+   ],
+   "issues": []
+  },
+  {
+   "fabric": "Leather and vinyl",
+   "text": "鄭雅婷",
+   "size": 14,
+   "stitches": 1540,
+   "thread_m": 2.372,
+   "trims": 6,
+   "bounds": [
+    -29.57,
+    -9.04,
+    29.53,
+    9.1
+   ],
+   "issues": []
+  }
+ ],
+ "list": [
+  {
+   "text": "林小美",
+   "size": 10,
+   "stitches": 802,
+   "thread_m": 1.046,
+   "trims": 5,
+   "bounds": [
+    -21.34,
+    -6.5,
+    21.28,
+    6.43
+   ],
+   "issues": [
+    "29% of this satin is under 1.0 mm"
+   ]
+  },
+  {
+   "text": "陳冠宇",
+   "size": 10,
+   "stitches": 1043,
+   "thread_m": 1.344,
+   "trims": 4,
+   "bounds": [
+    -20.96,
+    -6.37,
+    20.82,
+    6.51
+   ],
+   "issues": [
+    "32% of this satin is under 1.0 mm"
+   ]
+  },
+  {
+   "text": "鄭雅婷",
+   "size": 10,
+   "stitches": 1309,
+   "thread_m": 1.576,
+   "trims": 4,
+   "bounds": [
+    -21.3,
+    -6.47,
+    21.18,
+    6.48
+   ],
+   "issues": [
+    "46% of this satin is under 1.0 mm"
+   ]
+  },
+  {
+   "text": "Emma",
+   "size": 10,
+   "stitches": 565,
+   "thread_m": 0.812,
+   "trims": 3,
+   "bounds": [
+    -20.88,
+    -5.13,
+    20.88,
+    5.1
+   ],
+   "issues": []
+  },
+  {
+   "text": "詹子晴",
+   "size": 10,
+   "stitches": 1095,
+   "thread_m": 1.32,
+   "trims": 2,
+   "bounds": [
+    -21.31,
+    -6.58,
+    21.3,
+    6.4
+   ],
+   "issues": [
+    "58% of this satin is under 1.0 mm"
+   ]
+  },
+  {
+   "text": "王大明",
+   "size": 10,
+   "stitches": 745,
+   "thread_m": 1.031,
+   "trims": 2,
+   "bounds": [
+    -20.93,
+    -6.33,
+    21.05,
+    6.43
+   ],
+   "issues": []
+  },
+  {
+   "text": "Leo",
+   "size": 10,
+   "stitches": 273,
+   "thread_m": 0.404,
+   "trims": 2,
+   "bounds": [
+    -11.85,
+    -5.01,
+    11.84,
+    5.16
+   ],
+   "issues": []
+  },
+  {
+   "text": "歐陽菲菲",
+   "size": 10,
+   "stitches": 1551,
+   "thread_m": 1.953,
+   "trims": 3,
+   "bounds": [
+    -28.52,
+    -6.44,
+    28.41,
+    6.54
+   ],
+   "issues": [
+    "35% of this satin is under 1.0 mm"
+   ]
+  },
+  {
+   "text": "林小美",
+   "size": 13,
+   "stitches": 1070,
+   "thread_m": 1.747,
+   "trims": 5,
+   "bounds": [
+    -27.6,
+    -8.49,
+    27.46,
+    8.35
+   ],
+   "issues": []
+  },
+  {
+   "text": "陳冠宇",
+   "size": 13,
+   "stitches": 1351,
+   "thread_m": 2.189,
+   "trims": 3,
+   "bounds": [
+    -27.13,
+    -8.28,
+    26.96,
+    8.45
+   ],
+   "issues": []
+  },
+  {
+   "text": "鄭雅婷",
+   "size": 13,
+   "stitches": 1719,
+   "thread_m": 2.576,
+   "trims": 9,
+   "bounds": [
+    -27.53,
+    -8.47,
+    27.41,
+    8.42
+   ],
+   "issues": []
+  },
+  {
+   "text": "Emma",
+   "size": 13,
+   "stitches": 864,
+   "thread_m": 1.595,
+   "trims": 3,
+   "bounds": [
+    -26.93,
+    -6.65,
+    26.93,
+    6.64
+   ],
+   "issues": []
+  },
+  {
+   "text": "詹子晴",
+   "size": 13,
+   "stitches": 1485,
+   "thread_m": 2.244,
+   "trims": 3,
+   "bounds": [
+    -27.66,
+    -8.47,
+    27.55,
+    8.45
+   ],
+   "issues": []
+  },
+  {
+   "text": "王大明",
+   "size": 13,
+   "stitches": 1014,
+   "thread_m": 1.707,
+   "trims": 2,
+   "bounds": [
+    -27.09,
+    -8.23,
+    27.24,
+    8.34
+   ],
+   "issues": []
+  },
+  {
+   "text": "Leo",
+   "size": 13,
+   "stitches": 431,
+   "thread_m": 0.82,
+   "trims": 2,
+   "bounds": [
+    -15.26,
+    -6.51,
+    15.26,
+    6.7
+   ],
+   "issues": []
+  },
+  {
+   "text": "歐陽菲菲",
+   "size": 13,
+   "stitches": 2058,
+   "thread_m": 3.155,
+   "trims": 3,
+   "bounds": [
+    -36.89,
+    -8.34,
+    36.75,
+    8.48
+   ],
+   "issues": []
+  },
+  {
+   "text": "林小美",
+   "size": 14,
+   "stitches": 1177,
+   "thread_m": 2.036,
+   "trims": 5,
+   "bounds": [
+    -29.69,
+    -9.13,
+    29.54,
+    8.99
+   ],
+   "issues": []
+  },
+  {
+   "text": "陳冠宇",
+   "size": 14,
+   "stitches": 1509,
+   "thread_m": 2.625,
+   "trims": 4,
+   "bounds": [
+    -29.19,
+    -8.92,
+    29,
+    9.09
+   ],
+   "issues": []
+  },
+  {
+   "text": "鄭雅婷",
+   "size": 14,
+   "stitches": 1817,
+   "thread_m": 2.941,
+   "trims": 10,
+   "bounds": [
+    -29.57,
+    -9.04,
+    29.53,
+    9.15
+   ],
+   "issues": []
+  },
+  {
+   "text": "Emma",
+   "size": 14,
+   "stitches": 902,
+   "thread_m": 1.776,
+   "trims": 3,
+   "bounds": [
+    -28.95,
+    -7.15,
+    28.95,
+    7.14
+   ],
+   "issues": []
+  },
+  {
+   "text": "詹子晴",
+   "size": 14,
+   "stitches": 1599,
+   "thread_m": 2.566,
+   "trims": 3,
+   "bounds": [
+    -29.75,
+    -9.12,
+    29.64,
+    9.1
+   ],
+   "issues": []
+  },
+  {
+   "text": "王大明",
+   "size": 14,
+   "stitches": 1133,
+   "thread_m": 2.033,
+   "trims": 2,
+   "bounds": [
+    -29.14,
+    -8.86,
+    29.29,
+    8.97
+   ],
+   "issues": []
+  },
+  {
+   "text": "Leo",
+   "size": 14,
+   "stitches": 484,
+   "thread_m": 0.961,
+   "trims": 2,
+   "bounds": [
+    -16.39,
+    -7.01,
+    16.39,
+    7.2
+   ],
+   "issues": []
+  },
+  {
+   "text": "歐陽菲菲",
+   "size": 14,
+   "stitches": 2228,
+   "thread_m": 3.663,
+   "trims": 3,
+   "bounds": [
+    -39.68,
+    -9.04,
+    39.53,
+    9.14
+   ],
+   "issues": []
+  }
+ ]
+}

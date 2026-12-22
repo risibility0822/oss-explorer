@@ -1,0 +1,31 @@
+zigzag 0.1.27
+0.pes same 8631 bytes
+0.dst same 4271 bytes
+0.jef same 2644 bytes
+0.exp same 2510 bytes
+0.vp3 same 2765 bytes
+1.pes same 10543 bytes
+1.dst same 5228 bytes
+1.jef same 3280 bytes
+1.exp same 3142 bytes
+1.vp3 same 3399 bytes
+2.pes same 6845 bytes
+2.dst same 3386 bytes
+2.jef same 2042 bytes
+2.exp same 1924 bytes
+2.vp3 same 2185 bytes
+3.pes same 12851 bytes
+3.dst same 6371 bytes
+3.jef same 4064 bytes
+3.exp same 3910 bytes
+3.vp3 same 4135 bytes
+4.pes same 14793 bytes
+4.dst same 7358 bytes
+4.jef same 4694 bytes
+4.exp same 4568 bytes
+4.vp3 same 4831 bytes
+0 引擎規劃 1177 針；pyembroidery 讀回五種格式都是 1225 針（多出的是收線的固定針）、59.2 × 18.1 mm
+1 引擎規劃 1509 針；pyembroidery 讀回五種格式都是 1549 針（多出的是收線的固定針）、58.2 × 18.0 mm
+2 引擎規劃 902 針；pyembroidery 讀回五種格式都是 934 針（多出的是收線的固定針）、57.8 × 14.3 mm
+3 引擎規劃 1817 針；pyembroidery 讀回五種格式都是 1905 針（多出的是收線的固定針）、59.1 × 18.2 mm
+4 引擎規劃 2228 針；pyembroidery 讀回五種格式都是 2260 針（多出的是收線的固定針）、79.2 × 18.1 mm

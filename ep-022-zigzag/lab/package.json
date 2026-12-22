@@ -1,0 +1,6 @@
+{
+  "name": "ep-022-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": { "zigzag-embroidery": "0.1.27", "hanzi-writer-data": "2.0.1" }
+}

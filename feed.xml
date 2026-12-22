@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-22T07:44:08+08:00</updated>
+  <updated>2026-12-23T07:49:38+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#022｜名字繡成多大才不會糊，貼上名單就知道（ZigZag）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-022-zigzag/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-022-zigzag/</id>
+    <updated>2026-12-23T07:49:38+08:00</updated>
+    <category term="前端・設計・UI・字體・圖示"/>
+    <summary>貼一份名單，瀏覽器把每個名字變成繡花機讀得懂的檔案，太小會糊的先告訴你，再一次打包下載。</summary>
+  </entry>
   <entry>
     <title>#021｜無聲的示範影片，自動配上對準的音效（SFX Kit）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-021-sfx-kit/"/>

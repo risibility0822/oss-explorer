@@ -1,5 +1,5 @@
 {
- "episodeCount": 21,
+ "episodeCount": 22,
  "domainCounts": {
   "AI 模型與推論": 2,
   "好玩・怪奇・創意程式・藝術": 2,
@@ -9,7 +9,7 @@
   "自架服務 self-hosted": 1,
   "開放資料集": 1,
   "隱私・安全・網路": 2,
-  "前端・設計・UI・字體・圖示": 1,
+  "前端・設計・UI・字體・圖示": 2,
   "多媒體": 2,
   "地圖與地理空間": 1,
   "硬體・IoT・嵌入式・機器人": 1,
@@ -17,12 +17,12 @@
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "生產力・知識管理・桌面 App",
   "AI 模型與推論",
   "好玩・怪奇・創意程式・藝術",
   "AI 應用與 Agent 框架",
   "資料庫與後端基礎設施",
-  "多媒體"
+  "多媒體",
+  "前端・設計・UI・字體・圖示"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -45,27 +45,10 @@
   "https://github.com/xikhar/papercraft",
   "https://github.com/StanislavV01/pdfctx",
   "https://github.com/renruyi/edge-search",
-  "https://github.com/wyzowl/sfx-kit"
+  "https://github.com/wyzowl/sfx-kit",
+  "https://github.com/simpsoka/zigzag"
  ],
  "pool": [
-  {
-   "name": "goposta/posta",
-   "url": "https://github.com/goposta/posta",
-   "domain": "自架服務 self-hosted",
-   "why": "自架寄信 API（取代 SendGrid 類服務），AGPL-3.0，652★（2026-12-01）"
-  },
-  {
-   "name": "TaiwanCalendar",
-   "url": "https://github.com/ruyut/TaiwanCalendar",
-   "domain": "開放資料集",
-   "why": "人事行政總處行事曆整理成 JSON（補班、連假），台灣開發者天天用"
-  },
-  {
-   "name": "Ember electricity data",
-   "url": "https://ember-energy.org/data/",
-   "domain": "開放資料集",
-   "why": "各國每月發電組成（CC BY 4.0），可做台灣與鄰國比較"
-  },
   {
    "name": "age",
    "url": "https://github.com/FiloSottile/age",
@@ -287,11 +270,29 @@
    "url": "https://github.com/gregbell/unlab",
    "domain": "隱私・安全・網路",
    "why": "整個 Linux 網路實驗室跑在瀏覽器分頁（MIT，185★，2026-11-22 建立）"
+  },
+  {
+   "name": "antfu/furifont",
+   "url": "https://github.com/antfu/furifont",
+   "domain": "前端・設計・UI・字體・圖示",
+   "why": "會自己標假名的日文字型（MIT，455★，2026-10-12 建立），不用 JavaScript"
+  },
+  {
+   "name": "marselnenaj/tachyon",
+   "url": "https://github.com/marselnenaj/tachyon",
+   "domain": "地圖與地理空間",
+   "why": "單一執行檔的全球地址查詢（MIT，451★，2026-12-09 建立），要下載大型圖資"
+  },
+  {
+   "name": "Belluxx/Aleph",
+   "url": "https://github.com/Belluxx/Aleph",
+   "domain": "地圖與地理空間",
+   "why": "把衛星影像、地形、街景交給語言模型（MIT，1.1k★，2026-09-19 建立）"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-22T07:44:08+08:00",
- "nextHint": "第 022 集：地圖、開放資料或自架服務，挑一個最近兩個月的全球新專案，做成能帶走結果的原型",
+ "lastRunAt": "2026-12-23T07:49:38+08:00",
+ "nextHint": "第 023 集（熱門話題日）：從全球開發者正在討論的新專案挑一個，做成能帶走結果的原型",
  "feedback": {},
  "starNotes": []
 }

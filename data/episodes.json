@@ -1331,5 +1331,69 @@
   "lab": "ep-021-sfx-kit/lab",
   "thumb": "ep-021-sfx-kit/og.jpg",
   "createdAt": "2026-12-22T07:44:08+08:00"
+ },
+ {
+  "no": 22,
+  "id": "ep-022",
+  "date": "2026-12-23",
+  "title": "名字繡成多大才不會糊，貼上名單就知道（ZigZag）",
+  "oneliner": "貼一份名單，瀏覽器把每個名字變成繡花機讀得懂的檔案，太小會糊的先告訴你，再一次打包下載。",
+  "domain": "前端・設計・UI・字體・圖示",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "厲害",
+  "resources": [
+   {
+    "name": "simpsoka/zigzag",
+    "url": "https://github.com/simpsoka/zigzag",
+    "license": "Apache-2.0",
+    "stars": "1.5k（2026-12-23）",
+    "lang": "Rust",
+    "role": "main",
+    "title": "ZigZag",
+    "what": "把圖和文字變成繡花針跡的軟體",
+    "commercial": "可免費商用"
+   },
+   {
+    "name": "justfont/open-huninn-font",
+    "url": "https://github.com/justfont/open-huninn-font",
+    "license": "OFL-1.1",
+    "stars": "1.4k（2026-12-23）",
+    "lang": "字型",
+    "role": "support",
+    "title": "粉圓體",
+    "what": "圓潤的開源中文字型",
+    "commercial": "可商用"
+   }
+  ],
+  "demo": "名單繡字機：貼上名單，看每個名字一針一針繡出來，找出全部都清楚的最小字高，下載 PES、DST 等繡花檔和製作單。",
+  "highlights": [
+   "50 個常見姓氏要 11 到 18 mm 高才不會太細，大寫英文只要約 8.5 mm",
+   "「詹」13 劃要 17.8 mm，「蘇」20 劃只要 14.8 mm：筆畫多通常要大一點，但例外不少",
+   "瀏覽器版引擎產生的 25 個繡花檔，跟官方 Linux 版逐位元組相同"
+  ],
+  "tags": [
+   "刺繡",
+   "字型",
+   "Rust",
+   "WebAssembly",
+   "批次",
+   "中文"
+  ],
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-10-30",
+   "evidence": "https://api.github.com/search/repositories?q=repo:simpsoka/zigzag",
+   "why": "兩個月前才公開的新專案，已有瀏覽器版引擎",
+   "version": "0.1.27"
+  },
+  "prototype": {
+   "name": "名單繡字機",
+   "pitch": "給要繡一整批名字的人：貼名單，看哪個會糊，打包下載繡花檔"
+  },
+  "path": "ep-022-zigzag/",
+  "lab": "ep-022-zigzag/lab",
+  "thumb": "ep-022-zigzag/og.jpg",
+  "createdAt": "2026-12-23T07:49:38+08:00"
  }
 ]
