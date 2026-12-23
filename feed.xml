@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-23T07:49:38+08:00</updated>
+  <updated>2026-12-24T07:54:46+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#023｜放一張照片，變成 16 張會動的表情貼（pixelfx）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-023-pixelfx/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-023-pixelfx/</id>
+    <updated>2026-12-24T07:54:46+08:00</updated>
+    <category term="好玩・怪奇・創意程式・藝術"/>
+    <summary>放一張照片或打幾個字，瀏覽器做出 16 張會動的 GIF 表情貼，每張都壓到 Slack、Discord 的大小上限以內。</summary>
+  </entry>
   <entry>
     <title>#022｜名字繡成多大才不會糊，貼上名單就知道（ZigZag）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-022-zigzag/"/>

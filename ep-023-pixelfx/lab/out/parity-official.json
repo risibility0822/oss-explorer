@@ -1,0 +1,15 @@
+{
+ "effects": 55,
+ "frames": 3753,
+ "pixels": 10148112,
+ "different": 0,
+ "badFx": [],
+ "skipped": [
+  "melee/dagger-flurry",
+  "melee/sword-slash",
+  "melee/thrust",
+  "melee/uppercut",
+  "melee/whip-crack",
+  "arcane/arcane-missiles"
+ ]
+}

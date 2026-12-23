@@ -1,0 +1,1405 @@
+[
+ {
+  "id": "fire/fire-ring",
+  "loop": false,
+  "seconds": 3.9,
+  "rawFrames": 117,
+  "rawBytes": 501975,
+  "slack": {
+   "ok": true,
+   "bytes": 114166,
+   "frames": 44,
+   "fps": 10,
+   "colors": 32,
+   "ms": 564
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 246554,
+   "frames": 67,
+   "fps": 15,
+   "colors": 128,
+   "ms": 840
+  }
+ },
+ {
+  "id": "ice/freeze",
+  "loop": false,
+  "seconds": 4,
+  "rawFrames": 120,
+  "rawBytes": 433725,
+  "slack": {
+   "ok": true,
+   "bytes": 126054,
+   "frames": 45,
+   "fps": 10,
+   "colors": 64,
+   "ms": 487
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 252684,
+   "frames": 90,
+   "fps": 20,
+   "colors": 64,
+   "ms": 350
+  }
+ },
+ {
+  "id": "ice/frost-nova",
+  "loop": false,
+  "seconds": 3.4,
+  "rawFrames": 102,
+  "rawBytes": 465387,
+  "slack": {
+   "ok": true,
+   "bytes": 110474,
+   "frames": 39,
+   "fps": 10,
+   "colors": 32,
+   "ms": 656
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 231332,
+   "frames": 59,
+   "fps": 15,
+   "colors": 128,
+   "ms": 727
+  }
+ },
+ {
+  "id": "lightning/chain-lightning",
+  "loop": false,
+  "seconds": 1.8,
+  "rawFrames": 54,
+  "rawBytes": 212573,
+  "slack": {
+   "ok": true,
+   "bytes": 120654,
+   "frames": 35,
+   "fps": 15,
+   "colors": 128,
+   "ms": 307
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 181370,
+   "frames": 46,
+   "fps": 20,
+   "colors": 256,
+   "ms": 78
+  }
+ },
+ {
+  "id": "lightning/charge-up",
+  "loop": false,
+  "seconds": 2.7,
+  "rawFrames": 81,
+  "rawBytes": 322923,
+  "slack": {
+   "ok": true,
+   "bytes": 112168,
+   "frames": 38,
+   "fps": 12,
+   "colors": 64,
+   "ms": 546
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 253436,
+   "frames": 64,
+   "fps": 20,
+   "colors": 256,
+   "ms": 169
+  }
+ },
+ {
+  "id": "lightning/electrified",
+  "loop": true,
+  "seconds": 2,
+  "rawFrames": 60,
+  "rawBytes": 247749,
+  "slack": {
+   "ok": true,
+   "bytes": 121836,
+   "frames": 40,
+   "fps": 20,
+   "colors": 64,
+   "ms": 196
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 164635,
+   "frames": 40,
+   "fps": 20,
+   "colors": 256,
+   "ms": 88
+  }
+ },
+ {
+  "id": "lightning/thunderclap",
+  "loop": false,
+  "seconds": 1.9,
+  "rawFrames": 57,
+  "rawBytes": 226358,
+  "slack": {
+   "ok": true,
+   "bytes": 124010,
+   "frames": 37,
+   "fps": 15,
+   "colors": 128,
+   "ms": 407
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 187456,
+   "frames": 48,
+   "fps": 20,
+   "colors": 256,
+   "ms": 97
+  }
+ },
+ {
+  "id": "scifi/force-field",
+  "loop": true,
+  "seconds": 2.4,
+  "rawFrames": 72,
+  "rawBytes": 372813,
+  "slack": {
+   "ok": true,
+   "bytes": 122300,
+   "frames": 29,
+   "fps": 12,
+   "colors": 64,
+   "ms": 990
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 249376,
+   "frames": 48,
+   "fps": 20,
+   "colors": 256,
+   "ms": 227
+  }
+ },
+ {
+  "id": "scifi/glitch",
+  "loop": true,
+  "seconds": 2.4,
+  "rawFrames": 72,
+  "rawBytes": 257218,
+  "slack": {
+   "ok": true,
+   "bytes": 127068,
+   "frames": 48,
+   "fps": 20,
+   "colors": 64,
+   "ms": 282
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 173336,
+   "frames": 48,
+   "fps": 20,
+   "colors": 256,
+   "ms": 106
+  }
+ },
+ {
+  "id": "scifi/scanner",
+  "loop": true,
+  "seconds": 3.2,
+  "rawFrames": 96,
+  "rawBytes": 400616,
+  "slack": {
+   "ok": true,
+   "bytes": 117406,
+   "frames": 38,
+   "fps": 12,
+   "colors": 64,
+   "ms": 362
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 233935,
+   "frames": 64,
+   "fps": 20,
+   "colors": 128,
+   "ms": 181
+  }
+ },
+ {
+  "id": "scifi/warp-in",
+  "loop": false,
+  "seconds": 3,
+  "rawFrames": 90,
+  "rawBytes": 333465,
+  "slack": {
+   "ok": true,
+   "bytes": 118529,
+   "frames": 42,
+   "fps": 12,
+   "colors": 64,
+   "ms": 458
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 227253,
+   "frames": 70,
+   "fps": 20,
+   "colors": 128,
+   "ms": 326
+  }
+ },
+ {
+  "id": "scifi/warp-out",
+  "loop": false,
+  "seconds": 2.6,
+  "rawFrames": 78,
+  "rawBytes": 153763,
+  "slack": {
+   "ok": true,
+   "bytes": 107898,
+   "frames": 47,
+   "fps": 15,
+   "colors": 256,
+   "ms": 129
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 139537,
+   "frames": 62,
+   "fps": 20,
+   "colors": 256,
+   "ms": 106
+  }
+ },
+ {
+  "id": "melee/claw-swipe",
+  "loop": false,
+  "seconds": 0.9,
+  "rawFrames": 27,
+  "rawBytes": 113754,
+  "slack": {
+   "ok": true,
+   "bytes": 116067,
+   "frames": 28,
+   "fps": 20,
+   "colors": 256,
+   "ms": 72
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 116067,
+   "frames": 28,
+   "fps": 20,
+   "colors": 256,
+   "ms": 48
+  }
+ },
+ {
+  "id": "melee/dagger-flurry",
+  "loop": false,
+  "seconds": 0.95,
+  "rawFrames": 29,
+  "rawBytes": 123594,
+  "slack": {
+   "ok": true,
+   "bytes": 120602,
+   "frames": 29,
+   "fps": 20,
+   "colors": 256,
+   "ms": 53
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 120602,
+   "frames": 29,
+   "fps": 20,
+   "colors": 256,
+   "ms": 59
+  }
+ },
+ {
+  "id": "melee/double-slash",
+  "loop": false,
+  "seconds": 0.8,
+  "rawFrames": 24,
+  "rawBytes": 99135,
+  "slack": {
+   "ok": true,
+   "bytes": 106043,
+   "frames": 26,
+   "fps": 20,
+   "colors": 256,
+   "ms": 47
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 106043,
+   "frames": 26,
+   "fps": 20,
+   "colors": 256,
+   "ms": 60
+  }
+ },
+ {
+  "id": "melee/hammer-smash",
+  "loop": false,
+  "seconds": 2,
+  "rawFrames": 60,
+  "rawBytes": 258441,
+  "slack": {
+   "ok": true,
+   "bytes": 120234,
+   "frames": 38,
+   "fps": 15,
+   "colors": 64,
+   "ms": 435
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 208577,
+   "frames": 50,
+   "fps": 20,
+   "colors": 256,
+   "ms": 116
+  }
+ },
+ {
+  "id": "melee/heavy-cleave",
+  "loop": false,
+  "seconds": 1.9,
+  "rawFrames": 57,
+  "rawBytes": 248393,
+  "slack": {
+   "ok": true,
+   "bytes": 119024,
+   "frames": 37,
+   "fps": 15,
+   "colors": 64,
+   "ms": 427
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 203857,
+   "frames": 48,
+   "fps": 20,
+   "colors": 256,
+   "ms": 151
+  }
+ },
+ {
+  "id": "melee/scythe-reap",
+  "loop": false,
+  "seconds": 2.1,
+  "rawFrames": 63,
+  "rawBytes": 249501,
+  "slack": {
+   "ok": true,
+   "bytes": 114705,
+   "frames": 40,
+   "fps": 15,
+   "colors": 64,
+   "ms": 257
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 207608,
+   "frames": 52,
+   "fps": 20,
+   "colors": 256,
+   "ms": 98
+  }
+ },
+ {
+  "id": "melee/spear-sweep",
+  "loop": false,
+  "seconds": 1.5,
+  "rawFrames": 45,
+  "rawBytes": 188601,
+  "slack": {
+   "ok": true,
+   "bytes": 121673,
+   "frames": 40,
+   "fps": 20,
+   "colors": 64,
+   "ms": 161
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 166079,
+   "frames": 40,
+   "fps": 20,
+   "colors": 256,
+   "ms": 66
+  }
+ },
+ {
+  "id": "melee/spin-slash",
+  "loop": false,
+  "seconds": 0.8,
+  "rawFrames": 24,
+  "rawBytes": 95025,
+  "slack": {
+   "ok": true,
+   "bytes": 100580,
+   "frames": 26,
+   "fps": 20,
+   "colors": 256,
+   "ms": 66
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 100580,
+   "frames": 26,
+   "fps": 20,
+   "colors": 256,
+   "ms": 64
+  }
+ },
+ {
+  "id": "melee/sword-slash",
+  "loop": false,
+  "seconds": 0.75,
+  "rawFrames": 23,
+  "rawBytes": 97296,
+  "slack": {
+   "ok": true,
+   "bytes": 103215,
+   "frames": 25,
+   "fps": 20,
+   "colors": 256,
+   "ms": 58
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 103215,
+   "frames": 25,
+   "fps": 20,
+   "colors": 256,
+   "ms": 45
+  }
+ },
+ {
+  "id": "melee/thrust",
+  "loop": false,
+  "seconds": 0.75,
+  "rawFrames": 23,
+  "rawBytes": 95160,
+  "slack": {
+   "ok": true,
+   "bytes": 102795,
+   "frames": 25,
+   "fps": 20,
+   "colors": 256,
+   "ms": 37
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 102795,
+   "frames": 25,
+   "fps": 20,
+   "colors": 256,
+   "ms": 32
+  }
+ },
+ {
+  "id": "melee/uppercut",
+  "loop": false,
+  "seconds": 0.85,
+  "rawFrames": 26,
+  "rawBytes": 115188,
+  "slack": {
+   "ok": true,
+   "bytes": 115022,
+   "frames": 27,
+   "fps": 20,
+   "colors": 256,
+   "ms": 46
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 115022,
+   "frames": 27,
+   "fps": 20,
+   "colors": 256,
+   "ms": 46
+  }
+ },
+ {
+  "id": "melee/whip-crack",
+  "loop": false,
+  "seconds": 0.85,
+  "rawFrames": 26,
+  "rawBytes": 110112,
+  "slack": {
+   "ok": true,
+   "bytes": 114410,
+   "frames": 27,
+   "fps": 20,
+   "colors": 256,
+   "ms": 42
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 114410,
+   "frames": 27,
+   "fps": 20,
+   "colors": 256,
+   "ms": 35
+  }
+ },
+ {
+  "id": "impacts/heavy-landing",
+  "loop": false,
+  "seconds": 1.6,
+  "rawFrames": 48,
+  "rawBytes": 211017,
+  "slack": {
+   "ok": true,
+   "bytes": 121080,
+   "frames": 32,
+   "fps": 15,
+   "colors": 128,
+   "ms": 269
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 180897,
+   "frames": 42,
+   "fps": 20,
+   "colors": 256,
+   "ms": 76
+  }
+ },
+ {
+  "id": "impacts/hit-flash",
+  "loop": false,
+  "seconds": 0.5,
+  "rawFrames": 15,
+  "rawBytes": 43683,
+  "slack": {
+   "ok": true,
+   "bytes": 66483,
+   "frames": 20,
+   "fps": 20,
+   "colors": 256,
+   "ms": 39
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 66483,
+   "frames": 20,
+   "fps": 20,
+   "colors": 256,
+   "ms": 34
+  }
+ },
+ {
+  "id": "impacts/shield-block",
+  "loop": false,
+  "seconds": 1.1,
+  "rawFrames": 33,
+  "rawBytes": 138579,
+  "slack": {
+   "ok": true,
+   "bytes": 112246,
+   "frames": 32,
+   "fps": 20,
+   "colors": 128,
+   "ms": 127
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 130847,
+   "frames": 32,
+   "fps": 20,
+   "colors": 256,
+   "ms": 69
+  }
+ },
+ {
+  "id": "spawn/disintegrate",
+  "loop": false,
+  "seconds": 3.4,
+  "rawFrames": 102,
+  "rawBytes": 231651,
+  "slack": {
+   "ok": true,
+   "bytes": 115597,
+   "frames": 47,
+   "fps": 12,
+   "colors": 256,
+   "ms": 351
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 189962,
+   "frames": 78,
+   "fps": 20,
+   "colors": 256,
+   "ms": 209
+  }
+ },
+ {
+  "id": "spawn/dissolve-burn",
+  "loop": false,
+  "seconds": 3.6,
+  "rawFrames": 108,
+  "rawBytes": 237900,
+  "slack": {
+   "ok": true,
+   "bytes": 119478,
+   "frames": 49,
+   "fps": 12,
+   "colors": 256,
+   "ms": 245
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 197226,
+   "frames": 82,
+   "fps": 20,
+   "colors": 256,
+   "ms": 176
+  }
+ },
+ {
+  "id": "spawn/respawn-beam",
+  "loop": false,
+  "seconds": 2.5,
+  "rawFrames": 75,
+  "rawBytes": 217019,
+  "slack": {
+   "ok": true,
+   "bytes": 123687,
+   "frames": 46,
+   "fps": 15,
+   "colors": 128,
+   "ms": 199
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 180657,
+   "frames": 60,
+   "fps": 20,
+   "colors": 256,
+   "ms": 136
+  }
+ },
+ {
+  "id": "spawn/shatter-death",
+  "loop": false,
+  "seconds": 3.3,
+  "rawFrames": 99,
+  "rawBytes": 261490,
+  "slack": {
+   "ok": true,
+   "bytes": 126525,
+   "frames": 46,
+   "fps": 12,
+   "colors": 256,
+   "ms": 172
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 209501,
+   "frames": 76,
+   "fps": 20,
+   "colors": 256,
+   "ms": 119
+  }
+ },
+ {
+  "id": "spawn/soul-rise",
+  "loop": false,
+  "seconds": 3.2,
+  "rawFrames": 96,
+  "rawBytes": 342459,
+  "slack": {
+   "ok": true,
+   "bytes": 115552,
+   "frames": 44,
+   "fps": 12,
+   "colors": 64,
+   "ms": 218
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 224361,
+   "frames": 74,
+   "fps": 20,
+   "colors": 128,
+   "ms": 184
+  }
+ },
+ {
+  "id": "arcane/arcane-beam",
+  "loop": true,
+  "seconds": 1.2,
+  "rawFrames": 36,
+  "rawBytes": 153971,
+  "slack": {
+   "ok": true,
+   "bytes": 103150,
+   "frames": 24,
+   "fps": 20,
+   "colors": 256,
+   "ms": 59
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 103150,
+   "frames": 24,
+   "fps": 20,
+   "colors": 256,
+   "ms": 58
+  }
+ },
+ {
+  "id": "arcane/arcane-missiles",
+  "loop": false,
+  "seconds": 1.75,
+  "rawFrames": 53,
+  "rawBytes": 209081,
+  "slack": {
+   "ok": true,
+   "bytes": 117142,
+   "frames": 34,
+   "fps": 15,
+   "colors": 128,
+   "ms": 283
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 179059,
+   "frames": 45,
+   "fps": 20,
+   "colors": 256,
+   "ms": 79
+  }
+ },
+ {
+  "id": "arcane/blink-in",
+  "loop": false,
+  "seconds": 1.4,
+  "rawFrames": 42,
+  "rawBytes": 100797,
+  "slack": {
+   "ok": true,
+   "bytes": 103229,
+   "frames": 38,
+   "fps": 20,
+   "colors": 256,
+   "ms": 64
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 103229,
+   "frames": 38,
+   "fps": 20,
+   "colors": 256,
+   "ms": 65
+  }
+ },
+ {
+  "id": "arcane/blink-out",
+  "loop": false,
+  "seconds": 1.6,
+  "rawFrames": 48,
+  "rawBytes": 63080,
+  "slack": {
+   "ok": true,
+   "bytes": 78373,
+   "frames": 42,
+   "fps": 20,
+   "colors": 256,
+   "ms": 65
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 78373,
+   "frames": 42,
+   "fps": 20,
+   "colors": 256,
+   "ms": 58
+  }
+ },
+ {
+  "id": "arcane/spell-charge",
+  "loop": true,
+  "seconds": 1.6,
+  "rawFrames": 48,
+  "rawBytes": 203716,
+  "slack": {
+   "ok": true,
+   "bytes": 122986,
+   "frames": 32,
+   "fps": 20,
+   "colors": 128,
+   "ms": 138
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 136470,
+   "frames": 32,
+   "fps": 20,
+   "colors": 256,
+   "ms": 83
+  }
+ },
+ {
+  "id": "holy/blessing",
+  "loop": true,
+  "seconds": 3,
+  "rawFrames": 90,
+  "rawBytes": 397016,
+  "slack": {
+   "ok": true,
+   "bytes": 119807,
+   "frames": 36,
+   "fps": 12,
+   "colors": 64,
+   "ms": 414
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 234178,
+   "frames": 60,
+   "fps": 20,
+   "colors": 128,
+   "ms": 202
+  }
+ },
+ {
+  "id": "holy/divine-shield",
+  "loop": true,
+  "seconds": 2.4,
+  "rawFrames": 72,
+  "rawBytes": 401999,
+  "slack": {
+   "ok": true,
+   "bytes": 126148,
+   "frames": 29,
+   "fps": 12,
+   "colors": 64,
+   "ms": 643
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 239403,
+   "frames": 48,
+   "fps": 20,
+   "colors": 128,
+   "ms": 267
+  }
+ },
+ {
+  "id": "holy/halo",
+  "loop": true,
+  "seconds": 2,
+  "rawFrames": 60,
+  "rawBytes": 265499,
+  "slack": {
+   "ok": true,
+   "bytes": 116465,
+   "frames": 30,
+   "fps": 15,
+   "colors": 128,
+   "ms": 208
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 177119,
+   "frames": 40,
+   "fps": 20,
+   "colors": 256,
+   "ms": 58
+  }
+ },
+ {
+  "id": "holy/heal",
+  "loop": false,
+  "seconds": 1.9,
+  "rawFrames": 57,
+  "rawBytes": 223471,
+  "slack": {
+   "ok": true,
+   "bytes": 126218,
+   "frames": 37,
+   "fps": 15,
+   "colors": 128,
+   "ms": 293
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 186914,
+   "frames": 48,
+   "fps": 20,
+   "colors": 256,
+   "ms": 78
+  }
+ },
+ {
+  "id": "holy/resurrection",
+  "loop": false,
+  "seconds": 4.8,
+  "rawFrames": 144,
+  "rawBytes": 606030,
+  "slack": {
+   "ok": true,
+   "bytes": 111397,
+   "frames": 42,
+   "fps": 8,
+   "colors": 32,
+   "ms": 523
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 252028,
+   "frames": 80,
+   "fps": 15,
+   "colors": 64,
+   "ms": 788
+  }
+ },
+ {
+  "id": "shadow/curse",
+  "loop": false,
+  "seconds": 3.4,
+  "rawFrames": 102,
+  "rawBytes": 358447,
+  "slack": {
+   "ok": true,
+   "bytes": 124747,
+   "frames": 47,
+   "fps": 12,
+   "colors": 64,
+   "ms": 361
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 240578,
+   "frames": 78,
+   "fps": 20,
+   "colors": 128,
+   "ms": 311
+  }
+ },
+ {
+  "id": "shadow/life-steal",
+  "loop": false,
+  "seconds": 2.2,
+  "rawFrames": 66,
+  "rawBytes": 235090,
+  "slack": {
+   "ok": true,
+   "bytes": 109091,
+   "frames": 41,
+   "fps": 15,
+   "colors": 64,
+   "ms": 196
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 193570,
+   "frames": 54,
+   "fps": 20,
+   "colors": 256,
+   "ms": 91
+  }
+ },
+ {
+  "id": "status/bleeding",
+  "loop": true,
+  "seconds": 2.4,
+  "rawFrames": 72,
+  "rawBytes": 287685,
+  "slack": {
+   "ok": true,
+   "bytes": 126294,
+   "frames": 36,
+   "fps": 15,
+   "colors": 128,
+   "ms": 242
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 191941,
+   "frames": 48,
+   "fps": 20,
+   "colors": 256,
+   "ms": 65
+  }
+ },
+ {
+  "id": "status/burning",
+  "loop": true,
+  "seconds": 1.2,
+  "rawFrames": 36,
+  "rawBytes": 132055,
+  "slack": {
+   "ok": true,
+   "bytes": 88348,
+   "frames": 24,
+   "fps": 20,
+   "colors": 256,
+   "ms": 57
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 88348,
+   "frames": 24,
+   "fps": 20,
+   "colors": 256,
+   "ms": 53
+  }
+ },
+ {
+  "id": "status/charmed",
+  "loop": true,
+  "seconds": 2.4,
+  "rawFrames": 72,
+  "rawBytes": 336456,
+  "slack": {
+   "ok": true,
+   "bytes": 124329,
+   "frames": 36,
+   "fps": 15,
+   "colors": 64,
+   "ms": 308
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 224573,
+   "frames": 48,
+   "fps": 20,
+   "colors": 256,
+   "ms": 83
+  }
+ },
+ {
+  "id": "status/confused",
+  "loop": true,
+  "seconds": 2.4,
+  "rawFrames": 72,
+  "rawBytes": 330160,
+  "slack": {
+   "ok": true,
+   "bytes": 121294,
+   "frames": 36,
+   "fps": 15,
+   "colors": 64,
+   "ms": 294
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 221145,
+   "frames": 48,
+   "fps": 20,
+   "colors": 256,
+   "ms": 76
+  }
+ },
+ {
+  "id": "status/cursed",
+  "loop": true,
+  "seconds": 2.4,
+  "rawFrames": 72,
+  "rawBytes": 358673,
+  "slack": {
+   "ok": true,
+   "bytes": 126966,
+   "frames": 29,
+   "fps": 12,
+   "colors": 128,
+   "ms": 619
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 239769,
+   "frames": 48,
+   "fps": 20,
+   "colors": 256,
+   "ms": 121
+  }
+ },
+ {
+  "id": "status/frozen",
+  "loop": true,
+  "seconds": 2,
+  "rawFrames": 60,
+  "rawBytes": 253350,
+  "slack": {
+   "ok": true,
+   "bytes": 126916,
+   "frames": 30,
+   "fps": 15,
+   "colors": 256,
+   "ms": 146
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 169135,
+   "frames": 40,
+   "fps": 20,
+   "colors": 256,
+   "ms": 50
+  }
+ },
+ {
+  "id": "status/haste",
+  "loop": true,
+  "seconds": 1.2,
+  "rawFrames": 36,
+  "rawBytes": 168378,
+  "slack": {
+   "ok": true,
+   "bytes": 112664,
+   "frames": 24,
+   "fps": 20,
+   "colors": 256,
+   "ms": 44
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 112664,
+   "frames": 24,
+   "fps": 20,
+   "colors": 256,
+   "ms": 41
+  }
+ },
+ {
+  "id": "status/petrified",
+  "loop": false,
+  "seconds": 3.8,
+  "rawFrames": 114,
+  "rawBytes": 188080,
+  "slack": {
+   "ok": true,
+   "bytes": 83637,
+   "frames": 43,
+   "fps": 10,
+   "colors": 256,
+   "ms": 109
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 165372,
+   "frames": 86,
+   "fps": 20,
+   "colors": 256,
+   "ms": 81
+  }
+ },
+ {
+  "id": "status/poisoned",
+  "loop": true,
+  "seconds": 1.6,
+  "rawFrames": 48,
+  "rawBytes": 188867,
+  "slack": {
+   "ok": true,
+   "bytes": 125980,
+   "frames": 32,
+   "fps": 20,
+   "colors": 256,
+   "ms": 64
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 125980,
+   "frames": 32,
+   "fps": 20,
+   "colors": 256,
+   "ms": 71
+  }
+ },
+ {
+  "id": "status/rage",
+  "loop": true,
+  "seconds": 1.2,
+  "rawFrames": 36,
+  "rawBytes": 149741,
+  "slack": {
+   "ok": true,
+   "bytes": 101245,
+   "frames": 24,
+   "fps": 20,
+   "colors": 256,
+   "ms": 55
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 101245,
+   "frames": 24,
+   "fps": 20,
+   "colors": 256,
+   "ms": 57
+  }
+ },
+ {
+  "id": "status/sleep",
+  "loop": true,
+  "seconds": 2.4,
+  "rawFrames": 72,
+  "rawBytes": 321941,
+  "slack": {
+   "ok": true,
+   "bytes": 117991,
+   "frames": 36,
+   "fps": 15,
+   "colors": 64,
+   "ms": 323
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 214981,
+   "frames": 48,
+   "fps": 20,
+   "colors": 256,
+   "ms": 70
+  }
+ },
+ {
+  "id": "status/slowed",
+  "loop": true,
+  "seconds": 2.4,
+  "rawFrames": 72,
+  "rawBytes": 335856,
+  "slack": {
+   "ok": true,
+   "bytes": 127773,
+   "frames": 36,
+   "fps": 15,
+   "colors": 64,
+   "ms": 368
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 223900,
+   "frames": 48,
+   "fps": 20,
+   "colors": 256,
+   "ms": 96
+  }
+ },
+ {
+  "id": "status/stunned",
+  "loop": true,
+  "seconds": 2,
+  "rawFrames": 60,
+  "rawBytes": 284512,
+  "slack": {
+   "ok": true,
+   "bytes": 123790,
+   "frames": 30,
+   "fps": 15,
+   "colors": 128,
+   "ms": 294
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 189839,
+   "frames": 40,
+   "fps": 20,
+   "colors": 256,
+   "ms": 98
+  }
+ },
+ {
+  "id": "nature/leaf-storm",
+  "loop": true,
+  "seconds": 2.4,
+  "rawFrames": 72,
+  "rawBytes": 356442,
+  "slack": {
+   "ok": true,
+   "bytes": 125565,
+   "frames": 29,
+   "fps": 12,
+   "colors": 128,
+   "ms": 571
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 236290,
+   "frames": 48,
+   "fps": 20,
+   "colors": 256,
+   "ms": 134
+  }
+ },
+ {
+  "id": "nature/root-snare",
+  "loop": false,
+  "seconds": 2.7,
+  "rawFrames": 81,
+  "rawBytes": 341434,
+  "slack": {
+   "ok": true,
+   "bytes": 119638,
+   "frames": 38,
+   "fps": 12,
+   "colors": 64,
+   "ms": 471
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 236568,
+   "frames": 64,
+   "fps": 20,
+   "colors": 128,
+   "ms": 227
+  }
+ },
+ {
+  "id": "ui/exclamation",
+  "loop": false,
+  "seconds": 1.4,
+  "rawFrames": 42,
+  "rawBytes": 182664,
+  "slack": {
+   "ok": true,
+   "bytes": 119702,
+   "frames": 38,
+   "fps": 20,
+   "colors": 64,
+   "ms": 113
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 163906,
+   "frames": 38,
+   "fps": 20,
+   "colors": 256,
+   "ms": 53
+  }
+ },
+ {
+  "id": "ui/level-up",
+  "loop": false,
+  "seconds": 3.2,
+  "rawFrames": 96,
+  "rawBytes": 438982,
+  "slack": {
+   "ok": true,
+   "bytes": 126808,
+   "frames": 37,
+   "fps": 10,
+   "colors": 64,
+   "ms": 483
+  },
+  "discord": {
+   "ok": true,
+   "bytes": 253781,
+   "frames": 74,
+   "fps": 20,
+   "colors": 64,
+   "ms": 332
+  }
+ }
+]

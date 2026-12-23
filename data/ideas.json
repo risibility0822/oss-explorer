@@ -728,5 +728,35 @@
   "effort": "一個月",
   "value": "Shopify 外掛月費；減少客製商品的退貨",
   "starred": false
+ },
+ {
+  "id": "ep-023-1",
+  "episode": "ep-023",
+  "no": 23,
+  "title": "新人報到表情包",
+  "pitch": "人資上傳全公司大頭照，每人自動得到一組表情貼，直接裝進公司的 Slack。",
+  "effort": "一個月",
+  "value": "Slack 應用程式，依人數收月費",
+  "starred": false
+ },
+ {
+  "id": "ep-023-2",
+  "episode": "ep-023",
+  "no": 23,
+  "title": "實況主的訂閱表情",
+  "pitch": "放一張角色圖，產出各平台尺寸都合規的整套動態表情。",
+  "effort": "一個月",
+  "value": "按套收費；比委託繪師便宜、當天拿到",
+  "starred": false
+ },
+ {
+  "id": "ep-023-3",
+  "episode": "ep-023",
+  "no": 23,
+  "title": "活動現場的紀念 GIF",
+  "pitch": "展覽、婚禮的來賓掃碼上傳照片，當場拿到一張自己化成光點的動態紀念圖。",
+  "effort": "一個週末",
+  "value": "賣給活動公司，按場次收費",
+  "starred": false
  }
 ]

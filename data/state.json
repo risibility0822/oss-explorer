@@ -1,8 +1,8 @@
 {
- "episodeCount": 22,
+ "episodeCount": 23,
  "domainCounts": {
   "AI 模型與推論": 2,
-  "好玩・怪奇・創意程式・藝術": 2,
+  "好玩・怪奇・創意程式・藝術": 3,
   "AI 應用與 Agent 框架": 2,
   "開發者工具": 2,
   "資料庫與後端基礎設施": 2,
@@ -17,12 +17,12 @@
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "AI 模型與推論",
   "好玩・怪奇・創意程式・藝術",
   "AI 應用與 Agent 框架",
   "資料庫與後端基礎設施",
   "多媒體",
-  "前端・設計・UI・字體・圖示"
+  "前端・設計・UI・字體・圖示",
+  "好玩・怪奇・創意程式・藝術"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -46,27 +46,10 @@
   "https://github.com/StanislavV01/pdfctx",
   "https://github.com/renruyi/edge-search",
   "https://github.com/wyzowl/sfx-kit",
-  "https://github.com/simpsoka/zigzag"
+  "https://github.com/simpsoka/zigzag",
+  "https://github.com/patch-gg/pixelfx"
  ],
  "pool": [
-  {
-   "name": "age",
-   "url": "https://github.com/FiloSottile/age",
-   "domain": "隱私・安全・網路",
-   "why": "老牌檔案加密工具，v1.3 起內建 ML-KEM 混合收件人"
-  },
-  {
-   "name": "mlkem-native",
-   "url": "https://github.com/pq-code-package/mlkem-native",
-   "domain": "隱私・安全・網路",
-   "why": "形式化驗證的 ML-KEM C 實作，2026-11-26 發 v2.1.0"
-  },
-  {
-   "name": "Rosenpass",
-   "url": "https://github.com/rosenpass/rosenpass",
-   "domain": "隱私・安全・網路",
-   "why": "幫 WireGuard 加上後量子金鑰交換"
-  },
   {
    "name": "renderlint",
    "url": "https://github.com/ngocanhnckh/renderlint",
@@ -288,11 +271,29 @@
    "url": "https://github.com/Belluxx/Aleph",
    "domain": "地圖與地理空間",
    "why": "把衛星影像、地形、街景交給語言模型（MIT，1.1k★，2026-09-19 建立）"
+  },
+  {
+   "name": "Goblinmine/homelab-diagram",
+   "url": "https://github.com/Goblinmine/homelab-diagram",
+   "domain": "自架服務 self-hosted",
+   "why": "懂交換器埠和 VLAN 的家用機房網路圖（MIT，3.7k★，2026-11-07 建立）"
+  },
+  {
+   "name": "nilres/OpenECraft",
+   "url": "https://github.com/nilres/OpenECraft",
+   "domain": "硬體・IoT・嵌入式・機器人",
+   "why": "Rust 寫的開源電氣製圖，有瀏覽器版（Apache-2.0／MIT，246★，2026-10-19 建立）"
+  },
+  {
+   "name": "anthropics/rattle",
+   "url": "https://github.com/anthropics/rattle",
+   "domain": "開發者工具",
+   "why": "能證明程式正確的類 Rust 語言（Apache-2.0，32k★，2026-12-17 建立），研究預覽"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-23T07:49:38+08:00",
- "nextHint": "第 023 集（熱門話題日）：從全球開發者正在討論的新專案挑一個，做成能帶走結果的原型",
+ "lastRunAt": "2026-12-24T07:54:46+08:00",
+ "nextHint": "第 024 集：從自架服務或硬體領域挑一個近期誕生的專案，做成能帶走結果的原型",
  "feedback": {},
  "starNotes": []
 }

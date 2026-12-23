@@ -1,0 +1,149 @@
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">023</p><p class="meta">2026-12-24　<br>好玩　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>放一張照片，<wbr>變成 16 張<wbr>會動的<wbr>表情貼</h1>
+    <p class="dek">燒起來、化成灰、滿頭問號，每張都壓到 Slack 和 Discord 收得下的大小。</p>
+    </div>
+    {{CARD}}
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：特效表情貼機">
+  <div class="demo-box">
+    <p class="demo-name">特效表情貼機</p>
+    <p class="demo-pitch">給想在 Slack、Discord 用自己表情貼的人：放圖、挑特效、下載就能上傳。</p>
+    <div class="demo-grid">
+      <div class="demo-src demo-in">
+        <div class="demo-seg" id="em-mode" role="group" aria-label="用圖片還是文字"><button type="button" data-m="image" aria-pressed="true">用圖片</button><button type="button" data-m="text" aria-pressed="false">打字</button></div>
+        <div class="demo-pic"><canvas id="em-crop" width="224" height="224" role="img" aria-label="裁切預覽，可以拖曳或用方向鍵移動"></canvas>
+          <div id="em-image" class="demo-in2"><span class="demo-btn go demo-file"><span>選一張圖</span><input type="file" id="em-file" accept="image/*" aria-label="選一張圖"></span><div class="demo-row"><span class="demo-small">範例</span><button type="button" class="demo-btn" id="em-cat">貓</button><button type="button" class="demo-btn" id="em-rocket">火箭</button></div></div>
+          <div id="em-words" class="demo-in2" hidden><label class="demo-fld">1 到 4 個字<input type="text" id="em-text" value="加班" maxlength="12" autocomplete="off"></label><label class="demo-fld">底色<input type="color" id="em-color" value="#2f5fb3"></label></div></div>
+        <p class="demo-small" id="em-hint">圖片不會上傳，都在你的瀏覽器裡做。</p>
+        <div class="demo-two" id="em-adjust"><label class="demo-fld">外形<select id="em-shape"><option value="circle">圓形</option><option value="square">方形</option><option value="cut">照圖的外形（背景透明的圖）</option></select></label><label class="demo-fld">放大<input type="range" id="em-zoom" min="1" max="4" step="0.05" value="1"></label></div>
+        <fieldset class="demo-to"><legend>要傳到哪裡</legend><label><input type="radio" name="em-target" value="slack" checked>Slack</label><label><input type="radio" name="em-target" value="discord">Discord</label></fieldset>
+      </div>
+      <div class="demo-out">
+        <div class="demo-tiles"><div class="demo-say"><p id="em-say" role="status">正在做第一批…</p><button type="button" class="demo-btn" id="em-pause">暫停動畫</button></div>
+        <div id="em-wall" role="group" aria-label="16 種特效，點一張看細節">{{WALL}}</div></div>
+        <div class="demo-one">
+          <div>
+            <div class="demo-chat"><p class="lt"><img src="app/blank.gif" alt="淺色聊天室裡的樣子" width="128" height="128"><span>收到！</span></p><p class="dk"><img src="app/blank.gif" alt="深色聊天室裡的樣子" width="128" height="128"><span>收到！</span></p></div>
+            <div class="demo-bar"><i id="em-meter"></i></div>
+            <p class="demo-small"><b id="em-title"></b>　<code id="em-code"></code><br><span id="em-facts"></span></p>
+          </div>
+          <div class="demo-take">
+            <div class="demo-fld">這張的特效顏色<div id="em-ramp" role="group" aria-label="特效顏色"><button type="button" data-r="own">原色</button><button type="button" data-r="blue">藍</button><button type="button" data-r="pink">粉紅</button><button type="button" data-r="green">綠</button><button type="button" data-r="gold">金</button></div></div>
+            <label class="demo-fld">檔名開頭（英文小寫、數字）<input type="text" id="em-name" value="cat" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false"></label>
+            <div class="demo-row"><button type="button" class="demo-btn go" id="em-zip" disabled>下載 16 張（ZIP）</button><button type="button" class="demo-btn" id="em-one" disabled>只要這張</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b>自動去背（把背景變透明）、直接送進 Slack 或 Discord、同時套兩種特效、手機貼圖格式（LINE、WhatsApp）、帳號。</p>
+  </div>
+</section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>做得出動畫，不等於傳得上去</h2>
+  <div class="two"><p>Slack 的自訂表情有兩條線：檔案不能超過 128 KB，動畫不能超過 50 格（一格是一張靜止畫面，連著播就會動）。有人用 Anthropic 官方的 GIF 範例工具做表情貼，<a href="https://github.com/anthropics/skills/issues/116">做出 7 MB 的檔案，還被標成可以上傳</a>。另一種麻煩是壓過頭：<a href="https://github.com/joyn-gg/EmoteManager/issues/11">明明沒超過上限也被壓糊</a>。</p>
+  <p>pixelfx 提供特效：244 種火焰、閃電、碎裂，全部用程式畫，本來是給像素遊戲用的。原型把你的照片換進去當主角，再把每張調到放得下的大小。</p></div>
+  <figure><div class="ash"><img src="fig-ash0.webp" width="384" height="384" alt="貓的圓形大頭照" loading="lazy"><img src="fig-ash1.webp" width="384" height="384" alt="貓的邊緣發亮" loading="lazy"><img src="fig-ash2.webp" width="384" height="384" alt="頭頂開始散開" loading="lazy"><img src="fig-ash3.webp" width="384" height="384" alt="上半部已經變成光點" loading="lazy"><img src="fig-ash4.webp" width="384" height="384" alt="整隻貓變成飄散的光點" loading="lazy"></div>
+    <figcaption>「化成灰」拆的是照片自己：先縮成 42 × 42 個色塊，再從頭頂開始一塊一塊放走，變成藍紫色的光點。</figcaption></figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>少一點顏色和畫面，61 種都放得進去</h2>
+  <div class="finding"><figure><p class="key"><span><b class="r"></b>照原樣輸出</span><span><b></b>原型調整後</span><span><b class="l"></b>Slack 上限 128 KB</span></p><div class="cols" style="--cap:{{CAP}}" role="img" aria-label="61 種特效的檔案大小。照原樣輸出最大 606 KB，50 種超過 Slack 的上限；調整後全部在 128 KB 以內">{{COLS}}</div>
+    <figcaption>每一條是一種特效套在貓的照片上，共 61 種。「照原樣」是每秒 30 格、最多 256 種顏色、整段播完；超標是指檔案太大或格數太多。</figcaption></figure>
+  <div><h3>61 種特效，50 種<wbr>照原樣輸出<wbr>就超標</h3><p>排在正中間的那種，從 238 KB 降到 119 KB。顏色少一點、每秒少播幾張，檔案就變小。超過 50 格的先少播幾張；檔案還是太大，就先減顏色，再繼續少播。</p></div></div>
+  <div class="finding"><figure><div class="glow"><div><img src="fig-soft.webp" width="384" height="384" alt="翅膀和光環周圍有柔和的光暈" loading="lazy"><p>特效原本的光</p></div><div><img src="fig-hard.webp" width="384" height="384" alt="光暈變成一點一點的網點" loading="lazy"><p>GIF 裡的光</p></div></div>
+    <figcaption>同一瞬間的畫面。左邊的光慢慢變淡；右邊是下載檔，只能用疏密不同的點代替。</figcaption></figure>
+  <div><h3>GIF 沒有半透明，<wbr>柔和的光<wbr>會變成一粒一粒的點</h3><p>GIF 的每一點只能「有」或「沒有」。在淺色聊天室裡，白光會不明顯，下載前看一眼兩種底色的預覽。</p></div></div>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意</h2>
+  <ul class="gaps">
+    <li>我們沒有真的上傳到 Slack 或 Discord。大小和尺寸是照兩家的公開規定檢查的；格數只有 Slack 有規定。</li>
+    <li>畫面只有 64 × 64 個色塊，臉要占滿圖才認得出來。用別人的照片，先問過本人。</li>
+    <li>只在 Chrome 類的瀏覽器測過，沒測 Safari 和 Firefox。</li>
+    <li>離真正的產品還差：自動把背景變透明、一鍵上傳，還有 LINE、WhatsApp 的貼圖格式。</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>也可以拿它做</h2>
+  <div class="idea"><h3>新人報到表情包<span class="effort">一個月</span></h3><p>人資上傳全公司大頭照，每人自動得到一組表情貼，直接裝進公司的 Slack。</p></div>
+  <div class="idea"><h3>實況主的訂閱表情<span class="effort">一個月</span></h3><p>放一張角色圖，產出各平台尺寸都合規的整套動態表情，按套收費。</p></div>
+  <div class="idea"><h3>活動現場的紀念 GIF<span class="effort">一個週末</span></h3><p>展覽、婚禮的來賓掃碼上傳照片，當場拿到一張自己化成光點的動態紀念圖。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>61 種特效的檔案大小、跟官方工具逐點比對，附腳本與原始輸出</span></summary><div class="body">
+    <p>2026-12-24 在雲端工作區（無顯示卡）實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-023-pixelfx/lab">lab/ 資料夾</a>，用法在 lab/README.md。</p>
+    <ul>
+      <li>版本：pixelfx 0.3.1（commit 5294518，未修改）、gifenc 1.0.3、fflate 0.8.4、Node 22。</li>
+      <li>檔案大小（<code>lab/out/bench-cat.json</code>、<code>bench-text.json</code>）：128 KB 以 128,000 位元組算，比較嚴格。貓的照片：50 種超過大小或格數上限，其中 40 種超過 50 格；最大的 606 KB。調整後 61 種都放得下。中位數 238 KB 變 119 KB。換成「+1」文字牌，超標的是 41 種，調整後也都放得下。61 種是 pixelfx 裡會用到角色的特效，不含 12 組連續招式。</li>
+      <li>調整的順序：每秒 20 格 256 色開始，超過 50 格的速度直接跳過，其餘每個速度依序試 256、128、64 色（每秒 10 格以下再試 32 色，8 格以下再試 16 色），還放不下才降到下一個速度：15、12、10、8 格。貓有 16 種不用減，最兇的一種降到每秒 8 格、32 色。</li>
+      <li>跟官方工具比對（<code>lab/out/parity-official.json</code>）：同樣用 pixelfx 內建的假人，55 種特效、3,753 格、約 1,015 萬個點，和官方輸出程式完全相同。只比中間 52 × 52 的範圍，邊緣的光我們刻意淡出。另外 6 種的秒數除不盡每秒 30 格，取樣時間不同，沒有比。</li>
+      <li>一次性的特效（例如化成灰）前面加了半秒靜止畫面，讓人先看清楚是誰；有四種剪掉了結尾的空白或散煙。</li>
+      <li>範例：貓的照片（CC0）和火箭（SpaceX 釋出的公眾領域照片）都來自第 001 集，火箭是當時 rembg 去背的結果。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>用 Node 讓你的圖燒起來（實測過）</span></summary><div class="body">
+    <p>先裝：<code>npm i github:patch-gg/pixelfx pngjs</code>，package.json 要有 <code>"type": "module"</code>。只想要遊戲用的圖檔，clone 之後跑 <code>node tools/render.mjs status/burning --sheet</code> 就有。</p>
+    <div class="codehead"><span>Node 18 以上</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">{{START}}</pre></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>可以商用；跟其他做法的差別</span></summary><div class="body">
+    <p><b>授權</b>：pixelfx 是 MIT（讀過 LICENSE 與 NOTICE 原文），可以商用，要保留著作權聲明。部分程式改寫自 Hugo Duprez 和 Hollow Crown（rehan-remade）的 MIT 作品。唯一的例外是展示頁用的 Patch Pixel 字型，不在授權範圍；本集沒有用到它。</p>
+    <p><b>成熟度</b>：2026-10-30 建立，歷史只有 10 筆提交、2 位作者，最後一筆在 2026-11-12。星數很高，但維護的人很少。</p>
+    <p><b>已知問題</b>：官方輸出的遊戲圖檔，<a href="https://github.com/patch-gg/pixelfx/issues/4">半透明的光會偏暗</a>，截至 2026-12-24 還沒修。原型不走那段程式，不受影響。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>特效</th><th>大小上限</th><th>費用</th></tr></thead><tbody>
+      <tr><td data-l="做法">本集原型＋pixelfx</td><td data-l="特效">16 種：有些改照片本身（化成灰、石化、中毒），有些疊在上面（問號、愛心、星星）</td><td data-l="大小上限">自動調到放得下</td><td data-l="費用">免費</td></tr>
+      <tr><td data-l="做法"><a href="https://www.makeemoji.com">MakeEmoji</a></td><td data-l="特效">搖晃、旋轉、派對等（搜尋摘要）</td><td data-l="大小上限">自稱會輸出符合大小的檔案（搜尋摘要），本集沒有實測</td><td data-l="費用">有免費版，其他本集沒查</td></tr>
+      <tr><td data-l="做法"><a href="https://ezgif.com/target-size-compressor">ezgif</a></td><td data-l="特效">沒有，要先有 GIF</td><td data-l="大小上限">可以指定目標大小（搜尋摘要）</td><td data-l="費用">本集沒查</td></tr>
+      <tr><td data-l="做法"><a href="https://apps.apple.com/us/app/custom-emojis-maker/id1237455461">Custom Emojis Maker</a></td><td data-l="特效">本集沒查</td><td data-l="大小上限">本集沒查</td><td data-l="費用">每週 3.99 美元起（搜尋摘要）</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、沒選的構想、可以搭配的集數</span></summary><div class="body">
+    <p>原型怎麼決定的：查了 11 個來源（6 個用 API 讀了原文，5 個只看搜尋摘要），整理出三個需求、三個構想。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ul>
+      <li>沒選的構想：「特效調色輸出台」（給遊戲開發者）和「影片特效疊圖」（給剪片的人）。</li>
+      <li>跨集組合：先用<a href="../ep-001-rembg/">第 001 集 rembg</a> 去背，存成 PNG 再丟進來，外形就會照著人走。範例的火箭就是這樣來的。</li>
+      <li>有人把 244 種特效<a href="https://github.com/patch-gg/pixelfx/issues/9">全部移植到 Godot</a> 遊戲引擎。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/patch-gg/pixelfx">patch-gg/pixelfx</a>：README、LICENSE、NOTICE、docs/AUTHORING（2026-12-24 讀）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:patch-gg/pixelfx">GitHub API</a>：13,858 顆星、建立於 2026-10-30（2026-12-24 查）</li>
+    <li><a href="https://github.com/anthropics/skills/issues/116">anthropics/skills #116</a>：7 MB 的表情貼被標成可上傳（2025-11-19，未結案）</li>
+    <li><a href="https://github.com/joshyeom/slack-emo/issues/37">slack-emo #37</a>：轉出來的檔案超過 128 KB（2026-03-10，已結案）</li>
+    <li><a href="https://github.com/joyn-gg/EmoteManager/issues/11">EmoteManager #11</a>：沒超過上限也被壓糊（2020-12-14）</li>
+    <li><a href="https://github.com/patch-gg/pixelfx/pull/3">pixelfx #3</a>：把 207 種特效放進網頁編輯器，給不寫程式的人用（2026-11-02）</li>
+    <li><a href="https://github.com/patch-gg/pixelfx/issues/4">pixelfx #4</a>：輸出的光偏暗（2026-11-03，未結案）</li>
+    <li><a href="https://github.com/patch-gg/pixelfx/issues/6">pixelfx #6</a>、<a href="https://github.com/patch-gg/pixelfx/issues/26">#26</a>：遊戲視角、影片使用者的需求（2026-11-04、2026-12-04）</li>
+    <li><a href="https://slack.com/help/articles/206870177-Add-custom-emoji-and-aliases-to-your-workspace">Slack 說明</a>：128 KB、50 格（2026-12-24，搜尋摘要）</li>
+    <li><a href="https://docs.discord.com/developers/resources/emoji">Discord 開發者文件</a>：256 KiB（2026-12-24，搜尋摘要）</li>
+    <li><a href="https://support.discord.com/hc/en-us/community/posts/360030679412-Gif-filesize-limits">Discord 社群：Gif filesize limits</a>（2026-12-24，搜尋摘要）</li>
+    <li><a href="https://www.makeemoji.com">MakeEmoji</a>、<a href="https://apps.apple.com/us/app/custom-emojis-maker/id1237455461">Custom Emojis Maker</a>（2026-12-24，搜尋摘要）</li>
+    <li>配色：SlideHelper 精選配色第 13 組（<a href="https://slidehelper.com">slidehelper.com</a>）</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>023</i>開源探索誌｜pixelfx</span><span>每集打開一個黑盒子</span></p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-24。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script src="app/app.js"></script>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+</body>
