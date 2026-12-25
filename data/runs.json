@@ -1022,7 +1022,8 @@
    "review": "pass",
    "design": "pass",
    "publish": "pass",
-   "live": "fail"
+   "live": "pass",
+   "played": "pass"
   },
   "review": {
    "content": {
