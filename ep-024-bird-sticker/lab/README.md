@@ -9,6 +9,7 @@
 | `src/engine.js` | 白邊外擴、細縫填圓、描切線、照外形排版、長方形框對照組 |
 | `src/export.js` | PDF（切線是向量，可選 CutContour 特別色）、SVG、300 dpi PNG |
 | `src/app.js` | 名字比對、CSV、介面 |
+| `pack_sets.py` | 三個範例的圖各包成一個檔，減少請求 |
 | `build.sh` | 打包成 `app/app.js` |
 | `bench.py` → `out/bench.json` | 948 種切線、20 份名單排版、13 種語言鳥名 |
 | `figs.py` → `fig-*.webp`、`out/steps.html` | 頁面上的圖 |
@@ -22,7 +23,7 @@
 git clone --filter=blob:none --sparse https://github.com/alchaincyf/huashu-bird-sticker   # 本集用 commit a425bee
 cd huashu-bird-sticker && git sparse-checkout set data && cd ..
 python3 -I lab/select_birds.py huashu-bird-sticker sel.json     # 名單；再把名單上的貼紙下載到 raw/
-python3 lab/make_data.py huashu-bird-sticker sel.json raw
+python3 lab/make_data.py huashu-bird-sticker sel.json raw && python3 lab/pack_sets.py
 mkdir deps && cp lab/package.json deps/ && (cd deps && npm i --ignore-scripts) && sh lab/build.sh deps
 python3 -m http.server 8124   # 在 repo 根目錄
 python3 lab/bench.py http://localhost:8124/ep-024-bird-sticker/

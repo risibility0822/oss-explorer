@@ -1008,7 +1008,7 @@
  {
   "runId": "20261225-0723",
   "startedAt": "2026-12-25T07:23:57+08:00",
-  "endedAt": "2026-12-25T08:02:11+08:00",
+  "endedAt": "2026-12-25T08:06:49+08:00",
   "status": "ok",
   "episode": "ep-024",
   "note": "",
@@ -1020,7 +1020,9 @@
    "register": "pass",
    "build": "pass",
    "review": "pass",
-   "design": "pass"
+   "design": "pass",
+   "publish": "pass",
+   "live": "fail"
   },
   "review": {
    "content": {

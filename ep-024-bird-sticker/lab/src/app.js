@@ -1,4 +1,5 @@
 import Papa from "papaparse";
+import { unzipSync } from "fflate";
 import { cutPath, bridge, mask, nest, shelf } from "./engine.js";
 import { pdf, svg, dpi, zip, CREDIT } from "./export.js";
 const $ = id => document.getElementById(id), BASE = new URL("./", document.currentScript.src).href;
@@ -11,7 +12,7 @@ let DB, LANG, byKey, others;
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’'`´]/g, "").replace(/[-‐–]/g, " ").replace(/臺/g, "台").replace(/\s+/g, " ").trim();
 const clean = s => s.replace(/^\s*(?:[-*•‧]|\d+[.)、])\s*/, "").replace(/^\s*\d+\s*[x×*]\s*/i, "").replace(/\s*[x×*]\s*\d+\s*$/i, "").replace(/\s*[(（[].*?[)）\]]\s*$/, "").trim();
 async function load() {
-  const j = await (await fetch(BASE + "birds.json")).json(); LANG = j.langs; DB = new Map(); byKey = new Map();
+  const j = await (await grab(BASE + "birds.json")).json(); LANG = j.langs; DB = new Map(); byKey = new Map();
   for (const [id, w, h, names, alt] of j.birds) DB.set(id, { id, w, h, names, alt, sci: id.replace(/_/g, " ") });
   const put = (k, id) => { for (const q of [norm(k), norm(clean(k))]) if (q && !byKey.has(q)) byKey.set(q, id); };
   for (const b of DB.values()) { put(b.sci, b.id); put(b.names[1], b.id); put(b.names[0], b.id); }
@@ -21,7 +22,7 @@ async function load() {
 const WHY = { open: "有貼紙，只是這次沒收進來", ncnd: "參考照片禁止商用或改作，沒收錄", reserved: "參考照片保留所有權利，沒收錄", unrecorded: "參考照片沒記授權，沒收錄", mixed: "參考照片有些授權不公開，沒收錄", none: "沒有參考照片，只照文字畫，沒收錄", other: "參考照片授權較特殊，沒收錄" };
 async function why(names) {
   if (!names.length) return [];
-  if (!others) { const m = new Map(); for (const r of await (await fetch(BASE + "others.json")).json()) for (const n of [r[0], r[1], ...r[2].split("|"), r[3]]) if (n && !m.has(norm(n))) m.set(norm(n), r); others = m; }
+  if (!others) { const m = new Map(); for (const r of await (await grab(BASE + "others.json")).json()) for (const n of [r[0], r[1], ...r[2].split("|"), r[3]]) if (n && !m.has(norm(n))) m.set(norm(n), r); others = m; }
   const cand = [...DB.values()];
   return names.map(n => {
     const k = norm(n), o = others.get(k); if (o) return { n, why: WHY[o[4]] };
@@ -57,7 +58,12 @@ function match(rows) {
 
 // ── 一張貼紙：圖＋名牌 → 外形 ──
 const pics = new Map();
-const pic = id => { if (!pics.has(id)) pics.set(id, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { pics.delete(id); no(new Error("圖片載入失敗：" + id)); }; i.src = S.own.has(id) ? S.own.get(id).url : BASE + "birds/" + encodeURIComponent(id) + ".webp"; })); return pics.get(id); };
+const wait = ms => new Promise(r => setTimeout(r, ms)), packs = new Map();
+async function grab(url) { // 主機忙的時候（503）等一下再試，最多 5 次
+  for (let i = 0; ; i++) { try { const r = await fetch(url); if (r.ok) return r; if (r.status === 404) i = 9; } catch { /* 斷線也重試 */ } if (i >= 4) throw new Error("下載失敗：" + url); await wait(300 * 2 ** i); }
+}
+const usePack = async k => { try { for (const [n, v] of Object.entries(unzipSync(new Uint8Array(await (await grab(`${BASE}set-${k}.zip`)).arrayBuffer())))) packs.set(n.replace(".webp", ""), new Blob([v], { type: "image/webp" })); } catch { /* 整包拿不到就一張一張抓 */ } };
+const pic = id => { if (!pics.has(id)) { const p = (async () => { const i = new Image(); i.src = S.own.has(id) ? S.own.get(id).url : URL.createObjectURL(packs.get(id) || await (await grab(`${BASE}birds/${encodeURIComponent(id)}.webp`)).blob()); await i.decode(); return i; })(); p.catch(() => pics.delete(id)); pics.set(id, p); } return pics.get(id); };
 const canvas = (w, h) => Object.assign(document.createElement("canvas"), { width: Math.ceil(w), height: Math.ceil(h) });
 const FONT = '"Noto Sans TC","Noto Sans SC","Noto Sans JP",system-ui,sans-serif';
 export const nameOf = (id, lang = $("sm-lang").value) => { if (S.own.has(id)) return S.own.get(id).name; const b = DB.get(id); if (lang === "sci") return b.sci; return b.names[LANG.indexOf(lang === "none" ? "zh-Hant" : lang)] || b.names[1]; };
@@ -108,12 +114,12 @@ async function make() {
   say("正在排版…"); await tick();
   const [PW, PH] = PAPER[o.paper], W = PW - 2 * MARGIN, H = PH - 2 * MARGIN, items = ids.filter(i => !bad.includes(i)).map(i => ({ key: i, n: S.list.get(i) * o.copies, ...pickArt(i) }));
   const t = performance.now(), r = nest(items, W, H, { fill: o.fill }); r.ms = performance.now() - t; r.shelf = shelf(items, W, H, GAP); r.items = items;
-  for (const b of bad) S.list.delete(b);
+  for (const b of bad) if (S.own.has(b)) S.list.delete(b);
   S.layout = { ...r, W: PW, H: PH, credit: items.some(i => !S.own.has(i.key) && !r.tooBig.includes(i.key)) }; S.page = Math.min(S.page, Math.max(0, r.pages.length - 1)); S.busy = false;
   const total = r.pages.reduce((a, p) => a + p.length, 0);
   if (!r.pages.length) say("貼紙比紙還大，把尺寸調小一點。", "bad"); else say(`${total} 張貼紙，${r.pages.length} 頁`, "ok");
   const low = Math.min(...items.map(i => S.art.get(i.key).dpi)), planned = items.reduce((a, i) => a + i.n, 0);
-  $("sm-facts").textContent = [o.fill || planned < 6 ? "" : r.shelf.pages > r.pages.length ? `用長方形框排，要 ${r.shelf.pages} 頁` : "", r.extra ? `補滿多印 ${r.extra} 張` : "", r.tooBig.length ? `${r.tooBig.length} 種太大放不下` : "", r.left.length ? `最多 40 頁，還有 ${r.left.length} 張沒排進去` : "", bad.length ? `${bad.length} 張圖讀不出來` : "", low < 200 ? `圖只有 ${low} dpi（每英寸的點數，200 以上才清楚），近看會糊` : ""].filter(Boolean).join("；");
+  $("sm-facts").textContent = [o.fill || planned < 6 ? "" : r.shelf.pages > r.pages.length ? `用長方形框排，要 ${r.shelf.pages} 頁` : "", r.extra ? `補滿多印 ${r.extra} 張` : "", r.tooBig.length ? `${r.tooBig.length} 種太大放不下` : "", r.left.length ? `最多 40 頁，還有 ${r.left.length} 張沒排進去` : "", bad.length ? `${bad.length} 張圖下載失敗或讀不出來，改一下鳥單會再試` : "", low < 200 ? `圖只有 ${low} dpi（每英寸的點數，200 以上才清楚），近看會糊` : ""].filter(Boolean).join("；");
   if (S.sel && !S.list.has(S.sel)) S.sel = null; draw(); lock(); info();
 }
 const pickArt = i => { const a = S.art.get(i); return { mask: a.mask, area: a.area, w: a.w, h: a.h }; };
@@ -192,9 +198,9 @@ const colors = () => { const p = $("sm-colors"); S.colCut = getComputedStyle(p).
 let timer; const later = (f, ms = 250) => { clearTimeout(timer); timer = setTimeout(f, ms); };
 window.__qaReady = (async () => {
   colors(); $("sm-list").value = SETS.world;
-  try { await Promise.all([load(), document.fonts.load(`700 20px "Noto Sans TC"`, "綠繡眼鳥").catch(() => { })]); } catch (e) { S.busy = false; return say("鳥的資料載入失敗。檢查網路，再重新整理。", "bad"); }
+  try { await Promise.all([load(), usePack("world"), document.fonts.load(`700 20px "Noto Sans TC"`, "綠繡眼鳥").catch(() => { })]); } catch (e) { S.busy = false; return say("鳥的資料載入失敗。檢查網路，再重新整理。", "bad"); }
   const L = $("sm-list"); let ime = false; L.addEventListener("compositionstart", () => ime = true); L.addEventListener("compositionend", () => { ime = false; later(read, 500); }); L.addEventListener("input", () => { if (!ime) later(read, 500); });
-  document.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => { L.value = SETS[b.dataset.set]; if (b.dataset.lang) $("sm-lang").value = b.dataset.lang; read(false); }));
+  document.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", async () => { S.busy = true; lock(); await usePack(b.dataset.set); L.value = SETS[b.dataset.set]; if (b.dataset.lang) $("sm-lang").value = b.dataset.lang; read(false); }));
   ["sm-lang", "sm-paper", "sm-border", "sm-copies", "sm-fill"].forEach(i => $(i).addEventListener("change", make)); $("sm-size").addEventListener("input", () => { $("sm-sizev").textContent = ($("sm-size").value / 10).toFixed(1) + " 公分"; later(make); });
   $("sm-file").addEventListener("change", async e => { const f = [...e.target.files]; e.target.value = ""; await addFiles(f); });
   const box = $("demo"); box.addEventListener("dragover", e => { e.preventDefault(); box.dataset.drop = 1; }); box.addEventListener("dragleave", () => delete box.dataset.drop); box.addEventListener("drop", e => { e.preventDefault(); delete box.dataset.drop; addFiles([...e.dataTransfer.files]); });
