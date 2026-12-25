@@ -1,0 +1,45 @@
+{
+ "print": {
+  "pages": 1,
+  "mm": [
+   210.0,
+   297.0
+  ],
+  "cutPaths": 32,
+  "images": 32,
+  "spot": [],
+  "credit": true
+ },
+ "spot": {
+  "pages": 1,
+  "mm": [
+   210.0,
+   297.0
+  ],
+  "cutPaths": 32,
+  "images": 32,
+  "spot": [
+   "/CutContour"
+  ],
+  "credit": true
+ },
+ "none": {
+  "pages": 1,
+  "mm": [
+   210.0,
+   297.0
+  ],
+  "cutPaths": 0,
+  "images": 32,
+  "spot": [],
+  "credit": true
+ },
+ "zip": {
+  "files": [
+   "page-1-print.png",
+   "page-1-cut.svg",
+   "CREDIT.txt"
+  ],
+  "cutPaths": 32
+ }
+}

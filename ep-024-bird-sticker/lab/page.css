@@ -1,0 +1,55 @@
+/* ===== 本集設計 =====
+   SUBJECT: 做貼紙的工作桌：綠色裁切墊、一張 A4、白邊鳥貼紙、一條橘色切線。
+   COLOR:   SlideHelper 第 118 組＝工作桌：綠是裁切墊（舞台與重點色，也標「公開授權」），橘只畫切線，深藍綠是選中的那張。
+   TYPE:    系列字型不變；貼紙上的名牌用思源黑體粗體，跟下載檔一樣。
+   LAYOUT:  product（草稿 A 改）：左邊鳥單，右邊一張真比例的紙躺在裁切墊上；手機先鳥單再紙。唯一大膽的地方：那張排滿鳥的紙。
+   CHECKED: 沒有奶油底＋赤陶、沒有近黑底＋螢光、沒有側邊色條與漸層裝飾、沒有全大寫小標與「·」串字、沒有箭頭連結、沒有進場動畫；裁切墊只留一把公分尺，刻度跟著紙的比例走，沒有裝飾格線。 */
+#demo [hidden]{display:none!important}
+#demo{padding-top:20px;padding-bottom:8px}
+.demo-box{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding-top:18px;padding-bottom:18px;padding-left:22px;padding-right:22px}
+#demo[data-drop] .demo-box{outline:3px dashed var(--accent);outline-offset:-8px}
+.demo-name{font-family:var(--head);font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.3;margin:0}
+.demo-pitch{margin:2px 0 12px;font-size:16px;max-width:none}
+.demo-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px 26px;align-items:start}
+.demo-src{display:grid;gap:12px}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.demo-small{font-size:14px;color:var(--mute);margin:0;max-width:none;line-height:1.55}
+.demo-fld{display:block;font-size:14px;font-weight:700}
+.demo-fld textarea,.demo-fld select{display:block;width:100%;border:1px solid var(--mute);border-radius:8px;background:var(--bg);padding-left:10px;padding-right:10px;margin-top:2px;font-weight:400}
+.demo-fld textarea{height:148px;padding-top:8px;padding-bottom:8px;resize:vertical;line-height:1.5}
+#sm-sizev{float:right;font-weight:400;color:var(--mute)}
+.demo-fld input[type=range]{display:block;width:100%;accent-color:var(--accent-ink)}
+.demo-two{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.demo-chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.demo-chk input{width:20px;height:20px;min-height:0;accent-color:var(--accent-ink);flex:none}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-top:8px;padding-bottom:8px;padding-left:14px;padding-right:14px;border-radius:10px;border:1px solid var(--pal-1-ink);background:var(--bg);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.demo-btn.go{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg)}
+.demo-btn:disabled{background:var(--bg);color:var(--mute);border-color:var(--line);cursor:not-allowed}
+.demo-file{position:relative;overflow:hidden}.demo-file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#demo :focus-visible,.demo-file:focus-within{outline:3px solid var(--accent-ink);outline-offset:2px}
+.demo-mat{border-radius:10px;padding-top:4px;padding-bottom:16px;padding-left:16px;padding-right:16px;background:light-dark(var(--pal-5),var(--pal-5-mark))}
+#sm-ruler{display:block;width:100%;max-width:560px;height:22px;margin-left:auto;margin-right:auto}
+.demo-paper{position:relative;max-width:560px;margin-left:auto;margin-right:auto;transition:opacity .15s}
+.demo-paper[data-wait]{opacity:.45}
+#sm-sheet{display:block;width:100%;height:auto;background:#fff;cursor:pointer}
+.demo-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px;margin-bottom:10px;min-height:44px}
+#sm-say{font-size:19px;font-weight:700;margin:0;max-width:none}#sm-say[data-k=bad]{color:var(--risk)}
+#sm-facts{font-size:15px}
+#sm-pages{display:flex;align-items:center;gap:8px;font-size:15px}
+.demo-info{display:flex;align-items:center;min-height:52px;margin-top:6px}
+#sm-one{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:16px}
+#sm-one .demo-btn{min-width:44px;padding-left:8px;padding-right:8px}
+.demo-take{display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+#sm-miss{font-size:15px}#sm-miss summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#sm-missl{margin:0;padding-left:1.2em;max-height:220px;overflow:auto}#sm-missl li{margin:4px 0}#sm-missl button{margin-left:6px;border:1px solid var(--pal-1-ink);border-radius:8px;background:var(--bg);font-size:14px;cursor:pointer;padding-left:10px;padding-right:10px}
+#sm-colors{color-scheme:light;color:var(--pal-2-ink)}#sm-colors i{color:var(--pal-1)}
+.demo-todo{margin:14px 0 0;font-size:14px;color:var(--mute);max-width:none}
+@media(max-width:860px){.demo-grid{grid-template-columns:minmax(0,1fr)}#demo{padding-top:4px}.demo-pitch{margin-bottom:8px;font-size:15px;line-height:1.5}.demo-box{padding-top:12px;padding-bottom:14px;padding-left:12px;padding-right:12px}.demo-src,.demo-out{display:contents}.demo-src>*,.demo-out>*{order:7}#demo .demo-list{order:0}#demo .demo-eg{order:1}#demo #sm-miss{order:2}#demo .demo-head{order:2;margin:0;min-height:0}#demo #sm-one{min-height:44px}#demo .demo-mat{order:3;padding-top:2px;padding-bottom:10px;padding-left:10px;padding-right:10px}#demo .demo-info{order:4;min-height:0;margin-top:0}#demo .demo-take{order:6;border:0;padding-top:0}#demo .demo-grid{gap:10px}.demo-fld textarea{height:80px}.dek{margin-bottom:10px;font-size:17px}}
+/* 圖 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4px 40px;margin-bottom:14px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.steps svg{display:block;width:100%;height:auto;border-radius:8px;background:light-dark(var(--pal-5),var(--pal-5-mark))}.steps p{margin:8px 0 0;font-size:16px;line-height:1.5}
+@media(max-width:700px){.steps{grid-template-columns:1fr 1fr}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.duo img{display:block;width:100%;height:auto;border:1px solid var(--line)}.duo p{margin:6px 0 0;font-size:15px;font-weight:700}
+.share{display:flex;height:56px;border-radius:6px;overflow:hidden}.share i{display:block;height:100%;border-right:2px solid var(--bg)}.share i:last-child{border:0}
+.sharel{list-style:none;margin:12px 0 0;padding:0;font-size:15px}.sharel li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;padding-top:4px;padding-bottom:4px;align-items:center}.sharel b{width:14px;height:14px;border-radius:3px}.sharel span:last-child{font-variant-numeric:tabular-nums}
+.gaps{margin:0;padding-left:1.2em}.gaps li{margin:6px 0;max-width:62ch}

@@ -1,0 +1,34 @@
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：鳥單貼紙機">
+  <div class="demo-box">
+    <p class="demo-name">鳥單貼紙機</p>
+    <p class="demo-pitch">給想把看過的鳥做成貼紙的人：貼鳥單、印、剪。</p>
+    <div class="demo-grid">
+      <div class="demo-src">
+        <label class="demo-fld demo-list">鳥單，一行一種，收錄 948 種<textarea id="sm-list" spellcheck="false" autocomplete="off" autocapitalize="none" placeholder="中文名、英文名或學名都可以"></textarea></label>
+        <div class="demo-row demo-eg"><span class="demo-small">範例</span><button type="button" class="demo-btn" data-set="world" data-lang="zh-Hant">世界名鳥</button><button type="button" class="demo-btn" data-set="tw" data-lang="zh-Hant">臺灣</button><button type="button" class="demo-btn" data-set="us" data-lang="en">北美</button></div>
+        <details id="sm-miss" hidden><summary id="sm-misst"></summary><ul id="sm-missl"></ul></details>
+        <div><span class="demo-btn demo-file"><span>放賞鳥紀錄檔或自己的圖</span><input type="file" id="sm-file" multiple accept=".csv,.txt,.tsv,image/*" aria-label="放 eBird 匯出的 CSV，或自己的圖片"></span><p class="demo-small" style="margin-top:6px">紀錄檔是 eBird（全球賞鳥紀錄網站）匯出的表格，副檔名 .csv。自己的圖要背景透明，切線才會照外形走。檔案都不會上傳。</p></div>
+        <label class="demo-fld"><span id="sm-sizev">4.0 公分</span>圖的長邊<input type="range" id="sm-size" min="20" max="90" step="5" value="40"></label>
+        <div class="demo-two">
+          <label class="demo-fld">名牌<select id="sm-lang"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="sci">學名</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="none">不要名牌</option></select></label>
+          <label class="demo-fld">紙張<select id="sm-paper"><option value="a4">A4</option><option value="letter">Letter</option><option value="a5">A5</option></select></label>
+          <label class="demo-fld">白邊<select id="sm-border"><option value="1">細，1 公釐</option><option value="1.6" selected>中，1.6 公釐</option><option value="2.5">寬，2.5 公釐</option></select></label>
+          <label class="demo-fld">每種幾張<select id="sm-copies"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></label>
+        </div>
+        <label class="demo-chk"><input type="checkbox" id="sm-fill">最後一頁有空位就補滿</label>
+        <div class="demo-take">
+          <button type="button" class="demo-btn go" id="sm-pdf" disabled>下載 PDF</button>
+          <label class="demo-fld">PDF 裡的切線<select id="sm-line"><option value="print">印成灰線，用剪刀剪</option><option value="spot">送印刷廠用（CutContour）</option><option value="none">不要切線</option></select></label>
+          <button type="button" class="demo-btn" id="sm-zip" disabled>切割機檔（圖＋切線）</button>
+        </div>
+      </div>
+      <div class="demo-out">
+        <div class="demo-head"><div><p id="sm-say" role="status">正在準備…</p><span id="sm-facts" class="demo-small"></span></div><div id="sm-pages" hidden><button type="button" class="demo-btn" id="sm-prev" aria-label="上一頁">‹</button><span id="sm-pno"></span><button type="button" class="demo-btn" id="sm-next" aria-label="下一頁">›</button></div></div>
+        <div class="demo-mat"><canvas id="sm-ruler" aria-hidden="true"></canvas><div class="demo-paper" id="sm-paperbox" data-wait><canvas id="sm-sheet" width="210" height="297" role="img" aria-label="貼紙排版預覽"></canvas></div></div>
+        <div class="demo-info"><p id="sm-tip" class="demo-small"><span id="sm-cut">橘線是切線，PDF 裡印成灰色。</span>點一張貼紙，可以拿掉或多印。</p><div id="sm-one" hidden><b id="sm-name"></b><span class="demo-row"><button type="button" class="demo-btn" id="sm-less" aria-label="少印一張">－</button><span><span id="sm-n">1</span> 張</span><button type="button" class="demo-btn" id="sm-more" aria-label="多印一張">＋</button></span></div></div>
+      </div>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b>對位標記（讓切割機找到位置的記號）、旋轉貼紙來省紙、轉成印刷用的顏色、線上下單、帳號。</p>
+    <span id="sm-colors" hidden><i></i></span>
+  </div>
+</section>

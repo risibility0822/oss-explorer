@@ -1,0 +1,1 @@
+{'id': 'Fratercula_arctica', 'scientificName': 'Fratercula arctica', 'en': 'Atlantic Puffin', 'zh': '北极海鹦', 'file': 'stickers/Charadriiformes/Alcidae/Fratercula_arctica.webp', 'page': 'https://birdalbum.com/birds/atlantic-puffin/'}

@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-24T07:54:46+08:00</updated>
+  <updated>2026-12-25T08:01:11+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#024｜貼上鳥單，印出一張張剪得下來的鳥貼紙（huashu-bird-sticker）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-024-bird-sticker/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-024-bird-sticker/</id>
+    <updated>2026-12-25T08:01:11+08:00</updated>
+    <category term="開放資料集"/>
+    <summary>貼上看過的鳥，瀏覽器從開源貼紙庫找圖（收錄 948 種）、描好切線、排滿 A4，下載就能印、能剪。</summary>
+  </entry>
   <entry>
     <title>#023｜放一張照片，變成 16 張會動的表情貼（pixelfx）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-023-pixelfx/"/>

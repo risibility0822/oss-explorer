@@ -1,0 +1,19 @@
+{
+  "name": "ep-024-lab",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "d3-contour": "^4.0.3",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "papaparse": "^5.7.2",
+    "pdf-lib": "^1.17.1"
+  }
+}

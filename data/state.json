@@ -1,5 +1,5 @@
 {
- "episodeCount": 23,
+ "episodeCount": 24,
  "domainCounts": {
   "AI 模型與推論": 2,
   "好玩・怪奇・創意程式・藝術": 3,
@@ -7,7 +7,7 @@
   "開發者工具": 2,
   "資料庫與後端基礎設施": 2,
   "自架服務 self-hosted": 1,
-  "開放資料集": 1,
+  "開放資料集": 2,
   "隱私・安全・網路": 2,
   "前端・設計・UI・字體・圖示": 2,
   "多媒體": 2,
@@ -17,12 +17,12 @@
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "好玩・怪奇・創意程式・藝術",
   "AI 應用與 Agent 框架",
   "資料庫與後端基礎設施",
   "多媒體",
   "前端・設計・UI・字體・圖示",
-  "好玩・怪奇・創意程式・藝術"
+  "好玩・怪奇・創意程式・藝術",
+  "開放資料集"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -47,21 +47,10 @@
   "https://github.com/renruyi/edge-search",
   "https://github.com/wyzowl/sfx-kit",
   "https://github.com/simpsoka/zigzag",
-  "https://github.com/patch-gg/pixelfx"
+  "https://github.com/patch-gg/pixelfx",
+  "https://github.com/alchaincyf/huashu-bird-sticker"
  ],
  "pool": [
-  {
-   "name": "renderlint",
-   "url": "https://github.com/ngocanhnckh/renderlint",
-   "domain": "前端・設計・UI・字體・圖示",
-   "why": "檢查渲染後的 UI（溢出、對比、重疊），2026-10 誕生（MIT，817 ★）"
-  },
-  {
-   "name": "VectorCraft",
-   "url": "https://github.com/storytold/vectorcraft",
-   "domain": "前端・設計・UI・字體・圖示",
-   "why": "純 Rust 向量繪圖工具（Apache-2.0，12k ★），fork 數異常要先查"
-  },
   {
    "name": "vgpu",
    "url": "https://github.com/vercel-labs/vgpu",
@@ -289,11 +278,23 @@
    "url": "https://github.com/anthropics/rattle",
    "domain": "開發者工具",
    "why": "能證明程式正確的類 Rust 語言（Apache-2.0，32k★，2026-12-17 建立），研究預覽"
+  },
+  {
+   "name": "boraiks/circuitplan.com",
+   "url": "https://github.com/boraiks/circuitplan.com",
+   "domain": "硬體・IoT・嵌入式・機器人",
+   "why": "拍下電路圖，一步步教你插麵包板（AGPL-3.0，404★，2026-12-02 建立）"
+  },
+  {
+   "name": "PopaSpinka/PopkaStudio",
+   "url": "https://github.com/PopaSpinka/PopkaStudio",
+   "domain": "硬體・IoT・嵌入式・機器人",
+   "why": "在瀏覽器設計 ESP32 手錶畫面，一鍵送到真錶（MIT，399★，2026-11-05 建立）"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-24T07:54:46+08:00",
- "nextHint": "第 024 集：從自架服務或硬體領域挑一個近期誕生的專案，做成能帶走結果的原型",
+ "lastRunAt": "2026-12-25T08:01:11+08:00",
+ "nextHint": "第 025 集：從地圖或硬體領域挑一個近期誕生的專案，做成能帶走結果的原型",
  "feedback": {},
  "starNotes": []
 }

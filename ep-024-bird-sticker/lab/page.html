@@ -1,0 +1,120 @@
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">024</p><p class="meta">2026-12-25　<br>開放資料集　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>貼上鳥單，<wbr>印出一張張<wbr>剪得下來的<wbr>鳥貼紙</h1>
+    <p class="dek">AI 畫的鳥貼紙，自動描切線、排滿紙。</p>
+    </div>
+    {{CARD}}
+  </div>
+</header>
+
+{{DEMO}}
+
+<section class="wrap" data-section="why" id="why">
+  <h2>圖是現成的，剪下來才麻煩</h2>
+  <div class="two"><p>這套鳥貼紙公開不到兩個月，已經有人拿它把自己的賞鳥紀錄拼成一張圖，站長說<a href="https://github.com/alchaincyf/huashu-bird-sticker/issues/21">做出了兩萬一千多張</a>。但拼圖是拿來看的。要變成真的貼紙，還得一隻一隻描切線，再想辦法塞進紙裡。</p>
+  <p>會用繪圖軟體的人有現成工具：有人向開源的 TraceDraw 許願自動白邊、切線和省紙排版，<a href="https://github.com/tracedraw/tracedraw/issues/5850">得到的回答是這些功能都已經有</a>。但你得先學會軟體、自己找圖。原型只要一份鳥單。</p></div>
+  <figure><div class="steps">{{STEPS}}</div>
+    <figcaption>直接描外形剪不動，填掉細縫才行。橘線就是下載檔裡的切線。</figcaption></figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>照外形排省紙；<wbr>但四成的圖，授權要多想一下</h2>
+  <div class="finding"><figure><div class="duo"><div><img src="fig-box.webp" width="882" height="1247" alt="每張貼紙都用長方形框住，一排一排放，一頁只放得下 {{NBOX}} 張" loading="lazy"><p>長方形框：{{NBOX}} 張，還要第 2 頁</p></div><div><img src="fig-shape.webp" width="882" height="1247" alt="貼紙照外形互相卡進空隙，32 張全部在一頁" loading="lazy"><p>照外形：32 張，一頁放完</p></div></div>
+    <figcaption>同樣 32 張 4 公分貼紙、同樣間隔。平均數來自 20 份隨機名單，每份 100 種。兩種排法都不旋轉貼紙，會旋轉的專業軟體還能更省。</figcaption></figure>
+  <div><h3>照外形排，<wbr>一張 A4 平均<wbr>多放 7 張</h3><p>鳥的尾巴和腳旁邊有很多空白。讓別隻鳥卡進去，排滿的一頁平均從 24 張變成 31 張。不過最後一頁常常沒排滿，所以總共只省 8% 的紙：20 份名單裡，有 7 份少印一頁。</p></div></div>
+  <div class="finding"><figure><div class="share" role="img" aria-label="參考照片授權：公開 {{P0}}%，禁止商用或改作 {{P1}}%，好幾張照片裡至少一張不公開 {{P2}}%，沒記錄 {{P3}}%，保留所有權利 {{P4}}%，沒有照片或其他 {{P5}}%">{{SHARE}}</div><ul class="sharel">{{SHAREL}}</ul>
+    <figcaption>共 11,011 種，照資料集自己公布的參考照片授權逐筆計算。「公開」指可以商用、也可以改作。</figcaption></figure>
+  <div><h3>貼紙全都說可以商用，<wbr>參考照片<wbr>只有 58% 是公開授權</h3><p>貼紙是 AI 看著真鳥照片畫的。貼紙本身採 CC BY 4.0（註明作者就能用，也能賣），但有些照片的攝影師並沒有放棄權利。這樣的圖算不算侵權，<a href="https://github.com/alchaincyf/huashu-bird-sticker/blob/main/data/README.md">專案自己也說法律還沒有定論</a>。所以原型只從照片全部公開授權的 6,429 種裡挑，先收 948 種，以很多語言都有俗名的鳥為主。沒收錄的會告訴你原因。</p></div></div>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意</h2>
+  <ul class="gaps">
+    <li>這些鳥是 AI 畫的，細節可能有錯，別拿來認鳥或當教材。也<a href="https://github.com/alchaincyf/huashu-bird-sticker/issues/18">有人在專案裡批評</a>：沒有專家先審，也沒有先問過攝影師。</li>
+    <li>「賞鳥的人想要貼紙」是從海報和拼圖受歡迎推測的，我們沒找到有人直接這樣要求。</li>
+    <li>我們沒有真的印出來，也沒有實機測過切割機。檢查的是檔案裡的尺寸、切線和間隔。</li>
+    <li>印的時候選「實際大小」，不要「縮放至頁面」，不然 4 公分會變小。</li>
+    <li>離真正的產品還差：讓切割機對準位置的記號，還有印刷用的顏色。</li>
+  </ul>
+</section>
+
+<section class="wrap" data-section="ideas" id="ideas">
+  <h2>可以拿它賺什麼錢</h2>
+  <div class="idea"><h3>國家公園限定貼紙<span class="effort">一個週末</span></h3><p>每個園區一張「這裡看得到的鳥」，賣給遊客中心和民宿，依園區換名單就好。Etsy 上現成的鳥貼紙組賣到 28 美元（搜尋摘要）。鳥圖先請當地鳥會看過。</p></div>
+  <div class="idea"><h3>賣家的貼紙拼版服務<span class="effort">一個月</span></h3><p>跟鳥無關：手作賣家丟進自己的圖，拿到省紙、附切線的印刷檔。按月收費。TraceDraw 已經免費做到大半，要贏在「不用學軟體」。</p></div>
+  <div class="idea"><h3>賞鳥活動集點本<span class="effort">一個週末</span></h3><p>帶團老師貼上路線鳥單，印集點本和貼紙，看到一種貼一張。按場次賣給活動公司和學校。</p></div>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>948 種的切線、20 份名單的排版、13 種語言的鳥名，附腳本與原始輸出</span></summary><div class="body">
+    <p>2026-12-25 在雲端工作區用無畫面的 Chromium 實際執行。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-024-bird-sticker/lab">lab/ 資料夾</a>，用法在 lab/README.md。</p>
+    <ul>
+      <li>版本：huashu-bird-sticker 資料 2.3.17（commit a425bee）、d3-contour 4.0.3、pdf-lib 1.17.1、fflate 0.8.4、Papa Parse 5.7.2。</li>
+      <li>切線（<code>lab/out/bench.json</code>）：948 種各做一張 4 公分貼紙，每張都是一條封閉的線。白邊設定 1.6 公釐，拿圖的像素另外量，最窄的地方是 {{BMIN}} 公釐，一半的鳥在 {{BMED}} 公釐以上。</li>
+      <li>排版：20 份隨機名單（固定亂數種子），照外形共 {{PS}} 頁，長方形框共 {{PB}} 頁。用另一套幾何函式庫 shapely 檢查，貼紙最近的距離是 {{GAP}} 公釐，沒有一張超出可印範圍。每頁張數兩邊都只算排滿的頁（不含最後一頁）：照外形 {{NS}} 張，長方形框 {{NB}} 張。</li>
+      <li>長方形框的排法：高的先放，一排放滿換下一排，每排高度等於那排最高的那張。不是最省的矩形排法。</li>
+      <li>鳥名：同一種鳥用 13 種語言的名字各查一次，有 9 種語言全部對上；繁體中文、德文、波蘭文各有 1 個同名而對到別種鳥；俄文 {{RU}}，因為有些名字中間有逗號，被當成兩種。</li>
+      <li>PDF（<code>lab/out/pdf-check.json</code>）：用 PyMuPDF 和 pikepdf 讀回，確認紙張大小、切線數量，以及名叫 CutContour 的特別色真的在檔案裡。</li>
+      <li>eBird 的 CSV 沒有真的帳號可以測。欄位名稱取自兩個會讀 eBird 匯出檔的開源程式，再自己做一份樣本來測。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>用名字找到一張貼紙並下載（實測過）</span></summary><div class="body">
+    <p>整個 repo 大約 700 MB，不必全部下載。先抓 2.7 MB 的索引，再抓要的那張。</p>
+    <div class="codehead"><span>Python 3，不用裝套件</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">{{START}}</pre></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>貼紙、資料、鳥名各有各的授權</span></summary><div class="body">
+    <p><b>授權</b>（讀過 LICENSE.md 與 data/README.md 原文）：貼紙 CC BY 4.0，可以商用，要署名；專案整理的資料是 MIT；英文鳥名來自 AviList（CC BY 4.0），其他語言來自 IOC 名錄（CC BY 3.0）。原型會在每頁最下面印一行署名，別剪掉它又拿去賣。</p>
+    <p><b>參考照片</b>：「公開」包括 CC0、公有領域、CC BY、CC BY-SA。其中 CC BY-SA要求改作後用同樣的授權分享。要正式販售，先請懂的人看過。</p>
+    <p><b>成熟度</b>：2026-10-30 公開，65 筆提交，實際上由一個人維護，最後一筆在 2026-12-21。作者會重畫被回報的錯圖。11 月作者用更嚴的標準重審，11,102 張裡重畫了 11,025 張；審的也是 AI。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>拿到什麼</th><th>剪得下來嗎</th><th>費用</th></tr></thead><tbody>
+      <tr><td data-l="做法">本集原型</td><td data-l="拿到什麼">A4／Letter／A5 貼紙頁，948 種鳥或自己的圖</td><td data-l="剪得下來嗎">可以，附切線</td><td data-l="費用">免費</td></tr>
+      <tr><td data-l="做法"><a href="https://everybird.yusuftaleb.com/">Everybird</a></td><td data-l="拿到什麼">賞鳥紀錄拼成一張圖，海報最大 A1，用同一套貼紙（搜尋摘要）</td><td data-l="剪得下來嗎">沒查到切線功能</td><td data-l="費用">免費（搜尋摘要）</td></tr>
+      <tr><td data-l="做法"><a href="https://mybirdwall.com/life-list-poster">My Bird Wall</a></td><td data-l="拿到什麼">訂做海報，一千多種北美鳥，人工手繪（搜尋摘要）</td><td data-l="剪得下來嗎">不是貼紙</td><td data-l="費用">39 到 199 美元（搜尋摘要）</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/tracedraw/tracedraw">TraceDraw</a></td><td data-l="拿到什麼">開源繪圖軟體，也能在瀏覽器開；有白邊、切線、對位標記，排版會照外形，功能比本集完整得多（讀 README，沒有實測）</td><td data-l="剪得下來嗎">可以，要自己找圖和操作</td><td data-l="費用">免費</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/Jack000/SVGnest">SVGnest</a></td><td data-l="拿到什麼">開源的省料排版工具，會旋轉</td><td data-l="剪得下來嗎">要自己先準備切線</td><td data-l="費用">免費，MIT</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、沒選的構想、可以搭配的集數</span></summary><div class="body">
+    <p>原型怎麼決定的：查了 11 個來源（7 個用 API 讀了原文，4 個只看搜尋摘要），整理出三個需求、三個構想。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ul>
+      <li>沒選的構想：「真實比例的鳥牆」（Everybird 已經照體重縮放，搜尋摘要）和「參考照片授權查詢器」（實用，但一般讀者不會想玩）。</li>
+      <li>跨集組合：用<a href="../ep-001-rembg/">第 001 集 rembg</a> 把自己拍的東西去背，再丟進這裡，就是自製貼紙。</li>
+      <li>跨集組合：<a href="../ep-023-pixelfx/">第 023 集</a>做的是聊天室裡的貼圖，這集做的是紙上的。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/alchaincyf/huashu-bird-sticker">alchaincyf/huashu-bird-sticker</a>：README、LICENSE.md、data/README.md、data/species.json（2026-12-25 讀，commit a425bee）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:alchaincyf/huashu-bird-sticker">GitHub API</a>：873 顆星、建立於 2026-10-30（2026-12-25 查）</li>
+    <li><a href="https://github.com/alchaincyf/huashu-bird-sticker/issues/21">#21</a>：Everybird 作者說已做出 21,000 多張拼圖（2026-11-26）</li>
+    <li><a href="https://github.com/alchaincyf/huashu-bird-sticker/issues/24">#24</a>：有人正拿貼紙做鳥海報（2026-11-29）</li>
+    <li><a href="https://github.com/alchaincyf/huashu-bird-sticker/issues/18">#18</a>：要求專業審核、先取得攝影師同意（2026-11-25，已結案）</li>
+    <li><a href="https://github.com/tracedraw/tracedraw/issues/5850">tracedraw #5850</a>、<a href="https://github.com/tracedraw/tracedraw/issues/4460">#4460</a>：貼紙製作與自動省料排版的許願（2026-12-11、2026-11-26），前者的回覆說功能已經有，2026-12-14 結案</li>
+    <li><a href="https://github.com/AdaFPC/inkcutter/issues/35">inkcutter #35</a>：切割機使用者想要白邊加排版的貼紙頁（2026-12-03）</li>
+    <li><a href="https://github.com/TimmDay/tim-birds/issues/6">tim-birds #6</a>：eBird 匯出 MyEBirdData.csv 的步驟（2026-11-09）</li>
+    <li><a href="https://github.com/Sajmani/birdsync/blob/main/ebird/ebird.go">Sajmani/birdsync</a>：eBird CSV 的欄位名稱（2026-12-25 讀）</li>
+    <li><a href="https://everybird.yusuftaleb.com/">Everybird</a>、<a href="https://mybirdwall.com/life-list-poster">My Bird Wall</a>（2026-12-25，搜尋摘要，網站本身連不到）</li>
+    <li><a href="https://help.cricut.com/hc/en-us/articles/360009387274">Cricut 說明：Print Then Cut</a>（2026-12-25，搜尋摘要）</li>
+    <li><a href="https://github.com/d3/d3-contour">d3-contour</a>（ISC）、<a href="https://github.com/Hopding/pdf-lib">pdf-lib</a>（MIT）、<a href="https://github.com/101arrowz/fflate">fflate</a>（MIT）、<a href="https://github.com/mholt/PapaParse">Papa Parse</a>（MIT）</li>
+    <li>配色：SlideHelper 精選配色第 118 組（<a href="https://slidehelper.com">slidehelper.com</a>）</li>
+  </ol></div></details>
+</section>
+
+<footer class="wrap">
+  <p class="folio"><span><i>024</i>開源探索誌｜huashu-bird-sticker</span><span>每集打開一個黑盒子</span></p>
+  <p>鳥圖：<a href="https://github.com/alchaincyf/huashu-bird-sticker">huashu-bird-sticker</a>（花叔，AI 繪製），CC BY 4.0，本集裁邊縮小。</p>
+  <p>本集由 Claude 自動選題、研究、實作，製作於 2026-12-25。</p>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+</footer>
+<script src="app/app.js"></script>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+</body>

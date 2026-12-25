@@ -1467,5 +1467,78 @@
   "lab": "ep-023-pixelfx/lab",
   "thumb": "ep-023-pixelfx/og.jpg",
   "createdAt": "2026-12-24T07:54:46+08:00"
+ },
+ {
+  "no": 24,
+  "id": "ep-024",
+  "date": "2026-12-25",
+  "title": "貼上鳥單，印出一張張剪得下來的鳥貼紙（huashu-bird-sticker）",
+  "oneliner": "貼上看過的鳥，瀏覽器從開源貼紙庫找圖（收錄 948 種）、描好切線、排滿 A4，下載就能印、能剪。",
+  "domain": "開放資料集",
+  "format": "組合技",
+  "tier": "新星",
+  "lens": "商業潛力",
+  "resources": [
+   {
+    "name": "alchaincyf/huashu-bird-sticker",
+    "url": "https://github.com/alchaincyf/huashu-bird-sticker",
+    "license": "CC BY 4.0（貼紙）／MIT（資料）",
+    "stars": "873（2026-12-25）",
+    "lang": "資料集",
+    "role": "main",
+    "title": "huashu-bird-sticker",
+    "what": "全球 1.1 萬種鳥的 AI 貼紙與鳥名資料",
+    "commercial": "可商用，要署名；參考照有爭議"
+   },
+   {
+    "name": "d3/d3-contour",
+    "url": "https://github.com/d3/d3-contour",
+    "license": "ISC",
+    "stars": "525（2026-12-25）",
+    "lang": "JavaScript",
+    "role": "support",
+    "title": "d3-contour",
+    "what": "描出貼紙的切線"
+   },
+   {
+    "name": "Hopding/pdf-lib",
+    "url": "https://github.com/Hopding/pdf-lib",
+    "license": "MIT",
+    "stars": "8.7k（2026-12-25）",
+    "lang": "TypeScript",
+    "role": "support",
+    "title": "pdf-lib",
+    "what": "在瀏覽器裡做出 PDF"
+   }
+  ],
+  "demo": "鳥單貼紙機：貼上鳥單、eBird 的 CSV 或自己的圖，自動描切線、照外形排滿紙，下載 PDF 或切割機檔。",
+  "highlights": [
+   "照外形排，一張 A4 平均放 31 張 4 公分貼紙；用長方形框排是 24 張，總頁數省 8%",
+   "貼紙本身都可商用，但 11,011 種裡只有 58% 的參考照片全部公開授權",
+   "948 種鳥的切線都是一條封閉的線，貼紙之間最近 1.6 公釐"
+  ],
+  "tags": [
+   "鳥",
+   "貼紙",
+   "開放資料",
+   "PDF",
+   "切割機",
+   "授權"
+  ],
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-10-30",
+   "evidence": "https://api.github.com/search/repositories?q=repo:alchaincyf/huashu-bird-sticker",
+   "why": "不到兩個月前公開，全球每一種鳥都有一張貼紙，也引發 AI 圖與授權的爭論",
+   "version": "資料 2.3.17"
+  },
+  "prototype": {
+   "name": "鳥單貼紙機",
+   "pitch": "給想把看過的鳥做成貼紙的人：貼上鳥單，下載能印能剪的 PDF"
+  },
+  "path": "ep-024-bird-sticker/",
+  "lab": "ep-024-bird-sticker/lab",
+  "thumb": "ep-024-bird-sticker/og.jpg",
+  "createdAt": "2026-12-25T08:01:11+08:00"
  }
 ]
