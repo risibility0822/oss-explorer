@@ -1,0 +1,105 @@
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">025</p><p class="meta">2026-12-28　<br>硬體・IoT　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>畫好電路板，<wbr>丟進來就有<wbr>能印的外殼</h1>
+    <p class="dek">讀出接頭和螺絲孔的位置，自動開口、立柱子。</p>
+    </div>
+    {{CARD}}
+  </div>
+</header>
+
+{{DEMO}}
+
+<section class="wrap" data-section="why" id="why">
+  <h2>位置都寫在檔案裡，<wbr>卻還要拿尺量</h2>
+  <div class="two"><p>現在很多人自己設計電路板，用的是免費軟體 KiCad。板子寄到家了，還缺一個殼。有位電子樂器的作者 2021 年就<a href="https://github.com/cardonabits/haxo-hw/issues/3">在專案裡徵求外殼</a>，快三年後才有志工印出第一版，拿來確認開口和尺寸對不對。</p>
+  <p>可是孔在哪、接頭朝哪邊，板子檔裡早就寫了。這集的主角 <b>Kelvin</b> 是把 KiCad 核心重寫一遍的新軟體，所以讀得懂這些檔案。我們把它搬進瀏覽器負責「讀」，再請 3D 引擎 <b>Sculta</b> 負責「做」。</p></div>
+  <figure><div class="steps">{{STEPS}}</div>
+    <figcaption>外殼的每個形狀，都是從板子檔裡的一筆資料變來的。圖是範例「USB-C 切換器」的真實尺寸。</figcaption></figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>15 塊別人的板子，<wbr>{{NOK}} 塊做得出外殼</h2>
+  <div class="finding"><figure>{{GRID}}
+    <figcaption>15 塊板子來自 GitHub 上 15 個開源專案，檔案原封不動。TurboCase 1.8.0 是同類的免費工具，它本來就希望你先在板子檔補資料，而且失敗的 8 塊都是 KiCad 5 到 7 的舊檔，這樣比對它比較嚴。</figcaption></figure>
+  <div><h3>{{NCLEAN}} 塊沒查到<wbr>零件卡到，<wbr>{{NHIT}} 塊要自己調</h3><p>同類工具 TurboCase 做出 7 塊，多半卡在舊檔。原型沒做出來的 2 塊，都是外框沒有畫好：一塊完全沒畫，另一塊的線差了 0.05 公釐，Kelvin 判定沒接上。補上那 0.05 公釐就讀得出來。</p></div></div>
+  <div class="finding"><figure><img src="fig-cases.webp" width="1500" height="{{CASEH}}" alt="三個範例掀開上蓋的樣子：USB-C 切換器、手套控制板、沒有固定孔的小板" loading="lazy"><ul class="prints">{{PRINTS}}</ul>
+    <figcaption>小板約 1 小時，大一點的要 {{GT}}。時間和重量是切片軟體 PrusaSlicer（把 3D 檔變成印表機動作的程式）算的：每層 0.2 公釐，裡面只填 15% 的塑膠，用最常見的 PLA 材料。沒有真的印出來。</figcaption></figure>
+  <div><h3>小板子的殼，<wbr><wbr>約&nbsp;1&nbsp;小時、<wbr>{{G1}}&nbsp;公克塑膠</h3><p>有固定孔的板子，螺絲從底下穿過板子鎖進上蓋。沒有孔的板子，改在外側長出四個耳朵來鎖。</p></div></div>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意</h2>
+  <ul class="gaps">
+    <li><b>零件高度大多是估的。</b>板子檔沒有寫高度，原型照零件種類猜。印之前拿尺量一下最高的那幾顆，在畫面上改掉。</li>
+    <li>「沒有零件卡到」是把每個零件當成方塊算的，方塊的高度就是上面那個估計值。</li>
+    <li>鍵盤不適合直接用，上蓋沒有替按鍵開孔。裝了整塊開發板的板子，開發板自己的 USB 或鏡頭要另外開孔。測試的 13 塊裡，這兩種共 {{NSPEC}} 塊。</li>
+    <li>我們沒有實際印出來組裝。上下蓋的間隙每台印表機不同，建議先印一個小的試。</li>
+    <li>離真正的產品還差：從 3D 零件模型查出真實高度、不用螺絲的卡扣上蓋，還有實際試裝。</li>
+  </ul>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>怎麼把 64 萬行程式搬進瀏覽器，怎麼確認它沒讀錯</span></summary><div class="body">
+    <p>2026-12-28 在雲端工作區執行（4 核心、沒有顯示卡）。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-025-kelvin/lab">lab/ 資料夾</a>，用法在 lab/README.md。</p>
+    <ul>
+      <li>版本：Kelvin 0.2.6（commit 0d1240d）、Sculta 0.5.1（commit 6b63c23）、three.js 0.188、PrusaSlicer {{PSV}}、TurboCase 1.8.0。</li>
+      <li>搬進瀏覽器：Kelvin 的引擎約 63.6 萬行 Rust。我們只補了瀏覽器沒有的功能（檔案鎖、子程序、連網等）的替身，讀板子的程式一行都沒改。修改內容在 <code>lab/port/</code>。編譯後 {{KMB}} MB，下載時壓縮成約 {{KGZ}} MB。</li>
+      <li>跟原生版比：同樣 15 塊板子，瀏覽器版和沒改過的原生版輸出 {{PARITY}} 份逐位元組相同（<code>lab/out/parity.txt</code>）。</li>
+      <li>跟另一支程式比：我們另外寫了一個不碰 Kelvin 的小解析器。15 塊板子共 {{NPART}} 個零件、{{NHOLE}} 個圓孔，位置和孔徑全部一致，板厚也一致；有外框的 13 塊，外框差距都在 0.0001 公釐內（<code>lab/out/crosscheck.json</code>）。</li>
+      <li>外殼：{{NOK}} 塊板子各做「貼著板子」和「方盒」兩種，共 {{NCASE}} 個都封閉、沒有破面。讀檔中位數 {{RMS}} 毫秒，做外殼加檢查 {{BMS}} 毫秒，在 Node 裡各跑 3 次取中位數（<code>lab/out/bench.json</code>）。</li>
+      <li>零件卡到：{{HITTXT}}。原型會列出是哪幾個。</li>
+      <li>裝得進去嗎：把板子從上面放進底座、上蓋往下蓋，每 1 公釐查一次，除了上面那幾塊，過程中都沒有撞到；{{NPLUG}} 個 USB-C 開口，12.35×6.5 公釐的插頭殼都插得進。板厚照檔案，但 ProtoBoard 的檔案寫 4.69 公釐、不合理，改用 1.6（<code>lab/out/assembly.txt</code>）。</li>
+      <li>切片：{{NOK}} 個都切得出來，其中 {{SW}} 個被提醒可能有不穩或懸空的地方，印之前先看切片軟體的提示（<code>lab/out/slice.json</code>）。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>用 Sculta 寫一個最小的盒子（實測過）</span></summary><div class="body">
+    <p>原型的「外殼程式碼」按鈕給的就是這種文字檔，可以改數字再重跑。需要 Node.js。</p>
+    <div class="codehead"><span>終端機</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">{{START}}</pre>
+    <p>想用完整的 Kelvin 編輯電路板，從 <a href="https://github.com/hridaya423/kelvin/releases/latest">它的下載頁</a>拿 macOS、Windows 或 Linux 版。我們沒有測桌面版。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>兩個引擎都是 GPL-3.0，改了再散布要公開原始碼</span></summary><div class="body">
+    <p><b>授權</b>（讀過 LICENSE 與 NOTICE 原文）：Kelvin 是 KiCad 10.0.8 的衍生作品，採 GPL-3.0 或更新版本，跟 KiCad 官方沒有關係。Sculta 也是 GPL-3.0。可以商用；但把它們放進自己的產品或網頁給別人用，就要用同樣授權公開原始碼。所以這個原型的程式碼也採 GPL-3.0，全部在 lab/。你用原型做出來的外殼檔，是你自己的。</p>
+    <p><b>成熟度</b>：Kelvin 2026-12-03 建立，不到一個月，最新是 0.2.6 測試版，作者提醒<a href="https://github.com/hridaya423/kelvin#readme">用專案的副本來開</a>，送工廠前要再核對。Sculta 就是<a href="../ep-010-forma/">第 010 集介紹過的 Forma</a>，後來改了名字。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>你要做什麼</th><th>接頭開口</th><th>費用</th></tr></thead><tbody>
+      <tr><td data-l="做法">本集原型</td><td data-l="你要做什麼">放檔案，核對高度</td><td data-l="接頭開口">自動，可以改</td><td data-l="費用">免費</td></tr>
+      <tr><td data-l="做法"><a href="https://pypi.org/project/turbocase/">TurboCase</a></td><td data-l="你要做什麼">裝 Python 和 OpenSCAD，最好先在板子檔畫外殼線</td><td data-l="接頭開口">要在零件補上高度欄位</td><td data-l="費用">免費</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/mrWheel/YAPP_Box">YAPP_Box</a></td><td data-l="你要做什麼">裝 OpenSCAD，手打板子尺寸和每根柱子</td><td data-l="接頭開口">手打位置；形狀選擇比原型多（讀 README）</td><td data-l="費用">免費，MIT</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/easyeda/eext-pcb-enclosure-generator">嘉立創 EDA 擴充</a></td><td data-l="你要做什麼">用嘉立創 EDA 專業版；AI 模式要自備模型金鑰（讀 README）</td><td data-l="接頭開口">可用對話修改；README 沒寫會不會自動開</td><td data-l="費用">擴充免費，模型另計</td></tr>
+      <tr><td data-l="做法">請人畫</td><td data-l="你要做什麼">給檔案和需求，等人畫</td><td data-l="接頭開口">人工</td><td data-l="費用">看接案的人，沒查到可靠價格</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、沒選的構想、三個點子</span></summary><div class="body">
+    <p>原型怎麼決定的：查了 10 個來源，整理出三個需求、三個構想。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ul>
+      <li>沒選的構想：「外殼對位檢查器」（給已經有外殼的人）和「板子量尺卡」（實用，但還是要自己畫外殼）。</li>
+      <li>點子「開源硬體順便附外殼」：專案每次改板，自動重做外殼檔放在下載頁。工作量：一個週末。</li>
+      <li>點子「外殼印好寄來」：下載鈕旁邊加一顆代印。工作量：一個月，要先解決零件高度。</li>
+      <li>點子「畫板子時就看到外殼」：做成 KiCad 外掛，移動接頭，旁邊的外殼跟著變。工作量：一個月。</li>
+      <li>跨集組合：<a href="../ep-012-betterspice/">第 012 集 BetterSPICE</a> 先在瀏覽器裡模擬電路，畫成板子之後再來這裡做殼。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/hridaya423/kelvin">hridaya423/kelvin</a>：README、LICENSE、<a href="https://github.com/hridaya423/kelvin/blob/main/NOTICE">NOTICE</a>（2026-12-28 讀，commit 0d1240d）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:hridaya423/kelvin">GitHub API</a>：Kelvin 1,219 顆星、2026-12-03 建立；Sculta 40,356 顆星（2026-12-28 查）</li>
+    <li><a href="https://github.com/wrong-nebula/sculta">wrong-nebula/sculta</a>：README、語言參考、LICENSE（2026-12-28 讀，commit 6b63c23）</li>
+    <li><a href="https://github.com/cardonabits/haxo-hw/issues/3">haxo-hw #3</a>：外殼徵求（2021-09-02 開，第一版列印在 2024-06）</li>
+    <li><a href="https://github.com/xmejkal/spark/issues/1911">spark #1911</a>（2026-11-27）、<a href="https://github.com/hew3d/hew/issues/36">hew #36</a>（2026-10-04）、<a href="https://github.com/tscircuit/tscircuit/issues/5262">tscircuit #5262</a>（2026-09-30）、<a href="https://github.com/mrWheel/YAPP_Box/issues/118">YAPP_Box #118</a>（2025-01-19）</li>
+    <li>範例板子，都是 MIT 授權：<a href="https://github.com/bobdrzyzgula/USB-C-Switch-Board">USB-C-Switch-Board</a>（Bob Drzyzgula）、<a href="https://github.com/ciborg971/ProtoBoard">ProtoBoard</a>（ciborg971）、<a href="https://github.com/Ans1S/esp32-c3-iot-sensor-board">esp32-c3-iot-sensor-board</a>（W-Charger contributors）。其他 12 塊的出處在 lab/README.md。</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 第 37 組（2026-12-28）</li>
+  </ol></div></details>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+  <p class="folio"><span><i>025</i>開源探索誌｜Kelvin＋Sculta</span><span>每集打開一個黑盒子</span></p>
+</section>
+<script src="app/app.js"></script>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+</body>

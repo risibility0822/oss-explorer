@@ -1,0 +1,13 @@
+ergotravel {"base":[],"lid":["D24@0","D24@1"],"plugs":[]}
+esp32-c3 {"base":[],"lid":[],"plugs":["U1 插得進"]}
+esp32-s3-74th {"base":[],"lid":[],"plugs":["J4 插得進"]}
+esp32-sensor {"base":[],"lid":[],"plugs":[]}
+esp8266aq {"base":[],"lid":[],"plugs":["J1 插得進"]}
+fan-controller {"base":[],"lid":[],"plugs":[]}
+framework-mcu {"base":[],"lid":["J2@0","J2@1","J2@2","J2@3","J2@4","J2@5","J2@6","J2@7","J2@8"],"plugs":["P1 插得進"]}
+fusb302 {"base":[],"lid":[],"plugs":["J1 插得進"]}
+haxophone {"base":["J3@0","J3@1","J3@2","J3@3","J3@4","J3@5","J3@6","J3@7","J3@8","J5@0","J5@1","J5@2","J5@3","J5@4","J5@5","J5@6","J5@7","J5@8"],"lid":[],"plugs":[]}
+protoboard {"base":[],"lid":[],"plugs":["J2 插得進"]}
+rp2040-dev {"base":[],"lid":[],"plugs":["J1 插得進"]}
+sstv {"base":[],"lid":[],"plugs":["J4 插得進"]}
+usb-c-switch {"base":[],"lid":[],"plugs":["J1 插得進","J2 插得進"]}

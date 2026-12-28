@@ -1,0 +1,104 @@
+{
+ "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
+ "args": "--export-gcode --layer-height 0.2 --first-layer-height 0.2 --perimeters 3 --fill-density 15% --nozzle-diameter 0.4 --filament-diameter 1.75 --filament-density 1.24 --bed-shape 0x0,250x0,250x210,0x210 --center 125,105",
+ "cases": {
+  "ergotravel": {
+   "ok": true,
+   "time": "9h 5m 53s",
+   "grams": 88.51,
+   "warn": []
+  },
+  "esp32-c3": {
+   "ok": true,
+   "time": "1h 11m 49s",
+   "grams": 10.42,
+   "warn": []
+  },
+  "esp32-s3-74th": {
+   "ok": true,
+   "time": "1h 54m 41s",
+   "grams": 17.96,
+   "warn": []
+  },
+  "esp32-sensor": {
+   "ok": true,
+   "time": "6h 57m 39s",
+   "grams": 71.17,
+   "warn": [
+    "Floating bridge anchors",
+    "print warning: Detected print stability issues:"
+   ]
+  },
+  "esp8266aq": {
+   "ok": true,
+   "time": "1h 48m 11s",
+   "grams": 17.24,
+   "warn": []
+  },
+  "fan-controller": {
+   "ok": true,
+   "time": "8h 40m 49s",
+   "grams": 84.43,
+   "warn": []
+  },
+  "framework-mcu": {
+   "ok": true,
+   "time": "1h 8m 21s",
+   "grams": 12.08,
+   "warn": []
+  },
+  "fusb302": {
+   "ok": true,
+   "time": "1h 56m 40s",
+   "grams": 18.17,
+   "warn": []
+  },
+  "haxophone": {
+   "ok": true,
+   "time": "12h 12m 2s",
+   "grams": 112.91,
+   "warn": []
+  },
+  "protoboard": {
+   "ok": true,
+   "time": "2h 26m 56s",
+   "grams": 24.03,
+   "warn": []
+  },
+  "rp2040-dev": {
+   "ok": true,
+   "time": "1h 36m 39s",
+   "grams": 14.86,
+   "warn": []
+  },
+  "sstv": {
+   "ok": true,
+   "time": "2h 26m 51s",
+   "grams": 24.66,
+   "warn": []
+  },
+  "usb-c-switch": {
+   "ok": true,
+   "time": "1h 4m 25s",
+   "grams": 9.93,
+   "warn": []
+  }
+ },
+ "turbocase": {
+  "ergotravel": "IndexError: list index out of range",
+  "esp32-c3": "ok",
+  "esp32-s3-74th": "ok",
+  "esp32-sensor": "IndexError: list index out of range",
+  "esp8266aq": "IndexError: list index out of range",
+  "fan-controller": "ok",
+  "framework-mcu": "IndexError: list index out of range",
+  "fusb302": "ok",
+  "haxophone": "KeyError: 'property'",
+  "pd-injector": "ok",
+  "picodev": "IndexError: list index out of range",
+  "protoboard": "KeyError: 'Reference'",
+  "rp2040-dev": "ok",
+  "sstv": "ok",
+  "usb-c-switch": "KeyError: 'Reference'"
+ }
+}

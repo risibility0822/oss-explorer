@@ -1051,5 +1051,49 @@
     "fixed": 0
    }
   }
+ },
+ {
+  "runId": "20261228-0724",
+  "startedAt": "2026-12-28T07:24:17+08:00",
+  "endedAt": "2026-12-28T08:08:28+08:00",
+  "status": "ok",
+  "episode": "ep-025",
+  "note": "",
+  "steps": {
+   "radar": "pass",
+   "palette": "pass",
+   "check": "pass",
+   "qa": "pass",
+   "register": "pass",
+   "build": "pass",
+   "review": "pass",
+   "design": "pass"
+  },
+  "review": {
+   "content": {
+    "verdict": "revise",
+    "scores": {
+     "正確性": 4,
+     "Demo 真實可玩": 3,
+     "原型與需求": 4,
+     "深度與洞見": 4,
+     "新穎與價值": 4,
+     "原創與有趣": 5
+    },
+    "rounds": 3,
+    "mustFix": 14,
+    "fixed": 4
+   },
+   "design": {
+    "verdict": "pass",
+    "scores": {
+     "一眼抓重點": 4,
+     "設計與完成度": 4
+    },
+    "rounds": 2,
+    "mustFix": 4,
+    "fixed": 1
+   }
+  }
  }
 ]

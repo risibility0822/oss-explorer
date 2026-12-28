@@ -1,0 +1,325 @@
+{
+ "no": 25,
+ "id": "ep-025",
+ "slug": "ep-025-kelvin",
+ "date": "2026-12-28",
+ "title": "畫好電路板，丟進來就有能印的外殼（Kelvin）",
+ "oneliner": "把 KiCad 的板子檔丟進網頁，Kelvin 讀出孔位和接頭，Sculta 做出開好口的外殼，下載就能 3D 列印。",
+ "domain": "硬體・IoT・嵌入式・機器人",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "厲害",
+ "resources": [
+  {
+   "name": "hridaya423/kelvin",
+   "url": "https://github.com/hridaya423/kelvin",
+   "license": "GPL-3.0",
+   "stars": "1.2k（2026-12-28）",
+   "lang": "Rust",
+   "role": "main",
+   "title": "Kelvin",
+   "what": "用 Rust 重寫的電路板設計軟體",
+   "commercial": "可商用；改了再散布要公開原始碼"
+  },
+  {
+   "name": "wrong-nebula/sculta",
+   "url": "https://github.com/wrong-nebula/sculta",
+   "license": "GPL-3.0",
+   "stars": "40.4k（2026-12-28）",
+   "lang": "Rust",
+   "role": "support",
+   "title": "Sculta",
+   "what": "做外殼的 3D 引擎，第 010 集的 Forma 改名"
+  },
+  {
+   "name": "mrdoob/three.js",
+   "url": "https://github.com/mrdoob/three.js",
+   "license": "MIT",
+   "stars": "123k（2026-12-28）",
+   "lang": "JavaScript",
+   "role": "support",
+   "title": "three.js",
+   "what": "在網頁上轉動外殼"
+  }
+ ],
+ "demo": "板子外殼機：放 KiCad 板子檔，自動開接頭口、立螺絲柱，檢查零件有沒有卡到，下載 3MF 直接列印。",
+ "highlights": [
+  "15 塊別人的板子原封不動丟進去，13 塊做得出外殼，其中 10 塊沒查到零件卡到",
+  "Kelvin 的 64 萬行引擎搬進瀏覽器，跟原生版 15 份輸出逐位元組相同",
+  "USB-C 切換器的外殼約印 1 小時 4 分、用 10 公克塑膠（切片軟體估算）"
+ ],
+ "tags": [
+  "電路板",
+  "KiCad",
+  "3D 列印",
+  "外殼",
+  "Rust",
+  "WebAssembly"
+ ],
+ "ideas": [
+  {
+   "title": "開源硬體順便附外殼",
+   "pitch": "專案每次改板，自動重做外殼檔，放在下載頁。",
+   "effort": "一個週末",
+   "value": "開源硬體常常缺外殼，可以接贊助"
+  },
+  {
+   "title": "外殼印好寄來",
+   "pitch": "下載鈕旁邊多一顆「印好寄給我」，接代印廠。",
+   "effort": "一個月",
+   "value": "每單抽成；要先解決零件高度和試裝"
+  },
+  {
+   "title": "畫板子時就看到外殼",
+   "pitch": "KiCad 外掛：移動接頭，旁邊的外殼跟著變。",
+   "effort": "一個月",
+   "value": "賣給常改板的小團隊，少一次打樣就回本"
+  }
+ ],
+ "sources": [
+  "https://github.com/hridaya423/kelvin",
+  "https://api.github.com/search/repositories?q=repo:hridaya423/kelvin",
+  "https://github.com/hridaya423/kelvin/blob/main/NOTICE",
+  "https://github.com/wrong-nebula/sculta",
+  "https://github.com/cardonabits/haxo-hw/issues/3",
+  "https://github.com/xmejkal/spark/issues/1911",
+  "https://github.com/hew3d/hew/issues/36",
+  "https://github.com/tscircuit/tscircuit/issues/5262",
+  "https://github.com/mrWheel/YAPP_Box/issues/118",
+  "https://github.com/mrWheel/YAPP_Box/issues/13",
+  "https://github.com/mrWheel/YAPP_Box",
+  "https://pypi.org/project/turbocase/",
+  "https://github.com/easyeda/eext-pcb-enclosure-generator",
+  "https://www.fiverr.com/hsayedhaikel/design-enclosure-or-casing-for-your-pcb-and-product",
+  "https://github.com/bobdrzyzgula/USB-C-Switch-Board",
+  "https://github.com/ciborg971/ProtoBoard",
+  "https://github.com/Ans1S/esp32-c3-iot-sensor-board",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "Bndrwe/bob",
+   "url": "https://github.com/Bndrwe/bob",
+   "domain": "多媒體",
+   "why": "1.2 MB 的 3D 建模與寫實算圖引擎（MIT，4.4k★，2026-12-18 建立）"
+  },
+  {
+   "name": "jonathanmuller/NoModem",
+   "url": "https://github.com/jonathanmuller/NoModem",
+   "domain": "硬體・IoT・嵌入式・機器人",
+   "why": "5 美元的 ESP32-S3 直接連 4G（AGPL-3.0，12k★，2026-12-17 建立）；要想出不用硬體的原型"
+  },
+  {
+   "name": "anomalyco/blood",
+   "url": "https://github.com/anomalyco/blood",
+   "domain": "開發者工具",
+   "why": "主打很快的新程式語言（MIT，16k★，2026-12-12 建立）"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 026 集：從開發者工具或自架服務挑一個近期誕生的專案",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 37,
+  "accent": 4,
+  "stage": 2,
+  "colors": [
+   "#1b998b",
+   "#2d3047",
+   "#fffd82",
+   "#ff9b71",
+   "#e84855"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "綠是電路板的防焊漆，橘是印外殼的塑膠線，深藍是工作檯；黃只標開口",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "最強的是那顆可以掀開的外殼，原型佔第一屏，文章只補背景和量測"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-12-03",
+  "evidence": "https://api.github.com/search/repositories?q=repo:hridaya423/kelvin",
+  "why": "12 月 3 日公開，把 KiCad 10 的核心整套改寫成 Rust",
+  "version": "0.2.6"
+ },
+ "trend": {
+  "kind": "dev",
+  "topic": "wrong-nebula/sculta",
+  "source": "GitHub 近 30 天新專案",
+  "url": "https://github.com/wrong-nebula/sculta",
+  "date": "2026-12-28",
+  "traffic": "40,349 顆星，雷達第 2 名",
+  "why": "雷達第二名的 3D 引擎 Sculta，在這集負責把電路板變成外殼"
+ },
+ "prototype": {
+  "name": "板子外殼機",
+  "pitch": "給自己畫電路板的人：放板子檔，下載能列印的外殼",
+  "who": "用 KiCad 畫電路板的玩家、學生和小團隊",
+  "job": "替剛畫好的板子做一個裝得進去、插得到線的外殼",
+  "flow": [
+   "輸入：自己的 .kicad_pcb",
+   "結果：上蓋、底座、開口、螺絲柱，並檢查零件有沒有卡到",
+   "帶走：3MF、STEP、STL 或外殼程式碼"
+  ],
+  "output": [
+   "download"
+  ],
+  "notDone": [
+   "卡扣上蓋",
+   "背面的接頭",
+   "文字刻印",
+   "帳號",
+   "雲端存檔"
+  ],
+  "gaps": [
+   "零件高度要查 3D 模型，不能靠估",
+   "卡扣上蓋，不用螺絲",
+   "真的印出來試裝"
+  ],
+  "why": "每個來源卡的都是同一段：板子檔裡明明有孔位和接頭位置，還要自己量、自己畫。YAPP_Box 要手打數字，TurboCase 要裝軟體。沒查到放檔案就能直接下載、免安裝的網頁工具。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/cardonabits/haxo-hw/issues/3",
+    "date": "2021-09-02",
+    "title": "Design an enclosure",
+    "signal": "電子薩克斯風作者的板子沒有外殼。志工手工建模，KiCad 匯出的 3D 檔只有部分零件，近三年後才有人印出一版確認開口和尺寸"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/xmejkal/spark/issues/1911",
+    "date": "2026-11-27",
+    "title": "spark cannot make a 3D case for a board",
+    "signal": "做電路板工具的團隊寫：現在只能手畫外殼或買盒子，想要從板子直接產生；候選的 YAPP_Box、TurboCase 都要另裝 OpenSCAD"
+   },
+   {
+    "id": "E3",
+    "type": "issue",
+    "url": "https://github.com/hew3d/hew/issues/36",
+    "date": "2026-10-04",
+    "title": "UX Collapses when exact measurements are required",
+    "signal": "使用者拿尺量一塊 RP2350-Zero 小板，想做有幾個開口的簡單外殼，在 3D 軟體裡卡在尺寸和 LED 開孔位置"
+   },
+   {
+    "id": "E4",
+    "type": "issue",
+    "url": "https://github.com/tscircuit/tscircuit/issues/5262",
+    "date": "2026-09-30",
+    "title": "Cutout aperture alignment",
+    "signal": "外殼的旋鈕、USB-C、開關開口跟零件對不上；而且電路檢查全過，也不代表裝得進去"
+   },
+   {
+    "id": "E5",
+    "type": "issue",
+    "url": "https://github.com/mrWheel/YAPP_Box/issues/118",
+    "date": "2025-01-19",
+    "title": "Fit adjustment for Lid/Base",
+    "signal": "上下蓋太緊，每次都要銼或磨，希望間隙可以調"
+   },
+   {
+    "id": "E6",
+    "type": "issue",
+    "url": "https://github.com/mrWheel/YAPP_Box/issues/13",
+    "date": "2023-01-16",
+    "title": "Advice about STP exporting/KiCad?",
+    "signal": "用 KiCad 的人想把盒子和板子放在一起核對，卡在檔案格式互轉"
+   },
+   {
+    "id": "E7",
+    "type": "competitor",
+    "url": "https://github.com/mrWheel/YAPP_Box",
+    "date": "2026-12-28",
+    "title": "YAPP_Box（README）",
+    "signal": "544 顆星的外殼產生器；板子長寬、每根柱子、每個開口都要自己打數字"
+   },
+   {
+    "id": "E8",
+    "type": "competitor",
+    "url": "https://pypi.org/project/turbocase/",
+    "date": "2026-12-28",
+    "title": "TurboCase 1.8.0（實際安裝執行）",
+    "signal": "讀 KiCad 檔產生 OpenSCAD 範本；要裝 Python，接頭開口要先在板子檔補高度欄位"
+   },
+   {
+    "id": "E9",
+    "type": "competitor",
+    "url": "https://github.com/easyeda/eext-pcb-enclosure-generator",
+    "date": "2026-12-28",
+    "title": "嘉立創 EDA 外殼擴充（README）",
+    "signal": "上個月才出的同類工具：要用嘉立創 EDA；AI 模式要自備模型金鑰，也有本機參數模式"
+   },
+   {
+    "id": "E10",
+    "type": "search",
+    "url": "https://www.fiverr.com/hsayedhaikel/design-enclosure-or-casing-for-your-pcb-and-product",
+    "date": "2026-12-28",
+    "title": "Fiverr 外殼設計（搜尋摘要）",
+    "signal": "很多人接案替電路板畫外殼，代表有人願意花錢解決（沒查到可靠的價格）"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "板子外殼機",
+    "pitch": "給自己畫電路板的人：放板子檔，下載能列印的外殼",
+    "evidence": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "E8",
+     "E9",
+     "E10"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 4,
+     "wow": 5
+    },
+    "picked": true
+   },
+   {
+    "name": "外殼對位檢查器",
+    "pitch": "給已經有外殼的人：疊上板子，看開口有沒有對準",
+    "evidence": [
+     "E1",
+     "E4",
+     "E6"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 3,
+     "wow": 3
+    },
+    "picked": false
+   },
+   {
+    "name": "板子量尺卡",
+    "pitch": "給要手畫外殼的人：印一張標好孔位和接頭尺寸的紙",
+    "evidence": [
+     "E3",
+     "E7"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 5,
+     "wow": 2
+    },
+    "picked": false
+   }
+  ]
+ }
+}

@@ -788,5 +788,35 @@
   "effort": "一個週末",
   "value": "按場次賣給活動公司和學校",
   "starred": false
+ },
+ {
+  "id": "ep-025-1",
+  "episode": "ep-025",
+  "no": 25,
+  "title": "開源硬體順便附外殼",
+  "pitch": "專案每次改板，自動重做外殼檔，放在下載頁。",
+  "effort": "一個週末",
+  "value": "開源硬體常常缺外殼，可以接贊助",
+  "starred": false
+ },
+ {
+  "id": "ep-025-2",
+  "episode": "ep-025",
+  "no": 25,
+  "title": "外殼印好寄來",
+  "pitch": "下載鈕旁邊多一顆「印好寄給我」，接代印廠。",
+  "effort": "一個月",
+  "value": "每單抽成；要先解決零件高度和試裝",
+  "starred": false
+ },
+ {
+  "id": "ep-025-3",
+  "episode": "ep-025",
+  "no": 25,
+  "title": "畫板子時就看到外殼",
+  "pitch": "KiCad 外掛：移動接頭，旁邊的外殼跟著變。",
+  "effort": "一個月",
+  "value": "賣給常改板的小團隊，少一次打樣就回本",
+  "starred": false
  }
 ]

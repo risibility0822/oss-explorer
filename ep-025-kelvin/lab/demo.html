@@ -1,0 +1,32 @@
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：板子外殼機">
+  <div class="demo-box">
+    <p class="demo-name">板子外殼機</p>
+    <p class="demo-pitch">給自己畫電路板的人：放板子檔，下載能列印的外殼。</p>
+    <div class="demo-grid">
+      <div class="demo-out">
+        <div class="demo-head"><p id="kc-say" role="status">正在載入兩個引擎…</p><p id="kc-facts" class="demo-small"></p></div>
+        <div class="demo-bench" id="kc-stage" data-wait="1"><canvas id="kc-cv" tabindex="0" role="img" aria-label="外殼的立體預覽，拖動可以轉"></canvas><p id="kc-empty">外殼會出現在這裡。<br>放板子檔，或點一個範例。</p></div>
+        <div class="demo-lift"><label class="demo-fld">掀開上蓋<input type="range" id="kc-lift" min="0" max="100" value="100"></label><button type="button" class="demo-btn" id="kc-home">轉回原位</button></div>
+      </div>
+      <div class="demo-src">
+        <div class="demo-pick"><span class="demo-btn demo-file"><span>放 KiCad 板子檔（.kicad_pcb）</span><input type="file" id="kc-file" accept=".kicad_pcb" aria-label="放自己的 KiCad 板子檔"></span>
+        <div class="demo-row demo-eg"><span class="demo-small">範例</span><button type="button" class="demo-btn" data-eg="usb-c-switch">USB-C 板</button><button type="button" class="demo-btn" data-eg="glove-controller">手套板</button><button type="button" class="demo-btn" data-eg="esp32-c3">沒有孔的</button></div></div>
+        <div class="demo-take"><button type="button" class="demo-btn go kc-dl" data-fmt="3mf" disabled>下載 3MF，直接列印</button><button type="button" class="demo-btn kc-dl" data-fmt="step" disabled>STEP，進 3D 軟體再改</button><button type="button" class="demo-btn kc-dl" data-fmt="stl" disabled>STL</button><button type="button" class="demo-btn kc-dl" data-fmt="sculta" disabled>外殼程式碼</button><p class="demo-small">3MF、STL 是給 3D 印表機的檔案；STEP 可以在 3D 設計軟體裡繼續改。</p></div>
+        <ul id="kc-notes" class="demo-notes"></ul>
+        <div class="demo-two">
+          <label class="demo-fld">外形<select id="kc-shape"><option value="fit">貼著板子</option><option value="box">方盒</option></select></label>
+          <label class="demo-fld">板子四周間隙<select id="kc-gap"><option value="0.4">0.4 公釐，緊</option><option value="0.6" selected>0.6 公釐</option><option value="1">1 公釐，鬆</option></select></label>
+          <label class="demo-fld">牆厚<select id="kc-wall"><option value="2">2 公釐</option><option value="2.4" selected>2.4 公釐</option><option value="3.2">3.2 公釐</option></select></label>
+          <label class="demo-chk"><input type="checkbox" id="kc-vents">上蓋開散熱孔</label>
+        </div>
+      </div>
+    </div>
+    <div class="demo-set" id="kc-set" hidden>
+      <div><p class="demo-h">側面開口<span class="demo-small">　J1 這類代號印在板子上</span></p><ul id="kc-open"></ul></div>
+      <div><p class="demo-h">固定孔、按鈕、燈</p><ul id="kc-hole"></ul></div>
+      <div><p class="demo-h">零件高度<span class="demo-small">　不認得的和最高的排前面</span></p><ul id="kc-tall"></ul></div>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b>卡扣上蓋、按得到的按鈕、背面的接頭、文字刻印、帳號與雲端存檔。檔案不會上傳。</p>
+    <span id="kc-colors" hidden><i data-c="shell"></i><i data-c="line"></i><i data-c="pcb"></i><i data-c="part"></i><i data-c="conn"></i></span>
+  </div>
+</section>

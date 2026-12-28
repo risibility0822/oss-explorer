@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-25T08:01:11+08:00</updated>
+  <updated>2026-12-28T08:08:28+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#025｜畫好電路板，丟進來就有能印的外殼（Kelvin）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-025-kelvin/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-025-kelvin/</id>
+    <updated>2026-12-28T08:08:28+08:00</updated>
+    <category term="硬體・IoT・嵌入式・機器人"/>
+    <summary>把 KiCad 的板子檔丟進網頁，Kelvin 讀出孔位和接頭，Sculta 做出開好口的外殼，下載就能 3D 列印。</summary>
+  </entry>
   <entry>
     <title>#024｜貼上鳥單，印出一張張剪得下來的鳥貼紙（huashu-bird-sticker）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-024-bird-sticker/"/>

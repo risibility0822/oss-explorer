@@ -1,0 +1,257 @@
+{
+ "ergotravel": {
+  "parts": [
+   195,
+   195
+  ],
+  "holes": [
+   335,
+   335
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   1.6,
+   1.6
+  ],
+  "boxDiff": 3.9999999984274837e-05,
+  "format": 20171130
+ },
+ "esp32-c3": {
+  "parts": [
+   57,
+   57
+  ],
+  "holes": [
+   14,
+   14
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   1.6062,
+   1.6062
+  ],
+  "boxDiff": 0.0,
+  "format": 20260206
+ },
+ "esp32-s3-74th": {
+  "parts": [
+   30,
+   30
+  ],
+  "holes": [
+   44,
+   44
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   1.6,
+   1.6
+  ],
+  "boxDiff": 2.6000000005410584e-05,
+  "format": 20260206
+ },
+ "esp32-sensor": {
+  "parts": [
+   36,
+   36
+  ],
+  "holes": [
+   111,
+   111
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   1.6,
+   1.6
+  ],
+  "boxDiff": 0.0,
+  "format": 20171130
+ },
+ "esp8266aq": {
+  "parts": [
+   24,
+   24
+  ],
+  "holes": [
+   62,
+   62
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   1.6,
+   1.6
+  ],
+  "boxDiff": 0.0,
+  "format": 20171130
+ },
+ "fan-controller": {
+  "parts": [
+   38,
+   38
+  ],
+  "holes": [
+   130,
+   130
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   1.6,
+   1.6
+  ],
+  "boxDiff": 0.0,
+  "format": 20260206
+ },
+ "framework-mcu": {
+  "parts": [
+   34,
+   34
+  ],
+  "holes": [
+   14,
+   14
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   0.8,
+   0.8
+  ],
+  "boxDiff": 1.4210854715202004e-14,
+  "format": 20171130
+ },
+ "fusb302": {
+  "parts": [
+   64,
+   64
+  ],
+  "holes": [
+   53,
+   53
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   1.6,
+   1.6
+  ],
+  "boxDiff": 0.0,
+  "format": 20221018
+ },
+ "haxophone": {
+  "parts": [
+   92,
+   92
+  ],
+  "holes": [
+   236,
+   236
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   1.6,
+   1.6
+  ],
+  "boxDiff": 2.8848035071860068e-12,
+  "format": 20221018
+ },
+ "pd-injector": {
+  "parts": [
+   6,
+   6
+  ],
+  "holes": [
+   9,
+   9
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   0.6,
+   0.6
+  ],
+  "boxDiff": null,
+  "format": 20260206
+ },
+ "picodev": {
+  "parts": [
+   16,
+   16
+  ],
+  "holes": [
+   120,
+   120
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   1.6,
+   1.6
+  ],
+  "boxDiff": null,
+  "format": 20171130
+ },
+ "protoboard": {
+  "parts": [
+   96,
+   96
+  ],
+  "holes": [
+   74,
+   74
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   4.69,
+   4.69
+  ],
+  "boxDiff": 0.0,
+  "format": 20211014
+ },
+ "rp2040-dev": {
+  "parts": [
+   37,
+   37
+  ],
+  "holes": [
+   45,
+   45
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   1.6,
+   1.6
+  ],
+  "boxDiff": 0.0,
+  "format": 20241229
+ },
+ "sstv": {
+  "parts": [
+   29,
+   29
+  ],
+  "holes": [
+   41,
+   41
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   1.6,
+   1.6
+  ],
+  "boxDiff": 2.8990143619012088e-12,
+  "format": 20241229
+ },
+ "usb-c-switch": {
+  "parts": [
+   19,
+   19
+  ],
+  "holes": [
+   22,
+   22
+  ],
+  "holesMissing": 0,
+  "thickness": [
+   1.6,
+   1.6
+  ],
+  "boxDiff": 1.0658141036401503e-12,
+  "format": 20221018
+ }
+}

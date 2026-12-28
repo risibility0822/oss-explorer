@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #025｜畫好電路板，丟進來就有能印的外殼（Kelvin）</title>
+<meta name="description" content="把 KiCad 的板子檔丟進網頁，Kelvin 讀出孔位和接頭，Sculta 做出開好口的外殼，下載就能 3D 列印。">
+<meta property="og:title" content="開源探索誌 #025｜畫好電路板，丟進來就有能印的外殼（Kelvin）">
+<meta property="og:description" content="把 KiCad 的板子檔丟進網頁，Kelvin 讀出孔位和接頭，Sculta 做出開好口的外殼，下載就能 3D 列印。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-025-kelvin/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-025-kelvin/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 系列字型（固定）：Noto Serif TC（標題）＋Noto Sans TC（內文）＋Bricolage Grotesque（大數字）。Demo 需要特別字型可以再加一個 -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<!-- 系列骨架（固定，不要覆寫）：版面、字型、30 秒看懂、發現、圖說、步驟圖、點子、深入區 -->
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 37 組：色1 #1b998b、色2 #2d3047、色3 #fffd82、色4 #ff9b71、色5 #e84855。重點色＝第 4 色、舞台＝第 2 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#b4582e,#ff9b71);
+  --accent-ink:light-dark(#a54b20,#ff9b71);
+  --accent-soft:light-dark(#ffe5da,#3e2419);
+  --stage:light-dark(#ebecf7,#272933);
+  --pal-1:light-dark(#1a988b,#1b998b);
+  --pal-1-ink:light-dark(#00756a,#2ba394);
+  --pal-1-soft:light-dark(#d3f3ed,#0a332d);
+  --pal-1-mark:light-dark(#a9f6ea,#005951);
+  --pal-2:light-dark(#2d3047,#6c718b);
+  --pal-2-ink:light-dark(#2d3047,#8c91ad);
+  --pal-2-soft:light-dark(#e9eaf5,#292b35);
+  --pal-2-mark:light-dark(#dfe3fa,#2d3047);
+  --pal-3:light-dark(#908c00,#fffd82);
+  --pal-3-ink:light-dark(#6e6b00,#fffd82);
+  --pal-3-soft:light-dark(#ededd3,#2d2d11);
+  --pal-3-mark:light-dark(#fcfca4,#525001);
+  --pal-4:light-dark(#ce6e45,#ff9b71);
+  --pal-4-ink:light-dark(#a94d23,#ff9b71);
+  --pal-4-soft:light-dark(#ffe5da,#3e2419);
+  --pal-4-mark:light-dark(#ffdcce,#753b21);
+  --pal-5:light-dark(#e84855,#e84855);
+  --pal-5-ink:light-dark(#c8253c,#fb5b65);
+  --pal-5-soft:light-dark(#ffe4e3,#3f2222);
+  --pal-5-mark:light-dark(#ffdad9,#763638);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 電子工作檯：綠色電路板、橘色塑膠線印的外殼、掀開的上蓋、螺絲。
+   COLOR:   SlideHelper 第 37 組＝工作檯上的東西：綠是電路板的防焊漆，橘是印外殼的塑膠線（也是重點色），深藍是檯面，黃只標需要開口的接頭。
+   TYPE:    系列字型不變；尺寸數字用等寬數字對齊。
+   LAYOUT:  product（草稿 A 改）：左邊是可以轉、可以掀蓋的外殼，右邊放檔案和下載，要改的決定排在下面三欄。唯一大膽的地方：那顆掀開的外殼。
+   CHECKED: 沒有奶油底＋赤陶、沒有近黑底＋螢光、沒有側邊色條與漸層、沒有全大寫小標與「·」串字、沒有箭頭連結、沒有進場動畫；檯面是單純的底色，沒有電路圖案裝飾。 */
+#demo [hidden]{display:none!important}
+#demo{padding-top:20px;padding-bottom:8px}
+.demo-box{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding-top:18px;padding-bottom:18px;padding-left:22px;padding-right:22px}
+#demo[data-drop] .demo-box{outline:3px dashed var(--accent);outline-offset:-8px}
+.demo-name{font-family:var(--head);font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.3;margin:0}
+.demo-pitch{margin:0 0 6px;font-size:16px;max-width:none}
+.demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:16px 26px;align-items:start}
+.demo-out{min-width:0}.demo-src{display:grid;gap:14px;min-width:0}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.demo-pick{display:grid;gap:10px}
+.demo-small{font-size:14px;color:var(--mute);margin:0;max-width:none;line-height:1.55;font-variant-numeric:tabular-nums}
+.demo-fld{display:block;font-size:14px;font-weight:700}
+.demo-fld select{display:block;width:100%;border:1px solid var(--mute);border-radius:8px;background:var(--bg);padding-left:10px;padding-right:10px;margin-top:2px;font-weight:400}
+.demo-fld input[type=range]{display:block;width:100%;accent-color:var(--accent-ink)}
+.demo-two{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:end;border-top:1px solid var(--line);padding-top:12px}
+.demo-chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.demo-chk input{width:20px;height:20px;min-height:0;accent-color:var(--accent-ink);flex:none}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-top:8px;padding-bottom:8px;padding-left:14px;padding-right:14px;border-radius:10px;border:1px solid var(--pal-2-ink);background:var(--bg);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.demo-btn[aria-pressed=true]{background:var(--pal-2-mark);color:var(--ink)}
+.demo-btn.go{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--bg)}
+.demo-btn:disabled{background:var(--bg);color:var(--mute);border-color:var(--line);cursor:not-allowed}
+.demo-file{position:relative;overflow:hidden}.demo-file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#demo :focus-visible,.demo-file:focus-within{outline:3px solid var(--accent-ink);outline-offset:2px}
+.demo-head{min-height:52px;margin-bottom:6px}
+#kc-say{font-size:19px;font-weight:700;margin:0;max-width:none}#kc-say[data-k=bad]{color:var(--risk)}#kc-say[data-k=warn]{color:var(--pal-4-ink)}
+.demo-bench{position:relative;border-radius:10px;background:light-dark(var(--pal-2-mark),var(--pal-2-mark));overflow:hidden;transition:opacity .15s}
+.demo-bench[data-busy]{opacity:.6}.demo-bench[data-wait] canvas{visibility:hidden}.demo-bench:not([data-wait]) #kc-empty{display:none}#kc-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;margin:0;max-width:none;padding-left:20px;padding-right:20px;font-size:16px}
+#kc-cv{display:block;width:100%;height:clamp(300px,44vw,460px);cursor:grab;touch-action:pan-y}#kc-cv:active{cursor:grabbing}
+.demo-lift{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-top:10px}
+.demo-eg .demo-btn,.demo-take .demo-btn:not(.go){font-size:14px;padding-left:10px;padding-right:10px}
+.kc-more{flex:none}
+.demo-take{display:flex;flex-wrap:wrap;gap:8px}.demo-take .go{flex:1 0 100%}
+.demo-notes{margin:0;padding-left:1.2em;font-size:15px;line-height:1.55}.demo-notes li{margin:3px 0}
+.demo-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.demo-h{font-size:16px;font-weight:700;margin:0 0 4px}
+.demo-set ul{list-style:none;margin:0;padding:0;}
+.demo-set li{padding-top:3px;padding-bottom:3px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;font-size:15px;min-height:44px}
+.kc-n{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}.kc-n input{width:70px;min-height:44px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px;padding-left:8px;padding-right:4px}
+.kc-id{font-size:14px;color:var(--mute)}.kc-id b{font-size:15px;color:var(--ink)}
+.demo-todo{margin:14px 0 0;font-size:14px;color:var(--mute);max-width:none}
+#kc-colors{color-scheme:light}#kc-colors [data-c=shell]{color:var(--pal-4)}#kc-colors [data-c=line]{color:var(--pal-2)}#kc-colors [data-c=pcb]{color:var(--pal-1)}#kc-colors [data-c=part]{color:var(--pal-2)}#kc-colors [data-c=conn]{color:var(--pal-3-mark)}
+@media(max-width:860px){.demo-grid,.demo-set{grid-template-columns:minmax(0,1fr)}#demo{padding-top:4px}.demo-pitch{margin-bottom:8px;font-size:15px;line-height:1.5}.demo-box{padding-top:12px;padding-bottom:14px;padding-left:12px;padding-right:12px}.demo-src,.demo-out{display:contents}.demo-src>*,.demo-out>*{order:7;min-width:0}#demo .demo-pick{order:0}#demo .demo-head{order:1;margin:0}#demo .demo-bench{order:2}#demo .demo-lift{order:3;margin:0}#demo .demo-take{order:4}#demo .demo-notes{order:5}#demo .demo-grid{gap:10px}#kc-cv{height:270px}.dek{margin-bottom:10px;font-size:17px}.demo-eg .demo-small{display:none}.demo-eg .demo-btn{font-size:14px;padding-left:10px;padding-right:10px}}
+/* 圖 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4px 40px;margin-bottom:14px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.steps svg{display:block;width:100%;height:auto;border-radius:8px;background:var(--stage)}.steps svg{color-scheme:light}.steps p{margin:8px 0 0;font-size:16px;line-height:1.5}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+.duel{display:grid;gap:14px;margin:0}.duel p{margin:0 0 6px;font-size:16px;max-width:none}.duel p b{font-size:22px}
+.duel ol{list-style:none;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin:0;padding:0}.duel li{aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+.duel li.y{background:var(--accent-ink);color:var(--bg)}.duel li.w{border:2px solid var(--accent-ink);color:var(--accent-ink)}.duel li.n{border:1.5px solid var(--mute);color:var(--mute)}
+#findings img{display:block;width:100%;height:auto;border-radius:8px}
+.prints{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 0;padding:0;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}.prints b{display:block}
+.gaps{margin:0;padding-left:1.2em}.gaps li{margin:6px 0;max-width:62ch}
+</style>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">025</p><p class="meta">2026-12-28　<br>硬體・IoT　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>畫好電路板，<wbr>丟進來就有<wbr>能印的外殼</h1>
+    <p class="dek">讀出接頭和螺絲孔的位置，自動開口、立柱子。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>Kelvin</p><a class="open" href="https://github.com/hridaya423/kelvin">看原始碼</a>
+        <p class="what">用 Rust 重寫的電路板設計軟體</p>
+        <p class="facts"><span><b>★ 約 1,200</b> GitHub 星</span><span>GPL-3.0：可商用；改了再散布要公開原始碼</span></p>
+        <p class="src">hridaya423/kelvin（星數 2026-12-28 查）</p>
+        <p class="also">搭配：<a href="https://github.com/wrong-nebula/sculta">Sculta</a>（做外殼的 3D 引擎，第 010 集的 Forma 改名）、<a href="https://github.com/mrdoob/three.js">three.js</a>（在網頁上轉動外殼）</p>
+        <p class="why"><b>為什麼是現在</b>雷達第二名的 3D 引擎 Sculta，在這集負責把電路板變成外殼（GitHub 近 30 天新專案，2026-12-28）</p>
+      </aside>
+      <!-- subject:end -->
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：板子外殼機">
+  <div class="demo-box">
+    <p class="demo-name">板子外殼機</p>
+    <p class="demo-pitch">給自己畫電路板的人：放板子檔，下載能列印的外殼。</p>
+    <div class="demo-grid">
+      <div class="demo-out">
+        <div class="demo-head"><p id="kc-say" role="status">正在載入兩個引擎…</p><p id="kc-facts" class="demo-small"></p></div>
+        <div class="demo-bench" id="kc-stage" data-wait="1"><canvas id="kc-cv" tabindex="0" role="img" aria-label="外殼的立體預覽，拖動可以轉"></canvas><p id="kc-empty">外殼會出現在這裡。<br>放板子檔，或點一個範例。</p></div>
+        <div class="demo-lift"><label class="demo-fld">掀開上蓋<input type="range" id="kc-lift" min="0" max="100" value="100"></label><button type="button" class="demo-btn" id="kc-home">轉回原位</button></div>
+      </div>
+      <div class="demo-src">
+        <div class="demo-pick"><span class="demo-btn demo-file"><span>放 KiCad 板子檔（.kicad_pcb）</span><input type="file" id="kc-file" accept=".kicad_pcb" aria-label="放自己的 KiCad 板子檔"></span>
+        <div class="demo-row demo-eg"><span class="demo-small">範例</span><button type="button" class="demo-btn" data-eg="usb-c-switch">USB-C 板</button><button type="button" class="demo-btn" data-eg="glove-controller">手套板</button><button type="button" class="demo-btn" data-eg="esp32-c3">沒有孔的</button></div></div>
+        <div class="demo-take"><button type="button" class="demo-btn go kc-dl" data-fmt="3mf" disabled>下載 3MF，直接列印</button><button type="button" class="demo-btn kc-dl" data-fmt="step" disabled>STEP，進 3D 軟體再改</button><button type="button" class="demo-btn kc-dl" data-fmt="stl" disabled>STL</button><button type="button" class="demo-btn kc-dl" data-fmt="sculta" disabled>外殼程式碼</button><p class="demo-small">3MF、STL 是給 3D 印表機的檔案；STEP 可以在 3D 設計軟體裡繼續改。</p></div>
+        <ul id="kc-notes" class="demo-notes"></ul>
+        <div class="demo-two">
+          <label class="demo-fld">外形<select id="kc-shape"><option value="fit">貼著板子</option><option value="box">方盒</option></select></label>
+          <label class="demo-fld">板子四周間隙<select id="kc-gap"><option value="0.4">0.4 公釐，緊</option><option value="0.6" selected>0.6 公釐</option><option value="1">1 公釐，鬆</option></select></label>
+          <label class="demo-fld">牆厚<select id="kc-wall"><option value="2">2 公釐</option><option value="2.4" selected>2.4 公釐</option><option value="3.2">3.2 公釐</option></select></label>
+          <label class="demo-chk"><input type="checkbox" id="kc-vents">上蓋開散熱孔</label>
+        </div>
+      </div>
+    </div>
+    <div class="demo-set" id="kc-set" hidden>
+      <div><p class="demo-h">側面開口<span class="demo-small">　J1 這類代號印在板子上</span></p><ul id="kc-open"></ul></div>
+      <div><p class="demo-h">固定孔、按鈕、燈</p><ul id="kc-hole"></ul></div>
+      <div><p class="demo-h">零件高度<span class="demo-small">　不認得的和最高的排前面</span></p><ul id="kc-tall"></ul></div>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b>卡扣上蓋、按得到的按鈕、背面的接頭、文字刻印、帳號與雲端存檔。檔案不會上傳。</p>
+    <span id="kc-colors" hidden><i data-c="shell"></i><i data-c="line"></i><i data-c="pcb"></i><i data-c="part"></i><i data-c="conn"></i></span>
+  </div>
+</section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>位置都寫在檔案裡，<wbr>卻還要拿尺量</h2>
+  <div class="two"><p>現在很多人自己設計電路板，用的是免費軟體 KiCad。板子寄到家了，還缺一個殼。有位電子樂器的作者 2021 年就<a href="https://github.com/cardonabits/haxo-hw/issues/3">在專案裡徵求外殼</a>，快三年後才有志工印出第一版，拿來確認開口和尺寸對不對。</p>
+  <p>可是孔在哪、接頭朝哪邊，板子檔裡早就寫了。這集的主角 <b>Kelvin</b> 是把 KiCad 核心重寫一遍的新軟體，所以讀得懂這些檔案。我們把它搬進瀏覽器負責「讀」，再請 3D 引擎 <b>Sculta</b> 負責「做」。</p></div>
+  <figure><div class="steps"><div><svg viewBox="-29.50 -20.50 59.00 41.00" role="img" aria-label="電路板俯視圖，三個接頭在板邊"><path d="M-20.14 -13.00L-20.43 -12.96L-20.70 -12.88L-20.96 -12.76L-21.20 -12.60L-21.42 -12.42L-21.60 -12.20L-21.76 -11.96L-21.88 -11.70L-21.96 -11.43L-22.00 -11.14L-22.00 11.14L-21.96 11.43L-21.88 11.70L-21.76 11.96L-21.60 12.20L-21.42 12.42L-21.20 12.60L-20.96 12.76L-20.70 12.88L-20.43 12.96L-20.14 13.00L20.14 13.00L20.43 12.96L20.70 12.88L20.96 12.76L21.20 12.60L21.42 12.42L21.60 12.20L21.76 11.96L21.88 11.70L21.96 11.43L22.00 11.14L22.00 -11.14L21.96 -11.43L21.88 -11.70L21.76 -11.96L21.60 -12.20L21.42 -12.42L21.20 -12.60L20.96 -12.76L20.70 -12.88L20.43 -12.96L20.14 -13.00Z" fill="var(--pal-1)"/><rect x="-6.00" y="-11.20" width="2.00" height="1.20" rx=".3" fill="var(--pal-2)"/><rect x="-3.80" y="-6.60" width="0.80" height="1.60" rx=".3" fill="var(--pal-2)"/><rect x="4.20" y="-11.00" width="1.60" height="0.80" rx=".3" fill="var(--pal-2)"/><rect x="-4.80" y="-1.01" width="1.60" height="0.82" rx=".3" fill="var(--pal-2)"/><rect x="3.20" y="-1.01" width="1.60" height="0.82" rx=".3" fill="var(--pal-2)"/><rect x="-10.21" y="-8.20" width="0.83" height="1.60" rx=".3" fill="var(--pal-2)"/><rect x="9.39" y="-1.40" width="0.83" height="1.60" rx=".3" fill="var(--pal-2)"/><rect x="7.40" y="-11.01" width="1.60" height="0.82" rx=".3" fill="var(--pal-2)"/><rect x="9.39" y="-8.20" width="0.83" height="1.60" rx=".3" fill="var(--pal-2)"/><rect x="-10.21" y="-1.40" width="0.83" height="1.60" rx=".3" fill="var(--pal-2)"/><rect x="-9.00" y="-11.01" width="1.60" height="0.82" rx=".3" fill="var(--pal-2)"/><rect x="-0.80" y="-4.45" width="1.60" height="2.90" rx=".3" fill="var(--pal-2)"/><rect x="-5.80" y="-6.60" width="0.80" height="1.60" rx=".3" fill="var(--pal-2)"/><rect x="3.20" y="-6.60" width="0.80" height="1.60" rx=".3" fill="var(--pal-2)"/><rect x="-22.25" y="-8.70" width="7.55" height="9.40" rx=".3" fill="var(--pal-3-mark)"/><rect x="-7.50" y="5.70" width="15.00" height="12.00" rx=".3" fill="var(--pal-3-mark)"/><rect x="14.70" y="-8.70" width="7.55" height="9.40" rx=".3" fill="var(--pal-3-mark)"/><circle cx="-17.80" cy="8.80" r="1.6" fill="var(--stage)"/><circle cx="17.80" cy="8.80" r="1.6" fill="var(--stage)"/></svg><p><b>板子檔裡有什麼</b>：外框、螺絲孔，還有每個零件的位置。黃色是伸到板邊的接頭和開關。</p></div><div><svg viewBox="-29.50 -20.50 59.00 41.00" role="img" aria-label="板子外框往外退，變成一圈牆"><rect x="-23.80" y="-14.80" width="47.60" height="29.60" rx="1.80" fill="none" stroke="var(--pal-4)" stroke-width="2.4"/><path d="M-20.14 -13.00L-20.43 -12.96L-20.70 -12.88L-20.96 -12.76L-21.20 -12.60L-21.42 -12.42L-21.60 -12.20L-21.76 -11.96L-21.88 -11.70L-21.96 -11.43L-22.00 -11.14L-22.00 11.14L-21.96 11.43L-21.88 11.70L-21.76 11.96L-21.60 12.20L-21.42 12.42L-21.20 12.60L-20.96 12.76L-20.70 12.88L-20.43 12.96L-20.14 13.00L20.14 13.00L20.43 12.96L20.70 12.88L20.96 12.76L21.20 12.60L21.42 12.42L21.60 12.20L21.76 11.96L21.88 11.70L21.96 11.43L22.00 11.14L22.00 -11.14L21.96 -11.43L21.88 -11.70L21.76 -11.96L21.60 -12.20L21.42 -12.42L21.20 -12.60L20.96 -12.76L20.70 -12.88L20.43 -12.96L20.14 -13.00Z" fill="var(--pal-1)"/><circle cx="-17.80" cy="8.80" r="1.6" fill="var(--stage)"/><circle cx="17.80" cy="8.80" r="1.6" fill="var(--stage)"/><text x="0.00" y="-2.00" font-size="3.4" font-weight="700" text-anchor="middle" fill="var(--bg)">縫 0.6 公釐</text><text x="0.00" y="3.00" font-size="3.4" font-weight="700" text-anchor="middle" fill="var(--bg)">牆 2.4 公釐</text></svg><p><b>外框變成牆</b>：往外留一點縫，板子才放得進去。</p></div><div><svg viewBox="-29.50 -20.50 59.00 41.00" role="img" aria-label="牆上開三個口，兩個孔變成螺絲柱"><rect x="-23.80" y="-14.80" width="47.60" height="29.60" rx="1.80" fill="none" stroke="var(--pal-4)" stroke-width="2.4"/><rect x="-25.20" y="-10.40" width="2.80" height="12.80" fill="var(--pal-3-mark)" stroke="var(--pal-3-ink)" stroke-width=".25"/><rect x="-7.90" y="13.40" width="15.80" height="2.80" fill="var(--pal-3-mark)" stroke="var(--pal-3-ink)" stroke-width=".25"/><rect x="22.40" y="-10.40" width="2.80" height="12.80" fill="var(--pal-3-mark)" stroke="var(--pal-3-ink)" stroke-width=".25"/><circle cx="-17.80" cy="8.80" r="4.2" fill="var(--pal-4)"/><circle cx="-17.80" cy="8.80" r="1.7" fill="var(--stage)"/><circle cx="17.80" cy="8.80" r="4.2" fill="var(--pal-4)"/><circle cx="17.80" cy="8.80" r="1.7" fill="var(--stage)"/></svg><p><b>接頭變成開口，孔變成柱子</b>：USB-C 的口開到 12.8 公釐寬，連插頭的塑膠殼也進得去。</p></div>
+</div>
+    <figcaption>外殼的每個形狀，都是從板子檔裡的一筆資料變來的。圖是範例「USB-C 切換器」的真實尺寸。</figcaption></figure>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>15 塊別人的板子，<wbr>13 塊做得出外殼</h2>
+  <div class="finding"><figure><div class="duel"><div><p><b>13</b>／15　本集原型</p><ol aria-label="本集原型：15 塊做出 13 塊"><li class="y" title="esp32-c3">✓</li><li class="y" title="esp32-s3-74th">✓</li><li class="y" title="esp32-sensor">✓</li><li class="y" title="esp8266aq">✓</li><li class="y" title="fan-controller">✓</li><li class="y" title="fusb302">✓</li><li class="y" title="protoboard">✓</li><li class="y" title="rp2040-dev">✓</li><li class="y" title="sstv">✓</li><li class="y" title="usb-c-switch">✓</li><li class="w" title="ergotravel">!</li><li class="w" title="framework-mcu">!</li><li class="w" title="haxophone">!</li><li class="n" title="pd-injector">×</li><li class="n" title="picodev">×</li></ol></div><p class="demo-small">! 做得出來，但檢查出零件會卡到</p><div><p><b>7</b>／15　TurboCase</p><ol aria-label="TurboCase：15 塊做出 7 塊"><li class="y" title="esp32-c3">✓</li><li class="y" title="esp32-s3-74th">✓</li><li class="y" title="fan-controller">✓</li><li class="y" title="fusb302">✓</li><li class="y" title="pd-injector">✓</li><li class="y" title="rp2040-dev">✓</li><li class="y" title="sstv">✓</li><li class="n" title="ergotravel">×</li><li class="n" title="esp32-sensor">×</li><li class="n" title="esp8266aq">×</li><li class="n" title="framework-mcu">×</li><li class="n" title="haxophone">×</li><li class="n" title="picodev">×</li><li class="n" title="protoboard">×</li><li class="n" title="usb-c-switch">×</li></ol></div></div>
+    <figcaption>15 塊板子來自 GitHub 上 15 個開源專案，檔案原封不動。TurboCase 1.8.0 是同類的免費工具，它本來就希望你先在板子檔補資料，而且失敗的 8 塊都是 KiCad 5 到 7 的舊檔，這樣比對它比較嚴。</figcaption></figure>
+  <div><h3>10 塊沒查到<wbr>零件卡到，<wbr>3 塊要自己調</h3><p>同類工具 TurboCase 做出 7 塊，多半卡在舊檔。原型沒做出來的 2 塊，都是外框沒有畫好：一塊完全沒畫，另一塊的線差了 0.05 公釐，Kelvin 判定沒接上。補上那 0.05 公釐就讀得出來。</p></div></div>
+  <div class="finding"><figure><img src="fig-cases.webp" width="1500" height="461" alt="三個範例掀開上蓋的樣子：USB-C 切換器、手套控制板、沒有固定孔的小板" loading="lazy"><ul class="prints"><li><b>USB-C 切換器</b>1 小時 4 分，10 公克</li><li><b>手套控制板</b>2 小時 26 分，24 公克</li><li><b>沒有固定孔的小板</b>1 小時 11 分，10 公克</li></ul>
+    <figcaption>小板約 1 小時，大一點的要 2 小時 26 分。時間和重量是切片軟體 PrusaSlicer（把 3D 檔變成印表機動作的程式）算的：每層 0.2 公釐，裡面只填 15% 的塑膠，用最常見的 PLA 材料。沒有真的印出來。</figcaption></figure>
+  <div><h3>小板子的殼，<wbr><wbr>約&nbsp;1&nbsp;小時、<wbr>10&nbsp;公克塑膠</h3><p>有固定孔的板子，螺絲從底下穿過板子鎖進上蓋。沒有孔的板子，改在外側長出四個耳朵來鎖。</p></div></div>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意</h2>
+  <ul class="gaps">
+    <li><b>零件高度大多是估的。</b>板子檔沒有寫高度，原型照零件種類猜。印之前拿尺量一下最高的那幾顆，在畫面上改掉。</li>
+    <li>「沒有零件卡到」是把每個零件當成方塊算的，方塊的高度就是上面那個估計值。</li>
+    <li>鍵盤不適合直接用，上蓋沒有替按鍵開孔。裝了整塊開發板的板子，開發板自己的 USB 或鏡頭要另外開孔。測試的 13 塊裡，這兩種共 5 塊。</li>
+    <li>我們沒有實際印出來組裝。上下蓋的間隙每台印表機不同，建議先印一個小的試。</li>
+    <li>離真正的產品還差：從 3D 零件模型查出真實高度、不用螺絲的卡扣上蓋，還有實際試裝。</li>
+  </ul>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>怎麼把 64 萬行程式搬進瀏覽器，怎麼確認它沒讀錯</span></summary><div class="body">
+    <p>2026-12-28 在雲端工作區執行（4 核心、沒有顯示卡）。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-025-kelvin/lab">lab/ 資料夾</a>，用法在 lab/README.md。</p>
+    <ul>
+      <li>版本：Kelvin 0.2.6（commit 0d1240d）、Sculta 0.5.1（commit 6b63c23）、three.js 0.188、PrusaSlicer 2.7.2、TurboCase 1.8.0。</li>
+      <li>搬進瀏覽器：Kelvin 的引擎約 63.6 萬行 Rust。我們只補了瀏覽器沒有的功能（檔案鎖、子程序、連網等）的替身，讀板子的程式一行都沒改。修改內容在 <code>lab/port/</code>。編譯後 7.2 MB，下載時壓縮成約 2.3 MB。</li>
+      <li>跟原生版比：同樣 15 塊板子，瀏覽器版和沒改過的原生版輸出 15 份逐位元組相同（<code>lab/out/parity.txt</code>）。</li>
+      <li>跟另一支程式比：我們另外寫了一個不碰 Kelvin 的小解析器。15 塊板子共 773 個零件、1,310 個圓孔，位置和孔徑全部一致，板厚也一致；有外框的 13 塊，外框差距都在 0.0001 公釐內（<code>lab/out/crosscheck.json</code>）。</li>
+      <li>外殼：13 塊板子各做「貼著板子」和「方盒」兩種，共 26 個都封閉、沒有破面。讀檔中位數 13 毫秒，做外殼加檢查 171 毫秒，在 Node 裡各跑 3 次取中位數（<code>lab/out/bench.json</code>）。</li>
+      <li>零件卡到：13 塊裡有 3 塊，檢查發現零件會卡到外殼（ergotravel：D24；framework-mcu：J2；haxophone：J3、J5）。原型會列出是哪幾個。</li>
+      <li>裝得進去嗎：把板子從上面放進底座、上蓋往下蓋，每 1 公釐查一次，除了上面那幾塊，過程中都沒有撞到；10 個 USB-C 開口，12.35×6.5 公釐的插頭殼都插得進。板厚照檔案，但 ProtoBoard 的檔案寫 4.69 公釐、不合理，改用 1.6（<code>lab/out/assembly.txt</code>）。</li>
+      <li>切片：13 個都切得出來，其中 1 個被提醒可能有不穩或懸空的地方，印之前先看切片軟體的提示（<code>lab/out/slice.json</code>）。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>用 Sculta 寫一個最小的盒子（實測過）</span></summary><div class="body">
+    <p>原型的「外殼程式碼」按鈕給的就是這種文字檔，可以改數字再重跑。需要 Node.js。</p>
+    <div class="codehead"><span>終端機</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">cat &gt; box.sculta &lt;&lt;'EOF'
+base = extrude2d(offset2d([(0,0),(44,0),(44,26),(0,26)], 3, join="round"), 0, 9)
+  | cut(extrude2d(offset2d([(0,0),(44,0),(44,26),(0,26)], 0.6, join="round"), 2, 10))
+  | cut(box(6, 12.8, 7, at=(-2, 13, 8)))
+EOF
+npx -y sculta-3d@0.5.1 eval --unit mm --strict --out box.3mf box.sculta</pre>
+    <p>想用完整的 Kelvin 編輯電路板，從 <a href="https://github.com/hridaya423/kelvin/releases/latest">它的下載頁</a>拿 macOS、Windows 或 Linux 版。我們沒有測桌面版。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>兩個引擎都是 GPL-3.0，改了再散布要公開原始碼</span></summary><div class="body">
+    <p><b>授權</b>（讀過 LICENSE 與 NOTICE 原文）：Kelvin 是 KiCad 10.0.8 的衍生作品，採 GPL-3.0 或更新版本，跟 KiCad 官方沒有關係。Sculta 也是 GPL-3.0。可以商用；但把它們放進自己的產品或網頁給別人用，就要用同樣授權公開原始碼。所以這個原型的程式碼也採 GPL-3.0，全部在 lab/。你用原型做出來的外殼檔，是你自己的。</p>
+    <p><b>成熟度</b>：Kelvin 2026-12-03 建立，不到一個月，最新是 0.2.6 測試版，作者提醒<a href="https://github.com/hridaya423/kelvin#readme">用專案的副本來開</a>，送工廠前要再核對。Sculta 就是<a href="../ep-010-forma/">第 010 集介紹過的 Forma</a>，後來改了名字。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>你要做什麼</th><th>接頭開口</th><th>費用</th></tr></thead><tbody>
+      <tr><td data-l="做法">本集原型</td><td data-l="你要做什麼">放檔案，核對高度</td><td data-l="接頭開口">自動，可以改</td><td data-l="費用">免費</td></tr>
+      <tr><td data-l="做法"><a href="https://pypi.org/project/turbocase/">TurboCase</a></td><td data-l="你要做什麼">裝 Python 和 OpenSCAD，最好先在板子檔畫外殼線</td><td data-l="接頭開口">要在零件補上高度欄位</td><td data-l="費用">免費</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/mrWheel/YAPP_Box">YAPP_Box</a></td><td data-l="你要做什麼">裝 OpenSCAD，手打板子尺寸和每根柱子</td><td data-l="接頭開口">手打位置；形狀選擇比原型多（讀 README）</td><td data-l="費用">免費，MIT</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/easyeda/eext-pcb-enclosure-generator">嘉立創 EDA 擴充</a></td><td data-l="你要做什麼">用嘉立創 EDA 專業版；AI 模式要自備模型金鑰（讀 README）</td><td data-l="接頭開口">可用對話修改；README 沒寫會不會自動開</td><td data-l="費用">擴充免費，模型另計</td></tr>
+      <tr><td data-l="做法">請人畫</td><td data-l="你要做什麼">給檔案和需求，等人畫</td><td data-l="接頭開口">人工</td><td data-l="費用">看接案的人，沒查到可靠價格</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、沒選的構想、三個點子</span></summary><div class="body">
+    <p>原型怎麼決定的：查了 10 個來源，整理出三個需求、三個構想。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ul>
+      <li>沒選的構想：「外殼對位檢查器」（給已經有外殼的人）和「板子量尺卡」（實用，但還是要自己畫外殼）。</li>
+      <li>點子「開源硬體順便附外殼」：專案每次改板，自動重做外殼檔放在下載頁。工作量：一個週末。</li>
+      <li>點子「外殼印好寄來」：下載鈕旁邊加一顆代印。工作量：一個月，要先解決零件高度。</li>
+      <li>點子「畫板子時就看到外殼」：做成 KiCad 外掛，移動接頭，旁邊的外殼跟著變。工作量：一個月。</li>
+      <li>跨集組合：<a href="../ep-012-betterspice/">第 012 集 BetterSPICE</a> 先在瀏覽器裡模擬電路，畫成板子之後再來這裡做殼。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/hridaya423/kelvin">hridaya423/kelvin</a>：README、LICENSE、<a href="https://github.com/hridaya423/kelvin/blob/main/NOTICE">NOTICE</a>（2026-12-28 讀，commit 0d1240d）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:hridaya423/kelvin">GitHub API</a>：Kelvin 1,219 顆星、2026-12-03 建立；Sculta 40,356 顆星（2026-12-28 查）</li>
+    <li><a href="https://github.com/wrong-nebula/sculta">wrong-nebula/sculta</a>：README、語言參考、LICENSE（2026-12-28 讀，commit 6b63c23）</li>
+    <li><a href="https://github.com/cardonabits/haxo-hw/issues/3">haxo-hw #3</a>：外殼徵求（2021-09-02 開，第一版列印在 2024-06）</li>
+    <li><a href="https://github.com/xmejkal/spark/issues/1911">spark #1911</a>（2026-11-27）、<a href="https://github.com/hew3d/hew/issues/36">hew #36</a>（2026-10-04）、<a href="https://github.com/tscircuit/tscircuit/issues/5262">tscircuit #5262</a>（2026-09-30）、<a href="https://github.com/mrWheel/YAPP_Box/issues/118">YAPP_Box #118</a>（2025-01-19）</li>
+    <li>範例板子，都是 MIT 授權：<a href="https://github.com/bobdrzyzgula/USB-C-Switch-Board">USB-C-Switch-Board</a>（Bob Drzyzgula）、<a href="https://github.com/ciborg971/ProtoBoard">ProtoBoard</a>（ciborg971）、<a href="https://github.com/Ans1S/esp32-c3-iot-sensor-board">esp32-c3-iot-sensor-board</a>（W-Charger contributors）。其他 12 塊的出處在 lab/README.md。</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 第 37 組（2026-12-28）</li>
+  </ol></div></details>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+  <p class="folio"><span><i>025</i>開源探索誌｜Kelvin＋Sculta</span><span>每集打開一個黑盒子</span></p>
+</section>
+<script src="app/app.js"></script>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+</body>
+</html>

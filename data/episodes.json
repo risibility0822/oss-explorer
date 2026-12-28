@@ -1540,5 +1540,87 @@
   "lab": "ep-024-bird-sticker/lab",
   "thumb": "ep-024-bird-sticker/og.jpg",
   "createdAt": "2026-12-25T08:01:11+08:00"
+ },
+ {
+  "no": 25,
+  "id": "ep-025",
+  "date": "2026-12-28",
+  "title": "畫好電路板，丟進來就有能印的外殼（Kelvin）",
+  "oneliner": "把 KiCad 的板子檔丟進網頁，Kelvin 讀出孔位和接頭，Sculta 做出開好口的外殼，下載就能 3D 列印。",
+  "domain": "硬體・IoT・嵌入式・機器人",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "厲害",
+  "resources": [
+   {
+    "name": "hridaya423/kelvin",
+    "url": "https://github.com/hridaya423/kelvin",
+    "license": "GPL-3.0",
+    "stars": "1.2k（2026-12-28）",
+    "lang": "Rust",
+    "role": "main",
+    "title": "Kelvin",
+    "what": "用 Rust 重寫的電路板設計軟體",
+    "commercial": "可商用；改了再散布要公開原始碼"
+   },
+   {
+    "name": "wrong-nebula/sculta",
+    "url": "https://github.com/wrong-nebula/sculta",
+    "license": "GPL-3.0",
+    "stars": "40.4k（2026-12-28）",
+    "lang": "Rust",
+    "role": "support",
+    "title": "Sculta",
+    "what": "做外殼的 3D 引擎，第 010 集的 Forma 改名"
+   },
+   {
+    "name": "mrdoob/three.js",
+    "url": "https://github.com/mrdoob/three.js",
+    "license": "MIT",
+    "stars": "123k（2026-12-28）",
+    "lang": "JavaScript",
+    "role": "support",
+    "title": "three.js",
+    "what": "在網頁上轉動外殼"
+   }
+  ],
+  "demo": "板子外殼機：放 KiCad 板子檔，自動開接頭口、立螺絲柱，檢查零件有沒有卡到，下載 3MF 直接列印。",
+  "highlights": [
+   "15 塊別人的板子原封不動丟進去，13 塊做得出外殼，其中 10 塊沒查到零件卡到",
+   "Kelvin 的 64 萬行引擎搬進瀏覽器，跟原生版 15 份輸出逐位元組相同",
+   "USB-C 切換器的外殼約印 1 小時 4 分、用 10 公克塑膠（切片軟體估算）"
+  ],
+  "tags": [
+   "電路板",
+   "KiCad",
+   "3D 列印",
+   "外殼",
+   "Rust",
+   "WebAssembly"
+  ],
+  "trend": {
+   "kind": "dev",
+   "topic": "wrong-nebula/sculta",
+   "source": "GitHub 近 30 天新專案",
+   "url": "https://github.com/wrong-nebula/sculta",
+   "date": "2026-12-28",
+   "traffic": "40,349 顆星，雷達第 2 名",
+   "why": "雷達第二名的 3D 引擎 Sculta，在這集負責把電路板變成外殼"
+  },
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-12-03",
+   "evidence": "https://api.github.com/search/repositories?q=repo:hridaya423/kelvin",
+   "why": "12 月 3 日公開，把 KiCad 10 的核心整套改寫成 Rust",
+   "version": "0.2.6"
+  },
+  "prototype": {
+   "name": "板子外殼機",
+   "pitch": "給自己畫電路板的人：放板子檔，下載能列印的外殼"
+  },
+  "path": "ep-025-kelvin/",
+  "lab": "ep-025-kelvin/lab",
+  "thumb": "ep-025-kelvin/og.jpg",
+  "createdAt": "2026-12-28T08:08:28+08:00"
  }
 ]

@@ -1,0 +1,4 @@
+[package]
+name="native-tls"
+version="0.2.99"
+edition="2021"

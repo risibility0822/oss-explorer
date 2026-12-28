@@ -1,0 +1,1 @@
+{ "name": "ep-025-lab", "private": true, "type": "module", "dependencies": { "@bjorn3/browser_wasi_shim": "0.4.2", "esbuild": "0.28.2", "three": "0.188.0" } }

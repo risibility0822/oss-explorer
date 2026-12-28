@@ -1,0 +1,290 @@
+diff -ruN -x target ../src/kelvin/crates/boardcase/Cargo.toml crates/boardcase/Cargo.toml
+--- ../src/kelvin/crates/boardcase/Cargo.toml	1970-01-01 00:00:00.000000000 +0000
++++ crates/boardcase/Cargo.toml	2026-12-27 23:27:27.868154344 +0000
+@@ -0,0 +1,8 @@
++[package]
++name = "boardcase"
++version = "0.1.0"
++edition = "2024"
++license = "GPL-3.0-or-later"
++[dependencies]
++kelvin-engine.workspace = true
++serde_json.workspace = true
+diff -ruN -x target ../src/kelvin/crates/boardcase/src/main.rs crates/boardcase/src/main.rs
+--- ../src/kelvin/crates/boardcase/src/main.rs	1970-01-01 00:00:00.000000000 +0000
++++ crates/boardcase/src/main.rs	2026-12-27 23:37:33.761961254 +0000
+@@ -0,0 +1,52 @@
++// 開源探索誌 #025：把 Kelvin 引擎讀到的板子整理成做外殼要用的 JSON（公釐，Y 軸朝上）。
++// 用法：boardcase <board.kicad_pcb>  → stdout 一份 JSON。授權 GPL-3.0-or-later（跟 Kelvin 相同）。
++use kelvin_engine::geom::shape_poly_set::ShapePolySet;
++use kelvin_engine::geom::V2;
++use kelvin_engine::pcb::board_outline::board_polygon_outlines;
++use kelvin_engine::pcb::footprint_courtyard::courtyard;
++use kelvin_engine::pcb::item::Drawing;
++use kelvin_engine::pcb::layer::{B_CRTYD, B_CU, B_FAB, F_CRTYD, F_FAB};
++use kelvin_engine::pcb::pad::PadAttrib;
++use serde_json::{json, Value};
++
++fn mm(v: i32) -> f64 { (v as f64 / 1e6 * 1e4).round() / 1e4 }
++fn pt(p: V2) -> Value { json!([mm(p.x), -mm(p.y)]) }
++fn rings(set: &ShapePolySet) -> Value {
++    (0..set.outline_count()).map(|i| {
++        let holes: Vec<Value> = (0..set.hole_count(i)).map(|h| set.chole(i, h).cpoints().iter().map(|p| pt(*p)).collect()).collect();
++        json!({"outer": set.coutline(i).cpoints().iter().map(|p| pt(*p)).collect::<Vec<_>>(), "holes": holes})
++    }).collect()
++}
++
++fn main() {
++    let path = std::env::args().nth(1).unwrap_or_else(|| "/board.kicad_pcb".into());
++    let out = match std::fs::read(&path) {
++        Err(e) => json!({"error": format!("cannot read file: {e}")}),
++        Ok(bytes) => match kelvin_engine::pcb::parse_board(&String::from_utf8_lossy(&bytes)) {
++            Err(e) => json!({"error": e.message, "line": e.line}),
++            Ok(board) => {
++                let (closed, outline) = board_polygon_outlines(&board, false);
++                let parts: Vec<Value> = board.footprints.iter().map(|fp| {
++                    let back = fp.layer == B_CU;
++                    let crt = |l| rings(&courtyard(fp, l));
++                    let fab_layer = if back { B_FAB } else { F_FAB };
++                    let mut fab: Vec<Value> = vec![];
++                    for d in &fp.drawings { if let Drawing::Shape(s) = d { if s.layer == fab_layer { fab.push(pt(s.base.start)); fab.push(pt(s.base.end)); } } }
++                    let pads: Vec<Value> = fp.pads.iter().map(|p| {
++                        let size = p.size(if back { B_CU } else { kelvin_engine::pcb::layer::F_CU });
++                        json!({"n": p.number, "at": pt(p.pos), "size": [mm(size.x), mm(size.y)], "drill": [mm(p.padstack.drill.size.x), mm(p.padstack.drill.size.y)],
++                            "kind": match p.attribute { PadAttrib::Pth => "pth", PadAttrib::Smd => "smd", PadAttrib::Conn => "conn", PadAttrib::Npth => "npth" }})
++                    }).collect();
++                    let fields: serde_json::Map<String, Value> = fp.fields.iter().filter(|f| !f.is_mandatory()).map(|f| (f.name(), json!(f.text.base.text))).collect();
++                    json!({"ref": fp.reference(), "value": fp.value(), "lib": fp.fpid.format(), "back": back, "at": pt(fp.pos), "angle": fp.orient.degrees(),
++                        "front_courtyard": crt(F_CRTYD), "back_courtyard": crt(B_CRTYD), "fab": fab, "pads": pads, "fields": fields,
++                        "models": fp.models.iter().map(|m| m.filename.clone()).collect::<Vec<_>>(),
++                        "extruded_height": fp.extruded.as_ref().map(|b| mm(b.height))})
++                }).collect();
++                json!({"format": board.file_format_version_at_load, "thickness": mm(board.design.board_thickness), "closed": closed, "outline": rings(&outline),
++                    "tracks": board.tracks.len(), "nets": board.nets.len(), "title": board.title_block.title, "parts": parts})
++            }
++        },
++    };
++    println!("{out}");
++}
+diff -ruN -x target ../src/kelvin/crates/engine/src/cache/mod.rs crates/engine/src/cache/mod.rs
+--- ../src/kelvin/crates/engine/src/cache/mod.rs	2026-12-27 23:25:16.257133301 +0000
++++ crates/engine/src/cache/mod.rs	2026-12-27 23:33:41.094157099 +0000
+@@ -1,6 +1,9 @@
+ pub mod kpic;
+ pub mod ktri;
+ mod sweep;
++#[cfg(target_os = "wasi")]
++fn open_without_following(options: &mut OpenOptions, path: &Path) -> std::io::Result<File> { options.open(path) }
++
+ #[cfg(test)]
+ mod tests;
+ mod writer;
+diff -ruN -x target ../src/kelvin/crates/engine/src/database/odbc.rs crates/engine/src/database/odbc.rs
+--- ../src/kelvin/crates/engine/src/database/odbc.rs	2026-12-27 23:25:16.294453514 +0000
++++ crates/engine/src/database/odbc.rs	2026-12-27 23:33:41.095327197 +0000
+@@ -59,6 +59,8 @@
+     const SQL_DRIVER_NOPROMPT: u16 = 0;
+     const SQL_IDENTIFIER_QUOTE_CHAR: u16 = 29;
+ 
++    #[cfg(target_os = "wasi")]
++    const LIBRARIES: &[&str] = &[];
+     #[cfg(windows)]
+     const LIBRARIES: &[&str] = &["odbc32.dll"];
+     #[cfg(target_os = "macos")]
+diff -ruN -x target ../src/kelvin/crates/engine/src/lib.rs crates/engine/src/lib.rs
+--- ../src/kelvin/crates/engine/src/lib.rs	2026-12-27 23:25:16.332414345 +0000
++++ crates/engine/src/lib.rs	2026-12-27 23:46:03.043206812 +0000
+@@ -1,3 +1,4 @@
++#![allow(arithmetic_overflow)] // 本集移植：32 位元的瀏覽器版不跑線上規則檢查那段
+ pub mod action;
+ pub mod atomic_file;
+ pub mod ax;
+diff -ruN -x target ../src/kelvin/crates/engine/src/project/platform.rs crates/engine/src/project/platform.rs
+--- ../src/kelvin/crates/engine/src/project/platform.rs	2026-12-27 23:25:16.357643030 +0000
++++ crates/engine/src/project/platform.rs	2026-12-27 23:33:41.094311990 +0000
+@@ -335,6 +335,15 @@
+     paths
+ }
+ 
++#[cfg(target_os = "wasi")]
++pub fn local_time(time: SystemTime) -> LocalTime { utc(unix_seconds(time)) }
++#[cfg(target_os = "wasi")]
++pub fn host_name() -> String { String::new() }
++#[cfg(target_os = "wasi")]
++pub fn documents_dir() -> Option<PathBuf> { None }
++#[cfg(target_os = "wasi")]
++pub fn is_hidden(path: &Path) -> bool { path.file_name().is_some_and(|name| name.to_string_lossy().starts_with('.')) }
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+diff -ruN -x target ../src/kelvin/crates/engine/src/same_file.rs crates/engine/src/same_file.rs
+--- ../src/kelvin/crates/engine/src/same_file.rs	2026-12-27 23:25:16.366619320 +0000
++++ crates/engine/src/same_file.rs	2026-12-27 23:33:41.094598304 +0000
+@@ -23,6 +23,9 @@
+     matches!((std::fs::canonicalize(a), std::fs::canonicalize(b)), (Ok(ca), Ok(cb)) if ca == cb)
+ }
+ 
++#[cfg(target_os = "wasi")]
++fn same_existing(a: &Path, b: &Path, _: &std::fs::Metadata, _: &std::fs::Metadata) -> bool { matches!((std::fs::canonicalize(a), std::fs::canonicalize(b)), (Ok(x), Ok(y)) if x == y) }
++
+ #[cfg(test)]
+ mod tests {
+     #[test]
+diff -ruN -x target ../src/kelvin/crates/engine/src/sim/simulator/ngspice.rs crates/engine/src/sim/simulator/ngspice.rs
+--- ../src/kelvin/crates/engine/src/sim/simulator/ngspice.rs	2026-12-27 23:25:16.378761796 +0000
++++ crates/engine/src/sim/simulator/ngspice.rs	2026-12-27 23:33:41.095483717 +0000
+@@ -118,6 +118,8 @@
+ 
+ const LOAD_FAILED: &str = "Unable to load ngspice shared library. Please check your install.";
+ 
++#[cfg(target_os = "wasi")]
++const LIBRARY_NAMES: &[&str] = &[];
+ #[cfg(windows)]
+ const LIBRARY_NAMES: &[&str] = &["ngspice.dll"];
+ #[cfg(any(target_os = "macos", test))]
+diff -ruN -x target ../src/kelvin/crates/engine/src/sim/worker/gate.rs crates/engine/src/sim/worker/gate.rs
+--- ../src/kelvin/crates/engine/src/sim/worker/gate.rs	2026-12-27 23:25:16.380145818 +0000
++++ crates/engine/src/sim/worker/gate.rs	2026-12-27 23:35:17.006246352 +0000
+@@ -339,3 +339,10 @@
+         assert!(gate.answer(asked.as_bytes()).is_none());
+     }
+ }
++
++#[cfg(target_os = "wasi")]
++mod open {
++    use super::*;
++    pub(super) fn names_on_disk(_: &File) -> Option<u64> { None }
++    pub(super) fn plain_file(_: &Path, _: &[String]) -> Result<Option<File>, &'static str> { Err("no simulator here") }
++}
+diff -ruN -x target ../src/kelvin/crates/engine/src/sim/worker/probe.rs crates/engine/src/sim/worker/probe.rs
+--- ../src/kelvin/crates/engine/src/sim/worker/probe.rs	2026-12-27 23:25:16.380145818 +0000
++++ crates/engine/src/sim/worker/probe.rs	2026-12-27 23:33:41.095725818 +0000
+@@ -25,6 +25,9 @@
+     [("event", !event.is_null()), ("memory", !memory.is_null()), ("pipe", pipe != INVALID_HANDLE_VALUE)].into_iter().filter(|(_, made)| *made).map(|(name, _)| name).collect()
+ }
+ 
++#[cfg(target_os = "wasi")]
++fn share() -> Vec<&'static str> { Vec::new() }
++
+ #[cfg(unix)]
+ fn share() -> Vec<&'static str> {
+     const NAME: &std::ffi::CStr = c"/kelvin-probe";
+diff -ruN -x target ../src/kelvin/crates/engine/src/sim/worker/spawn.rs crates/engine/src/sim/worker/spawn.rs
+--- ../src/kelvin/crates/engine/src/sim/worker/spawn.rs	2026-12-27 23:25:16.380145818 +0000
++++ crates/engine/src/sim/worker/spawn.rs	2026-12-27 23:33:41.097040587 +0000
+@@ -407,3 +407,19 @@
+         Ok(unsafe { (File::from_raw_handle(from as HANDLE), File::from_raw_handle(to as HANDLE)) })
+     }
+ }
++
++#[cfg(target_os = "wasi")]
++mod system {
++    use super::*;
++    use std::ffi::OsString;
++    fn none<T>() -> io::Result<T> { Err(io::Error::other("no processes here")) }
++    pub struct Process;
++    pub(super) fn start(_: &Path, _: &Path, _: &Path, _: Vec<(String, OsString)>, _: u64) -> io::Result<(Process, Pipes)> { none() }
++    impl Process {
++        pub fn stop(&self) {}
++        pub fn kill(&self) {}
++        pub fn over(&self, _: u64) -> bool { false }
++        pub fn hit_memory(&self, _: u64) -> bool { false }
++    }
++    pub fn pipes_of_worker(_: &[String]) -> io::Result<(File, File)> { none() }
++}
+diff -ruN -x target ../src/kelvin/crates/engine/src/trace.rs crates/engine/src/trace.rs
+--- ../src/kelvin/crates/engine/src/trace.rs	2026-12-27 23:25:16.381452208 +0000
++++ crates/engine/src/trace.rs	2026-12-27 23:33:41.094801882 +0000
+@@ -34,3 +34,6 @@
+     let ticks = |t: FILETIME| ((u64::from(t.dwHighDateTime) << 32) | u64::from(t.dwLowDateTime)) as f64 / 1e4;
+     if done == 0 { 0.0 } else { ticks(kernel) + ticks(user) }
+ }
++
++#[cfg(target_os = "wasi")]
++pub fn process_cpu_ms() -> f64 { 0.0 }
+diff -ruN -x target ../src/kelvin/crates/engine/src/update/swap.rs crates/engine/src/update/swap.rs
+--- ../src/kelvin/crates/engine/src/update/swap.rs	2026-12-27 23:25:16.381916134 +0000
++++ crates/engine/src/update/swap.rs	2026-12-27 23:33:41.094958975 +0000
+@@ -308,3 +308,6 @@
+ #[cfg(test)]
+ #[path = "swap_tests.rs"]
+ mod tests;
++
++#[cfg(target_os = "wasi")]
++fn exchange_atomically(_a: &Path, _b: &Path) -> std::io::Result<bool> { Ok(false) }
+diff -ruN -x target ../src/kelvin/crates/engine/src/update/unpack.rs crates/engine/src/update/unpack.rs
+--- ../src/kelvin/crates/engine/src/update/unpack.rs	2026-12-27 23:25:16.381916134 +0000
++++ crates/engine/src/update/unpack.rs	2026-12-27 23:33:41.095156448 +0000
+@@ -16,6 +16,8 @@
+ pub(super) const ASSET: Option<&str> = if cfg!(target_arch = "aarch64") { Some("Kelvin-macos-arm64.dmg") } else { None };
+ #[cfg(target_os = "windows")]
+ pub(super) const ASSET: Option<&str> = if cfg!(target_arch = "x86_64") { Some("Kelvin-windows-x64.exe") } else { None };
++#[cfg(target_os = "wasi")]
++pub(super) const ASSET: Option<&str> = None;
+ #[cfg(target_os = "linux")]
+ pub(super) const ASSET: Option<&str> = if cfg!(target_arch = "x86_64") { Some("Kelvin-linux-x86_64.tar.xz") } else { None };
+ 
+diff -ruN -x target ../src/kelvin/crates/engine/src/vcs/local_history.rs crates/engine/src/vcs/local_history.rs
+--- ../src/kelvin/crates/engine/src/vcs/local_history.rs	2026-12-27 23:25:16.383143328 +0000
++++ crates/engine/src/vcs/local_history.rs	2026-12-27 23:33:41.096142955 +0000
+@@ -123,7 +123,10 @@
+     }
+ }
+ 
+-#[cfg(not(windows))]
++#[cfg(target_os = "wasi")]
++fn is_the_file_at(_: &std::fs::File, _: &Path) -> bool { true }
++
++#[cfg(not(any(windows, target_os = "wasi")))]
+ fn is_the_file_at(open: &std::fs::File, path: &Path) -> bool {
+     use std::os::unix::fs::MetadataExt;
+     let (Ok(open), Ok(at_path)) = (open.metadata(), std::fs::metadata(path)) else { return false };
+diff -ruN -x target ../src/kelvin/crates/launcher/src/layout.rs crates/launcher/src/layout.rs
+--- ../src/kelvin/crates/launcher/src/layout.rs	2026-12-27 23:25:16.391962375 +0000
++++ crates/launcher/src/layout.rs	2026-12-27 23:31:33.040559572 +0000
+@@ -112,6 +112,11 @@
+ }
+ 
+ pub fn sync_dir(path: &Path) -> std::io::Result<()> {
++    #[cfg(target_os = "wasi")]
++    {
++        let _ = path;
++        Ok(())
++    }
+     #[cfg(unix)]
+     {
+         File::open(path)?.sync_all()
+--- ../src/kelvin/Cargo.toml	2026-12-27 23:25:16.159318389 +0000
++++ Cargo.toml	2026-12-27 23:43:55.360647121 +0000
+@@ -1,6 +1,6 @@
+ [workspace]
+ resolver = "3"
+-members = ["crates/engine", "crates/render", "crates/app", "crates/ax", "crates/cli", "crates/api", "crates/plugins", "crates/launcher", "xtask", "xtask/source-checks"]
++members = ["crates/engine", "crates/launcher", "crates/boardcase"]
+ 
+ [workspace.package]
+ version = "0.2.6"
+@@ -61,6 +61,9 @@
+ useless_vec = "deny"
+ 
+ [patch.crates-io]
++native-tls = { path = "../stubs/native-tls" }
++libloading = { path = "../stubs/libloading" }
++mozjpeg = { path = "../stubs/mozjpeg" }
+ skrifa = { path = "vendor/skrifa" }
+ earcut = { path = "vendor/earcut" }
+ winit = { git = "https://github.com/anomalyco/rune", rev = "eb5ae6c9f77b1a0051d8e1e5ee936ebea086bb90" }
+@@ -99,3 +102,12 @@
+ lto = false
+ debug = false
+ incremental = false
++
++[profile.small]
++inherits = "release"
++opt-level = 1
++lto = "fat"
++codegen-units = 16
++panic = "abort"
++strip = true
++debug = false

@@ -1,0 +1,4 @@
+[package]
+name="mozjpeg"
+version="0.10.99"
+edition="2021"

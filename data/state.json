@@ -1,5 +1,5 @@
 {
- "episodeCount": 24,
+ "episodeCount": 25,
  "domainCounts": {
   "AI 模型與推論": 2,
   "好玩・怪奇・創意程式・藝術": 3,
@@ -12,17 +12,17 @@
   "前端・設計・UI・字體・圖示": 2,
   "多媒體": 2,
   "地圖與地理空間": 1,
-  "硬體・IoT・嵌入式・機器人": 1,
+  "硬體・IoT・嵌入式・機器人": 2,
   "科學・數學・生醫・氣候": 1,
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "AI 應用與 Agent 框架",
   "資料庫與後端基礎設施",
   "多媒體",
   "前端・設計・UI・字體・圖示",
   "好玩・怪奇・創意程式・藝術",
-  "開放資料集"
+  "開放資料集",
+  "硬體・IoT・嵌入式・機器人"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -48,27 +48,10 @@
   "https://github.com/wyzowl/sfx-kit",
   "https://github.com/simpsoka/zigzag",
   "https://github.com/patch-gg/pixelfx",
-  "https://github.com/alchaincyf/huashu-bird-sticker"
+  "https://github.com/alchaincyf/huashu-bird-sticker",
+  "https://github.com/hridaya423/kelvin"
  ],
  "pool": [
-  {
-   "name": "vgpu",
-   "url": "https://github.com/vercel-labs/vgpu",
-   "domain": "AI 模型與推論",
-   "why": "Vercel 的 WebGPU 推論與著色器工具層（MIT，2.8k ★）"
-  },
-  {
-   "name": "rust-anything",
-   "url": "https://github.com/erkamyaman/rust-anything",
-   "domain": "開發者工具",
-   "why": "一塊一塊把 App 改寫成 Rust 並逐步對照原版（14.7k ★，2026-11-16 誕生）"
-  },
-  {
-   "name": "Unlimited-SVG",
-   "url": "https://huggingface.co/baidu/Unlimited-SVG",
-   "domain": "AI 模型與推論",
-   "why": "百度的文字／圖片轉 SVG 模型，HF 熱門（需確認能否 CPU 跑）"
-  },
   {
    "name": "Terrascope",
    "url": "https://github.com/a-shygun/Terrascope",
@@ -290,11 +273,29 @@
    "url": "https://github.com/PopaSpinka/PopkaStudio",
    "domain": "硬體・IoT・嵌入式・機器人",
    "why": "在瀏覽器設計 ESP32 手錶畫面，一鍵送到真錶（MIT，399★，2026-11-05 建立）"
+  },
+  {
+   "name": "Bndrwe/bob",
+   "url": "https://github.com/Bndrwe/bob",
+   "domain": "多媒體",
+   "why": "1.2 MB 的 3D 建模與寫實算圖引擎（MIT，4.4k★，2026-12-18 建立）"
+  },
+  {
+   "name": "jonathanmuller/NoModem",
+   "url": "https://github.com/jonathanmuller/NoModem",
+   "domain": "硬體・IoT・嵌入式・機器人",
+   "why": "5 美元的 ESP32-S3 直接連 4G（AGPL-3.0，12k★，2026-12-17 建立）；要想出不用硬體的原型"
+  },
+  {
+   "name": "anomalyco/blood",
+   "url": "https://github.com/anomalyco/blood",
+   "domain": "開發者工具",
+   "why": "主打很快的新程式語言（MIT，16k★，2026-12-12 建立）"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-25T08:01:11+08:00",
- "nextHint": "第 025 集：從地圖或硬體領域挑一個近期誕生的專案，做成能帶走結果的原型",
+ "lastRunAt": "2026-12-28T08:08:28+08:00",
+ "nextHint": "第 026 集：從開發者工具或自架服務挑一個近期誕生的專案",
  "feedback": {},
  "starNotes": []
 }
