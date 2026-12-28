@@ -111,7 +111,7 @@ export function build(pl, opt = {}) {
   if (pl.keys) notes.push('這看起來是鍵盤，上蓋沒有替鍵帽開孔，不適合直接用');
   if (pl.tFile !== undefined && pl.t === 1.6) notes.push(`檔案寫板厚 ${pl.tFile} 公釐，不太合理，先用一般的 1.6 做。量過不對，就在「零件高度」改`);
   if (pl.devkits.length) notes.push(`${pl.devkits.join('、')} 是整塊的開發板，上面自己的 USB 或鏡頭沒有開口`);
-  if (pl.pins.length) notes.push(`${pl.pins.slice(0, 4).join('、')}${pl.pins.length > 4 ? ` 等 ${pl.pins.length} 個` : ''}是往上插線的針腳或插座，會蓋在盒子裡，接線要另外開口`);
+  if (pl.pins.length) notes.push(`${pl.pins.slice(0, 4).join('、')}${pl.pins.length > 4 ? ` 等 ${pl.pins.length} 個` : ''} 是往上插線的針腳或插座，會蓋在盒子裡，接線要另外開口`);
   const shut = pl.openings.filter(q => !q.on && pl.far.includes(q.id)).map(q => q.id); if (shut.length) notes.push(`${shut.join('、')} 離板邊比較遠，先沒開口；要用就在下面勾起來`);
   if (pl.tops.some(q => q.on && q.kind === '按鈕')) notes.push('按鈕孔很小，要用細棒按');
   const ask = pl.parts.filter(p => p.ask && p.why === '不認得').map(p => p.id); if (ask.length) notes.push(`${ask.join('、')} 的高度不認得，先抓個大概。請量一下再改`);

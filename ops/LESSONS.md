@@ -77,3 +77,6 @@
 - 2026-12-25：本集圖檔很多（幾百張小圖）時，GitHub Pages 短時間大量抓圖偶爾回 503：範例的圖包成一個 zip 一次抓，單張用 fetch 重試再轉 blob。oss.py live 只比對 index.html，只改 app.js 時要自己比 md5 確認新版已上線。
 - 2026-12-25：量『多放幾張』要同口徑：兩邊都只算排滿的頁（第 024 集差點拿第一頁比平均）。引用別人專案的許願 issue 前先讀回覆：TraceDraw #5850 的回覆說功能早就有了，差點寫成沒人做。清掉產生檔時不要用萬用字元 rm（會被安全檢查擋），直接覆蓋就好。
 - 2026-12-25：排貼紙：距離場外擴＋閉合再用 d3-contour 描線，圖有好幾塊時要搭橋連起來；pdf-lib 沒有特別色介面，但可以自己註冊 Separation 色彩空間做出 CutContour。等審查員時用小段等待，報告會自己送進來；從 agent 記錄撈 JSON 要比對集數，否則會撈到範本。
+- 2026-12-28：雷達上的熱門專案先查是不是舊集改名：Sculta 就是第 010 集的 Forma（git ls-remote 兩個網址 HEAD 相同），covered 清單用網址比對抓不到。
+- 2026-12-28：超大的 Rust 專案（Kelvin 64 萬行，依賴 SQLite、TLS）也能整顆搬進瀏覽器：編 wasm32-wasip1 命令列程式＋wasi-sdk（GitHub Releases 可下載）＋@bjorn3/browser_wasi_shim，連網／dlopen／JPEG 用 [patch] 換空殼，缺的平台函式補替身；opt-level=1＋fat LTO 約 3 分半、7.2 MB（gzip 2.3 MB）。原生版 perf 設定要 14 分鐘、8 GB，兩個不要同時編。
+- 2026-12-28：用關鍵字猜零件種類時只比對封裝名、短關鍵字加邊界（『Sensors:DHT22』被 SO 命中，25 公釐的感測器估成 2.2）；範例要對照作者的實物照片，檔案裡的板厚也可能填錯（4.69）。apt 裝得到 prusa-slicer 與 openscad，可以真的切片驗證。探索器讀不到 WebGL 畫面，會把 3D 拖動誤報成沒反應，要用 toDataURL 自己比。
