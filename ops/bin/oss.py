@@ -57,6 +57,9 @@ MAX_EP_BYTES, MAX_FILE_BYTES = 20 * 1024 * 1024, 45 * 1024 * 1024
 
 
 # ───────────────────────── 小工具 ─────────────────────────
+# commit 署名：執行環境有指定時用環境變數 OSS_COMMIT_TRAILER 覆寫
+TRAILER = os.environ.get("OSS_COMMIT_TRAILER", "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
+
 def now() -> dt.datetime: return dt.datetime.now(TPE)
 def today() -> str: return now().strftime("%Y-%m-%d")
 def iso() -> str: return now().isoformat(timespec="seconds")
@@ -1055,7 +1058,7 @@ def cmd_live(a):
         save(DATA / "runs.json", runs)
         sh("git", "add", "data/runs.json")
         if sh("git", "diff", "--cached", "--quiet").returncode:
-            sh("git", "commit", "-q", "-m", f"執行紀錄：{c.get('id')} 線上檢查與實玩完成", "-m", "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
+            sh("git", "commit", "-q", "-m", f"執行紀錄：{c.get('id')} 線上檢查與實玩完成", "-m", TRAILER)
             okp, why = git_push("main")
             if not okp: die(f"推送執行紀錄失敗：{why}")
         ok("已記錄線上實玩結果"); return
@@ -1325,7 +1328,7 @@ def cmd_publish(a):
     sh("git", "add", "-A"); sh("git", "reset", "-q", "--", "feedback.md")
     if sh("git", "diff", "--cached", "--quiet").returncode:
         title = f"第 {pad(c['no'])} 集：{(load(ROOT / c['slug'] / 'meta.json', {}) or {}).get('title', c.get('slug'))}" if c.get("slug") else "更新"
-        r = sh("git", "commit", "-q", "-m", title, "-m", "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
+        r = sh("git", "commit", "-q", "-m", title, "-m", TRAILER)
         if r.returncode: die(f"commit 失敗：{r.stderr}")
     okp, why = git_push("main")
     if not okp:
@@ -1341,7 +1344,7 @@ def cmd_publish(a):
     for attempt in range(3):
         sh("git", "fetch", "--depth=20", "origin", "main", timeout=180); sh("git", "merge", "--ff-only", "-q", "origin/main")
         if not move_done_wishes(state): break
-        sh("git", "add", "feedback.md"); sh("git", "commit", "-q", "-m", "feedback.md：已處理的許願移到「已處理」", "-m", "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
+        sh("git", "add", "feedback.md"); sh("git", "commit", "-q", "-m", "feedback.md：已處理的許願移到「已處理」", "-m", TRAILER)
         if sh("git", "-c", "push.negotiate=true", "push", "origin", "HEAD:main", timeout=300).returncode == 0: break
         sh("git", "reset", "-q", "--hard", "HEAD~1")
     else: warn("feedback.md 整理三次都撞到主人同時修改，下次執行再整理")
@@ -1361,7 +1364,7 @@ def cmd_abort(a):
         sh("git", "commit", "-q", "-m", f"WIP {slug}（未完成：{a.reason[:60]}）")
         okw, _ = git_push(wip); wip_msg = f"半成品{'已推到 ' + wip if okw else '推送失敗'}"
         sh("git", "checkout", "-q", "main"); sh("git", "branch", "-D", tmpb)
-    sh("git", "add", "data/runs.json"); sh("git", "commit", "-q", "-m", f"執行紀錄：失敗（{a.reason[:60]}）", "-m", "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
+    sh("git", "add", "data/runs.json"); sh("git", "commit", "-q", "-m", f"執行紀錄：失敗（{a.reason[:60]}）", "-m", TRAILER)
     okm, why = git_push("main")
     set_cur(phase="aborted", reason=a.reason)
     print(f"已記錄失敗。{wip_msg}。main {'已更新執行紀錄' if okm else '推送失敗：' + why}")
