@@ -1,0 +1,25 @@
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：帶圖交件">
+  <div class="demo-box">
+    <div class="wd-top"><div><p class="demo-name">帶圖交件</p>
+    <p class="demo-pitch">給要交 Word 的人：貼上 AI 給的文字稿（Markdown，用 # 和 ** 標格式的純文字），裡面的流程圖會變成真的圖。</p></div>
+    <div class="wd-out"><p id="wd-say" role="status">正在載入轉檔程式…</p><progress id="wd-bar" max="1" value="0" aria-label="轉檔程式下載進度" hidden></progress>
+      <button type="button" class="demo-btn go" id="wd-mendall" hidden></button>
+      <div class="demo-row"><button type="button" class="demo-btn go" id="wd-docx" disabled>下載 Word</button><button type="button" class="demo-btn" id="wd-zip" disabled>全部圖片</button></div></div></div>
+    <div class="demo-grid">
+      <div class="wd-src">
+        <label class="demo-fld" for="wd-in">你的文字稿</label><textarea id="wd-in" placeholder="把 AI 的回答整段貼到這裡，包含 ```mermaid 那幾行" spellcheck="false" autocomplete="off"></textarea>
+        <div class="demo-row"><span class="demo-btn demo-file"><span>開 .md 檔</span><input type="file" id="wd-file" accept=".md,.markdown,.txt,.qmd,text/markdown,text/plain" aria-label="開啟 Markdown 檔"></span><button type="button" class="demo-btn" id="wd-clear">清空</button></div>
+        <div class="wd-eg"><span class="demo-small">試試範例</span><button type="button" class="demo-btn" data-eg="sop" aria-pressed="true">作業說明</button><button type="button" class="demo-btn" data-eg="spec" aria-pressed="false">系統設計</button><button type="button" class="demo-btn" data-eg="oops" aria-pressed="false">AI 寫錯的</button></div>
+      </div>
+      <div class="wd-right"><div class="wd-desk" id="wd-desk" tabindex="0" role="region" aria-label="紙張預覽，可以捲動"><p id="wd-empty" hidden>成品會出現在這裡</p><div id="wd-sheet"><div id="wd-roll"><iframe id="wd-paper-view" title="紙張預覽" sandbox="allow-same-origin" tabindex="-1"></iframe></div></div></div><button type="button" class="demo-btn" id="wd-zoom" aria-pressed="false">放大看</button></div>
+    </div>
+    <div id="wd-cards" hidden><p class="wd-h">每張圖印出來的字有多大<span>一般內文約 11 pt，小於 7 pt 就難讀</span></p><ul id="wd-list" aria-label="圖的清單"></ul></div>
+    <div class="wd-set">
+      <label class="demo-fld">紙張<select id="wd-paper"><option value="a4">A4</option><option value="letter">Letter</option></select></label>
+      <label class="demo-fld">圖的顏色<select id="wd-ink"><option value="pele">原色</option><option value="gray">灰階</option><option value="blue">藍</option><option value="green">綠</option><option value="orange">橘</option></select></label>
+      <div class="wd-tplbox"><span class="demo-btn demo-file"><span>套公司範本 .docx</span><input type="file" id="wd-tpl" accept=".docx" aria-label="選公司的 Word 範本，套用它的字型、邊界和頁首"></span><button type="button" class="demo-btn" id="wd-untpl" hidden>不套了</button><span id="wd-tplname" class="demo-small" role="status"></span></div>
+      <label class="wd-ck"><input type="checkbox" id="wd-src">文末附上圖的原始碼，之後好改</label>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b>在 Word 裡直接改圖、上傳文件裡引用的照片、接上 Google 文件、帳號與雲端存檔、一次轉一整個資料夾。預覽只是大概，以下載的檔案為準。全部在你的瀏覽器裡轉，文件不會上傳。</p>
+  </div>
+</section>

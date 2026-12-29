@@ -1,0 +1,82 @@
+@@DEMO@@
+<section class="wrap" data-section="why" id="why">
+  <h2>稽核要的是檔案，<wbr>不是一段程式碼</h2>
+  <p>AI 寫文件常用 Markdown，圖則用 <dfn>Mermaid</dfn><span class="gloss">（用文字描述圖的寫法，例如 <span class="nb">A --&gt; B</span>）</span>。在聊天視窗看得到圖，匯出成 Word 常常只剩原始文字。一位要準備公司稽核文件的使用者<a href="https://github.com/unidoc/isms/issues/566">說</a>，稽核的人會要組織圖的檔案，匯出的卻是一段程式碼。圖終於匯出了，下一個<a href="https://github.com/unidoc/isms/issues/587">問題</a>是太寬，縮到看不清楚。</p>
+  <p>主角 <b>Pele</b> 是筆記軟體 Obsidian 的團隊在 10 月公開的，專門把 Mermaid 畫成圖，還會照你給的寬度重新排。搭檔 <b>weavon</b> 負責標題、表格和 Word 檔。量字、換排法、修語法是本集寫的。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>難的不是畫圖，<wbr>是放進紙裡</h2>
+  <div class="finding"><figure>@@BARS@@
+    <figcaption>@@BOTH@@ 個 Mermaid 官方文件的範例，放進 A4 直式、留 2.54 公分邊界，每張圖取中間大小的字來比。Mermaid 用預設設定，只縮小不重排；原型會重排，有 @@LAND@@ 張改成橫放。</figcaption></figure>
+  <div><h3>印出來太小的圖，<wbr>從 @@M7@@ 張<wbr>減到 @@F7@@ 張</h3><p>7 pt 的字大約 2.5 公釐高。那 @@M7@@ 張縮完，一半的圖只剩 @@MMED@@ pt 左右或更小；讓 Pele 照紙的寬度重排，一半有 @@FMED@@ pt 以上。</p></div></div>
+  <div class="finding"><figure><div class="shots"><div><p>直接放進去</p><img src="black.png" width="360" height="640" alt="流程圖的方框和菱形全部變成黑塊，看不到文字和線"></div><div><p>先在瀏覽器畫成圖片</p><img src="good.png" width="360" height="640" alt="同一張流程圖，方框、文字、箭頭都清楚"></div></div>
+    <figcaption>同一張請購流程圖，用 weavon 做成 Word 檔，再用 LibreOffice（免費的文書軟體）打開。我們沒有微軟的 Word 可以測。</figcaption></figure>
+  <div><h3>兩個工具直接接起來，<wbr>只會得到黑塊</h3><p>Pele 的圖把顏色寫成「到網頁上再查」。離開網頁沒人查得到，就全變黑。原型先在瀏覽器裡上好色、存成圖片，再放進 Word。</p></div></div>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意：<span class="ib">圖進了 Word 就不能再改</span></h2>
+  <ul class="gaps">
+    <li>放進去的是圖片。要改字，得回來改 Markdown；可以勾「附上圖的原始碼」留底。</li>
+    <li>「幫我修」只認得六種常見錯，例如方框的字裡有括號。修完請看一眼意思對不對。</li>
+    <li>重排會改變方向，左右走的流程可能變成上下走。不喜歡就在「排法」改。</li>
+    <li>離真正的產品，最缺的是在 Word 裡直接更新圖。</li>
+  </ul>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>考卷、量法、原型補了什麼</span></summary><div class="body">
+    <p>2026-12-30 在雲端工作區執行（沒有顯示卡）。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-027-pele-word/lab">lab/ 資料夾</a>，用法在 lab/README.md。</p>
+    <ul>
+      <li>考卷：Mermaid 12.1.0 官方文件裡全部 @@ALL@@ 個範例。Mermaid 本身畫得出 @@MOK@@ 個，剩下 @@ZEN@@ 個是要另裝外掛的 ZenUML。</li>
+      <li>畫不畫得出來：Pele @@POK@@ 個全部畫出來（@@TYPES@@ 種圖）。weavon 自己也會畫圖，畫出 @@WOK@@ 個，@@TYPES@@ 種裡有 @@W0@@ 種完全不支援，所以圖交給 Pele。「畫得出來」是指沒有報錯，沒有逐張比對畫得對不對。</li>
+      <li>字級：@@BOTH@@ 個是兩邊都有文字可量的。紙的可用範圍是 602×860 px（原型替標題留位置，只用到 800），每張圖取全部文字的中位數。只請 Pele 照寬度排、不橫放也不選排法，太小的是 @@P7@@ 張；完全不給寬度是 @@PN7@@ 張。剩下 @@F7@@ 張是 C4 架構圖和需求圖。</li>
+      <li>不是每張都變大：官方範例大多本來就放得下。Pele 預設的字也比 Mermaid 大一點，中位數才會差這麼多。</li>
+      <li>速度：同一台機器的 Chromium，每張跑 3 次取中位數，再取 @@BOTH@@ 張的中位數。Mermaid @@MMS@@ 毫秒，Pele @@PMS@@ 毫秒。Mermaid 要把圖放進網頁量字，Pele 不用，兩邊做的事不完全一樣。</li>
+      <li>原型補的三件事：weavon 0.3.3 會把圖壓到 5.5 吋寬以內，我們改回算好的尺寸；公司範本通常沒有它要的表格和內文樣式，我們補上；中文字型改成微軟正黑體。</li>
+      <li>直接放 SVG 時，weavon 會多存一張給舊軟體用的備用圖，那張只剩文字，中文還變成空方格。</li>
+      <li>「幫我修」的規則在 <code>lab/src/mend.js</code>，只有修完真的畫得出來才會出現按鈕。</li>
+      <li>沒測：微軟 Word、Google 文件、Pages。圖片的字型用你電腦上的，Mac 和 Windows 會有點不同。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>自己的程式裡用 Pele 和 weavon（實測過）</span></summary><div class="body">
+    <p>需要 Node.js 22 以上。</p>
+    <div class="codehead"><span>終端機</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">@@START@@</pre>
+    <p>輸出：</p><pre>@@STARTOUT@@</pre>
+    <p>要把圖放進 Word，請照 <code>lab/src/fit.js</code> 的 <code>raster()</code> 先在瀏覽器轉成 PNG，不要直接放 SVG。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>Pele 和 weavon 都能免費商用</span></summary><div class="body">
+    <p><b>授權</b>（讀過 LICENSE 原文）：Pele 是 MIT；weavon 是 MIT 或 Apache-2.0，二選一。兩個都能放進收費產品，要保留授權文字。</p>
+    <p><b>成熟度</b>：Pele 在 10 月 6 日有第一個 commit，到 10 月 30 日發了 1.13.0，之後主線沒有新的 commit（2026-12-30 查）。weavon 11 月建立，版本還在 0.3，幾乎每天在改。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>要裝什麼</th><th>圖太寬時</th><th>限制</th></tr></thead><tbody>
+      <tr><td data-l="做法">本集原型</td><td data-l="要裝什麼">不用</td><td data-l="圖太寬時">重排或橫放，並告訴你字多大</td><td data-l="限制">一次一份</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/raghur/mermaid-filter">Pandoc＋mermaid-filter</a></td><td data-l="要裝什麼">Pandoc、Node.js 和一個隱藏的瀏覽器</td><td data-l="圖太寬時">自己設寬度</td><td data-l="限制">有人<a href="https://github.com/raghur/mermaid-filter/issues/12">嫌圖不清楚</a>（2017 年提出，還沒結案）</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/zhao-kun/markdocx">marktodocx</a></td><td data-l="要裝什麼">VS Code 或 Chrome 外掛</td><td data-l="圖太寬時">縮小（README 寫的）</td><td data-l="限制">可以帶本機照片，這點比原型好。授權檔標題寫 MITNC，內文卻是 MIT，商用前要問作者。沒有實測</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/quarto-dev/quarto-cli/issues/13842">Quarto</a></td><td data-l="要裝什麼">Quarto 和 Chromium</td><td data-l="圖太寬時">沒有測</td><td data-l="限制">有人轉 Word 時<a href="https://github.com/quarto-dev/quarto-cli/issues/13842">當掉</a>（2026 年 1 月，已結案）</td></tr>
+      <tr><td data-l="做法"><a href="https://cdn.jsdelivr.net/gh/knsv/mermaid@11.0.0/docs/ecosystem/mermaid-chart.md">Mermaid Chart</a></td><td data-l="要裝什麼">Word 外掛和帳號</td><td data-l="圖太寬時">沒有測</td><td data-l="限制">免費版五張圖（舊版文件寫的，現價沒能打開官網查證）</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、沒選的構想、點子</span></summary><div class="body">
+    <p>原型怎麼決定的：讀了 @@NEV@@ 個來源，整理出三個需求、三個構想。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ul>
+      <li>沒選的構想：「Mermaid 變圖片」（貼一張圖的原始碼，存成 PNG）和「圖的健檢」（掃整個資料夾，列出畫不出來的圖）。前者已經包在這個原型裡。</li>
+      <li>點子「公司文件出口」：接在團隊的筆記系統後面，一鍵套範本匯出。工作量：一個月。</li>
+      <li>點子「聊天視窗外掛」：在 AI 的回答旁邊放一顆「存成 Word」。工作量：一個月。</li>
+      <li>點子「文件發布前檢查」：每次更新文件就檢查圖畫不畫得出來、印出來字夠不夠大。工作量：一個週末。</li>
+      <li>跨集組合：<a href="../ep-016-pdfcraft/">第 016 集 PdfCraft</a> 可以在 Word 轉成 PDF 後，檢查黑框底下有沒有字；<a href="../ep-019-pdfctx/">第 019 集 pdfctx</a> 是反方向，把長 PDF 整理給 AI。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/obsidianmd/pele">obsidianmd/pele</a>：README、LICENSE、說明文件（2026-12-30 讀，commit 3a2f075）</li>
+    <li><a href="https://github.com/weavon/weavon">weavon/weavon</a>：README、LICENSE（2026-12-30 讀，commit 281266a8）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:obsidianmd/pele">GitHub API</a>：Pele 5,172 顆星、2026-10-05 建立；weavon 1,443 顆星、2026-11-09 建立（2026-12-30 查）</li>
+    <li><a href="https://github.com/mermaid-js/mermaid/tree/mermaid%4012.1.0/packages/mermaid/src/docs/syntax">Mermaid 12.1.0 官方文件</a>（MIT）：考卷</li>
+    <li><a href="https://github.com/unidoc/isms/issues/566">unidoc/isms #566</a>（2026-12-01）、<a href="https://github.com/unidoc/isms/issues/587">#587</a>（2026-12-16）、<a href="https://github.com/obsidianmd/pele/issues/169">pele #169</a>（2026-12-05）</li>
+    <li><a href="https://github.com/raghur/mermaid-filter/issues/12">mermaid-filter #12</a>（2017-05-30）、<a href="https://github.com/quarto-dev/quarto-cli/issues/13842">quarto-cli #13842</a>（2026-01-05）</li>
+    <li><a href="https://github.com/zhao-kun/markdocx">zhao-kun/markdocx</a>：README（2026-12-30 讀）</li>
+    <li>打包 Word 檔用 <a href="https://github.com/Stuk/jszip">JSZip</a>（MIT）</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 第 18 組（2026-12-30）</li>
+  </ol></div></details>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a></p>
+  <p><a href="../">回到開源探索誌首頁</a></p>
+  <p class="folio"><span><i>027</i>開源探索誌｜Pele</span><span>每集打開一個黑盒子</span></p>
+</section>

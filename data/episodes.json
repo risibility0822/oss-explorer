@@ -1685,5 +1685,68 @@
   "lab": "ep-026-tachyon/lab",
   "thumb": "ep-026-tachyon/og.jpg",
   "createdAt": "2026-12-29T08:14:30+08:00"
+ },
+ {
+  "no": 27,
+  "id": "ep-027",
+  "date": "2026-12-30",
+  "title": "AI 寫的流程圖，直接畫進 Word（Pele）",
+  "oneliner": "貼上 AI 寫的 Markdown，Pele 在瀏覽器裡把流程圖畫好，weavon 做成 Word 檔；圖印出來太小會自動換排法，常見語法錯按一下就修。",
+  "domain": "開發者工具",
+  "format": "組合技",
+  "tier": "新星",
+  "lens": "商業潛力",
+  "resources": [
+   {
+    "name": "obsidianmd/pele",
+    "url": "https://github.com/obsidianmd/pele",
+    "license": "MIT",
+    "stars": "5.2k（2026-12-30）",
+    "lang": "TypeScript",
+    "role": "main",
+    "title": "Pele",
+    "what": "把 Mermaid（用文字寫的圖）畫成圖的套件",
+    "commercial": "可免費商用"
+   },
+   {
+    "name": "weavon/weavon",
+    "url": "https://github.com/weavon/weavon",
+    "license": "MIT OR Apache-2.0",
+    "stars": "1.4k（2026-12-30）",
+    "lang": "Rust",
+    "role": "support",
+    "title": "weavon",
+    "what": "把 Markdown 做成 Word 檔"
+   }
+  ],
+  "demo": "帶圖交件：貼上 Markdown，在瀏覽器裡把 Mermaid 圖畫好、量印出來的字多大、修常見語法錯，下載 Word 檔或圖片。",
+  "highlights": [
+   "493 個官方範例放進 A4，字小於 7 pt 的從 75 張減到 5 張",
+   "Mermaid 畫得出來的 502 個官方範例，Pele 每一個都畫得出來",
+   "兩個工具直接接起來，流程圖在 Word 檔裡會變成一片黑塊"
+  ],
+  "tags": [
+   "Mermaid",
+   "Markdown",
+   "Word",
+   "流程圖",
+   "文件",
+   "WebAssembly"
+  ],
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-10-05",
+   "evidence": "https://api.github.com/search/repositories?q=repo:obsidianmd/pele",
+   "why": "Obsidian 團隊 10 月 5 日建立的新專案，不到三個月 5 千顆星",
+   "version": "1.13.0"
+  },
+  "prototype": {
+   "name": "帶圖交件",
+   "pitch": "給要交 Word 的人：貼上 AI 寫的 Markdown，流程圖變成真的圖"
+  },
+  "path": "ep-027-pele-word/",
+  "lab": "ep-027-pele-word/lab",
+  "thumb": "ep-027-pele-word/og.jpg",
+  "createdAt": "2026-12-30T07:51:40+08:00"
  }
 ]

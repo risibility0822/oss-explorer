@@ -848,5 +848,35 @@
   "effort": "一個週末",
   "value": "省下每次查詢付費的地圖服務",
   "starred": false
+ },
+ {
+  "id": "ep-027-1",
+  "episode": "ep-027",
+  "no": 27,
+  "title": "公司文件出口",
+  "pitch": "接在團隊的筆記系統後面，一鍵套公司範本匯出成 Word。",
+  "effort": "一個月",
+  "value": "賣給要過稽核的公司；Mermaid Chart 就靠超過五張圖要付費",
+  "starred": false
+ },
+ {
+  "id": "ep-027-2",
+  "episode": "ep-027",
+  "no": 27,
+  "title": "聊天視窗外掛",
+  "pitch": "在 AI 的回答旁邊放一顆「存成 Word」，圖和表格一起帶走。",
+  "effort": "一個月",
+  "value": "免費版限張數，付費版可以套公司範本",
+  "starred": false
+ },
+ {
+  "id": "ep-027-3",
+  "episode": "ep-027",
+  "no": 27,
+  "title": "文件發布前檢查",
+  "pitch": "每次更新文件就檢查圖畫不畫得出來、印出來字夠不夠大。",
+  "effort": "一個週末",
+  "value": "賣給維護大量技術文件的團隊",
+  "starred": false
  }
 ]

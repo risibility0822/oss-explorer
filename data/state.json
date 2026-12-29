@@ -1,10 +1,10 @@
 {
- "episodeCount": 26,
+ "episodeCount": 27,
  "domainCounts": {
   "AI 模型與推論": 2,
   "好玩・怪奇・創意程式・藝術": 3,
   "AI 應用與 Agent 框架": 2,
-  "開發者工具": 2,
+  "開發者工具": 3,
   "資料庫與後端基礎設施": 2,
   "自架服務 self-hosted": 1,
   "開放資料集": 2,
@@ -17,12 +17,12 @@
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "多媒體",
   "前端・設計・UI・字體・圖示",
   "好玩・怪奇・創意程式・藝術",
   "開放資料集",
   "硬體・IoT・嵌入式・機器人",
-  "地圖與地理空間"
+  "地圖與地理空間",
+  "開發者工具"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -50,21 +50,10 @@
   "https://github.com/patch-gg/pixelfx",
   "https://github.com/alchaincyf/huashu-bird-sticker",
   "https://github.com/hridaya423/kelvin",
-  "https://github.com/marselnenaj/tachyon"
+  "https://github.com/marselnenaj/tachyon",
+  "https://github.com/obsidianmd/pele"
  ],
  "pool": [
-  {
-   "name": "Terrascope",
-   "url": "https://github.com/a-shygun/Terrascope",
-   "domain": "地圖與地理空間",
-   "why": "終端機裡用點字畫世界地圖，疊即時天氣、飛機、地震（MIT，462 ★，2026-09 誕生）"
-  },
-  {
-   "name": "ohmwork",
-   "url": "https://github.com/linjiejim/ohmwork",
-   "domain": "硬體・IoT・嵌入式・機器人",
-   "why": "可以動手撥弄的電路模擬教室（MIT，1.5k ★，2026-11-24 誕生）"
-  },
   {
    "name": "Avril",
    "url": "https://github.com/Avril-Exoplanet/Avril",
@@ -292,11 +281,23 @@
    "url": "https://github.com/fournarin/claymation",
    "domain": "前端・設計・UI・字體・圖示",
    "why": "用 three.js 做黏土定格動畫（MIT，828★，2026-12-11 建立，12/28 上 HN 首頁）"
+  },
+  {
+   "name": "MailCraft",
+   "url": "https://github.com/UCSLabs/mailcraft",
+   "domain": "生產力・知識管理・桌面 App",
+   "why": "純 Rust 的信箱與行事曆程式，也能在瀏覽器跑（MIT/Apache，1.4k★，2026-10-12 建立）"
+  },
+  {
+   "name": "wasmdroid",
+   "url": "https://github.com/Aditya1404Sal/wasmdroid",
+   "domain": "好玩・怪奇・創意程式・藝術",
+   "why": "在瀏覽器分頁裡開 Android（MIT，2.8k★，2026-12-06 建立）；先確認下載量"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-29T08:14:30+08:00",
- "nextHint": "第 027 集：從自架服務或開發者工具挑一個近期誕生的專案",
+ "lastRunAt": "2026-12-30T07:51:40+08:00",
+ "nextHint": "第 028 集：熱門話題日，從開發者圈最近最紅的新專案挑一個",
  "feedback": {},
  "starNotes": []
 }

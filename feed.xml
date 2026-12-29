@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-29T08:14:30+08:00</updated>
+  <updated>2026-12-30T07:51:40+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#027｜AI 寫的流程圖，直接畫進 Word（Pele）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-027-pele-word/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-027-pele-word/</id>
+    <updated>2026-12-30T07:51:40+08:00</updated>
+    <category term="開發者工具"/>
+    <summary>貼上 AI 寫的 Markdown，Pele 在瀏覽器裡把流程圖畫好，weavon 做成 Word 檔；圖印出來太小會自動換排法，常見語法錯按一下就修。</summary>
+  </entry>
   <entry>
     <title>#026｜貼上一欄地名，拿回座標和地圖（Tachyon）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-026-tachyon/"/>

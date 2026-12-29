@@ -1,0 +1,11 @@
+{
+ "private": true,
+ "description": "第 027 集用到的 npm 套件（鎖定版本）",
+ "dependencies": {
+  "pele": "1.13.0",
+  "weavon": "0.3.3",
+  "jszip": "3.10.2",
+  "esbuild": "0.25.12",
+  "mermaid": "12.1.0"
+ }
+}

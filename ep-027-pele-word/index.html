@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #027｜AI 寫的流程圖，直接畫進 Word（Pele）</title>
+<meta name="description" content="貼上 AI 寫的 Markdown，Pele 在瀏覽器裡把流程圖畫好，weavon 做成 Word 檔；圖印出來太小會自動換排法，常見語法錯按一下就修。">
+<meta property="og:title" content="開源探索誌 #027｜AI 寫的流程圖，直接畫進 Word（Pele）">
+<meta property="og:description" content="貼上 AI 寫的 Markdown，Pele 在瀏覽器裡把流程圖畫好，weavon 做成 Word 檔；圖印出來太小會自動換排法，常見語法錯按一下就修。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-027-pele-word/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-027-pele-word/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 18 組：色1 #003049、色2 #d62828、色3 #f77f00、色4 #fcbf49、色5 #eae2b7。重點色＝第 2 色、舞台＝第 1 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#d62828,#f1463f);
+  --accent-ink:light-dark(#c9151c,#ff5f54);
+  --accent-soft:light-dark(#ffe4e0,#3f221f);
+  --stage:light-dark(#e1f0fa,#1d2b35);
+  --pal-1:light-dark(#003049,#4b7793);
+  --pal-1-ink:light-dark(#003049,#6b97b5);
+  --pal-1-soft:light-dark(#deeef9,#1d2e38);
+  --pal-1-mark:light-dark(#cbeaff,#003049);
+  --pal-2:light-dark(#d62828,#da2c2b);
+  --pal-2-ink:light-dark(#cd1c20,#ff574d);
+  --pal-2-soft:light-dark(#ffe4e0,#3f221f);
+  --pal-2-mark:light-dark(#ffdbd6,#773731);
+  --pal-3:light-dark(#d56c00,#f77f00);
+  --pal-3-ink:light-dark(#a45200,#f77f00);
+  --pal-3-soft:light-dark(#ffe6d6,#3d2515);
+  --pal-3-mark:light-dark(#ffddc7,#723e15);
+  --pal-4:light-dark(#b38000,#fcbf49);
+  --pal-4-ink:light-dark(#896100,#fcbf49);
+  --pal-4-soft:light-dark(#f8e9d2,#37290f);
+  --pal-4-mark:light-dark(#ffe0ac,#654700);
+  --pal-5:light-dark(#918a61,#eae2b7);
+  --pal-5-ink:light-dark(#706842,#eae2b7);
+  --pal-5-soft:light-dark(#eeecdd,#2e2c1d);
+  --pal-5-mark:light-dark(#ebe6c6,#554e27);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 辦公桌上的一疊紙：左邊是螢幕上的純文字稿，右邊是要交出去、印得出來的白紙。Pele 是夏威夷的火山女神。
+   COLOR:   SlideHelper 第 18 組＝火山：紅是岩漿（主按鈕、圖裡的重點）、深藍是夜裡的海（桌面淡底、對照組）、黃橘只給「印出來太小」。
+   TYPE:    系列字型不變；純文字稿用等寬字，紙上用 Word 會用的字，一眼看出「稿」和「成品」。
+   LAYOUT:  product（草稿 A 改）：稿子在左、白紙在右、下載在最上面。唯一大膽的地方：那張照實際比例縮小的白紙。
+   CHECKED: 沒有奶油底＋赤陶、沒有近黑底＋螢光、沒有側邊色條與漸層、沒有全大寫小標與「·」串字、沒有箭頭連結、沒有進場動畫；狀態同時用形狀和字。 */
+#demo [hidden]{display:none!important}
+#demo{padding-top:20px;padding-bottom:8px}
+.demo-box{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding-top:18px;padding-bottom:18px;padding-left:22px;padding-right:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#demo[data-drop] .demo-box{outline:3px dashed var(--accent);outline-offset:-8px}
+.demo-name{font-family:var(--head);font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.3;margin:0}
+.demo-pitch{margin:0;font-size:16px;max-width:none}
+.wd-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 28px;align-items:start}
+.wd-out{display:grid;gap:8px}
+#wd-say{font-size:18px;font-weight:700;line-height:1.45;margin:0;max-width:none;min-height:26px;text-wrap:balance}
+#wd-say[data-k=bad]{color:var(--risk)}
+#wd-bar{width:100%;height:10px;accent-color:var(--accent)}
+.demo-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px 24px;align-items:start}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-top:8px;padding-bottom:8px;padding-left:14px;padding-right:14px;border-radius:10px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.demo-btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.demo-btn.go{background:var(--accent-ink);color:var(--bg);border-color:var(--accent-ink)}
+.demo-btn:disabled{background:var(--bg);color:var(--mute);border-color:var(--line);cursor:not-allowed}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wd-out .go{flex:1 0 auto}
+.demo-file{position:relative;overflow:hidden}.demo-file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#demo :focus-visible,.demo-file:focus-within{outline:3px solid var(--accent-ink);outline-offset:2px}
+.demo-small{font-size:14px;color:var(--mute);margin:0;max-width:none;line-height:1.5}
+.demo-fld{display:block;font-size:14px;font-weight:700}
+.wd-src{display:grid;gap:8px}
+#wd-in{display:block;width:100%;height:380px;resize:vertical;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.6;padding-top:10px;padding-bottom:10px;padding-left:12px;padding-right:12px}
+.wd-eg{display:grid;grid-template-columns:repeat(3,auto);gap:2px 8px}.wd-eg span{grid-column:1/-1}.wd-eg .demo-btn{padding-left:6px;padding-right:6px}
+.wd-desk{height:560px;overflow:auto;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--pal-1) 22%,var(--bg));padding-top:16px;padding-bottom:16px;padding-left:16px;padding-right:16px}
+#wd-roll{overflow:hidden}#wd-paper-view{border:0;display:block;transform-origin:0 0;color-scheme:light;background:transparent;height:600px}
+.wd-h{font-family:var(--head);font-size:19px;font-weight:800;margin:0 0 4px;max-width:none}.wd-h span{font-family:var(--font);font-size:14px;font-weight:400;color:var(--mute);margin-left:10px;display:inline-block}
+#wd-list{list-style:none;margin:0;padding:0;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+#wd-list li{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-top:9px;padding-bottom:9px;padding-left:14px;padding-right:14px;border-bottom:1px solid var(--line)}#wd-list li:last-child{border-bottom:0}
+#wd-list li.on{background:var(--accent-soft)}
+#wd-list p{margin:0;font-size:16px;line-height:1.5;flex:1 1 300px;overflow-wrap:anywhere}#wd-list p span{display:block;font-size:14px;color:var(--mute);padding-left:24px}
+#wd-list i{font-style:normal;display:inline-block;width:24px;color:var(--ok)}[data-k=look] i{color:var(--pal-3-ink)!important}[data-k=bad] i{color:var(--risk)!important}
+#wd-list [data-k=bad] span{color:var(--risk)}#wd-list [data-k=look] span{color:var(--pal-3-ink)}
+.wd-lay{display:flex;gap:6px;align-items:center;font-size:14px}
+#demo select{border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink);padding-left:8px;padding-right:8px;min-height:44px;font-weight:400}
+.wd-set{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}.wd-set select{display:block;min-width:92px;margin-top:3px}
+.wd-tplbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.finding{align-items:start}
+#wd-in::placeholder{color:var(--mute);opacity:1}
+#wd-empty{max-width:none;margin:0;background:var(--bg);border:1px dashed var(--mute);text-align:center;padding-top:36px;padding-bottom:36px;padding-left:12px;padding-right:12px;color:var(--mute)}
+.wd-right{display:grid;gap:8px;justify-items:end}.wd-right .wd-desk{width:100%}.wd-desk.big #wd-sheet{width:190%}
+#demo[data-bad] #wd-docx:not(:disabled){background:var(--bg);color:var(--ink);border-color:var(--ink)}
+.wd-ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}.wd-ck input{width:20px;height:20px;min-height:0;accent-color:var(--accent-ink);flex:none}
+.demo-todo{margin:0;font-size:14px;color:var(--mute);max-width:none}
+@media(max-width:860px){.dek{margin-bottom:14px}#demo{padding-top:4px}.demo-box{padding-top:12px;padding-bottom:14px;padding-left:12px;padding-right:12px;gap:10px}.demo-pitch{font-size:15px;line-height:1.5}
+.wd-top,.demo-grid,.wd-src{display:contents}.demo-box>*{min-width:0}.wd-top>div:first-child{order:0}.wd-src>.wd-eg{order:1}.wd-src>.demo-fld{order:2;margin-bottom:-6px}#wd-in{order:3;height:120px;font-size:16px}.wd-src>.demo-row{order:4}.wd-out{order:5;scroll-margin-top:10px}.wd-right{order:6}#demo[data-bad] #wd-cards{order:5}.wd-h span{margin-left:0;display:block}#wd-say{text-wrap:pretty}.wd-desk.nil{height:auto}.wd-desk{height:430px;padding-top:10px;padding-bottom:10px;padding-left:10px;padding-right:10px}#wd-cards{order:7}.wd-set{order:8}.demo-todo{order:9}
+#wd-list p{flex-basis:100%}#wd-list li{padding-left:10px;padding-right:10px}#wd-list .demo-row{padding-left:24px;gap:6px}#wd-list .demo-btn{padding-left:8px;padding-right:8px;font-size:14px}.wd-lay span{position:absolute;clip-path:inset(50%)}.wd-lay{position:relative}}
+.nb{white-space:nowrap}.ib{display:inline-block}.dek{text-wrap:balance}
+/* 圖 */
+.pt3{display:grid;gap:14px}.pt3 p{margin:0 0 4px;font-size:16px;font-weight:700;max-width:none}
+.pt3 .row{display:grid;grid-template-columns:minmax(0,1fr) 9.6em;gap:12px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.pt3 .t{height:24px;background:var(--line);border-radius:3px;overflow:hidden}.pt3 .t i{display:block;height:100%;background:var(--pal-1)}.pt3 .me .t i{background:var(--ok)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}.shots img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}.shots p{font-size:15px;font-weight:700;margin:0 0 4px}
+.gaps{margin:0;padding-left:1.2em}.gaps li{margin:6px 0;max-width:62ch}
+</style>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">027</p><p class="meta">2026-12-30　<br>開發者工具　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>AI 寫的流程圖，<wbr>直接畫進 Word</h1>
+    <p class="dek">印出來字太小，它會換個排法；常見的語法錯，按一下就修。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>Pele</p><a class="open" href="https://github.com/obsidianmd/pele">看原始碼</a>
+        <p class="what">把 Mermaid（用文字寫的圖）畫成圖的套件</p>
+        <p class="facts"><span><b>★ 約 5,200</b> GitHub 星</span><span>MIT：可免費商用</span></p>
+        <p class="src">obsidianmd/pele（星數 2026-12-30 查）</p>
+        <p class="also">搭配：<a href="https://github.com/weavon/weavon">weavon</a>（把 Markdown 做成 Word 檔）</p>
+        <p class="why"><b>新在哪</b>Obsidian 團隊 10 月 5 日建立的新專案，不到三個月 5 千顆星（2026-10-05）</p>
+      </aside>
+      <!-- subject:end -->
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：帶圖交件">
+  <div class="demo-box">
+    <div class="wd-top"><div><p class="demo-name">帶圖交件</p>
+    <p class="demo-pitch">給要交 Word 的人：貼上 AI 給的文字稿（Markdown，用 # 和 ** 標格式的純文字），裡面的流程圖會變成真的圖。</p></div>
+    <div class="wd-out"><p id="wd-say" role="status">正在載入轉檔程式…</p><progress id="wd-bar" max="1" value="0" aria-label="轉檔程式下載進度" hidden></progress>
+      <button type="button" class="demo-btn go" id="wd-mendall" hidden></button>
+      <div class="demo-row"><button type="button" class="demo-btn go" id="wd-docx" disabled>下載 Word</button><button type="button" class="demo-btn" id="wd-zip" disabled>全部圖片</button></div></div></div>
+    <div class="demo-grid">
+      <div class="wd-src">
+        <label class="demo-fld" for="wd-in">你的文字稿</label><textarea id="wd-in" placeholder="把 AI 的回答整段貼到這裡，包含 ```mermaid 那幾行" spellcheck="false" autocomplete="off"></textarea>
+        <div class="demo-row"><span class="demo-btn demo-file"><span>開 .md 檔</span><input type="file" id="wd-file" accept=".md,.markdown,.txt,.qmd,text/markdown,text/plain" aria-label="開啟 Markdown 檔"></span><button type="button" class="demo-btn" id="wd-clear">清空</button></div>
+        <div class="wd-eg"><span class="demo-small">試試範例</span><button type="button" class="demo-btn" data-eg="sop" aria-pressed="true">作業說明</button><button type="button" class="demo-btn" data-eg="spec" aria-pressed="false">系統設計</button><button type="button" class="demo-btn" data-eg="oops" aria-pressed="false">AI 寫錯的</button></div>
+      </div>
+      <div class="wd-right"><div class="wd-desk" id="wd-desk" tabindex="0" role="region" aria-label="紙張預覽，可以捲動"><p id="wd-empty" hidden>成品會出現在這裡</p><div id="wd-sheet"><div id="wd-roll"><iframe id="wd-paper-view" title="紙張預覽" sandbox="allow-same-origin" tabindex="-1"></iframe></div></div></div><button type="button" class="demo-btn" id="wd-zoom" aria-pressed="false">放大看</button></div>
+    </div>
+    <div id="wd-cards" hidden><p class="wd-h">每張圖印出來的字有多大<span>一般內文約 11 pt，小於 7 pt 就難讀</span></p><ul id="wd-list" aria-label="圖的清單"></ul></div>
+    <div class="wd-set">
+      <label class="demo-fld">紙張<select id="wd-paper"><option value="a4">A4</option><option value="letter">Letter</option></select></label>
+      <label class="demo-fld">圖的顏色<select id="wd-ink"><option value="pele">原色</option><option value="gray">灰階</option><option value="blue">藍</option><option value="green">綠</option><option value="orange">橘</option></select></label>
+      <div class="wd-tplbox"><span class="demo-btn demo-file"><span>套公司範本 .docx</span><input type="file" id="wd-tpl" accept=".docx" aria-label="選公司的 Word 範本，套用它的字型、邊界和頁首"></span><button type="button" class="demo-btn" id="wd-untpl" hidden>不套了</button><span id="wd-tplname" class="demo-small" role="status"></span></div>
+      <label class="wd-ck"><input type="checkbox" id="wd-src">文末附上圖的原始碼，之後好改</label>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b>在 Word 裡直接改圖、上傳文件裡引用的照片、接上 Google 文件、帳號與雲端存檔、一次轉一整個資料夾。預覽只是大概，以下載的檔案為準。全部在你的瀏覽器裡轉，文件不會上傳。</p>
+  </div>
+</section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>稽核要的是檔案，<wbr>不是一段程式碼</h2>
+  <p>AI 寫文件常用 Markdown，圖則用 <dfn>Mermaid</dfn><span class="gloss">（用文字描述圖的寫法，例如 <span class="nb">A --&gt; B</span>）</span>。在聊天視窗看得到圖，匯出成 Word 常常只剩原始文字。一位要準備公司稽核文件的使用者<a href="https://github.com/unidoc/isms/issues/566">說</a>，稽核的人會要組織圖的檔案，匯出的卻是一段程式碼。圖終於匯出了，下一個<a href="https://github.com/unidoc/isms/issues/587">問題</a>是太寬，縮到看不清楚。</p>
+  <p>主角 <b>Pele</b> 是筆記軟體 Obsidian 的團隊在 10 月公開的，專門把 Mermaid 畫成圖，還會照你給的寬度重新排。搭檔 <b>weavon</b> 負責標題、表格和 Word 檔。量字、換排法、修語法是本集寫的。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>難的不是畫圖，<wbr>是放進紙裡</h2>
+  <div class="finding"><figure><div class="pt3"><div class=""><p>Mermaid 原本的圖，縮到紙的寬度</p><div class="row"><span class="t"><i style="width:15.2%"></i></span><span>493 張裡 75 張太小</span></div></div><div class="me"><p>原型：請 Pele 照紙重排</p><div class="row"><span class="t"><i style="width:1.0%"></i></span><span>493 張裡 5 張太小</span></div></div></div>
+    <figcaption>493 個 Mermaid 官方文件的範例，放進 A4 直式、留 2.54 公分邊界，每張圖取中間大小的字來比。Mermaid 用預設設定，只縮小不重排；原型會重排，有 4 張改成橫放。</figcaption></figure>
+  <div><h3>印出來太小的圖，<wbr>從 75 張<wbr>減到 5 張</h3><p>7 pt 的字大約 2.5 公釐高。那 75 張縮完，一半的圖只剩 5.0 pt 左右或更小；讓 Pele 照紙的寬度重排，一半有 9.4 pt 以上。</p></div></div>
+  <div class="finding"><figure><div class="shots"><div><p>直接放進去</p><img src="black.png" width="360" height="640" alt="流程圖的方框和菱形全部變成黑塊，看不到文字和線"></div><div><p>先在瀏覽器畫成圖片</p><img src="good.png" width="360" height="640" alt="同一張流程圖，方框、文字、箭頭都清楚"></div></div>
+    <figcaption>同一張請購流程圖，用 weavon 做成 Word 檔，再用 LibreOffice（免費的文書軟體）打開。我們沒有微軟的 Word 可以測。</figcaption></figure>
+  <div><h3>兩個工具直接接起來，<wbr>只會得到黑塊</h3><p>Pele 的圖把顏色寫成「到網頁上再查」。離開網頁沒人查得到，就全變黑。原型先在瀏覽器裡上好色、存成圖片，再放進 Word。</p></div></div>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意：<span class="ib">圖進了 Word 就不能再改</span></h2>
+  <ul class="gaps">
+    <li>放進去的是圖片。要改字，得回來改 Markdown；可以勾「附上圖的原始碼」留底。</li>
+    <li>「幫我修」只認得六種常見錯，例如方框的字裡有括號。修完請看一眼意思對不對。</li>
+    <li>重排會改變方向，左右走的流程可能變成上下走。不喜歡就在「排法」改。</li>
+    <li>離真正的產品，最缺的是在 Word 裡直接更新圖。</li>
+  </ul>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>考卷、量法、原型補了什麼</span></summary><div class="body">
+    <p>2026-12-30 在雲端工作區執行（沒有顯示卡）。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-027-pele-word/lab">lab/ 資料夾</a>，用法在 lab/README.md。</p>
+    <ul>
+      <li>考卷：Mermaid 12.1.0 官方文件裡全部 518 個範例。Mermaid 本身畫得出 502 個，剩下 16 個是要另裝外掛的 ZenUML。</li>
+      <li>畫不畫得出來：Pele 502 個全部畫出來（31 種圖）。weavon 自己也會畫圖，畫出 250 個，31 種裡有 17 種完全不支援，所以圖交給 Pele。「畫得出來」是指沒有報錯，沒有逐張比對畫得對不對。</li>
+      <li>字級：493 個是兩邊都有文字可量的。紙的可用範圍是 602×860 px（原型替標題留位置，只用到 800），每張圖取全部文字的中位數。只請 Pele 照寬度排、不橫放也不選排法，太小的是 5 張；完全不給寬度是 55 張。剩下 5 張是 C4 架構圖和需求圖。</li>
+      <li>不是每張都變大：官方範例大多本來就放得下。Pele 預設的字也比 Mermaid 大一點，中位數才會差這麼多。</li>
+      <li>速度：同一台機器的 Chromium，每張跑 3 次取中位數，再取 493 張的中位數。Mermaid 25.4 毫秒，Pele 0.4 毫秒。Mermaid 要把圖放進網頁量字，Pele 不用，兩邊做的事不完全一樣。</li>
+      <li>原型補的三件事：weavon 0.3.3 會把圖壓到 5.5 吋寬以內，我們改回算好的尺寸；公司範本通常沒有它要的表格和內文樣式，我們補上；中文字型改成微軟正黑體。</li>
+      <li>直接放 SVG 時，weavon 會多存一張給舊軟體用的備用圖，那張只剩文字，中文還變成空方格。</li>
+      <li>「幫我修」的規則在 <code>lab/src/mend.js</code>，只有修完真的畫得出來才會出現按鈕。</li>
+      <li>沒測：微軟 Word、Google 文件、Pages。圖片的字型用你電腦上的，Mac 和 Windows 會有點不同。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>自己的程式裡用 Pele 和 weavon（實測過）</span></summary><div class="body">
+    <p>需要 Node.js 22 以上。</p>
+    <div class="codehead"><span>終端機</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">mkdir mermaid-word &amp;&amp; cd mermaid-word &amp;&amp; npm init -y &gt;/dev/null &amp;&amp; npm install pele@1.13.0 weavon@0.3.3
+cat &gt; draw.mjs &lt;&lt;&#x27;EOF&#x27;
+import { writeFileSync } from &#x27;node:fs&#x27;;
+import { render } from &#x27;pele&#x27;;
+import { loadWeavon } from &#x27;weavon&#x27;;
+const weavon = await loadWeavon();
+const pic = render(&#x27;flowchart LR\n  A[寫稿] --&gt; B[交件]&#x27;, { maxWidth: 602 });
+writeFileSync(&#x27;flow.svg&#x27;, pic.svg);                      // 圖：用瀏覽器打開
+writeFileSync(&#x27;note.docx&#x27;, weavon.convertBytes({ input: &#x27;# 你好\n\n**粗體**&#x27;, to: &#x27;docx&#x27; }));  // 文字：用 Word 打開
+console.log(pic.type, pic.width, &#x27;x&#x27;, pic.height);
+EOF
+node draw.mjs &amp;&amp; ls flow.svg note.docx</pre>
+    <p>輸出：</p><pre>flowchart 200 x 64
+flow.svg
+note.docx</pre>
+    <p>要把圖放進 Word，請照 <code>lab/src/fit.js</code> 的 <code>raster()</code> 先在瀏覽器轉成 PNG，不要直接放 SVG。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>Pele 和 weavon 都能免費商用</span></summary><div class="body">
+    <p><b>授權</b>（讀過 LICENSE 原文）：Pele 是 MIT；weavon 是 MIT 或 Apache-2.0，二選一。兩個都能放進收費產品，要保留授權文字。</p>
+    <p><b>成熟度</b>：Pele 在 10 月 6 日有第一個 commit，到 10 月 30 日發了 1.13.0，之後主線沒有新的 commit（2026-12-30 查）。weavon 11 月建立，版本還在 0.3，幾乎每天在改。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>要裝什麼</th><th>圖太寬時</th><th>限制</th></tr></thead><tbody>
+      <tr><td data-l="做法">本集原型</td><td data-l="要裝什麼">不用</td><td data-l="圖太寬時">重排或橫放，並告訴你字多大</td><td data-l="限制">一次一份</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/raghur/mermaid-filter">Pandoc＋mermaid-filter</a></td><td data-l="要裝什麼">Pandoc、Node.js 和一個隱藏的瀏覽器</td><td data-l="圖太寬時">自己設寬度</td><td data-l="限制">有人<a href="https://github.com/raghur/mermaid-filter/issues/12">嫌圖不清楚</a>（2017 年提出，還沒結案）</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/zhao-kun/markdocx">marktodocx</a></td><td data-l="要裝什麼">VS Code 或 Chrome 外掛</td><td data-l="圖太寬時">縮小（README 寫的）</td><td data-l="限制">可以帶本機照片，這點比原型好。授權檔標題寫 MITNC，內文卻是 MIT，商用前要問作者。沒有實測</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/quarto-dev/quarto-cli/issues/13842">Quarto</a></td><td data-l="要裝什麼">Quarto 和 Chromium</td><td data-l="圖太寬時">沒有測</td><td data-l="限制">有人轉 Word 時<a href="https://github.com/quarto-dev/quarto-cli/issues/13842">當掉</a>（2026 年 1 月，已結案）</td></tr>
+      <tr><td data-l="做法"><a href="https://cdn.jsdelivr.net/gh/knsv/mermaid@11.0.0/docs/ecosystem/mermaid-chart.md">Mermaid Chart</a></td><td data-l="要裝什麼">Word 外掛和帳號</td><td data-l="圖太寬時">沒有測</td><td data-l="限制">免費版五張圖（舊版文件寫的，現價沒能打開官網查證）</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、沒選的構想、點子</span></summary><div class="body">
+    <p>原型怎麼決定的：讀了 11 個來源，整理出三個需求、三個構想。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ul>
+      <li>沒選的構想：「Mermaid 變圖片」（貼一張圖的原始碼，存成 PNG）和「圖的健檢」（掃整個資料夾，列出畫不出來的圖）。前者已經包在這個原型裡。</li>
+      <li>點子「公司文件出口」：接在團隊的筆記系統後面，一鍵套範本匯出。工作量：一個月。</li>
+      <li>點子「聊天視窗外掛」：在 AI 的回答旁邊放一顆「存成 Word」。工作量：一個月。</li>
+      <li>點子「文件發布前檢查」：每次更新文件就檢查圖畫不畫得出來、印出來字夠不夠大。工作量：一個週末。</li>
+      <li>跨集組合：<a href="../ep-016-pdfcraft/">第 016 集 PdfCraft</a> 可以在 Word 轉成 PDF 後，檢查黑框底下有沒有字；<a href="../ep-019-pdfctx/">第 019 集 pdfctx</a> 是反方向，把長 PDF 整理給 AI。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/obsidianmd/pele">obsidianmd/pele</a>：README、LICENSE、說明文件（2026-12-30 讀，commit 3a2f075）</li>
+    <li><a href="https://github.com/weavon/weavon">weavon/weavon</a>：README、LICENSE（2026-12-30 讀，commit 281266a8）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:obsidianmd/pele">GitHub API</a>：Pele 5,172 顆星、2026-10-05 建立；weavon 1,443 顆星、2026-11-09 建立（2026-12-30 查）</li>
+    <li><a href="https://github.com/mermaid-js/mermaid/tree/mermaid%4012.1.0/packages/mermaid/src/docs/syntax">Mermaid 12.1.0 官方文件</a>（MIT）：考卷</li>
+    <li><a href="https://github.com/unidoc/isms/issues/566">unidoc/isms #566</a>（2026-12-01）、<a href="https://github.com/unidoc/isms/issues/587">#587</a>（2026-12-16）、<a href="https://github.com/obsidianmd/pele/issues/169">pele #169</a>（2026-12-05）</li>
+    <li><a href="https://github.com/raghur/mermaid-filter/issues/12">mermaid-filter #12</a>（2017-05-30）、<a href="https://github.com/quarto-dev/quarto-cli/issues/13842">quarto-cli #13842</a>（2026-01-05）</li>
+    <li><a href="https://github.com/zhao-kun/markdocx">zhao-kun/markdocx</a>：README（2026-12-30 讀）</li>
+    <li>打包 Word 檔用 <a href="https://github.com/Stuk/jszip">JSZip</a>（MIT）</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 第 18 組（2026-12-30）</li>
+  </ol></div></details>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a></p>
+  <p><a href="../">回到開源探索誌首頁</a></p>
+  <p class="folio"><span><i>027</i>開源探索誌｜Pele</span><span>每集打開一個黑盒子</span></p>
+</section>
+<script src="app/app.js"></script>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+</body>
+</html>
