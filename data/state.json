@@ -1,5 +1,5 @@
 {
- "episodeCount": 25,
+ "episodeCount": 26,
  "domainCounts": {
   "AI 模型與推論": 2,
   "好玩・怪奇・創意程式・藝術": 3,
@@ -11,18 +11,18 @@
   "隱私・安全・網路": 2,
   "前端・設計・UI・字體・圖示": 2,
   "多媒體": 2,
-  "地圖與地理空間": 1,
+  "地圖與地理空間": 2,
   "硬體・IoT・嵌入式・機器人": 2,
   "科學・數學・生醫・氣候": 1,
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "資料庫與後端基礎設施",
   "多媒體",
   "前端・設計・UI・字體・圖示",
   "好玩・怪奇・創意程式・藝術",
   "開放資料集",
-  "硬體・IoT・嵌入式・機器人"
+  "硬體・IoT・嵌入式・機器人",
+  "地圖與地理空間"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -49,7 +49,8 @@
   "https://github.com/simpsoka/zigzag",
   "https://github.com/patch-gg/pixelfx",
   "https://github.com/alchaincyf/huashu-bird-sticker",
-  "https://github.com/hridaya423/kelvin"
+  "https://github.com/hridaya423/kelvin",
+  "https://github.com/marselnenaj/tachyon"
  ],
  "pool": [
   {
@@ -233,12 +234,6 @@
    "why": "會自己標假名的日文字型（MIT，455★，2026-10-12 建立），不用 JavaScript"
   },
   {
-   "name": "marselnenaj/tachyon",
-   "url": "https://github.com/marselnenaj/tachyon",
-   "domain": "地圖與地理空間",
-   "why": "單一執行檔的全球地址查詢（MIT，451★，2026-12-09 建立），要下載大型圖資"
-  },
-  {
    "name": "Belluxx/Aleph",
    "url": "https://github.com/Belluxx/Aleph",
    "domain": "地圖與地理空間",
@@ -291,11 +286,17 @@
    "url": "https://github.com/anomalyco/blood",
    "domain": "開發者工具",
    "why": "主打很快的新程式語言（MIT，16k★，2026-12-12 建立）"
+  },
+  {
+   "name": "claymation",
+   "url": "https://github.com/fournarin/claymation",
+   "domain": "前端・設計・UI・字體・圖示",
+   "why": "用 three.js 做黏土定格動畫（MIT，828★，2026-12-11 建立，12/28 上 HN 首頁）"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-28T08:11:45+08:00",
- "nextHint": "第 026 集：從開發者工具或自架服務挑一個近期誕生的專案",
+ "lastRunAt": "2026-12-29T08:14:30+08:00",
+ "nextHint": "第 027 集：從自架服務或開發者工具挑一個近期誕生的專案",
  "feedback": {},
  "starNotes": []
 }

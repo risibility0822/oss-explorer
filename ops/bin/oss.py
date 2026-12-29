@@ -995,6 +995,7 @@ def explore(pg, scope="[data-section=demo]", label="") -> tuple[list[str], list[
     for it in items:
         loc = pg.locator(f'[data-live-idx="{it["i"]}"]')
         try:
+            if loc.count() == 0: log.append(f"{it['kind']}「{it['name']}」→ 略過：前面的操作換掉了這個清單，元素已不在頁面上"); continue
             loc.scroll_into_view_if_needed(timeout=3000); pg.evaluate(_EXPLORE_ARM); nd = len(downloads)
             if it["kind"] == "click": loc.click(timeout=4000)
             elif it["kind"] == "range": loc.focus(); pg.keyboard.press("ArrowRight", delay=30); pg.keyboard.press("ArrowRight"); pg.keyboard.press("ArrowRight")

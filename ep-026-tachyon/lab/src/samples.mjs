@@ -1,0 +1,5 @@
+export const SAMPLES = {
+  messy: { file: '客戶清單', text: `台北\nLondn\n東京\nCape Twon\nSpringfield\nParis\nSão Paulo\nCambridge\n서울\nMunich, Germany\nNYC\nSaigon\nReykjavik\nMadras\nVancouver\nBombay\nMelbroune\nSan José, CR\nIstanbul\nNairobi\n紐約\nBuenos Aires\nParis Las Vegas\nGotham City\nWakanda` },
+  cup: { file: '2026世界盃主辦城市', text: `城市,國家,球場\nMexico City,Mexico,Estadio Azteca\nGuadalajara,Mexico,Estadio Akron\nMonterrey,Mexico,Estadio BBVA\nToronto,Canada,BMO Field\nVancouver,Canada,BC Place\nAtlanta,USA,Mercedes-Benz Stadium\nBoston,USA,Gillette Stadium\nDallas,USA,AT&T Stadium\nHouston,USA,NRG Stadium\nKansas City,USA,Arrowhead Stadium\nLos Angeles,USA,SoFi Stadium\nMiami,USA,Hard Rock Stadium\nNew York,USA,MetLife Stadium\nPhiladelphia,USA,Lincoln Financial Field\nSan Francisco,USA,Levi's Stadium\nSeattle,USA,Lumen Field` },
+  twins: { file: '同名城市', text: `Springfield\nCambridge\nSan José\nVictoria\nValencia\nSantiago\nGranada\nHyderabad\nBirmingham\nManchester\nAthens\nHamilton\nTripoli\nPerth\nLeón\nRichmond` },
+};

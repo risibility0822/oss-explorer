@@ -1,0 +1,30 @@
+diff --git a/src/osm.rs b/src/osm.rs
+--- a/src/osm.rs
++++ b/src/osm.rs
+@@ -19,6 +19,12 @@
+ use std::path::Path;
+ 
+ fn read_exact_at(f: &File, buf: &mut [u8], at: u64) -> io::Result<()> {
++    // web build: WASI has neither FileExt; this path (reading .osm.pbf) is never used in the browser
++    #[cfg(target_os = "wasi")]
++    {
++        let _ = (f, buf, at);
++        return Err(io::Error::other("not supported in the web build"));
++    }
+     #[cfg(unix)]
+     {
+         use std::os::unix::fs::FileExt;
+diff --git a/src/world.rs b/src/world.rs
+--- a/src/world.rs
++++ b/src/world.rs
+@@ -121,6 +121,10 @@
+     /// Opens the data again, keeping every shard of `old` whose file is the same (path, inode, size and time): it
+     /// is neither mapped nor read again.
+     pub fn open_keeping(path: &Path, old: Option<&World>) -> Result<World, String> {
++        // web build: WASI has no canonicalize
++        #[cfg(target_os = "wasi")]
++        let real = path.to_path_buf();
++        #[cfg(not(target_os = "wasi"))]
+         let real = std::fs::canonicalize(path).map_err(|e| format!("{}: {e}", path.display()))?;
+         let mut files = Vec::new();
+         if real.is_dir() {

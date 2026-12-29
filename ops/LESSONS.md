@@ -80,3 +80,5 @@
 - 2026-12-28：雷達上的熱門專案先查是不是舊集改名：Sculta 就是第 010 集的 Forma（git ls-remote 兩個網址 HEAD 相同），covered 清單用網址比對抓不到。
 - 2026-12-28：超大的 Rust 專案（Kelvin 64 萬行，依賴 SQLite、TLS）也能整顆搬進瀏覽器：編 wasm32-wasip1 命令列程式＋wasi-sdk（GitHub Releases 可下載）＋@bjorn3/browser_wasi_shim，連網／dlopen／JPEG 用 [patch] 換空殼，缺的平台函式補替身；opt-level=1＋fat LTO 約 3 分半、7.2 MB（gzip 2.3 MB）。原生版 perf 設定要 14 分鐘、8 GB，兩個不要同時編。
 - 2026-12-28：用關鍵字猜零件種類時只比對封裝名、短關鍵字加邊界（『Sensors:DHT22』被 SO 命中，25 公釐的感測器估成 2.2）；範例要對照作者的實物照片，檔案裡的板厚也可能填錯（4.69）。apt 裝得到 prusa-slicer 與 openscad，可以真的切片驗證。探索器讀不到 WebGL 畫面，會把 3D 拖動誤報成沒反應，要用 toDataURL 自己比。
+- 2026-12-29：Tachyon（Rust 地理編碼）編 wasm32-wasip1 只要 35 秒、1 MB：用 [patch] 把 memmap2 換成讀進記憶體、zstd 換空殼，再改 canonicalize；[patch] 沒生效時先跑 cargo update -p <套件>。ghcr.io 的 token 和 manifest 拿得到，檔案本體在 pkg-containers.githubusercontent.com（被擋）。GeoNames 官網連不到，用 Hugging Face 的 yuiseki/geonames 鏡像（raw/ 有原始檔）。
+- 2026-12-29：原型如果自己判斷『確定／要確認』，不能只看引擎分數：要另外驗證整個名字有沒有對上（32 位元指紋表 1.6 MB 就夠），並拿刁鑽清單測（Taipei City、台中市大安區、大同、test、N/A）。拆字串重查時不能丟掉使用者寫的條件。匯出 CSV 時自己加的欄位要避開使用者原有的欄名。

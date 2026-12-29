@@ -1,0 +1,107 @@
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：地名上圖">
+  <div class="demo-box">
+    <p class="demo-name">地名上圖</p>
+    <p class="demo-pitch">給手上只有一欄城市名、想放上地圖的人。一行貼一個就行。</p>
+    <div class="demo-grid">
+      <div class="gz-out">
+        <p id="gz-say" role="status">正在載入範例…</p>
+        <progress id="gz-bar" max="1" value="0" aria-label="地名資料下載進度" hidden></progress>
+        <div class="gz-sea"><canvas id="gz-map" role="img" aria-label="清單裡每個地名在世界地圖上的位置，細節在下方表格"></canvas><button type="button" class="demo-btn" id="gz-zoom" aria-pressed="false" hidden>看全世界</button></div>
+      </div>
+      <div class="gz-src">
+        <label class="demo-fld">你的清單（一行一個，或貼整張表格）<textarea id="gz-in" spellcheck="false" autocomplete="off"></textarea></label>
+        <div class="demo-row"><button type="button" class="demo-btn go" id="gz-go">查座標</button><span class="demo-btn demo-file"><span>開 CSV</span><input type="file" id="gz-file" accept=".csv,.tsv,.txt,text/csv,text/plain" aria-label="開啟 CSV、TSV 或 TXT 檔"></span><button type="button" class="demo-btn" id="gz-clear">清空</button></div>
+        <div id="gz-cols" hidden><label class="demo-fld">地名在哪一欄<select id="gz-place"></select></label><label class="demo-fld">國家在哪一欄<select id="gz-country"></select></label></div>
+        <label class="demo-fld gz-home">沒寫國家的，只在這裡找<select id="gz-home"><option value="">全世界</option></select></label>
+        <div class="gz-eg"><span class="demo-small">試試範例</span><button type="button" class="demo-btn" data-eg="messy">亂清單</button><button type="button" class="demo-btn" data-eg="cup">世界盃</button><button type="button" class="demo-btn" data-eg="twins">同名城市</button></div>
+      </div>
+    </div>
+    <div id="gz-res" hidden>
+      <div class="gz-bar2"><div id="gz-lights" role="group" aria-label="只看某一種"></div>
+      <div class="demo-row"><button type="button" class="demo-btn go gz-take" id="gz-csv" disabled>下載 CSV</button><button type="button" class="demo-btn gz-take" id="gz-copy" disabled>複製座標兩欄</button><button type="button" class="demo-btn gz-take" id="gz-geo" disabled>地圖檔</button><button type="button" class="demo-btn gz-take" id="gz-png" disabled>地圖圖片</button></div></div>
+      <p class="demo-small">點任何一列，可以換成別的候選，或改寫地名再查。「地圖檔」是給地圖軟體開的 GeoJSON 檔。<span id="gz-took"></span></p>
+      <ul id="gz-list" aria-label="查詢結果"></ul>
+      <button type="button" class="demo-btn" id="gz-moreb" hidden></button>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b>街道門牌、直接讀 Excel 檔、接上試算表、記住你上次怎麼選、帳號與雲端存檔。查自己的清單時會先下載 18 MB 的地名資料；清單不會上傳。資料來自 GeoNames，公開使用要標出處。</p>
+    <span id="gz-ink" hidden><i data-c="sea"></i><i data-c="grid"></i><i data-c="land"></i><i data-c="coast"></i><i data-c="ok"></i><i data-c="pick"></i><i data-c="look"></i><i data-c="bad"></i><i data-c="halo"></i><i data-c="text"></i></span>
+  </div>
+</section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>最怕的不是查不到，<wbr>是查錯了沒人說</h2>
+  <p>要把客戶、門市或活動放上地圖，得先把地名換成經緯度。這件事叫<dfn>地理編碼</dfn>。免費的公共服務 Nominatim <a href="https://github.com/openstreetmap/owg-website/blob/gh-pages/policies/nominatim.md">規定</a>每秒最多問一次，小量偶爾查可以，整份城鎮名單就不行。自己架一套也不保證對：有人用老牌的 Photon 批次處理，<a href="https://github.com/komoot/photon/issues/893">抱怨</a>它把地址配到完全不同的城市。</p>
+  <p>主角 <b>Tachyon</b> 是 12 月才公開的查地名程式，主要給人裝在自己的主機上。我們把它搬進瀏覽器，配上 15 萬筆地名資料。它負責找出候選；「這筆能不能信」的燈號是我們加的：整個名字或別名都對上、又沒有差不多大的同名城市，才給圓點。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>拿 7,094 個機場城市考它</h2>
+  <div class="finding"><figure>@@LAMPS@@
+    <figcaption>色塊填滿的部分是答對。題目是 OpenFlights 機場名單的「城市, 國家」，第一個答案離機場 100 公里內算對。「請看一眼」的列，正確答案有 @@LOOK10@@% 在候選名單裡。燈號規則是看著這份考卷調的，換成別的清單，成績可能差一些。</figcaption></figure>
+  <div><h3>打圓點的 @@OKPCT@@% 是對的，<wbr>方塊的不到一半</h3><p>所以方塊那種先不給座標，等你確認。@@NONEPCT@@% 查不到，例如小村、島嶼，或只是機場的名字。</p></div></div>
+  <div class="finding"><figure>@@PAIR@@
+    <figcaption>同樣 @@TN@@ 個城市，把中間兩個相鄰字母對調（Goroka 變 Gorkoa）再查一次。「一字不差」用同一份地名、含別名，忽略大小寫和重音，同名取人口最多的。</figcaption></figure>
+  <div><h3>字母打反，<wbr>Tachyon 每 100 題<wbr>只少對 @@DROP@@ 題</h3><p>試算表常用的「一字不差」比對，遇到錯字幾乎全滅。</p></div></div>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意：圓點也會錯，<wbr>三角形一定要看</h2>
+  <ul class="gaps">
+    <li>考試時每 100 個圓點約有 3 個是錯的，多半是同一國裡有兩個同名的地方。重要的清單請把地圖掃過一遍。</li>
+    <li>三角形也會給座標，沒看就下載會帶著錯的走。單查「板橋」先猜重慶，「馬祖」猜到美國，有些中文譯名也沒收。清單都在同一國時，先選「只在這裡找」。</li>
+    <li>只查得到城鎮、州省和國家。人口不到 1,000 的村子大多沒有。</li>
+    <li>Tachyon 才公開三週，版本 0.2.20，改得很快。要架正式服務，先用自己的地址測過。</li>
+  </ul>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>怎麼搬進瀏覽器、怎麼考試、它怎麼認出錯字</span></summary><div class="body">
+    <p>2026-12-29 在雲端工作區執行（4 核心、沒有顯示卡）。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-026-tachyon/lab">lab/ 資料夾</a>，用法在 lab/README.md。</p>
+    <ul>
+      <li>版本：Tachyon 0.2.20（commit @@COMMIT@@）。編成瀏覽器能跑的 WebAssembly，1 MB。只改了兩個跟檔案系統有關的小地方，另外用替身換掉瀏覽器沒有的記憶體映射和解壓縮；搜尋程式沒改（<code>lab/port/</code>）。</li>
+      <li>跟原生版比：7,094 題，瀏覽器用的 WebAssembly 和同一份原始碼編的原生程式，答案（前 10 名、分數、比對細節）@@SAME@@ 題完全相同（<code>lab/out/eval.json</code>）。</li>
+      <li>索引：GeoNames 2026-10-01 的資料挑出 @@PLACES@@ 筆，用 Tachyon 自己的 <code>build</code> 建成一個 @@IDXMB@@ MB 的檔，壓縮後 @@GZMB@@ MB。台灣另外補了縣市和鄉鎮市區。用的是 Hugging Face 上的<a href="https://huggingface.co/datasets/yuiseki/geonames">鏡像</a>，因為工作區連不到 GeoNames 官網。</li>
+      <li>速度：在 Node 裡平均一題 @@MS@@ 毫秒，包含讀答案和判斷燈號。</li>
+      <li>圓點的規則（本集寫的，在 <code>judge.mjs</code>）：整個名字或別名對得上，而且沒有人口達十分之一以上的同名地方。相距 50 公里內當成同一個地方；同一國但寫著不同縣市或州的，縮到 12 公里。同國的同名地方人口不明時，也給三角形。人口是從 Tachyon 的排名分數反推的，只準到大概。</li>
+      <li>國家怎麼處理：最後一段認得出是國家時，改用 Tachyon 的國家篩選。好處是方塊從 @@PBAD@@ 題減到 @@BAD@@ 題；代價是查不到從 @@PNONE@@ 題增加到 @@NONE@@ 題，答對也從 @@PHIT@@ 題降到 @@HIT@@ 題（<code>plainCityCountry</code>）。我們寧可說不知道。</li>
+      <li>它怎麼認出錯字（讀 README）：每個字先記下「用到哪些字母」，字母差太多的直接跳過，剩下的才算要改幾筆才會一樣，所以不必逐字細比。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>用自己的 CSV 建一份索引再查（實測過）</span></summary><div class="body">
+    <p>從<a href="https://github.com/marselnenaj/tachyon/releases">下載頁</a>拿 Linux 或 macOS 執行檔，或用 Rust 自己編（我們測的是自己編的版本）。表格至少要有名稱、lat、lon 三欄。</p>
+    <div class="codehead"><span>終端機</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">@@START@@</pre>
+    <p>輸出：</p><pre>@@STARTOUT@@</pre>
+    <p>大量查詢不必透過網頁：<code>tachyon batch</code> 直接吃 CSV，伺服器也有批次介面（讀 README）。它給分數，但不會替你標出哪幾列要看，這是本集補的部分。</p>
+    <p>要整國的街道門牌，專案有做好的各國索引，照 README 用 Docker 或腳本下載。那些檔案放在工作區連不到的網域，我們沒有測。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>程式 MIT，資料各有各的規定</span></summary><div class="body">
+    <p><b>授權</b>（讀過 LICENSE 原文）：Tachyon 的程式是 MIT，可以免費商用。資料要分開看：這個原型用 GeoNames（CC BY 4.0，標出處就能用）；Tachyon 官方做好的各國索引來自 OpenStreetMap，採 ODbL，要標出處，改了資料庫再公開要用同樣授權。</p>
+    <p><b>成熟度</b>：2026-12-09 公開，三週內 @@COMMITS@@ 個 commit、@@TAGS@@ 個版本標籤。作者自己測的結果是全球索引比 Photon 小 9.6 倍；我們沒有重測。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>你要做什麼</th><th>不確定時</th><th>限制</th></tr></thead><tbody>
+      <tr><td data-l="做法">本集原型</td><td data-l="你要做什麼">貼上清單</td><td data-l="不確定時">標出來讓你選</td><td data-l="限制">只到城鎮</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/sanand0/geocode-excel">geocode-excel</a></td><td data-l="你要做什麼">在 Windows 版 Excel 開啟巨集，每格寫公式（讀 README）</td><td data-l="不確定時">每格只回一組座標</td><td data-l="限制">預設問 Nominatim，也受它的規定限制</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/komoot/photon">Photon</a></td><td data-l="你要做什麼">自己架伺服器</td><td data-l="不確定時">回傳多個候選，自己寫程式判斷</td><td data-l="限制">到門牌；沒有批次查詢（有人提過，已結案）</td></tr>
+      <tr><td data-l="做法">付費批次服務</td><td data-l="你要做什麼">上傳檔案</td><td data-l="不確定時">各家不同</td><td data-l="限制">清單要交給別人；價格沒能打開官網查證</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、沒選的構想、點子</span></summary><div class="body">
+    <p>原型怎麼決定的：讀了 8 個來源，整理出三個需求、三個構想。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ul>
+      <li>沒選的構想：「照片補地名」（給整理相簿的人，把座標反查成城鎮名）和「地址欄自動完成」（給做表單的人）。</li>
+      <li>點子「試算表外掛」：選一欄，旁邊長出座標欄和燈號。工作量：一個月。</li>
+      <li>點子「活動報名表清洗」：把大家亂填的城市統一成同一個寫法和座標。工作量：一個週末。</li>
+      <li>點子「自家地點查詢引擎」：把門市或倉庫名單建成索引，錯字也找得到，放在自己網站上。工作量：一個週末。</li>
+      <li>跨集組合：<a href="../ep-011-rustgis/">第 011 集 RustGIS</a> 可以接手這裡下載的 GeoJSON，畫成正式的地圖；<a href="../ep-020-edge-search/">第 020 集 edge-search</a> 是找文章的瀏覽器搜尋。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/marselnenaj/tachyon">marselnenaj/tachyon</a>：README、LICENSE、docs/benchmark.md（2026-12-29 讀，commit @@COMMIT@@）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:marselnenaj/tachyon">GitHub API</a>：469 顆星、2026-12-09 建立（2026-12-29 查）</li>
+    <li><a href="https://www.geonames.org/">GeoNames</a>（CC BY 4.0），2026-10-01 的資料，取自 <a href="https://huggingface.co/datasets/yuiseki/geonames">yuiseki/geonames</a>。中文名有簡體的，用 OpenCC 轉成繁體</li>
+    <li><a href="https://github.com/jpatokal/openflights/blob/master/data/airports.dat">OpenFlights airports.dat</a>（ODbL，2026-12-29 下載）：考題</li>
+    <li><a href="https://github.com/openstreetmap/owg-website/blob/gh-pages/policies/nominatim.md">Nominatim 使用規定</a>（2026-12-29 讀）</li>
+    <li><a href="https://github.com/komoot/photon/issues/893">photon #893</a>（2025-05-15）、<a href="https://github.com/komoot/photon/issues/859">photon #859</a>（2025-01-09）、<a href="https://github.com/marselnenaj/tachyon/issues/60">tachyon #60</a>（2026-12-16）</li>
+    <li>地圖底圖：<a href="https://github.com/topojson/world-atlas">world-atlas</a>（Natural Earth，公有領域）；投影用 <a href="https://github.com/d3/d3-geo">d3-geo</a>；讀 CSV 用 <a href="https://github.com/mholt/PapaParse">Papa Parse</a></li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 第 33 組（2026-12-29）</li>
+  </ol></div></details>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a>　<a href="../">回到開源探索誌首頁</a></p>
+  <p class="folio"><span><i>026</i>開源探索誌｜Tachyon</span><span>每集打開一個黑盒子</span></p>
+</section>

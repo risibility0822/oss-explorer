@@ -1,0 +1,32 @@
+{
+ "clean": {
+  "n": 6704,
+  "hit": 4415,
+  "none": 2024
+ },
+ "typo": {
+  "n": 6704,
+  "hit": 6,
+  "none": 6697
+ },
+ "all": {
+  "n": 7094,
+  "hit": 4707,
+  "none": 2102
+ },
+ "tachyon": {
+  "clean": 4890,
+  "typo": 4698,
+  "n": 6704
+ },
+ "sampleTypos": [
+  "Gorkoa",
+  "Madnag",
+  "Mount Hgaen",
+  "Nadazb",
+  "Port Mroesby",
+  "Weawk",
+  "Narssasrsuaq",
+  "Godtahab"
+ ]
+}

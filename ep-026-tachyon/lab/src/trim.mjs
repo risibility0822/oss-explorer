@@ -1,0 +1,1 @@
+export const trim = r => ({ s: r.s, why: r.why, q: r.t.q, hits: r.hits.slice(0, 10).map(h => ({ n: h.properties.name, zh: h.zh || '', st: h.properties.state || '', cc: h.properties.countrycode || '', ty: h.properties.type, x: h.geometry.coordinates[0], y: h.geometry.coordinates[1], id: h.properties.osm_id })) });

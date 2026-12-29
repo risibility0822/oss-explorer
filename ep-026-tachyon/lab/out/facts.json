@@ -1,0 +1,14 @@
+{
+ "COMMIT": "8c748cb",
+ "COMMITS": 153,
+ "TAGS": 53,
+ "PLACES": "158,806",
+ "IDXMB": 24,
+ "GZMB": 15,
+ "start_out": "tw: 2 rows, 2 places, 0 skipped: 0 without a coordinate, 0 without a name and street (0 s)\ntw: 2 entries (0 places, 0 streets of which 0 parts of a town, 2 objects), 0 house numbers, 9 words, 0.0 MB, written in 0.0 s\n  2.93  Harbor Books | Keelung, TW | =\n265 µs",
+ "highlights": [
+  "拿 7,094 個機場城市考它：可以直接用的 97% 正確，可能不對的只有 45%，所以先不給座標",
+  "把兩個字母對調，一字不差的比對只剩 6 題對，Tachyon 還有 4,698 題",
+  "搬進瀏覽器後，7,094 題的答案跟原生版完全相同"
+ ]
+}

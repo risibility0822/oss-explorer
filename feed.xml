@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-28T08:08:28+08:00</updated>
+  <updated>2026-12-29T08:14:30+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#026｜貼上一欄地名，拿回座標和地圖（Tachyon）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-026-tachyon/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-026-tachyon/</id>
+    <updated>2026-12-29T08:14:30+08:00</updated>
+    <category term="地圖與地理空間"/>
+    <summary>把城市清單貼進網頁，Tachyon 在瀏覽器裡查出座標，錯字也認得；拿不準的會標出來讓你選，再下載 CSV 或地圖。</summary>
+  </entry>
   <entry>
     <title>#025｜畫好電路板，丟進來就有能印的外殼（Kelvin）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-025-kelvin/"/>

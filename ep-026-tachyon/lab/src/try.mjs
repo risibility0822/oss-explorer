@@ -1,0 +1,3 @@
+import fs from 'fs'; import { boot } from './engine.mjs'; import { solve } from './judge.mjs'; import { asks } from './places.mjs';
+import { table } from './names.mjs'; const full = table(new Uint8Array(fs.readFileSync('names.bin')).buffer); const E = await boot(fs.readFileSync('tachyon_web.wasm'), fs.readFileSync('../v/final/world.idx'));
+for (const l of fs.readFileSync(0, 'utf8').trim().split('\n')) { const j = solve(asks(l), (q, cc) => JSON.parse(E.raw(q, cc, 20)), full), h = j.hits, p = h[0]?.properties; console.log(l.padEnd(26), j.s.padEnd(5), j.why.padEnd(16), p ? `${p.name} / ${h[0].zh} / ${p.state || ''} / ${p.countrycode} ${h[0].score} n=${h.length}` : ''); }

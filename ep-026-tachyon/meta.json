@@ -1,0 +1,275 @@
+{
+ "no": 26,
+ "id": "ep-026",
+ "slug": "ep-026-tachyon",
+ "date": "2026-12-29",
+ "title": "貼上一欄地名，拿回座標和地圖（Tachyon）",
+ "oneliner": "把城市清單貼進網頁，Tachyon 在瀏覽器裡查出座標，錯字也認得；拿不準的會標出來讓你選，再下載 CSV 或地圖。",
+ "domain": "地圖與地理空間",
+ "format": "單品",
+ "tier": "新星",
+ "lens": "好玩",
+ "resources": [
+  {
+   "name": "marselnenaj/tachyon",
+   "url": "https://github.com/marselnenaj/tachyon",
+   "license": "MIT",
+   "stars": "469（2026-12-29）",
+   "lang": "Rust",
+   "role": "main",
+   "title": "Tachyon",
+   "what": "把地名和地址換成座標的程式",
+   "commercial": "程式可免費商用，地圖資料另計"
+  },
+  {
+   "name": "GeoNames",
+   "url": "https://www.geonames.org/",
+   "license": "CC-BY-4.0",
+   "stars": "—",
+   "lang": "資料",
+   "role": "support",
+   "title": "GeoNames",
+   "what": "全球地名與座標資料"
+  }
+ ],
+ "demo": "地名上圖：貼上城市清單或 CSV，在瀏覽器裡查出座標，用燈號標出要確認的列，下載 CSV、GeoJSON 或地圖圖片。",
+ "highlights": [
+  "拿 7,094 個機場城市考它：可以直接用的 97% 正確，可能不對的只有 45%，所以先不給座標",
+  "把兩個字母對調，一字不差的比對只剩 6 題對，Tachyon 還有 4,698 題",
+  "搬進瀏覽器後，7,094 題的答案跟原生版完全相同"
+ ],
+ "tags": [
+  "地理編碼",
+  "座標",
+  "地圖",
+  "CSV",
+  "Rust",
+  "WebAssembly"
+ ],
+ "ideas": [
+  {
+   "title": "試算表外掛",
+   "pitch": "選一欄地名，旁邊長出座標欄和燈號。",
+   "effort": "一個月",
+   "value": "同類外掛有人裝；清單不外流可以當賣點"
+  },
+  {
+   "title": "活動報名表清洗",
+   "pitch": "報名的人亂填城市，匯出前自動統一成同一個寫法和座標。",
+   "effort": "一個週末",
+   "value": "賣給常辦活動的團隊，按場次收費"
+  },
+  {
+   "title": "自家地點查詢引擎",
+   "pitch": "把門市或倉庫名單建成索引，錯字也找得到，放在自己網站上。",
+   "effort": "一個週末",
+   "value": "省下每次查詢付費的地圖服務"
+  }
+ ],
+ "sources": [
+  "https://github.com/marselnenaj/tachyon",
+  "https://api.github.com/search/repositories?q=repo:marselnenaj/tachyon",
+  "https://www.geonames.org/",
+  "https://huggingface.co/datasets/yuiseki/geonames",
+  "https://github.com/jpatokal/openflights/blob/master/data/airports.dat",
+  "https://github.com/openstreetmap/owg-website/blob/gh-pages/policies/nominatim.md",
+  "https://github.com/komoot/photon/issues/893",
+  "https://github.com/komoot/photon/issues/859",
+  "https://github.com/marselnenaj/tachyon/issues/60",
+  "https://github.com/topojson/world-atlas",
+  "https://slidehelper.com"
+ ],
+ "poolAdd": [
+  {
+   "name": "claymation",
+   "url": "https://github.com/fournarin/claymation",
+   "domain": "前端・設計・UI・字體・圖示",
+   "why": "用 three.js 做黏土定格動畫（MIT，828★，2026-12-11 建立，12/28 上 HN 首頁）"
+  },
+  {
+   "name": "homelab-diagram",
+   "url": "https://github.com/Goblinmine/homelab-diagram",
+   "domain": "自架服務 self-hosted",
+   "why": "瀏覽器裡畫家用機房網路圖，懂交換器埠和 VLAN（MIT，4k★，2026-11 建立）"
+  }
+ ],
+ "wish": null,
+ "nextHint": "第 027 集：從自架服務或開發者工具挑一個近期誕生的專案",
+ "palette": {
+  "source": "slidehelper",
+  "combo": 33,
+  "accent": 1,
+  "stage": 1,
+  "colors": [
+   "#083d77",
+   "#ebebd3",
+   "#f4d35e",
+   "#ee964b",
+   "#f95738"
+  ],
+  "names": [
+   "色1",
+   "色2",
+   "色3",
+   "色4",
+   "色5"
+  ],
+  "why": "深藍是地圖集的海，米色是陸地；黃和橘紅留給「請看一眼」和「可能不對」的列",
+  "url": "https://slidehelper.com"
+ },
+ "layout": {
+  "kind": "product",
+  "why": "最強的是貼上清單就變成地圖，原型佔第一屏，文章只補為什麼要有燈號"
+ },
+ "novelty": {
+  "kind": "new-project",
+  "date": "2026-12-09",
+  "evidence": "https://api.github.com/search/repositories?q=repo:marselnenaj/tachyon",
+  "why": "12 月 9 日公開，三週內發了 53 個版本標籤",
+  "version": "0.2.20"
+ },
+ "prototype": {
+  "name": "地名上圖",
+  "pitch": "給手上只有一欄城市名、想放上地圖的人",
+  "who": "要把客戶、門市、活動清單放上地圖的人",
+  "job": "把一欄城市名換成可以信的座標",
+  "flow": [
+   "輸入：貼上清單、貼整張表格或開 CSV",
+   "結果：地圖、座標、每列的燈號；拿不準的自己選",
+   "帶走：CSV、GeoJSON、座標兩欄、地圖圖片"
+  ],
+  "output": [
+   "download",
+   "copy"
+  ],
+  "notDone": [
+   "街道門牌",
+   "直接讀 Excel 檔",
+   "接上試算表",
+   "記住上次怎麼選",
+   "帳號",
+   "雲端存檔"
+  ],
+  "gaps": [
+   "門牌等級的資料",
+   "直接接上試算表",
+   "記住上次怎麼選"
+  ],
+  "why": "五個來源都是「一整份清單要座標」。卡住的不只是查詢，而是配錯了沒人說，還有清單不想外流。Tachyon 小到能放進瀏覽器，三件事可以一起解決。",
+  "evidence": [
+   {
+    "id": "E1",
+    "type": "issue",
+    "url": "https://github.com/komoot/photon/issues/893",
+    "date": "2025-05-15",
+    "title": "Mixed structured and unstructured queries",
+    "signal": "用 Photon 批次把資料庫的地址補上座標，常配到完全不同的城市；想用城市、國家欄位限制範圍"
+   },
+   {
+    "id": "E2",
+    "type": "issue",
+    "url": "https://github.com/komoot/photon/issues/859",
+    "date": "2025-01-09",
+    "title": "Feature: Batch Requests",
+    "signal": "希望一次送很多筆查詢，不要一筆一筆問；這個許願隔天就結案"
+   },
+   {
+    "id": "E3",
+    "type": "issue",
+    "url": "https://github.com/Limes-Labs/limes-axis/issues/653",
+    "date": "2026-09-14",
+    "title": "Geocoding: provider-neutral … offline adapters",
+    "signal": "開發團隊的規格：地址不能悄悄送到外面；有多個候選時交給人看，不能默默變成精確座標"
+   },
+   {
+    "id": "E4",
+    "type": "issue",
+    "url": "https://github.com/sydevs/SahajCloud/issues/828",
+    "date": "2026-09-21",
+    "title": "bulk-import events into a region from CSV",
+    "signal": "活動管理員要一次匯入幾百場活動的 CSV，實體活動用地址＋城市＋國家查座標，線上活動只用城市＋國家；查不到的列為錯誤，先看過再送出"
+   },
+   {
+    "id": "E5",
+    "type": "issue",
+    "url": "https://github.com/LibrePhotos/librephotos/issues/2302",
+    "date": "2026-10-11",
+    "title": "Offline reverse geocoding with ExifTool's Geolocation database",
+    "signal": "公共服務約 1.1 秒才能查一筆，一萬張照片要等三小時以上，而且每個位置都送給第三方；想改成離線的 GeoNames 資料"
+   },
+   {
+    "id": "E6",
+    "type": "issue",
+    "url": "https://github.com/marselnenaj/tachyon/issues/60",
+    "date": "2026-12-16",
+    "title": "FR: very low matching rate",
+    "signal": "Tachyon 的使用者拿 1,000 個法國地址批次測，721 個沒對到門牌；大量查詢的人在意的是命中率"
+   },
+   {
+    "id": "E7",
+    "type": "competitor",
+    "url": "https://github.com/sanand0/geocode-excel",
+    "date": "2024-12-25",
+    "title": "geocode-excel（README）",
+    "signal": "用 Excel 巨集每格查一次，教學範例就是「城市＋國家」清單；只能在 Windows 用，每格只回一組座標"
+   },
+   {
+    "id": "E8",
+    "type": "other",
+    "url": "https://github.com/openstreetmap/owg-website/blob/gh-pages/policies/nominatim.md",
+    "date": "2026-12-29",
+    "title": "Nominatim Usage Policy",
+    "signal": "免費公共服務每秒最多一次；小量、一次性的批次可以，禁止拿整份城鎮或郵遞區號清單去查，也請人不要送個人資料"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "地名上圖",
+    "pitch": "給手上只有一欄城市名、想放上地圖的人",
+    "evidence": [
+     "E1",
+     "E2",
+     "E3",
+     "E4",
+     "E6",
+     "E7",
+     "E8"
+    ],
+    "score": {
+     "need": 5,
+     "feasible": 5,
+     "wow": 4
+    },
+    "picked": true
+   },
+   {
+    "name": "照片補地名",
+    "pitch": "給整理相簿的人：丟照片，離線補上拍攝的城鎮",
+    "evidence": [
+     "E5",
+     "E8"
+    ],
+    "score": {
+     "need": 4,
+     "feasible": 3,
+     "wow": 3
+    },
+    "picked": false
+   },
+   {
+    "name": "地址欄自動完成",
+    "pitch": "給做表單的人：下載一個不連外的地名輸入框",
+    "evidence": [
+     "E3",
+     "E8"
+    ],
+    "score": {
+     "need": 3,
+     "feasible": 4,
+     "wow": 2
+    },
+    "picked": false
+   }
+  ]
+ }
+}

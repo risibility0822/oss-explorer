@@ -1,0 +1,553 @@
+{
+ "exam": "OpenFlights airports.dat，城市去重，第一名離機場 100 公里內算對",
+ "loadMs": 69,
+ "memMB": 31,
+ "parity": {
+  "same": 7094,
+  "of": 7094
+ },
+ "cityCountry": {
+  "n": 7094,
+  "msEach": 0.374,
+  "hit": 5204,
+  "by": {
+   "ok": {
+    "n": 4708,
+    "hit": 4580,
+    "inTen": 4612
+   },
+   "none": {
+    "n": 1382,
+    "hit": 0,
+    "inTen": 0
+   },
+   "look": {
+    "n": 908,
+    "hit": 581,
+    "inTen": 746
+   },
+   "bad": {
+    "n": 96,
+    "hit": 43,
+    "inTen": 53
+   }
+  },
+  "wrongOk": 128,
+  "wrongSample": [
+   [
+    "Chatham, Canada",
+    "Chatham, Ontario, CA",
+    1414
+   ],
+   [
+    "Trenton, Canada",
+    "Trenton, Nova Scotia, CA",
+    1183
+   ],
+   [
+    "Armstrong, Canada",
+    "Armstrong, British Columbia, CA",
+    2134
+   ],
+   [
+    "Suhl, Germany",
+    "Suhl, Thuringia, DE",
+    215
+   ],
+   [
+    "Muehlhausen, Germany",
+    "Mühlhausen, Thuringia, DE",
+    105
+   ],
+   [
+    "Soest, Germany",
+    "Soest, North Rhine-Westphalia, DE",
+    389
+   ],
+   [
+    "Manston, United Kingdom",
+    "Manston, England, GB",
+    256
+   ],
+   [
+    "Fowlmere, United Kingdom",
+    "Fowlmere, England, GB",
+    175
+   ],
+   [
+    "Landsberg, Germany",
+    "Landsberg, Saxony-Anhalt, DE",
+    395
+   ],
+   [
+    "Musina, South Africa",
+    "Musina, Limpopo, ZA",
+    490
+   ],
+   [
+    "Swartkop, South Africa",
+    "Swartkop, Northern Cape, ZA",
+    751
+   ],
+   [
+    "La Rochelle, France",
+    "La Rochelle, New Aquitaine, FR",
+    357
+   ],
+   [
+    "Villafranca, Italy",
+    "Villafranca, Liguria, IT",
+    267
+   ],
+   [
+    "San Jose, Guatemala",
+    "San José, Petén, GT",
+    353
+   ],
+   [
+    "Santa Lucia, Cuba",
+    "Santa Lucía, Holguín Province, CU",
+    119
+   ],
+   [
+    "Mount Cook, New Zealand",
+    "Mount Cook, Wellington Region, NZ",
+    469
+   ],
+   [
+    "Al-ahsa, Saudi Arabia",
+    "Eastern Province, , SA",
+    145
+   ],
+   [
+    "Daran, Iran",
+    "Dārān, Isfahan, IR",
+    108
+   ],
+   [
+    "Emam Shahr, Iran",
+    "Emām Shahr, Fars, IR",
+    906
+   ],
+   [
+    "Mangla, Pakistan",
+    "Mangla, Punjab, PK",
+    175
+   ],
+   [
+    "Ibaraki, Japan",
+    "Ibaraki, Osaka, JP",
+    464
+   ],
+   [
+    "Romblon, Philippines",
+    "Romblon, Mimaropa, PH",
+    788
+   ],
+   [
+    "Laboulaye, Argentina",
+    "Laboulaye, Cordoba, AR",
+    1349
+   ],
+   [
+    "Jujuy, Argentina",
+    "Jujuy Province, , AR",
+    180
+   ],
+   [
+    "La Quiaca, Argentina",
+    "La Quiaca, Jujuy, AR",
+    1355
+   ],
+   [
+    "Santa Cruz, Argentina",
+    "Santa Cruz Province, , AR",
+    153
+   ],
+   [
+    "Itaituba, Brazil",
+    "Itaituba, Pará, BR",
+    574
+   ],
+   [
+    "Macae, Brazil",
+    "Macaé, Rio de Janeiro, BR",
+    686
+   ],
+   [
+    "Lajes, Brazil",
+    "Lajes, Rio Grande do Norte, BR",
+    2868
+   ],
+   [
+    "Montalvo, Ecuador",
+    "Montalvo, Los Ríos, EC",
+    259
+   ],
+   [
+    "Providencia, Colombia",
+    "Providencia, Nariño, CO",
+    1379
+   ],
+   [
+    "Santa Cruz, Bolivia",
+    "Departamento de Santa Cruz, , BO",
+    174
+   ],
+   [
+    "Anta, Peru",
+    "Anta, Cuzco Department, PE",
+    750
+   ],
+   [
+    "Maracaibo, Venezuela",
+    "Maracaibo, Zulia, VE",
+    446
+   ],
+   [
+    "Carrizal, Venezuela",
+    "Carrizal, Miranda, VE",
+    109
+   ],
+   [
+    "Guayana, Venezuela",
+    "Estado Bolívar, , VE",
+    232
+   ],
+   [
+    "San Antonio, Venezuela",
+    "San Antonio, Monagas, VE",
+    990
+   ],
+   [
+    "Santo Domingo, Venezuela",
+    "Santo Domingo, Mérida, VE",
+    206
+   ],
+   [
+    "San Tome, Venezuela",
+    "Ciudad Guayana, Bolívar, VE",
+    179
+   ],
+   [
+    "Rostov, Russia",
+    "Rostov Veliky, Yaroslavl Oblast, RU",
+    1079
+   ]
+  ]
+ },
+ "plainCityCountry": {
+  "n": 7094,
+  "msEach": 0.222,
+  "hit": 5276,
+  "by": {
+   "ok": {
+    "n": 4641,
+    "hit": 4514,
+    "inTen": 4542
+   },
+   "bad": {
+    "n": 798,
+    "hit": 202,
+    "inTen": 326
+   },
+   "none": {
+    "n": 771,
+    "hit": 0,
+    "inTen": 0
+   },
+   "look": {
+    "n": 884,
+    "hit": 560,
+    "inTen": 730
+   }
+  },
+  "wrongOk": 127
+ },
+ "cityOnly": {
+  "n": 7094,
+  "msEach": 0.292,
+  "hit": 4917,
+  "by": {
+   "ok": {
+    "n": 4336,
+    "hit": 4108,
+    "inTen": 4191
+   },
+   "look": {
+    "n": 1752,
+    "hit": 783,
+    "inTen": 1170
+   },
+   "none": {
+    "n": 873,
+    "hit": 0,
+    "inTen": 0
+   },
+   "bad": {
+    "n": 133,
+    "hit": 26,
+    "inTen": 34
+   }
+  },
+  "wrongOk": 228,
+  "wrongSample": [
+   [
+    "Coronation",
+    "Coronation, KwaZulu-Natal, ZA",
+    15895
+   ],
+   [
+    "Burwash",
+    "Burwash, England, GB",
+    7012
+   ],
+   [
+    "Geraldton",
+    "Geraldton, Western Australia, AU",
+    17055
+   ],
+   [
+    "Sydney",
+    "Sydney, New South Wales, AU",
+    17049
+   ],
+   [
+    "Fort Smith",
+    "Fort Smith, Arkansas, US",
+    3016
+   ],
+   [
+    "Vermillion",
+    "Vermillion, South Dakota, US",
+    1559
+   ],
+   [
+    "London",
+    "London, England, GB",
+    5867
+   ],
+   [
+    "Suhl",
+    "Suhl, Thuringia, DE",
+    215
+   ],
+   [
+    "Muehlhausen",
+    "Mühlhausen, Thuringia, DE",
+    105
+   ],
+   [
+    "Manston",
+    "Manston, England, GB",
+    256
+   ],
+   [
+    "Woodvale",
+    "Woodvale, Western Australia, AU",
+    14663
+   ],
+   [
+    "Fowlmere",
+    "Fowlmere, England, GB",
+    175
+   ],
+   [
+    "Leeming",
+    "Leeming, Western Australia, AU",
+    14590
+   ],
+   [
+    "Rada",
+    "Radā‘, Al Bayda, YE",
+    5563
+   ],
+   [
+    "Hede",
+    "Hede, Jiangsu, CN",
+    7502
+   ],
+   [
+    "Musina",
+    "Musina, Limpopo, ZA",
+    490
+   ],
+   [
+    "Overberg",
+    "Overberg, Utrecht, NL",
+    9736
+   ],
+   [
+    "Swartkop",
+    "Swartkop, Northern Cape, ZA",
+    751
+   ],
+   [
+    "Plaisance",
+    "Piacenza, Emilia-Romagna, IT",
+    8751
+   ],
+   [
+    "Praslin",
+    "Praslin, Micoud, LC",
+    12991
+   ],
+   [
+    "Fira",
+    "Firá, South Aegean, GR",
+    4870
+   ],
+   [
+    "Boa Vista",
+    "Boa Vista, Roraima, BR",
+    4389
+   ],
+   [
+    "Dahra",
+    "Dara, Louga, SN",
+    3758
+   ],
+   [
+    "Pemba",
+    "Pemba, Cabo Delgado Province, MZ",
+    862
+   ],
+   [
+    "La Rochelle",
+    "La Rochelle, New Aquitaine, FR",
+    357
+   ],
+   [
+    "Valence",
+    "Valencia, Valencia, ES",
+    749
+   ],
+   [
+    "Salon",
+    "Salon, Uttar Pradesh, IN",
+    6989
+   ],
+   [
+    "Tripolis",
+    "Tripoli, Tripoli, LY",
+    983
+   ],
+   [
+    "Cabo Rojo",
+    "Cabo Rojo, Cabo Rojo, PR",
+    476
+   ],
+   [
+    "Howard",
+    "Howard, Wisconsin, US",
+    4045
+   ],
+   [
+    "Buenos Aires",
+    "Buenos Aires, Buenos Aires F.D., AR",
+    5531
+   ],
+   [
+    "Pandora",
+    "Pandora, Ohio, US",
+    3472
+   ],
+   [
+    "Nandi",
+    "Nandi, , KE",
+    15443
+   ],
+   [
+    "Alexandra",
+    "Alexandra, Gauteng, ZA",
+    11169
+   ],
+   [
+    "Mount Cook",
+    "Mount Cook, Wellington Region, NZ",
+    469
+   ],
+   [
+    "Woodbourne",
+    "Woodbourne, Pennsylvania, US",
+    14391
+   ],
+   [
+    "Al-ahsa",
+    "Eastern Province, , SA",
+    145
+   ],
+   [
+    "Daran",
+    "Dārān, Isfahan, IR",
+    108
+   ],
+   [
+    "Emam Shahr",
+    "Emām Shahr, Fars, IR",
+    906
+   ],
+   [
+    "Al Hamra",
+    "Al Ḩamrā’, Mafraq, JO",
+    1845
+   ]
+  ]
+ },
+ "typo": {
+  "n": 6704,
+  "msEach": 0.333,
+  "hit": 4698,
+  "by": {
+   "look": {
+    "n": 4972,
+    "hit": 4589,
+    "inTen": 4807
+   },
+   "none": {
+    "n": 1565,
+    "hit": 0,
+    "inTen": 0
+   },
+   "bad": {
+    "n": 158,
+    "hit": 103,
+    "inTen": 117
+   },
+   "ok": {
+    "n": 9,
+    "hit": 6,
+    "inTen": 8
+   }
+  },
+  "wrongOk": 3
+ },
+ "typoClean": {
+  "n": 6704,
+  "msEach": 0.153,
+  "hit": 4890,
+  "by": {
+   "ok": {
+    "n": 4406,
+    "hit": 4291,
+    "inTen": 4321
+   },
+   "none": {
+    "n": 1347,
+    "hit": 0,
+    "inTen": 0
+   },
+   "look": {
+    "n": 858,
+    "hit": 557,
+    "inTen": 715
+   },
+   "bad": {
+    "n": 93,
+    "hit": 42,
+    "inTen": 52
+   }
+  },
+  "wrongOk": 115
+ }
+}
