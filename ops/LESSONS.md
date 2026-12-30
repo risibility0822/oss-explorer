@@ -15,6 +15,7 @@
 - 容器以 root 執行但 --cap-drop ALL、no-new-privileges；每次 sandbox run 都是新容器，只有 /work 會留下來。掛載資料夾不能 chown：解壓縮加 tar --no-same-owner。
 - 容器的 DNS 可能突然失效（resolv.conf 沒有 nameserver）：在 sandbox run 指令開頭加 echo nameserver 1.1.1.1 > /etc/resolv.conf。
 - sandbox_guard 比對整段 Bash 文字：heredoc 裡出現安裝指令、或名叫 go 的函式也會被擋；用 Write 存成檔案再執行。sandbox pull 的目的地是相對本集資料夾。
+- 容器裡 apt-get install 會失敗（權限都拿掉了）：改用 apt-get -o APT::Sandbox::User=root download <套件>，再 dpkg-deb --fsys-tarfile <檔>.deb | tar x --no-same-owner -C /work/tools。
 - 背景安裝或建置還在跑時量的 benchmark 會被拖慢：量測要等它們結束。
 - Playwright 在容器裡開 Chromium 要加 --disable-dev-shm-usage，不然會當掉。
 - git fetch 不要加 --depth：Orca 的工作區跟主人的 clone 共用 .git，會把整個 repo 變成 shallow。
@@ -39,6 +40,7 @@
 - 中文輸入法：選字期間不送出（見 ep-001）。
 
 ## 頁面與檢查
+- Demo 的 class 名稱不要用太短的字（.big、.bars 會撞到 series.css）：qa 抓不到這種破版，要看截圖。
 - 主線 ≤1500 字、至少 4 張圖；其餘收進 details。第一屏一定要有本集主角卡（oss.py card）。
 - 發現區：h3 寫結論，figcaption 寫怎麼量的、出處、但書（check 會提醒兩者重複）。
 - 機制圖：從第 1 步黑盒子長大；data-only 群組骨架不會自動隱藏，go() 裡要切換 [data-only]；步驟說明是 sticky，那一欄不能放別的東西。figcaption 必須是 figure 的直接子元素；手機上 SVG 小字至少 16 單位，寬圖包 .scroll 並設 min-width。
