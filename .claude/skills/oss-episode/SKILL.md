@@ -1,6 +1,6 @@
 ---
 name: oss-episode
-description: 出刊一集開源探索誌（選題、研究、實際跑 Demo、寫頁面、審查、發布到 GitHub Pages）。排程觸發或主人說「出一集／加一集」時使用。
+description: 出刊一集開源探索誌（選題、研究、在 Colima 沙盒實際跑 Demo、寫頁面、審查、發布到 GitHub Pages）。排程觸發或主人說「出一集／加一集」時使用。
 ---
 
 # 出刊一集
@@ -10,8 +10,8 @@ description: 出刊一集開源探索誌（選題、研究、實際跑 Demo、�
 ## 0. 準備 ⏱ 5 分
 
 ```bash
-cd <repo 根目錄>                    # 通常是 /home/claude/oss-explorer
-python3 ops/bin/oss.py preflight    # 環境與推送權限；有致命問題就停
+cd <repo 根目錄>                    # Orca 的工作區（git worktree）或 ~/projects/oss-explorer
+python3 ops/bin/oss.py preflight    # 環境、推送權限、流程工具、Colima 沙盒（沒跑會自動 colima start）；有致命問題就停
 cat ops/LESSONS.md                  # 過去的教訓，一定要讀
 python3 ops/bin/oss.py plan         # 解析 feedback.md，決定本集編號／格式／層級／主鏡頭／領域排序
 ```
@@ -47,28 +47,27 @@ python3 ops/bin/oss.py plan         # 解析 feedback.md，決定本集編號／
 
 **來源**（每集至少 3 個不同來源、5–10 個候選）。**資料新鮮度很重要：WebFetch 會給舊快取。**
 - GitHub 搜尋 API（網址帶日期，會拿到新資料）：`https://api.github.com/search/repositories?q=created:>YYYY-MM-DD+stars:>200+topic:<主題>&sort=stars&order=desc&per_page=20`；也可以用 `pushed:>`、`language:`、`topic:` 組合。
-- Hacker News Show HN（帶時間範圍）：`https://hn.algolia.com/api/v1/search?tags=show_hn&numericFilters=created_at_i>UNIX秒,points>50&hitsPerPage=30`。2026-11-25 起排程環境連不到 HN（WebFetch 回 ENOTFOUND）：連不到就改用 WebSearch 搜「Show HN <本週主題>」，不要卡在這裡。
+- Hacker News Show HN（帶時間範圍）：`https://hn.algolia.com/api/v1/search?tags=show_hn&numericFilters=created_at_i>UNIX秒,points>50&hitsPerPage=30`（用 curl 讀，Mac 上連得到）。
 - 其他：trendshift.io、ossinsight.io、awesome-* 清單（awesome-selfhosted、Awesome Public Datasets）、selfh.st、console.dev、Changelog、Hugging Face Trending Papers（https://huggingface.co/papers/trending ，Papers with Code 已在 2025 年 7 月關閉）、data.gov.tw、WebSearch。
 - **不要用** `github.com/trending` 的 WebFetch 結果（實測會拿到好幾年前的快取）。
 - 其他網址加 `?v=<runId>` 避開快取。
 
 **每個候選都要驗證**：`git ls-remote` 或 `git clone --filter=blob:none --depth=50` 確認最近 commit 日期；讀 LICENSE 原文。把候選寫進 `.run/candidates.json`：`[{name,url,domain,stars,created,latestRelease,lastCommit,license,demoPlan,protoHint,score:{novelty,global,wow,fun,demoFeasible,protoPotential},why}]`（protoHint：粗查到的使用需求一句話＋網址）；星數在很短時間暴增的（例如建立不到一年就破萬）順手看一下貢獻者人數與 issue 活動，避免刷星專案。
 
-**Demo 可行性是硬門檻**。排程跑在專屬雲端環境 `oss-explorer`，網路允許：
-- GitHub（clone、Releases 下載、raw、api.github.com）、PyPI、npm 等套件管理工具。
-- Hugging Face（huggingface.co、*.hf.co：可以下載小模型權重）、cdn.jsdelivr.net、unpkg.com、data.gov.tw。
-- 本站 risibility0822.github.io（只用於發布後的 `oss.py live` 線上檢查）。
-- 其他網站從 shell 連不到（WebFetch／WebSearch 不受影響）。不確定時先用 `curl -sI <url>` 實測；被擋就換資料來源，並在最後訊息寫 ⚠️，請主人把網域加進環境的允許清單。
-- 2 CPU、約 7GB RAM、沒有 GPU（AI 模型只選小的，CPU 能在幾分鐘內跑完）；有 Chromium（Playwright）。
+**Demo 可行性是硬門檻**。排程跑在主人的 Mac（Apple M2、16 GB），所有第三方程式都在 Colima 沙盒裡（CLAUDE.md 鐵律 6）：
+- 沙盒容器：ARM64 Linux、4 核、上限 5 GB 記憶體、沒有 GPU、可以上網，沒有網域允許清單。映像裡有 Node、Python 3.12、uv、git、gcc／make、Playwright＋Chromium（`ops/sandbox/Dockerfile`）。沒有 Rust、Go、CMake、LibreOffice、ffmpeg：需要的裝在 `/work` 底下（`HOME` 是 `/work/.home`，同一集裡會留著；裝在系統目錄的下一次 `sandbox run` 就不見了）。
+- 官方只給 x86 執行檔的工具跑不起來：先確認有沒有 arm64 版，或從原始碼編。
+- 主機的 shell 只用來讀公開資料（curl 讀 API、網頁）。網站會自己擋爬蟲（Reddit、Product Hunt 回 403）：換來源或用 WebSearch。
+- AI 模型只選 CPU 在幾分鐘內跑得完的（約 4B 參數以下的量化版、權重 ≤ 4 GB）。磁碟有限：帶回需要的結果後，把沙盒裡的大檔刪掉（`oss.py sandbox run -- 'rm -rf …'`）。
 - 資料集題目：資料檔放進本集資料夾（單檔 < 45 MB），頁面不要在執行期去外部抓。
 
 選定後：`python3 ops/bin/oss.py new <slug>`（slug 用英文小寫，例如 `tldraw`）。沒選上的好候選寫進 meta.json 的 `poolAdd`。
 
 ## 2. 研究 ⏱ 15 分
 
-clone 到 `/home/claude/work/<id>/src/<name>/`（新的空目錄）。收集：
+在沙盒裡 clone：`python3 ops/bin/oss.py sandbox run -- 'git clone --depth=50 <url> src/<name>'`（工作資料夾 `oss.py sandbox path`，可以用 Read 讀裡面的原始碼，但不要在主機上執行它）。統計也在沙盒裡跑（`git log …`；算近 12 個月 commit 數時不要用 `--depth`，改用 `--filter=blob:none`）。收集：
 - 真實數據：最後 commit、近 12 個月 commit 數、作者數、版本 tag、LICENSE 原文。
-- 星數與授權：`https://api.github.com/search/repositories?q=repo:<owner>/<repo>&v=<runId>`（排程環境裡 `/repos/<owner>/<repo>` 對沒掛在任務上的 repo 會回「not enabled for this session」，search 拿得到），標明「截至 YYYY-MM-DD」。授權最後仍以 clone 下來的 LICENSE 原文為準。
+- 星數與授權：`https://api.github.com/repos/<owner>/<repo>`（用 curl 讀，加 `?v=<runId>`；未登入一小時 60 次），標明「截至 YYYY-MM-DD」。授權最後仍以 clone 下來的 LICENSE 原文為準。
 - 它是什麼、誰做的、解決什麼問題、核心原理、生態系（誰在用、周邊套件、靠它賺錢的公司）、替代品、授權對商用的影響（AGPL、SSPL、BSL、CC-BY-NC、CC-BY-ND 要特別講）、成熟度與坑。
 - 每個要寫上頁面的事實都記下來源網址（之後放進 meta.json 的 `sources` 與頁尾）。
 
@@ -105,15 +104,17 @@ clone 到 `/home/claude/work/<id>/src/<name>/`（新的空目錄）。收集：
 5. **誠實**：沒做的部分（帳號、付款、雲端存檔…）在原型上直接標「原型未做」。原型裡的數字和結果一樣要是真的跑出來的。
 
 **做法的優先順序**
-1. **瀏覽器裡能玩的 Demo**：`npm install`（加 `--ignore-scripts`）後用 esbuild 打包：`npx esbuild entry.js --bundle --minify --format=iife --outfile=<本集>/xxx.bundle.js`。wasm、模型、資料檔也放本集資料夾，頁面用相對路徑載入，執行期不要依賴外部網站。
-   - **共用執行引擎放 `vendor/`**：已經有 `vendor/onnxruntime-web-1.31.1/`（ONNX 模型的瀏覽器推論，wasm 單執行緒），直接用 `<script src="../vendor/onnxruntime-web-1.31.1/ort.wasm.min.js">`，`wasmPaths` 要寫成 `new URL('../vendor/onnxruntime-web-1.31.1/', location.href).href`。新的共用引擎同樣放 `vendor/<名稱-版本>/` 並附 LICENSE。範例：`ep-001-rembg/`。
-   - **重寫了原專案的前後處理**，就寫 `lab/parity.py` 跟原專案的輸出比對，數字放上頁面。
-2. **工作區實跑紀錄**：真實輸出（文字、數據、產生的圖片、benchmark）嵌進頁面，附指令、版本、日期。
-3. 兩者結合最好：工作區跑出結果，頁面提供互動瀏覽。
+1. **瀏覽器裡能玩的 Demo**：在沙盒裡安裝與打包：`oss.py sandbox run -- 'cd build && npm install --ignore-scripts <套件> esbuild && npx esbuild entry.js --bundle --minify --format=iife --outfile=out/xxx.bundle.js'`，再 `oss.py sandbox pull build/out/xxx.bundle.js xxx.bundle.js` 帶回本集資料夾。wasm、模型、資料檔也一樣帶回，頁面用相對路徑載入，執行期不要依賴外部網站。
+   - **共用執行引擎放 `vendor/`**：已經有 `vendor/onnxruntime-web-1.31.1/`（ONNX 模型的瀏覽器推論，wasm 單執行緒），直接用 `<script src="../vendor/onnxruntime-web-1.31.1/ort.wasm.min.js">`，`wasmPaths` 要寫成 `new URL('../vendor/onnxruntime-web-1.31.1/', location.href).href`。新的共用引擎同樣放 `vendor/<名稱-版本>/` 並附 LICENSE（在沙盒裡下載，再用 `sandbox pull` 帶回）。範例：`ep-001-rembg/`。
+   - **重寫了原專案的前後處理**，就寫 `lab/parity.py` 跟原專案的輸出比對（在沙盒裡跑），數字放上頁面。
+2. **沙盒實跑紀錄**：真實輸出（文字、數據、產生的圖片、benchmark）嵌進頁面，附指令、版本、日期，以及「在 Colima 容器（4 核、5 GB、無 GPU）裡跑」。
+3. 兩者結合最好：沙盒跑出結果，頁面提供互動瀏覽。
+
+**lab 腳本也在沙盒裡跑**：腳本先寫在本集的 `lab/`，用 `cp` 放進沙盒工作資料夾（`oss.py sandbox path`）再 `oss.py sandbox run -- 'python3 lab/bench.py'`；輸出用 `sandbox pull` 帶回 `lab/out/`。每次 `sandbox run` 都會自動記到 `lab/sandbox.log`，check 會擋空的紀錄。
 
 **備案**：30 分鐘內原型的核心（開源專案在瀏覽器裡跑起來）做不起來，就縮小原型（少一個功能，流程照樣走到底）；還是不行就降級（見 2b，一週最多一次）或換題。
 
-**lab/ 必須有**：本集實際執行過的所有腳本、原始輸出（json／txt／圖片）、鎖定版本的 `package.json` 或 `requirements.txt`、`README.md`（每個檔案的用途、怎麼重跑），以及 `qa_check.py`。`qa_check.py` 要真的操作 Demo（點按鈕、輸入文字）並用 assert 檢查結果，參考 `ep-001-rembg/lab/qa_check.py`。原型要用範例資料把整個流程走完一次，能下載的就用 `page.expect_download()` 檢查下載的檔案。不要放 node_modules、第三方 repo 的副本、超過 20 MB 的檔案。
+**lab/ 必須有**：本集實際執行過的所有腳本、原始輸出（json／txt／圖片）、鎖定版本的 `package.json` 或 `requirements.txt`、`README.md`（每個檔案的用途、怎麼重跑），以及 `qa_check.py`。`qa_check.py` 要真的操作 Demo（點按鈕、輸入文字）並用 assert 檢查結果，參考 `ep-001-rembg/lab/qa_check.py`。原型要用範例資料把整個流程走完一次，能下載的就用 `page.expect_download()` 檢查下載的檔案。不要放 node_modules、第三方 repo 的副本、超過 20 MB 的檔案、符號連結、任何金鑰。
 
 有文字輸入框的 Demo 要處理中文輸入法：選字期間（compositionstart → compositionend）不送出。
 
@@ -148,8 +149,8 @@ python3 ops/bin/oss.py qa        # 真實 Chromium：桌機／手機／深色、
 
 1. 修到兩個都通過。
 2. **用 Read 打開截圖親眼看**：`.run/qa/<slug>/desktop.png`、`mobile.png`、`mobile-dark.png`、`desktop-full.png`。看有沒有破版、字太小、對比不足、空白太多、內容重疊。
-3. **獨立審查**：用 Agent 工具啟動 `oss-reviewer` subagent（沒有的話用 general-purpose，並把 `.claude/agents/oss-reviewer.md` 的內容當作指示），告訴它本集資料夾名稱。它不會改檔案，會回傳 JSON 判定。
-4. **設計審查**（跟第 3 步同時啟動，兩個 subagent 平行跑）：用 Agent 工具啟動 `oss-design-reviewer`（沒有的話用 general-purpose，並把 `.claude/agents/oss-design-reviewer.md` 的內容當作指示）。它只看讀起來與看起來怎樣：3 秒抓重點、版型有沒有讓這期內容更清楚、主線是不是太長、像不像模板、手機好不好用。
+3. **獨立審查**：用 Agent 工具啟動 `oss-reviewer` subagent（沒有的話用 general-purpose、model 設為 "opus"，並把 `.claude/agents/oss-reviewer.md` 的內容當作指示），告訴它本集資料夾名稱。它不會改檔案，會回傳 JSON 判定。
+4. **設計審查**（跟第 3 步同時啟動，兩個 subagent 平行跑）：用 Agent 工具啟動 `oss-design-reviewer`（沒有的話用 general-purpose、model 設為 "opus"，並把 `.claude/agents/oss-design-reviewer.md` 的內容當作指示）。它只看讀起來與看起來怎樣：3 秒抓重點、版型有沒有讓這期內容更清楚、主線是不是太長、像不像模板、手機好不好用。
 5. 兩份審查的 `must_fix` 全部修掉，重跑 check／qa；`verdict` 是 `revise` 時修完再審一次，最多兩輪。第二輪還沒過，就把剩下的問題寫進頁面的 limits 區，並在最後訊息加 ⚠️。
 6. **把兩份審查的 JSON 存進 repo**：審查員的回覆存成暫存檔，跑 `oss.py review content <檔>`、`oss.py review design <檔>`（寫進 `lab/review.json`，每一輪都留）；修完 must_fix 後用 `--fixed "修了什麼" …` 再存一次（或存第二輪的 JSON）。`finish` 會讀這個檔，沒有就擋。
 
@@ -176,11 +177,11 @@ python3 ops/bin/oss.py publish                    # commit + push（自動 rebas
    有錯誤 → 修正 → `oss.py publish --force` → 再跑 `oss.py live`。
 2. 用 Read **打開 `.run/live/<slug>/` 的每一張截圖**（含 `*-after-play.png`），逐一處理每個「可疑」項目：真的壞了就修；是誤判就在 `--played` 裡說明為什麼。
 3. **親手玩**，就像第一次來的讀者：
-   - 有瀏覽器工具（Claude in Chrome、內建瀏覽器）就用它打開線上網址；沒有就寫一支短的 Playwright 腳本（放 `.run/live/play.py`，啟動時 `proxy={"server": os.environ["HTTPS_PROXY"]}`）對線上網址操作並截圖來看。
+   - 有無頭瀏覽器工具（Playwright MCP 的 `mcp__playwright__*`）就用它打開線上網址；沒有就寫一支短的 Playwright 腳本（放 `.run/live/play.py`，用 `.venv/bin/python` 跑）對線上網址操作並截圖來看。不要用主人登入中的 Chrome。
    - 至少做到：桌機和手機各完整操作一次原型，**用自己準備的資料（不是內建範例）從輸入走到帶走結果**，再試每個範例、每個選項；**畫面上看起來能點、能拖的東西都試一次**；把整頁捲完，看表格、圖、程式碼區塊有沒有斷行或擠壓；從首頁點進來一次。
    - 問自己：第一次來的人知道要做什麼嗎？操作完能馬上看到結果嗎（手機上不用捲回去）？有沒有哪段讀起來太擠？
 4. 發現的問題修掉（`publish --force` → `live`），然後記錄：`python3 ops/bin/oss.py live --played "桌機：…；手機：…；發現並修正：…"`（至少 40 字）。
-5. **網路連不到網站時**（工作區允許清單沒有 `risibility0822.github.io`），`live` 會自動降級成用本機檔案跑同樣的檢查。這時另外用 WebFetch 打開線上網址（加 `?v=<runId>`）確認標題出現，照樣親手玩本機版並記錄 `--played`，最後訊息加一行 `⚠️ 線上檢查降級（連不到網站）`。
+5. **網路連不到網站時**，`live` 會自動降級成用本機檔案跑同樣的檢查。這時另外用 WebFetch 打開線上網址（加 `?v=<runId>`）確認標題出現，照樣親手玩本機版並記錄 `--played`，最後訊息加一行 `⚠️ 線上檢查降級（連不到網站）`。
 
 ### 6c. 收尾
 

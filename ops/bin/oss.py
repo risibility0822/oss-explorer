@@ -4,7 +4,8 @@
 把流程中「可以寫死的部分」交給程式，讓 agent 專心在研究、Demo 與寫作。
 每個子指令成功時 exit 0，失敗時 exit 1 並印出要修正的項目。
 
-  preflight            環境與 repo 健康檢查（含推送權限、工具安裝）
+  preflight            環境與 repo 健康檢查（推送權限、流程工具、Colima 沙盒）
+  sandbox up|run|pull|path  Colima 沙盒：所有第三方程式（主角的原始碼、npm、pip、模型、Demo 建置）只能在這裡跑
   status               狀態摘要（SessionStart hook 會自動印出）
   plan [--force]       解析 feedback.md、決定本集編號/格式/層級/主鏡頭/領域排序，開始一次 run
   new <slug>           依骨架建立 ep-NNN-<slug>/
@@ -18,11 +19,15 @@
   abort --reason ...   記錄失敗、保存半成品到 wip 分支
   gate                 判斷這次 run 是否真的完成（Stop hook 使用）
   lesson "..."         追加一條經驗到 ops/LESSONS.md
+
+流程工具本身（Playwright＋Chromium、axe-core、html-validate、impeccable、jsonschema、Pillow）
+裝在 repo 的 .venv 與 ops/node_modules（版本鎖定，在主機上跑）。
+主角的程式碼一律在 Colima 沙盒裡跑（`oss.py sandbox run`），見 CLAUDE.md 鐵律 6。
 """
 from __future__ import annotations
 
 import argparse, datetime as dt, functools, hashlib, html, http.server, json, os, re, shutil
-import socketserver, subprocess, sys, threading, time
+import platform, socketserver, subprocess, sys, threading, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -37,6 +42,19 @@ REPO_URL = "https://github.com/risibility0822/oss-explorer"
 DOMAINS = ["AI 模型與推論", "AI 應用與 Agent 框架", "開發者工具", "資料庫與後端基礎設施", "自架服務 self-hosted",
            "開放資料集", "前端・設計・UI・字體・圖示", "多媒體", "地圖與地理空間", "科學・數學・生醫・氣候",
            "隱私・安全・網路", "硬體・IoT・嵌入式・機器人", "生產力・知識管理・桌面 App", "好玩・怪奇・創意程式・藝術"]
+GIT_ID = ["-c", "user.name=Claude (oss-explorer)", "-c", "user.email=noreply@anthropic.com"]   # 本站的 commit 作者（不要用主人的個人信箱）
+# Colima 沙盒：第三方程式只在這裡跑；VM 只掛載這個暫存資料夾，不掛家目錄、不帶任何憑證。
+# 跟姊妹刊 AI 探索誌共用同一個 profile 和掛載資料夾（兩刊不會同時跑）：這三個值要跟 ai-explorer 的 ai.py 一致，
+# 不然兩邊的 preflight 會互相判定掛載不合格。工作資料夾用 oss- 開頭區分，映像用自己的名字（同樣的內容會共用 Docker 快取）。
+SANDBOX = Path(os.environ.get("OSS_SANDBOX_DIR", "/Users/Shared/ai-explorer-sandbox"))
+COLIMA_PROFILE = "ai-explorer"
+DOCKER_CTX = f"colima-{COLIMA_PROFILE}"
+COLIMA_START = ["colima", "start", COLIMA_PROFILE, "--cpu", "4", "--memory", "6", "--disk", "40", "--vm-type", "vz",
+                "--mount-type", "virtiofs", "--mount", f"{SANDBOX}:w"]
+BOX_IMAGE = "oss-explorer-box:1"   # ops/sandbox/Dockerfile
+# 一律用 VM 原生架構：主人的 shell 設了 DOCKER_DEFAULT_PLATFORM=linux/amd64，沒寫死的話映像會變成 x86、在 M2 上用 qemu 模擬（WASM 慢 10 倍以上、Chromium 直接當掉）
+BOX_PLATFORM = "linux/arm64" if platform.machine() in ("arm64", "aarch64") else "linux/amd64"
+BOX_MEM, BOX_CPUS = "5g", "4"
 FORMATS, TIERS, LENSES = ["單品", "組合技"], ["巨星", "寶石", "新星"], ["厲害", "好玩", "商業潛力"]
 PALETTE_SINCE = "2026-11-27"   # 這天以後的集數，主題色一定要來自 SlideHelper 精選配色（oss.py palette）
 NOVELTY_SINCE = "2026-12-03"  # 主人 2026-12-02 指定：選題要「世界範圍、新穎」；這天以後每集都要填 meta.novelty
@@ -98,12 +116,183 @@ def validate_schema(obj, name) -> list[str]:
     try:
         import jsonschema
     except ImportError:
-        sh(sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "jsonschema", timeout=300)
-        try: import jsonschema
-        except ImportError: return ["缺少 jsonschema 套件且無法安裝"]
+        return ["缺少 jsonschema：先跑 `python3 ops/bin/oss.py preflight`（會把流程工具裝進 repo 的 .venv）"]
     schema = load(OPS / "schema" / f"{name}.schema.json")
     v = jsonschema.Draft202012Validator(schema)
     return [f"{name}: {'/'.join(map(str, e.absolute_path)) or '(root)'} → {e.message}" for e in sorted(v.iter_errors(obj), key=str)]
+
+
+# ───────────────────────── 流程工具（主機）─────────────────────────
+# 流程工具在主機上跑（跟 AI 探索誌同一個界線，主人 2026-12-11 同意），但版本鎖定、只裝進 repo 的 .venv 與 ops/node_modules，
+# 絕不用 --break-system-packages、絕不裝到系統 Python。主角的程式碼不在這裡跑（見下面的沙盒）。
+VENV = ROOT / ".venv"
+VPY = VENV / "bin" / "python"
+REQS = OPS / "requirements.txt"
+
+def _in_venv() -> bool:
+    return Path(sys.prefix).resolve() == VENV.resolve()
+
+def ensure_tools() -> list[str]:
+    """建立／更新 .venv（ops/requirements.txt）與 ops/node_modules（package-lock.json，--ignore-scripts）。回傳問題清單。"""
+    probs = []
+    stamp = VENV / ".reqs-sha"; want = hashlib.sha256(REQS.read_bytes()).hexdigest()
+    if not VPY.exists():
+        r = sh(sys.executable if not _in_venv() else "python3", "-m", "venv", str(VENV), timeout=300)
+        if r.returncode: return [f"建立 .venv 失敗：{r.stderr.strip()[-200:]}"]
+    if not stamp.exists() or stamp.read_text().strip() != want:
+        r = sh(str(VPY), "-m", "pip", "install", "-q", "--require-virtualenv", "--disable-pip-version-check", "-r", str(REQS), timeout=900)
+        if r.returncode: probs.append(f"安裝流程工具（.venv）失敗：{(r.stderr or r.stdout).strip()[-300:]}")
+        else: stamp.write_text(want)
+    lock = OPS / "package-lock.json"; nstamp = OPS / "node_modules" / ".lock-sha"
+    nwant = hashlib.sha256(lock.read_bytes()).hexdigest()
+    if not nstamp.exists() or nstamp.read_text().strip() != nwant:
+        r = sh("npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", "--prefix", str(OPS), timeout=600)
+        if r.returncode: probs.append(f"npm ci（ops 工具）失敗：{r.stderr.strip()[-300:]}")
+        else: nstamp.write_text(nwant)
+    launch = "from playwright.sync_api import sync_playwright as s\nwith s() as p: b=p.chromium.launch(); b.close()"
+    r = sh(str(VPY), "-c", launch, timeout=120)
+    if r.returncode:   # Playwright 自己的 Chromium（跟套件版本綁定）
+        sh(str(VPY), "-m", "playwright", "install", "chromium", timeout=900)
+        r = sh(str(VPY), "-c", launch, timeout=120)
+        if r.returncode: probs.append(f"Chromium 啟動失敗（qa 無法執行）：{(r.stderr or r.stdout).strip()[-300:]}")
+    return probs
+
+
+# ───────────────────────── Colima 沙盒 ─────────────────────────
+# 主人 2026-12-11 指定：第三方程式（主角的 clone、npm、pip、模型權重、Demo 建置、會 import 第三方套件的 lab 腳本）
+# 只在 Colima 容器裡跑。這台 Mac 有主人的 SSH 金鑰、gh 登入、Azure 正式環境與 Claude 憑證。
+# - 專用 profile ai-explorer：VM 只掛載 SANDBOX（不在家目錄裡），不轉送 SSH agent
+# - 容器只掛載這次 run 的工作資料夾，不帶任何環境變數或憑證，不掛 docker socket，不掛 repo
+# - 結果只能用 `oss.py sandbox pull` 帶回本集資料夾（拒絕符號連結與特殊檔案）
+def box_workdir(c=None) -> Path:
+    c = c or cur()
+    return SANDBOX / "work" / f"oss-{c.get('runId') or 'manual'}"
+
+def _colima_running() -> bool:
+    return sh("colima", "status", COLIMA_PROFILE, cwd="/", timeout=60).returncode == 0
+
+def sandbox_up(verbose=True) -> list[str]:
+    """確認（必要時啟動）Colima profile，驗證掛載與映像。回傳問題清單；空的＝可以用。"""
+    say = ok if verbose else (lambda m: None)
+    if not (shutil.which("colima") and shutil.which("docker")): return ["找不到 colima 或 docker（brew install colima docker）"]
+    SANDBOX.mkdir(parents=True, exist_ok=True); os.chmod(SANDBOX, 0o700)
+    home = Path.home().resolve()
+    if SANDBOX.resolve() == home or home in SANDBOX.resolve().parents: return [f"沙盒資料夾 {SANDBOX} 在家目錄裡：VM 不可以掛載家目錄的任何部分"]
+    if not _colima_running():
+        prev = sh("docker", "context", "show", cwd="/").stdout.strip() or "default"
+        print(f"  … Colima（{COLIMA_PROFILE}）沒在跑，啟動中：{' '.join(COLIMA_START)}")
+        r = sh(*COLIMA_START, cwd="/", timeout=900)
+        sh("docker", "context", "use", prev, cwd="/")   # colima start 會改掉主人的預設 docker context，改回來
+        if r.returncode or not _colima_running(): return [f"colima start 失敗：{(r.stderr or r.stdout).strip()[-300:]}"]
+        say(f"已啟動 Colima（{COLIMA_PROFILE}）")
+    else: say(f"Colima（{COLIMA_PROFILE}）在跑")
+    probs = []
+    cfg = Path.home() / ".colima" / COLIMA_PROFILE / "colima.yaml"
+    ct = cfg.read_text("utf-8") if cfg.exists() else ""
+    if not re.search(r"^forwardAgent:\s*false", ct, re.M): probs.append(f"{cfg} 的 forwardAgent 不是 false：沙盒不能拿到 SSH agent")
+    # VM 裡實際的掛載：只能有沙盒資料夾（可寫）與 Colima 自己的快取（唯讀）
+    r = sh("colima", "ssh", "-p", COLIMA_PROFILE, "--", "sh", "-c", "mount -t virtiofs,fuse.sshfs,9p; echo SSH_AUTH_SOCK=$SSH_AUTH_SOCK", cwd="/", timeout=60)
+    if r.returncode: probs.append(f"無法檢查 VM 掛載：{r.stderr.strip()[-200:]}")
+    allowed = {str(SANDBOX): "rw", str(home / "Library" / "Caches" / "colima"): "ro"}
+    for line in r.stdout.splitlines():
+        m = re.match(r"\S+ on (\S+) type \S+ \(([^)]*)\)", line)
+        if not m: continue
+        mp, opts = m.group(1), m.group(2).split(",")
+        if mp not in allowed: probs.append(f"VM 掛載了不允許的主機資料夾：{mp}（只能掛 {SANDBOX}）。修法：colima delete {COLIMA_PROFILE} 後重跑 preflight")
+        elif allowed[mp] == "ro" and "ro" not in opts: probs.append(f"{mp} 應該是唯讀")
+    if re.search(r"SSH_AUTH_SOCK=\S", r.stdout): probs.append("VM 裡有 SSH_AUTH_SOCK：SSH agent 被轉送進去了")
+    if probs: return probs
+    say(f"VM 只掛載 {SANDBOX}（家目錄、SSH agent 都不在裡面）")
+    arch = sh("docker", "--context", DOCKER_CTX, "image", "inspect", BOX_IMAGE, "--format", "{{.Os}}/{{.Architecture}}", cwd="/", timeout=60)
+    if arch.returncode or arch.stdout.strip() != BOX_PLATFORM:
+        print(f"  … 建置沙盒映像 {BOX_IMAGE}（{BOX_PLATFORM}，ops/sandbox/Dockerfile，第一次約 10 分鐘）")
+        r = sh("docker", "--context", DOCKER_CTX, "build", "--platform", BOX_PLATFORM, "-q", "-t", BOX_IMAGE, str(OPS / "sandbox"), cwd="/", timeout=1800)
+        if r.returncode: return [f"沙盒映像建置失敗：{(r.stderr or r.stdout).strip()[-300:]}"]
+    probe = SANDBOX / "work" / "_probe"; probe.mkdir(parents=True, exist_ok=True)
+    r = sh(*box_argv(probe, "uname -m"), cwd="/", timeout=120)
+    if r.stdout.strip() != platform.machine().replace("arm64", "aarch64"):
+        return [f"沙盒容器不是原生架構（{r.stdout.strip() or r.stderr.strip()[-120:]}），會被 qemu 模擬到極慢：刪掉映像 {BOX_IMAGE} 後重跑 preflight"]
+    r = sh(*box_argv(probe, "test ! -e /Users && test ! -S /var/run/docker.sock && env | grep -ciE 'token|secret|passw|api_?key|ssh_auth' || true"), cwd="/", timeout=300)
+    if r.returncode or r.stdout.strip() not in ("0",): return [f"沙盒容器自我檢查失敗（看得到主機資料夾、docker socket 或憑證）：{(r.stdout + r.stderr).strip()[-200:]}"]
+    say(f"沙盒容器 {BOX_IMAGE} 可用（不帶憑證、看不到主機）")
+    return []
+
+def box_argv(workdir: Path, cmd: str, net=True) -> list[str]:
+    """唯一一種啟動沙盒容器的方式：固定的安全旗標。不要加 -e、--env-file、-v 其他路徑、--privileged、docker socket。"""
+    return ["docker", "--context", DOCKER_CTX, "run", "--rm", "--init",
+            "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--pids-limit", "4096",
+            "--platform", BOX_PLATFORM, "--memory", BOX_MEM, "--memory-swap", BOX_MEM, "--cpus", BOX_CPUS, "--network", "bridge" if net else "none",
+            "-v", f"{workdir}:/work", "-w", "/work", BOX_IMAGE, "bash", "-lc", cmd]
+
+def _box_log(entry: dict):
+    RUN.mkdir(exist_ok=True)
+    with open(RUN / "sandbox.jsonl", "a", encoding="utf-8") as f: f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    c = cur(); slug = c.get("slug")
+    if slug and (ROOT / slug).is_dir():
+        lab = ROOT / slug / "lab"; lab.mkdir(exist_ok=True)
+        with open(lab / "sandbox.log", "a", encoding="utf-8") as f:
+            f.write(f"[{entry['at'][:16].replace('T', ' ')}] exit {entry['exit']}（{entry['sec']} 秒，{BOX_IMAGE}，網路{'開' if entry['net'] else '關'}）$ {entry['cmd']}\n")
+
+def cmd_sandbox(a):
+    if a.action == "up":
+        probs = sandbox_up()
+        for p_ in probs: bad(p_)
+        if probs: die("沙盒不可用：修好之前不能跑任何第三方程式（不要改在主機上跑）")
+        print(f"\n✔ 沙盒可用。工作資料夾：{box_workdir()}"); return
+    if a.action == "path":
+        print(box_workdir()); return
+    if a.action == "run":
+        rest = list(a.args)   # argparse 的 REMAINDER 會把 action 後面的選項也收進來：自己解析到 -- 為止
+        while rest and rest[0] != "--":
+            x = rest.pop(0)
+            if x == "--no-net": a.no_net = True
+            elif x == "--timeout" and rest: a.timeout = int(rest.pop(0))
+            elif x.startswith("--timeout="): a.timeout = int(x.split("=", 1)[1])
+            else: rest.insert(0, x); break
+        if rest and rest[0] == "--": rest.pop(0)
+        cmd = " ".join(rest).strip()
+        if not cmd: die("用法：oss.py sandbox run [--no-net] [--timeout 秒] -- '<在容器裡執行的指令>'")
+        probs = sandbox_up(verbose=False)
+        if probs: [bad(p_) for p_ in probs]; die("沙盒不可用：修好之前不能跑任何第三方程式（不要改在主機上跑）")
+        wd = box_workdir(); wd.mkdir(parents=True, exist_ok=True)
+        print(f"▶ 沙盒（{wd} → /work）：{cmd}", flush=True)
+        t0 = time.time(); code = 124
+        try: code = subprocess.run(box_argv(wd, cmd, net=not a.no_net), cwd="/", timeout=a.timeout).returncode
+        except subprocess.TimeoutExpired: print(f"\n✖ 超過 {a.timeout} 秒，已中止")
+        _box_log({"at": iso(), "runId": cur().get("runId"), "cmd": cmd[:500], "exit": code, "sec": int(time.time() - t0), "net": not a.no_net})
+        sys.exit(code)
+    if a.action == "pull":
+        if len(a.args) != 2: die("用法：oss.py sandbox pull <工作資料夾裡的路徑> <本集資料夾裡的目的地｜vendor/<名稱-版本>/…>")
+        wd = box_workdir().resolve(); src = (wd / a.args[0]).resolve()
+        ep = ep_dir()
+        # 共用引擎（附 LICENSE）可以帶回 repo 的 vendor/<名稱-版本>/；其他一律只能進本集資料夾
+        to_vendor = re.match(r"vendor/[a-z0-9][a-z0-9._-]*-\d[\w.]*/", a.args[1]) is not None
+        dest = ((ROOT if to_vendor else ep) / a.args[1]).resolve()
+        if wd not in src.parents and src != wd: die(f"來源要在沙盒工作資料夾 {wd} 裡面")
+        base = (ROOT / "vendor").resolve() if to_vendor else ep.resolve()
+        if base not in dest.parents and dest != base: die(f"目的地要在本集資料夾 {ep.name}/ 或 vendor/<名稱-版本>/ 裡面")
+        if (ep / a.args[0].split("/")[0]).name in (".git", ".claude"): die("不能寫進 .git 或 .claude")
+        n = 0
+        def copy_one(s: Path, d: Path):
+            nonlocal n
+            st = os.lstat(s)
+            import stat as S
+            if S.S_ISLNK(st.st_mode): die(f"拒絕符號連結：{s}（沙盒裡的程式可能用它指向主機的檔案）")
+            if not S.S_ISREG(st.st_mode): die(f"拒絕特殊檔案：{s}")
+            if st.st_size > MAX_FILE_BYTES: die(f"檔案太大（{st.st_size // 2**20} MB）：{s}")
+            fd = os.open(s, os.O_RDONLY | os.O_NOFOLLOW)
+            d.parent.mkdir(parents=True, exist_ok=True)
+            with os.fdopen(fd, "rb") as fi, open(d, "wb") as fo: shutil.copyfileobj(fi, fo)
+            n += 1
+        if os.path.islink(wd / a.args[0]): die("拒絕符號連結")
+        if src.is_dir():
+            for dp, dns, fns in os.walk(src, followlinks=False):
+                dns[:] = [x for x in dns if x not in ("node_modules", ".git", "__pycache__", ".venv")]
+                for x in dns:
+                    if os.path.islink(Path(dp) / x): die(f"拒絕符號連結：{Path(dp) / x}")
+                for fn in fns: copy_one(Path(dp) / fn, dest / Path(dp).relative_to(src) / fn)
+        else: copy_one(src, dest)
+        ok(f"已從沙盒帶回 {n} 個檔案 → {dest.relative_to(ROOT)}"); return
 
 
 # ───────────────────────── preflight ─────────────────────────
@@ -114,19 +303,24 @@ def cmd_preflight(a):
         if cond: ok(good)
         else: (bad if is_fatal else warn)(badmsg); fatal += 1 if is_fatal else 0
     need(sys.version_info >= (3, 10), f"Python {sys.version.split()[0]}", "Python 需要 3.10+")
-    for tool in ["git", "node", "npm"]:
+    for tool in ["git", "node", "npm", "colima", "docker"]:
         need(shutil.which(tool), f"{tool} 可用", f"找不到 {tool}")
-    r = sh("git", "rev-parse", "--abbrev-ref", "HEAD"); need(r.stdout.strip() == "main", "在 main 分支", f"目前分支是 {r.stdout.strip()}，請切回 main")
+    probs = ensure_tools()
+    for p_ in probs: bad(p_)
+    fatal += len(probs)
+    if not probs: ok("流程工具已就緒（.venv：Playwright、jsonschema、Pillow；ops/node_modules：axe-core、html-validate、impeccable）")
     r = sh("git", "remote", "get-url", "origin"); need("risibility0822/oss-explorer" in r.stdout or os.environ.get("OSS_TEST_ORIGIN"), "origin 指向 risibility0822/oss-explorer", f"origin 不對：{r.stdout.strip()}")
-    r = sh("git", "fetch", "--depth=20", "origin", "main", timeout=180)
+    # 不加 --depth：工作區跟主人的 clone 共用同一個 .git，淺抓會把整個 repo 變成 shallow
+    r = sh("git", "fetch", "origin", "main", timeout=180)
     need(r.returncode == 0, "可以 fetch origin", f"fetch 失敗：{r.stderr.strip()[:200]}")
     if r.returncode == 0:
+        # Orca 的工作區是 git worktree（分支名不一定是 main）：只要求 HEAD 包含 origin/main，推送時用 HEAD:main 快轉
         behind = sh("git", "rev-list", "--count", "HEAD..origin/main").stdout.strip()
         if behind not in ("", "0"):
             m = sh("git", "merge", "--ff-only", "origin/main"); need(m.returncode == 0, f"已快轉到最新（落後 {behind} 個 commit）", f"無法快轉：{m.stderr.strip()[:200]}")
-        else: ok("與 origin/main 同步")
+        else: ok("包含 origin/main 的最新內容")
     dirty = [l for l in sh("git", "status", "--porcelain").stdout.splitlines() if l and not l[3:].startswith(".run")]
-    need(not dirty, "工作區乾淨", f"工作區有未提交變更：{dirty[:5]}（若是上次中斷的半成品，先決定保留或 git stash）", is_fatal=False)
+    need(not dirty, "工作區乾淨", f"工作區有未提交變更：{dirty[:5]}（若是上次中斷的半成品，先決定保留或刪掉）", is_fatal=False)
     r = sh("git", "push", "--dry-run", "origin", "HEAD:main", timeout=120)
     need(r.returncode == 0, "推送權限 OK（dry-run）", f"推送權限檢查失敗：{(r.stderr or r.stdout).strip()[:300]}")
     for name in ["episodes", "ideas", "state", "runs"]:
@@ -135,34 +329,15 @@ def cmd_preflight(a):
         errs = validate_schema(obj, name)
         need(not errs, f"data/{name}.json 格式正確", "；".join(errs[:3]))
     r = sh("git", "ls-remote", "https://github.com/octocat/Hello-World", "HEAD", timeout=60)
-    need(r.returncode == 0, "可以從 GitHub clone", "無法連到 github.com（git）")
-    r = sh("npm", "view", "esbuild", "version", timeout=60); need(r.returncode == 0, "npm registry 可用", "npm registry 連不到")
-    r = sh(sys.executable, "-m", "pip", "download", "--no-deps", "-q", "-d", "/tmp/_pf", "six", timeout=120); need(r.returncode == 0, "PyPI 可用", "PyPI 連不到", is_fatal=False)
-    if not (OPS / "node_modules" / "axe-core").exists():
-        r = sh("npm", "ci", "--no-audit", "--no-fund", "--prefix", str(OPS), timeout=300)
-        need(r.returncode == 0, "已安裝 ops 工具（axe-core、html-validate）", f"npm ci 失敗：{r.stderr.strip()[-300:]}", is_fatal=False)
-    else: ok("ops 工具已安裝")
-    launch = "from playwright.sync_api import sync_playwright as s\nwith s() as p: b=p.chromium.launch(); b.close()"
-    try:
-        import playwright  # noqa
-    except ImportError:
-        sh(sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "playwright", timeout=300)
-    r = sh(sys.executable, "-c", launch, timeout=120)
-    if r.returncode != 0:  # 沒有預裝瀏覽器的環境：自動下載 Chromium
-        sh(sys.executable, "-m", "playwright", "install", "--with-deps", "chromium", timeout=900)
-        r = sh(sys.executable, "-c", launch, timeout=120)
-    need(r.returncode == 0, "Playwright + Chromium 可啟動", f"Chromium 啟動失敗（qa 無法執行）：{(r.stderr or r.stdout).strip()[-300:]}")
+    need(r.returncode == 0, "連得到 GitHub", "無法連到 github.com（git）")
+    probs = sandbox_up()
+    for p_ in probs: bad(p_)
+    fatal += len(probs)
     try:
         import urllib.request; urllib.request.urlopen(SITE, timeout=20); ok("連得到網站（發布後的線上檢查可以做）")
     except Exception as e:
-        warn(f"工作區連不到 {SITE}（{str(e)[:80]}）：發布後的線上檢查會降級成本機檢查，最後訊息要加 ⚠️。請主人把 risibility0822.github.io 加進雲端環境的網路允許清單")
-    pil = "from PIL import Image; Image.new('RGB',(2,2)).save('/tmp/_pf.jpg')"
-    r = sh(sys.executable, "-c", pil, timeout=60)
-    if r.returncode:
-        sh(sys.executable, "-m", "pip", "install", "-q", "--user", "--force-reinstall", "--no-deps", "--break-system-packages", "pillow", timeout=300)
-        r = sh(sys.executable, "-c", pil, timeout=60)
-    need(r.returncode == 0, "Pillow 可用（縮圖）", f"Pillow 壞掉且自動重裝失敗：{(r.stderr or '')[-200:]}", is_fatal=False)
-    free = shutil.disk_usage(ROOT).free // 2**30; need(free >= 3, f"磁碟剩 {free} GB", f"磁碟只剩 {free} GB", is_fatal=False)
+        warn(f"連不到 {SITE}（{str(e)[:80]}）：發布後的線上檢查會降級成本機檢查，最後訊息要加 ⚠️")
+    free = shutil.disk_usage(SANDBOX if SANDBOX.exists() else ROOT).free // 2**30; need(free >= 15, f"磁碟剩 {free} GB", f"磁碟只剩 {free} GB（模型與建置需要空間）", is_fatal=False)
     RUN.mkdir(exist_ok=True); save(RUN / "preflight.json", {"at": iso(), "fatal": fatal})
     if fatal: die(f"Preflight 有 {fatal} 個致命問題。先處理；處理不了就 `oss.py abort --reason ...`")
     print("\n✔ Preflight 通過")
@@ -652,9 +827,14 @@ def cmd_check(a):
                 for msg in res.get("messages", []):
                     (errs if msg.get("severity") == 2 else warns).append(f"HTML（{msg.get('ruleId')}，第 {msg.get('line')} 行）：{msg.get('message')}")
         except json.JSONDecodeError: warns.append("html-validate 輸出無法解析")
-    # 7. 大小
+    # 7. 大小、符號連結、看起來像金鑰的字串
     total = 0
+    SECRET = re.compile(r"\b(sk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35})")
     for f in ep.rglob("*"):
+        if f.is_symlink(): errs.append(f"本集資料夾裡有符號連結（不允許，可能指向主機檔案）：{f.relative_to(ROOT)}"); continue
+        if f.is_file() and f.stat().st_size < 2 * 2**20 and f.suffix in (".html", ".js", ".json", ".md", ".py", ".txt", ".log", ".sh", ".mjs", ".csv"):
+            m_ = SECRET.search(f.read_text("utf-8", errors="ignore"))
+            if m_: errs.append(f"{f.relative_to(ROOT)} 有看起來像 API 金鑰／token 的字串（{m_.group(0)[:8]}…）：本站不用任何金鑰，刪掉")
         if f.is_file():
             total += f.stat().st_size
             if f.stat().st_size > MAX_FILE_BYTES: errs.append(f"檔案太大（{f.stat().st_size//2**20} MB）：{f.relative_to(ROOT)}")
@@ -719,6 +899,11 @@ def cmd_check(a):
             except ValueError: errs.append("meta.novelty.date 要是 YYYY-MM-DD")
             if not str(nov.get("evidence", "")).startswith("http"): errs.append("meta.novelty.evidence 要放證據網址（release 頁、repo 建立日的 API、公告）")
             if len(nov.get("why", "")) > 60 or not nov.get("why"): errs.append("meta.novelty.why 要用一句話（≤60 字）寫新在哪")
+        # 第三方程式只在 Colima 沙盒跑：lab/sandbox.log 由 `oss.py sandbox run` 自動寫入（只檢查本次在做的這集；搬到 Mac 以前的集數沒有這個檔）
+        sbl = ep / "lab" / "sandbox.log"
+        if c.get("runId") and meta.get("id") == c.get("id") and not (sbl.exists() and sbl.read_text("utf-8").strip()) and not (meta.get("sandbox") or {}).get("none"):
+            errs.append("lab/sandbox.log 是空的：主角的程式碼、套件安裝、建置都要用 `oss.py sandbox run` 在 Colima 裡跑（會自動記錄）；"
+                        "這集真的沒有任何第三方程式要跑，就在 meta.sandbox.none 寫原因")
         # 產品原型：先調查（真實來源）→ 三個構想 → 挑一個做成可用的原型（2026-12-12 起）
         pt = meta.get("prototype")
         if not pt and str(meta.get("date", "")) >= PROTO_SINCE:
@@ -1058,7 +1243,7 @@ def cmd_live(a):
         save(DATA / "runs.json", runs)
         sh("git", "add", "data/runs.json")
         if sh("git", "diff", "--cached", "--quiet").returncode:
-            sh("git", "commit", "-q", "-m", f"執行紀錄：{c.get('id')} 線上檢查與實玩完成", "-m", TRAILER)
+            sh("git", *GIT_ID, "commit", "-q", "-m", f"執行紀錄：{c.get('id')} 線上檢查與實玩完成", "-m", TRAILER)
             okp, why = git_push("main")
             if not okp: die(f"推送執行紀錄失敗：{why}")
         ok("已記錄線上實玩結果"); return
@@ -1311,8 +1496,8 @@ def git_push(branch="main", attempts=3) -> tuple[bool, str]:
         if r.returncode == 0: return True, ""
         last = (r.stderr or r.stdout).strip()
         if "rejected" in last or "fetch first" in last or "non-fast-forward" in last:
-            sh("git", "fetch", "--depth=50", "origin", branch, timeout=180)
-            rb = sh("git", "rebase", f"origin/{branch}")
+            sh("git", "fetch", "origin", branch, timeout=180)
+            rb = sh("git", *GIT_ID, "rebase", f"origin/{branch}")
             if rb.returncode:
                 sh("git", "rebase", "--abort")
                 return False, "rebase 衝突（通常是 feedback.md 被同時修改）：" + rb.stdout[-300:]
@@ -1328,7 +1513,7 @@ def cmd_publish(a):
     sh("git", "add", "-A"); sh("git", "reset", "-q", "--", "feedback.md")
     if sh("git", "diff", "--cached", "--quiet").returncode:
         title = f"第 {pad(c['no'])} 集：{(load(ROOT / c['slug'] / 'meta.json', {}) or {}).get('title', c.get('slug'))}" if c.get("slug") else "更新"
-        r = sh("git", "commit", "-q", "-m", title, "-m", TRAILER)
+        r = sh("git", *GIT_ID, "commit", "-q", "-m", title, "-m", TRAILER)
         if r.returncode: die(f"commit 失敗：{r.stderr}")
     okp, why = git_push("main")
     if not okp:
@@ -1342,9 +1527,9 @@ def cmd_publish(a):
     # 已處理的許願：在最新的 feedback.md 上整理（主人的修改不會被覆蓋）
     state = load(DATA / "state.json", {})
     for attempt in range(3):
-        sh("git", "fetch", "--depth=20", "origin", "main", timeout=180); sh("git", "merge", "--ff-only", "-q", "origin/main")
+        sh("git", "fetch", "origin", "main", timeout=180); sh("git", "merge", "--ff-only", "-q", "origin/main")
         if not move_done_wishes(state): break
-        sh("git", "add", "feedback.md"); sh("git", "commit", "-q", "-m", "feedback.md：已處理的許願移到「已處理」", "-m", TRAILER)
+        sh("git", "add", "feedback.md"); sh("git", *GIT_ID, "commit", "-q", "-m", "feedback.md：已處理的許願移到「已處理」", "-m", TRAILER)
         if sh("git", "-c", "push.negotiate=true", "push", "origin", "HEAD:main", timeout=300).returncode == 0: break
         sh("git", "reset", "-q", "--hard", "HEAD~1")
     else: warn("feedback.md 整理三次都撞到主人同時修改，下次執行再整理")
@@ -1357,14 +1542,21 @@ def cmd_abort(a):
     c = cur(); record_run("failed", a.reason)
     slug = c.get("slug"); wip_msg = ""
     if slug and (ROOT / slug).exists():
+        # 不切分支、不用 git stash（Orca 的 worktree 共用 stash）：用暫存 index 把半成品做成一個 commit，推到 wip 分支
         wip = f"wip/{c.get('id')}-{c.get('runId')}"
-        sh("git", "stash", "push", "-u", "-q", "--", slug)
-        tmpb = f"_wip_{c.get('runId')}"; sh("git", "checkout", "-q", "-b", tmpb)
-        sh("git", "stash", "pop", "-q"); sh("git", "add", "-A", "--", slug)
-        sh("git", "commit", "-q", "-m", f"WIP {slug}（未完成：{a.reason[:60]}）")
-        okw, _ = git_push(wip); wip_msg = f"半成品{'已推到 ' + wip if okw else '推送失敗'}"
-        sh("git", "checkout", "-q", "main"); sh("git", "branch", "-D", tmpb)
-    sh("git", "add", "data/runs.json"); sh("git", "commit", "-q", "-m", f"執行紀錄：失敗（{a.reason[:60]}）", "-m", TRAILER)
+        env = {**os.environ, "GIT_INDEX_FILE": str(RUN / "wip.index")}
+        g = lambda *x: subprocess.run(["git", *GIT_ID, *x], cwd=ROOT, env=env, text=True, capture_output=True)
+        g("read-tree", "HEAD"); g("add", "-A", "--", slug)
+        tree = g("write-tree").stdout.strip()
+        commit = g("commit-tree", tree, "-p", "HEAD", "-m", f"WIP {slug}（未完成：{a.reason[:60]}）").stdout.strip() if tree else ""
+        (RUN / "wip.index").unlink(missing_ok=True)
+        if commit:
+            sh("git", "update-ref", f"refs/wip/{c.get('id')}-{c.get('runId')}", commit)   # 本機也留一份
+            r = sh("git", "push", "origin", f"{commit}:refs/heads/{wip}", timeout=300)
+            wip_msg = f"半成品{'已推到 ' + wip if r.returncode == 0 else '推送失敗（本機 refs/wip/ 有一份）'}"
+            if r.returncode == 0: shutil.rmtree(ROOT / slug, ignore_errors=True)   # 工作區還原乾淨，下一次 publish 不會誤收
+        else: wip_msg = "半成品沒能做成 commit，資料夾留在工作區"
+    sh("git", "add", "data/runs.json"); sh("git", *GIT_ID, "commit", "-q", "-m", f"執行紀錄：失敗（{a.reason[:60]}）", "-m", TRAILER)
     okm, why = git_push("main")
     set_cur(phase="aborted", reason=a.reason)
     print(f"已記錄失敗。{wip_msg}。main {'已更新執行紀錄' if okm else '推送失敗：' + why}")
@@ -1416,6 +1608,9 @@ def main():
     ap = argparse.ArgumentParser(prog="oss.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("preflight").set_defaults(f=cmd_preflight)
+    p = sp.add_parser("sandbox", help="Colima 沙盒：up（檢查／啟動）、run -- '<指令>'、pull <沙盒路徑> <本集路徑>、path")
+    p.add_argument("action", choices=["up", "run", "pull", "path"]); p.add_argument("--no-net", action="store_true", help="容器不給網路（跑來路不明的程式時用）")
+    p.add_argument("--timeout", type=int, default=3600); p.add_argument("args", nargs=argparse.REMAINDER); p.set_defaults(f=cmd_sandbox)
     sp.add_parser("status").set_defaults(f=cmd_status)
     p = sp.add_parser("plan"); p.add_argument("--force", action="store_true"); p.add_argument("--redo", type=int, help="重做第 N 集（從選題開始），完成後取代舊的"); p.set_defaults(f=cmd_plan)
     p = sp.add_parser("radar", help="趨勢雷達：Google Trends（台灣／美國）、Bluesky 熱門話題、GitHub 新專案、Hacker News、Hugging Face → data/trends.json"); p.add_argument("--gtrends-tw"); p.add_argument("--gtrends-us"); p.add_argument("--bsky-file"); p.set_defaults(f=cmd_radar)
@@ -1432,7 +1627,14 @@ def main():
     p = sp.add_parser("live"); p.add_argument("ep", nargs="?"); p.add_argument("--played", help="記錄親手實玩線上版的結果"); p.add_argument("--timeout", type=int, default=600); p.set_defaults(f=cmd_live)
     sp.add_parser("gate").set_defaults(f=cmd_gate)
     p = sp.add_parser("lesson"); p.add_argument("text"); p.set_defaults(f=cmd_lesson)
-    a = ap.parse_args(); os.chdir(ROOT); a.f(a)
+    a = ap.parse_args(); os.chdir(ROOT)
+    # 所有指令都在 repo 的 .venv 裡跑（流程工具裝在那裡）；第一次或 preflight 時先建好
+    if not _in_venv():
+        if not VPY.exists() or a.cmd == "preflight":
+            probs = ensure_tools()
+            if probs and not VPY.exists(): [bad(x) for x in probs]; die("流程工具裝不起來")
+        os.execv(str(VPY), [str(VPY), str(Path(__file__).resolve()), *sys.argv[1:]])
+    a.f(a)
 
 if __name__ == "__main__":
     main()

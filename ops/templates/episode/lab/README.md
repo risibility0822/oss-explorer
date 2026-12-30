@@ -1,6 +1,6 @@
 # 第 {{NNN}} 集實驗室
 
-{{這些是製作本集時在雲端工作區實際執行的腳本與原始輸出（{{DATE}}，列出 Node/Python/套件版本）。}}
+{{這些是製作本集時在 Colima 沙盒（`oss.py sandbox run`）裡實際執行的腳本與原始輸出；每次執行的指令記在 `sandbox.log`（{{DATE}}，列出 Node/Python/套件版本）。}}
 
 ## 怎麼重跑
 

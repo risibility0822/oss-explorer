@@ -7,14 +7,17 @@
 - 2026-12-02：版型凍結到 2026-12-31（series.css、雜誌骨架、主角卡、配色規則都不改，修 bug 除外）；想改的寫進 ops/BACKLOG.md。舊集不回頭重做。
 - 2026-11-27：配色只用 SlideHelper 精選組合（ops/palettes/slidehelper）。不要自己從網路找別的配色；要加組合就從主人的 SlideHelper XML 挑、補進 palettes.json。
 
-## 環境與網路
-- 2 CPU、約 7 GB RAM、沒有 GPU；有 Chromium 與 Python／Node 的 Playwright（PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers）。
-- 網路允許清單（環境 oss-explorer）：GitHub 各網域、PyPI、npm、crates.io、Hugging Face、jsdelivr、unpkg、data.gov.tw、trends.google.com、public.api.bsky.app、hacker-news.firebaseio.com、本站 risibility0822.github.io。被擋就換來源，最後訊息加 ⚠️ 請主人加網域。
-- WebFetch 會給舊快取（GitHub 搜尋、HN 晚約 7 週；github.com/trending 是好幾年前的）。網址帶日期範圍或 `?v=<runId>`。WebFetch 一樣受允許清單限制。
-- api.github.com/repos/<owner>/<repo> 對沒掛載的 repo 會回「not enabled」，改用 search/repositories?q=repo:owner/name 拿星數與授權。
-- 連不到：tiktoken 編碼檔（token 數改用目標模型自己的分詞器重數）、extensions.duckdb.org、sentry.io（定價改讀 GitHub 上的 getsentry/sentry-docs）、多數政府機關網域（data.gov.tw 的鏡像 quality.data.gov.tw/dq_download_csv.php?nid=…&md5_url=<原始網址 MD5> 拿得到）。
-- 有 docker CLI 但沒有 daemon。Rust 專案用 cargo build --release（大型專案 4 核約 13 分鐘，放背景先做別的）。
-- 系統 PIL 壞掉時：python3 -m pip install --user --force-reinstall --no-deps pillow。python3 -I 讀不到 ~/.local，要裝到 /usr/local/lib/python3.11/dist-packages。
+## 環境與網路（主人的 Mac＋Colima 沙盒，2026-12-30 從雲端環境搬過來）
+- 主機：Apple M2、16 GB。沙盒跟 AI 探索誌共用 Colima profile ai-explorer（vz、virtiofs，4 核、6 GB、40 GB），容器上限 5 GB、沒有 GPU、ARM64。下面 2026-12-30 以前的條目是在雲端環境（x86、2 核、約 7 GB、有網域允許清單）寫的：提到「連不到」的主機、apt 安裝、x86 執行檔、建置時間時，在這裡要重新試。
+- 2026-12-30 從這台 Mac 用 curl 實測連得到：HN（Algolia、firebaseio）、Google Trends、Bluesky、GitHub API、Hugging Face、data.gov.tw、extensions.duckdb.org、sentry.io、tiktoken 編碼檔、dl.google.com、go.dev、proxy.golang.org、download.geonames.org、jsdelivr、unpkg。Reddit、Product Hunt 回 403（網站自己擋）。
+- WebFetch 會給舊快取（GitHub 搜尋、HN 晚約 7 週；github.com/trending 是好幾年前的）。網址帶日期範圍或 `?v=<runId>`，或直接用 curl。
+- colima start 會改掉主人的預設 docker context；oss.py 會換回來，並且所有 docker 指令都明確帶 --context colima-ai-explorer。
+- 容器以 root 執行但 --cap-drop ALL、no-new-privileges；每次 sandbox run 都是新容器，只有 /work 會留下來。掛載資料夾不能 chown：解壓縮加 tar --no-same-owner。
+- 容器的 DNS 可能突然失效（resolv.conf 沒有 nameserver）：在 sandbox run 指令開頭加 echo nameserver 1.1.1.1 > /etc/resolv.conf。
+- sandbox_guard 比對整段 Bash 文字：heredoc 裡出現安裝指令、或名叫 go 的函式也會被擋；用 Write 存成檔案再執行。sandbox pull 的目的地是相對本集資料夾。
+- 背景安裝或建置還在跑時量的 benchmark 會被拖慢：量測要等它們結束。
+- Playwright 在容器裡開 Chromium 要加 --disable-dev-shm-usage，不然會當掉。
+- git fetch 不要加 --depth：Orca 的工作區跟主人的 clone 共用 .git，會把整個 repo 變成 shallow。
 - 推送後 GitHub Pages 偶爾不部署：用 gh api repos/<repo>/actions/runs 查；沒有 run 就推一個空 commit。
 
 ## 研究與事實
@@ -29,7 +32,7 @@
 - 瀏覽器 Demo：npm 安裝後用 esbuild 打包成 IIFE，跟頁面放同一個資料夾。共用的大型引擎放 vendor/（onnxruntime-web、duckdb-wasm），wasmPaths 要寫成 new URL('../vendor/…/', location.href).href。
 - 重寫了原專案前後處理的 Demo，要有 lab/parity.py 用真 Chromium 跟原專案輸出比對，數字放上頁面。
 - benchmark 要可重現（固定隨機來源）；計時至少 3 次取中位數；倍數用同單位的原始數字算；比較不公平的地方寫進圖說。
-- 大型 ONNX 模型在 7 GB 會 OOM：每個模型 del session + gc.collect()，記錄記憶體峰值；被終止本身就是發現。
+- 大型 ONNX 模型在記憶體上限（容器 5 GB）會 OOM：每個模型 del session + gc.collect()，記錄記憶體峰值；被終止本身就是發現。
 - 量互動延遲要等「沒有待處理查詢」才記（Mosaic 一次篩選發好幾個查詢）。壓測 uvicorn 時每個請求加 Connection: close。
 - Demo 要載入數秒時設 window.__qaReady（Promise），qa／live 會等它。Demo 元素用 grid/flex 時 [hidden] 會失效，要加 #demo [hidden]{display:none!important}。
 - 頁面上的指令範例要在乾淨環境真的跑過才能寫「實測」（rembg 命令列要 rembg[cpu,cli]）。旁白要跟程式實際做的事一致。
