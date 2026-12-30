@@ -15,7 +15,7 @@ preflight（含 Colima 沙盒）→ plan → radar（趨勢雷達）→ 發掘�
 → live（線上自動檢查與探索）→ 親手玩線上版 → live --played → lesson
 ```
 
-**完成的定義**：`python3 ops/bin/oss.py gate` 印出 PASS。有一個 Stop hook 會在沒完成時擋住結束。真的做不完就跑 `oss.py abort --reason "…"`：它會記錄失敗、保存半成品到 wip 分支，網站首頁也看得到失敗原因。
+**完成的定義**：`python3 ops/bin/oss.py gate` 印出 PASS。有一個 Stop hook 會在沒完成時擋住結束。滿 3 小時前就確定做不完才跑 `oss.py abort --reason "…"`：它會記錄失敗、保存半成品到 wip 分支，網站首頁也看得到失敗原因。
 
 ## 鐵律
 
@@ -30,7 +30,7 @@ preflight（含 Colima 沙盒）→ plan → radar（趨勢雷達）→ 發掘�
    - `oss.py preflight` 會確認 Colima 在跑（沒跑就 `colima start`）並驗證掛載；`sandbox run` 每次都會再驗證一次並記到 `lab/sandbox.log`。PreToolUse hook（`.claude/hooks/sandbox_guard.py`）會擋住在主機上直接 `npm install`、`pip install`、`npx`、`git clone`、`cargo`、`docker run`、`colima start` 等指令。沙盒壞了就修沙盒或換題，**絕不改在主機上跑**。
    - 主機上只跑流程工具本身：`oss.py`（Python 標準函式庫）、repo 的 `.venv`（Playwright＋Chromium、jsonschema、Pillow，版本鎖定在 `ops/requirements.txt`）、`ops/node_modules`（axe-core、html-validate、impeccable，`npm ci --ignore-scripts` 從 lockfile 裝）。跟 AI 探索誌同一個界線。qa／live 用 Chromium 打開本集頁面（就像讀者用瀏覽器看）。
    - 機器大小：Mac 是 Apple M2、16 GB；沙盒 VM 給 4 核、6 GB，容器上限 5 GB、沒有 GPU。模型只選 CPU 幾分鐘內跑得完的小模型（大約 4B 參數以下的量化版、權重 ≤ 4 GB）。
-7. **時間有上限。**一集大約 2.5 小時、最多 3 小時（各階段上限見 skill）。單一安裝或建置卡超過 10 分鐘就換做法；Demo 做不出來就換更小的 Demo 或換題，不要硬撐。
+7. **時間有上限。**一集大約 2.5 小時、最多 3 小時（各階段上限見 skill）。單一安裝或建置卡超過 10 分鐘就換做法；Demo 做不出來就換更小的 Demo 或換題，不要硬撐。開始後滿 3 小時還沒發布就停下：不跑 `oss.py abort`、不開始也不重試 `oss.py publish`，不 commit、不推送、不搬不刪，草稿和 `.run/` 原樣留在工作區；回報失敗（原因、階段、工作區路徑、草稿資料夾）後結束。已經發布的也不要 abort，回報已上線和還缺哪些檢查。
 
 ## 檔案地圖
 
@@ -41,6 +41,7 @@ preflight（含 Colima 沙盒）→ plan → radar（趨勢雷達）→ 發掘�
 | `data/` | `episodes.json`、`ideas.json`、`state.json`、`runs.json`：只能用 `oss.py register / finish / abort` 寫入；`trends.json`（趨勢雷達）只能用 `oss.py radar` 寫入 |
 | `feedback.md` | 主人的許願、評分、收藏（`oss.py plan` 會解析）。除了把處理掉的許願移到「已處理」，不要改主人寫的字 |
 | `ops/bin/oss.py` | 流程工具（`--help` 看全部指令） |
+| `ops/bin/my_turn.py` | 排程的 precheck：輪到本刊才開始，不跟 AI 探索誌同時跑（測試：`python3 ops/tests/test_my_turn.py`） |
 | `ops/sandbox/Dockerfile` | 沙盒映像（Node、Python、uv、Playwright、建置工具）。改了要把 `oss.py` 的 `BOX_IMAGE` 版本號加一 |
 | `ops/requirements.txt` | 主機上流程工具的 Python 套件（鎖定版本，裝在 `.venv`） |
 | `ops/LESSONS.md` | 歷次執行學到的經驗：開工前先讀，收工前把新學到的用 `oss.py lesson` 加上去 |

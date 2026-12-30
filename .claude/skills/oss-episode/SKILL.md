@@ -191,6 +191,7 @@ python3 ops/bin/oss.py publish                    # commit + push（自動 rebas
 
 ## 失敗處理
 
-- 任何一步卡死、而且時間不夠重來：`python3 ops/bin/oss.py abort --reason "哪一步、為什麼"`。最後訊息寫 ⚠️ 和原因。
+- 開始後滿 3 小時還沒發布：不要 abort 或 publish，照 CLAUDE.md 鐵律 7 停下並保留草稿。
+- 還沒滿 3 小時，但任何一步卡死、而且時間不夠重來：`python3 ops/bin/oss.py abort --reason "哪一步、為什麼"`。最後訊息寫 ⚠️ 和原因。
 - `publish` 推送失敗：工具會自動推到 `wip/…` 分支並告訴你。在最後訊息寫 ⚠️。
 - 不要把內容存到 Claude 帳號，也不要假裝已發布。

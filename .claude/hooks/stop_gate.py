@@ -28,5 +28,5 @@ if n >= 4:
     sys.exit(0)
 counter.write_text(str(n + 1))
 print(json.dumps({"decision": "block",
-                  "reason": f"[完成閘門 {n+1}/4] {msg} 完成後在最後訊息照 CLAUDE.md 的格式回報。"}, ensure_ascii=False))
+                  "reason": f"[完成閘門 {n+1}/4] {msg} 完成後在最後訊息照 CLAUDE.md 的格式回報。開始後滿 3 小時的話，不要 abort 或 publish：照 CLAUDE.md 鐵律 7 保留草稿並回報一次，之後不再呼叫工具，說明已到上限就再結束。"}, ensure_ascii=False))
 sys.exit(0)
