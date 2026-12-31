@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #029｜丟一段錄音，看琴鍵一個個落下來（Dettato）</title>
+<meta name="description" content="Dettato 聽得出錄音裡是哪些音。我們把它搬進瀏覽器，變成會落下的琴鍵：放慢、重複、只練一隻手，再把 MIDI 帶走。">
+<meta property="og:title" content="開源探索誌 #029｜丟一段錄音，看琴鍵一個個落下來（Dettato）">
+<meta property="og:description" content="Dettato 聽得出錄音裡是哪些音。我們把它搬進瀏覽器，變成會落下的琴鍵：放慢、重複、只練一隻手，再把 MIDI 帶走。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-029-dettato/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-029-dettato/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 124 組：色1 #26547c、色2 #ef476f、色3 #ffd166、色4 #06d6a0、色5 #8b7097。重點色＝第 2 色、舞台＝第 1 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#d62c5c,#ef476f);
+  --accent-ink:light-dark(#c6144f,#ff5b7e);
+  --accent-soft:light-dark(#ffe3e6,#3f2226);
+  --stage:light-dark(#e2effb,#1f2b36);
+  --pal-1:light-dark(#26547c,#4876a0);
+  --pal-1-ink:light-dark(#26547c,#6797c2);
+  --pal-1-soft:light-dark(#dceefe,#1c2d3d);
+  --pal-1-mark:light-dark(#d0e8ff,#225078);
+  --pal-2:light-dark(#ef476f,#ef476f);
+  --pal-2-ink:light-dark(#c91b52,#fd557a);
+  --pal-2-soft:light-dark(#ffe3e6,#3f2226);
+  --pal-2-mark:light-dark(#ffdade,#763641);
+  --pal-3:light-dark(#ac8200,#ffd166);
+  --pal-3-ink:light-dark(#846300,#ffd166);
+  --pal-3-soft:light-dark(#f6ead1,#352a0e);
+  --pal-3-mark:light-dark(#ffe1a0,#624900);
+  --pal-4:light-dark(#009b73,#06d6a0);
+  --pal-4-ink:light-dark(#007757,#06d6a0);
+  --pal-4-soft:light-dark(#d6f3e6,#113226);
+  --pal-4-mark:light-dark(#90fed3,#005b43);
+  --pal-5:light-dark(#8b7097,#8b7097);
+  --pal-5-ink:light-dark(#795e85,#a489b1);
+  --pal-5-soft:light-dark(#f1e7f6,#312736);
+  --pal-5-mark:light-dark(#f2dbfc,#5b4266);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 一台打開琴蓋的鋼琴：黑白鍵、琴鍵後面那條紅絨布、從上面落下來的音。
+   COLOR:   SlideHelper 第 124 組：玫瑰紅＝絨布與右手，海軍藍＝左手，舞台是它的淡色，琴鍵就是黑和白；圖表裡玫瑰紅只標原型和多出來的鼓，對照組用灰。黃綠兩色不用。
+   TYPE:    系列字型不變；音名用 Bricolage，像琴鍵上貼的小標籤。
+   LAYOUT:  product（草稿 A 改）：左邊放錄音和控制，右邊落下來；手機先看到鋼琴。唯一大膽的地方：佔半個畫面、真的能點的鋼琴。
+   CHECKED: 沒有奶油底＋赤陶、近黑底＋螢光、側邊色條、漸層、全大寫小標、「·」串字、連結箭頭、進場動畫；左右手除了顏色，也能用按鈕分開看。 */
+#demo [hidden]{display:none!important}
+#demo{padding-top:20px;padding-bottom:8px}
+.demo-box{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding-top:18px;padding-bottom:18px;padding-left:22px;padding-right:22px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:12px 26px;align-items:start}
+.demo-box.drop{outline:3px dashed var(--accent)}
+.sp-top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}
+#demo .demo-name{font-family:var(--head);font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.3;margin:0}
+.demo-pitch{margin:0;font-size:16px;max-width:none}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-top:8px;padding-bottom:8px;padding-left:13px;padding-right:13px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.demo-btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.demo-btn.go{background:var(--accent-ink);color:var(--bg);border-color:var(--accent-ink)}
+.demo-btn:disabled,.demo-btn.off{background:var(--bg);color:var(--mute);border-color:var(--line);cursor:not-allowed}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#demo :focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+.demo-small{font-size:14px;color:var(--mute);margin:0;max-width:none;line-height:1.5}
+.demo-fld{font-size:15px;font-weight:700;margin:0;line-height:1.4}
+.sp-src{display:grid;gap:10px}
+.sp-src .demo-fld~.demo-fld{margin-top:8px}
+.sp-filebtn{position:relative}.sp-filebtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sp-filebtn:focus-within{outline:3px solid var(--accent-ink);outline-offset:2px}
+#sp-trim{display:grid;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding-top:12px;padding-bottom:12px;padding-left:14px;padding-right:14px}
+.sp-l{font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#sp-len{border:1px solid var(--mute);border-radius:8px;background:var(--bg);padding-left:8px;padding-right:8px}
+#demo input[type=range]{width:100%;accent-color:var(--accent);min-height:44px;margin:0;cursor:pointer}
+.sp-out{display:grid;gap:10px;min-width:0}
+#sp-say{font-size:17px;font-weight:700;line-height:1.45;margin:0;max-width:none;min-height:25px}#sp-say[data-k=bad]{color:var(--risk)}
+#sp-bar{width:100%;height:8px;accent-color:var(--accent)}
+.sp-stage{border:1px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--bg)}
+#sp-roll{display:block;width:100%;height:clamp(300px,42vw,430px);cursor:grab;touch-action:pan-y}
+#sp-roll:active{cursor:grabbing}
+.sp-overbox{position:relative;border-top:1px solid var(--ink)}
+#sp-over{display:block;width:100%;height:52px}
+#demo #sp-seek{position:absolute;inset:0;height:100%;opacity:0;cursor:ew-resize}
+.sp-overbox:focus-within{outline:3px solid var(--accent-ink);outline-offset:-3px}
+#sp-play{min-width:92px}
+.sp-time{margin-inline-start:auto;font-size:15px;white-space:nowrap}
+.sp-sayrow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+#sp-undo{white-space:nowrap;flex:none}
+.sp-ctl{display:grid;gap:10px;margin-top:8px}
+.sp-ctl>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sp-ctl .demo-btn{font-size:14px;padding-left:11px;padding-right:11px}
+.sp-gl{font-size:15px;font-weight:700;width:100%}
+.sp-hr::before,.sp-hl::before{content:"";width:11px;height:11px;border-radius:2px;margin-inline-end:6px;background:var(--pal-2)}.sp-hl::before{background:var(--pal-1)}
+.sp-fine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 26px;border-top:1px solid var(--line);padding-top:10px}
+.sp-fix b{font-size:15px}.sp-fine label{font-size:15px;font-weight:700}.sp-fine span{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+[data-c=ink]{color:var(--ink)}[data-c=mute]{color:var(--mute)}[data-c=bg]{color:var(--bg)}[data-c=line]{color:var(--line)}[data-c=r]{color:var(--pal-2-ink)}[data-c=l]{color:var(--pal-1-ink)}[data-c=felt]{color:var(--pal-2)}[data-c=lane]{color:var(--tint)}
+@media(max-width:860px){.demo-box{grid-template-columns:minmax(0,1fr);padding-left:12px;padding-right:12px;gap:12px}.sp-src,.sp-out{display:contents}.sp-top{order:0}.sp-own,#sp-trim{order:1}.sp-sayrow,#sp-bar{order:2}.sp-stage{order:3}.sp-main{order:4}#sp-title,#sp-egl,.sp-eg{order:5}.sp-ctl{order:6;margin:0}.sp-fine{order:7}.sp-src>.demo-small{order:8}#sp-ownl{display:none}#sp-egl{margin:0}#sp-roll{height:330px}.sp-gl{width:auto;font-weight:400;color:var(--mute)}.sp-sayrow{min-height:0}}
+@media(max-width:600px){.sp-fine{grid-template-columns:minmax(0,1fr)}.sp-main .demo-btn{flex:1 1 auto}.sp-time{margin:0}}
+.sp-bars{display:grid;gap:14px}
+.sp-bars p{margin:0;font-size:15px;max-width:none;display:flex;justify-content:space-between;gap:10px}
+.sp-bars .tk{height:22px;background:var(--tint);border-radius:4px;margin-top:3px}
+.sp-bars .tk i{display:block;height:100%;border-radius:4px;background:var(--mute)}
+.sp-bars .tk i.hot{background:var(--accent)}
+.sp-bars .sp-bh{font-weight:700;margin-top:4px}
+.sp-key{display:grid;gap:4px;margin:8px 0 0;font-size:14px}
+.gaps li{margin:0 0 10px;max-width:64ch}
+.gaps{padding-inline-start:1.2em;margin:0}
+#how figure{margin-bottom:22px}
+#caution .gaps+p{margin-top:18px}
+@media(max-width:860px){.cover .dek{margin-bottom:18px}}
+.nb{white-space:nowrap}
+.sp-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sp-three p{margin:0 0 6px;font-size:15px;line-height:1.4;color:var(--mute)}.sp-three p b{color:var(--ink);margin-inline-end:8px}
+.sp-three .im{height:clamp(190px,24vw,280px);border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative}
+.sp-three .a::before{content:"";position:absolute;inset:0;background:var(--pal-1-ink);-webkit-mask:url(how-1.png) 0 0/100% 100%;mask:url(how-1.png) 0 0/100% 100%}
+.sp-three .b i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--accent-ink)}
+.sp-three svg{width:100%;height:100%;display:block;fill:var(--accent-ink)}
+@media(max-width:600px){.sp-three{grid-template-columns:minmax(0,1fr);gap:10px}.sp-three .im{height:150px}}
+.sp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:340px}.sp-grid i{display:block;aspect-ratio:5/4;border-radius:4px;background:var(--mute)}.sp-grid i.x,.sp-key i.x{background:var(--accent);box-shadow:inset 0 0 0 3px var(--bg),0 0 0 2px var(--accent)}
+.sp-key i{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--mute);margin-inline-end:7px;vertical-align:-2px}
+</style>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">029</p><p class="meta">2027-01-01　<br>音樂　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>丟一段錄音，<wbr>看琴鍵一個個<wbr>落下來</h1>
+    <p class="dek">Dettato 聽得出錄音裡是哪些音。<span class="nb">放慢、</span>重複、只看一隻手，跟著彈就好。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>Dettato</p><a class="open" href="https://github.com/kobimusic/dettato">看原始碼</a>
+        <p class="what">把錄音變成音符（MIDI）的小型 AI</p>
+        <p class="facts"><span><b>★ 636</b> GitHub 星</span><span>Apache-2.0：可免費商用，訓練資料有但書</span></p>
+        <p class="src">kobimusic/dettato（星數 2027-01-01 查）</p>
+        <p class="why"><b>新在哪</b>11 月 16 日公開，作者自測：大小約對手的 1/60，分數還更高（2026-11-16）</p>
+      </aside>
+      <!-- subject:end -->
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：慢慢彈">
+  <div class="demo-box">
+    <div class="sp-top"><p class="demo-name">慢慢彈</p><p class="demo-pitch">給想照著錄音學琴的人</p></div>
+    <div class="sp-src">
+      <p class="demo-fld" id="sp-egl">試試範例</p>
+      <div class="demo-row sp-eg" role="group" aria-labelledby="sp-egl"><button type="button" class="demo-btn" data-eg="satie" aria-pressed="true">慢鋼琴</button><button type="button" class="demo-btn" data-eg="rag" aria-pressed="false">快鋼琴</button><button type="button" class="demo-btn" data-eg="guitar" aria-pressed="false">吉他</button></div>
+      <p class="demo-fld" id="sp-ownl">換成你的錄音</p>
+      <div class="demo-row sp-own"><label class="demo-btn sp-filebtn">選你的錄音<input type="file" id="sp-file" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.flac,.ogg"></label><button type="button" class="demo-btn" id="sp-rec">用麥克風錄</button></div>
+      <div id="sp-trim" hidden>
+        <label class="sp-l" id="sp-lenrow">要練多長 <select id="sp-len"><option value="12">12 秒</option><option value="28" selected>28 秒</option><option value="60">60 秒</option></select></label>
+        <div id="sp-fromrow"><label class="sp-l" for="sp-from">從哪裡開始 <span id="sp-fromv"></span></label><input type="range" id="sp-from" min="0" max="10" step="1" value="0"></div>
+        <button type="button" class="demo-btn go" id="sp-go">開始聽</button><button type="button" class="demo-btn" id="sp-stop" hidden>停止</button>
+        <p class="demo-small" id="sp-est"></p>
+      </div>
+      <div class="sp-ctl">
+        <div role="group" aria-label="速度"><span class="sp-gl">速度</span><button type="button" class="demo-btn" data-speed="1" aria-pressed="true">原速</button><button type="button" class="demo-btn" data-speed="0.75" aria-pressed="false">75%</button><button type="button" class="demo-btn" data-speed="0.5" aria-pressed="false">50%</button><button type="button" class="demo-btn" data-speed="0.3" aria-pressed="false">30%</button></div>
+        <div role="group" aria-label="聽什麼"><span class="sp-gl">聽</span><button type="button" class="demo-btn" data-mode="rec" aria-pressed="true">原本的錄音</button><button type="button" class="demo-btn" data-mode="syn" aria-pressed="false">抓到的音</button></div>
+        <div role="group" aria-label="練哪隻手"><span class="sp-gl">練</span><button type="button" class="demo-btn" data-hand="both" aria-pressed="true">兩手</button><button type="button" class="demo-btn sp-hr" data-hand="R" aria-pressed="false">右手</button><button type="button" class="demo-btn sp-hl" data-hand="L" aria-pressed="false">左手</button></div>
+      </div>
+      <p class="demo-small">錄音只在你的瀏覽器裡處理，不會上傳。</p>
+      <p class="demo-small"><b>原型未做：</b>五線譜、分辨不同樂器、鼓、對齊拍子、真的分左右手（只用音高切）、帳號</p>
+    </div>
+    <div class="sp-out">
+      <div class="sp-sayrow"><p id="sp-say" role="status">正在打開範例</p><button type="button" class="demo-btn" id="sp-undo" disabled hidden>復原</button></div>
+      <p class="demo-small" id="sp-title"></p>
+      <progress id="sp-bar" max="1" value="0" hidden aria-label="聽寫進度"></progress>
+      <div class="sp-stage">
+        <canvas id="sp-roll" role="img" aria-label="落下的琴鍵：玫瑰紅是右手，藍色是左手。下面的鋼琴可以點；用滑鼠可以上下拖動時間"></canvas>
+        <div class="sp-overbox"><canvas id="sp-over" aria-hidden="true"></canvas><input type="range" id="sp-seek" min="0" max="24" step="0.02" value="0" aria-label="播放位置"></div>
+      </div>
+      <div class="demo-row sp-main"><button type="button" class="demo-btn go" id="sp-play" disabled>播放</button><button type="button" class="demo-btn" id="sp-again" aria-pressed="false" disabled>重複前 4 秒</button><button type="button" class="demo-btn" id="sp-midi" disabled>下載 MIDI</button><span class="sp-time num"><span id="sp-time">0:00 / 0:00</span>　<span id="sp-count"></span><span id="sp-key" hidden></span></span></div>
+      <div class="sp-fine"><div class="sp-fix"><b>有音不對？</b><span>點一下落下來的那個音，就會刪掉，刪錯可以復原</span></div><label>左右手從哪個鍵分開：<b id="sp-splitv">C4</b><span id="sp-splith">這個鍵和右邊的都算右手</span><input type="range" id="sp-split" min="36" max="84" value="60"></label></div>
+          </div>
+    <audio id="sp-audio" preload="auto"></audio>
+    <span id="sp-c" hidden><i data-c="ink"></i><i data-c="mute"></i><i data-c="bg"></i><i data-c="line"></i><i data-c="r"></i><i data-c="l"></i><i data-c="felt"></i><i data-c="lane"></i></span>
+  </div>
+</section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>錄音不用傳出去，<wbr>也能變成琴鍵</h2>
+  <p>喜歡的曲子找得到錄音，卻不一定找得到教學。<a href="https://synthesiagame.com/">Synthesia</a> 這類練琴軟體能放慢、能分手，但要先有 <dfn>MIDI</dfn><span class="gloss">（只記「哪個鍵、什麼時候按下、什麼時候放開」的檔案，沒有聲音）</span>。<a href="https://midi.falsaclub.com/">MIDI.PLAY</a> 可以免費把 MP3 變成落下的音符，功能比這個原型多，但錄音要<a href="https://midi.falsaclub.com/privacy">傳到伺服器</a>。</p>
+  <p>主角 <b>Dettato</b> 是 11 月公開的小型 AI，分四步：聽出每個音、檢查一遍、猜樂器、聽鼓。原型把第一步搬進瀏覽器，再接上會落下的琴鍵，錄音就不用離開你的電腦。</p>
+</section>
+
+<section class="wrap" data-section="how" id="how">
+  <h2>它不猜旋律，<wbr>只看 88 個鍵各自亮不亮</h2>
+  <figure class="sp-how"><div class="sp-three"><div><p><b>聲音</b>影子一大堆</p><div class="im a" role="img" aria-label="聲音能量圖：每個和弦上方有許多泛音條紋"></div></div><div><p><b>Dettato 的判斷</b>哪個鍵剛被按下</p><div class="im b" role="img" aria-label="按下機率圖：只有 8 個清楚的點"><i style="left:5.6%;top:85.4%"></i><i style="left:21.6%;top:63.2%"></i><i style="left:21.6%;top:59.0%"></i><i style="left:21.6%;top:53.5%"></i><i style="left:53.2%;top:92.4%"></i><i style="left:69.6%;top:66.0%"></i><i style="left:69.6%;top:60.4%"></i><i style="left:69.6%;top:53.5%"></i></div></div><div><p><b>結果</b>8 個音</p><div class="im c"><svg viewBox="0 0 500 432" preserveAspectRatio="none" role="img" aria-label="挑出來的 8 個音"><rect x="28" y="366" width="247" height="6" rx="2"/><rect x="108" y="228" width="177" height="6" rx="2"/><rect x="108" y="270" width="175" height="6" rx="2"/><rect x="108" y="252" width="185" height="6" rx="2"/><rect x="266" y="396" width="234" height="6" rx="2"/><rect x="347" y="228" width="153" height="6" rx="2"/><rect x="348" y="282" width="152" height="6" rx="2"/><rect x="348" y="258" width="152" height="6" rx="2"/></svg></div></div></div>
+    <figcaption>聲音裡到處是條紋，真的按下的只有 8 個音。這是慢鋼琴範例的前 5 秒：由左到右是時間，由下到上是音高，顏色愈深愈大聲。</figcaption></figure>
+  <p>彈一個音，聲音裡會同時出現好幾個更高的音，叫<dfn>泛音</dfn><span class="gloss">（琴弦除了整條在振動，也分成兩段、三段在振動）</span>。「聲音」那張圖上半部的條紋大多是影子，難就難在分出哪條是真的有人按。Dettato 對每個鍵問同一個問題：「這個鍵，現在剛被按下嗎？」每 0.02 秒問一次。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>兩段真的錄音，<wbr>334 個音只錯 4 個</h2>
+  <div class="finding"><figure><div class="sp-bars" role="img" aria-label="快的散拍：原型錯 4 個，Basic Pitch 錯 119 個；慢的薩提：原型錯 0 個，Basic Pitch 錯 30 個"><p class="sp-bh">快：The Entertainer，283 個音</p><div><p><span>原型</span><b class="num">錯 4 個</b></p><div class="tk"><i class="hot" style="width:3.4%"></i></div></div><div><p><span>Basic Pitch</span><b class="num">錯 119 個</b></p><div class="tk"><i style="width:100.0%"></i></div></div><p class="sp-bh">慢：吉諾佩第 1 號，51 個音</p><div><p><span>原型</span><b class="num">錯 0 個</b></p><div class="tk"><i class="hot" style="width:0.0%"></i></div></div><div><p><span>Basic Pitch</span><b class="num">錯 30 個</b></p><div class="tk"><i style="width:25.2%"></i></div></div></div>
+    <figcaption>拿樂譜當標準答案，數漏掉的加上多寫的音；按下的時間差 0.15 秒以內算對。Basic Pitch 用預設設定，它小很多，也快很多。只測了兩段 24 秒的錄音，不代表每首都這麼準。</figcaption></figure>
+  <div><h3>同樣兩段，<wbr>別的免費工具錯 149 個</h3><p>對手是 Spotify 的 Basic Pitch：漏掉 83 個，多寫 66 個。對練琴的人來說，差別就是要不要先花時間把錯的音刪乾淨。</p></div></div>
+  <div class="finding"><figure><div class="sp-grid" role="img" aria-label="15 段純鋼琴：15 段都只有鋼琴軌，其中 1 段多出鼓"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></div><p class="sp-key"><span><i></i>只有鋼琴：14 段</span><span><i class="x"></i>鋼琴，加上 8 下不存在的鼓：1 段</span><span>出現吉他或其他樂器：0 段</span></p>
+    <figcaption>用完整的 Dettato 2.0.1 聽 15 段純鋼琴：12 段是電腦合成的鋼琴聲，3 段是真的錄音。每一格是一段。抱怨的人用的是 11 月 20 日的網站版，我們沒有對方的錄音，不能說問題已經修好。</figcaption></figure>
+  <div><h3>「鋼琴被聽成吉他」<wbr>這次沒重現，<wbr>倒是多了 8 下鼓</h3><p>有人<a href="https://news.ycombinator.com/item?id=50579487">抱怨</a>純鋼琴會被拆成鋼琴、吉他和鼓。我們的 15 段全都只有鋼琴，但〈The Entertainer〉多出 8 下不存在的鼓。只練一種樂器時，跳過「猜樂器」和「聽鼓」更省事，原型就是這樣做的。</p></div></div>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意：<span class="ib">它聽得準，<wbr>但不快</span></h2>
+  <ul class="gaps">
+    <li><b>要等。</b>24 秒的錄音，在 M2 筆電的瀏覽器裡要算 43 到 45 秒。手機會更久，我們沒有拿真的手機測。</li>
+    <li><b>一種樂器最準。</b>整個樂團也會寫出音，但全部疊在同一架鋼琴上，很難彈。人聲沒有測。</li>
+    <li><b>左右手是用音高切的。</b>兩手交叉時會分錯。</li>
+    <li><b>MIDI 沒有對齊拍子。</b>它照錄音的快慢記，直接轉成樂譜會很亂。</li>
+    <li><b>曲子的版權另外算。</b>聽寫自己練沒問題，要公開或販售改編，先確認那首曲子的授權。</li>
+  </ul>
+  <p><b>離產品還差什麼：</b>先把等待縮短，再補上分樂器、分左右手、對齊拍子。</p>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>怎麼搬進瀏覽器、怎麼考試、每首幾分</span></summary><div class="body">
+    <p>2027-01-01 執行，Dettato 2.0.1（commit 097b0bd）。第三方程式都在 Colima 容器裡跑（4 核、5 GB、無 GPU）；瀏覽器的部分用這台 M2 上的 Chromium。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-029-dettato/lab">lab/ 資料夾</a>。</p>
+    <ul>
+      <li>模型：只搬第一步（1,530 萬個參數）。權重存成 8 位元，從 62 MB 變 17 MB；拿三段範例錄音比，每一格的機率最多差 0.024，挑出來的音一個不差。</li>
+      <li>前後處理用 JavaScript 重寫。三個範例抓到的音跟原專案第一步一個不差（283、51、59 個），起音最多差 0.003 秒。原專案每 2 秒聽一次、每次 8 秒，原型改成每 4 秒一次，計算量減半。</li>
+      <li>速度：開 4 個背景程式同時算。快鋼琴 45 秒、慢鋼琴 43 秒、吉他 43 秒（都是 24 秒的錄音）。無畫面的 Chromium，各跑一次。</li>
+      <li>畫面上的「有音不對就點掉」原本是一條靈敏度滑桿，測了發現門檻從 0.1 調到 0.7，快鋼琴 284 變 279、慢鋼琴 51 變 51、吉他 64 變 54：鋼琴幾乎沒差，吉他少一成多，刪掉的也不一定是錯的，才換掉。</li>
+      <li>範例是事先用同一套程式在 Chromium 算好的，打開就能看；你自己的錄音才會現場算。</li>
+    </ul>
+    <h3>兩段真的錄音怎麼對答案</h3>
+    <p>錄音來自維基共享資源，樂譜來自 Mutopia。人彈的快慢不固定，所以先把樂譜對齊到錄音的時間，再逐音比對。主線用 Dettato 的結果來對齊，這對它有利；反過來用 Basic Pitch 的結果對齊，Basic Pitch 錯 149 個，原型錯 24 個，差距還是很大。彈的版本跟樂譜有出入時，也會算成錯。</p>
+    <h3>另一份考卷：合成的鋼琴</h3>
+    <p>六首公有領域曲子各取開頭約 15 秒，用電腦音源合成（共 462 個音）。「房間」是加上回音、雜訊並切掉低音，模擬手機在房間裡錄。起音差 0.05 秒以內才算對。這份考卷太簡單：Dettato 就是用合成樂器的聲音訓練的，音源可能很像，所以幾乎滿分。主線因此改放真的錄音。</p>
+    <div class="scroll"><table><thead><tr><th>曲子（音數）</th><th>原型 乾淨</th><th>原型 房間</th><th>完整前兩步 乾淨</th><th>完整前兩步 房間</th><th>Basic Pitch 乾淨</th><th>Basic Pitch 房間</th></tr></thead><tbody><tr><td>莫札特 K.545（122）</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">81.4</td><td class="n">91.7</td></tr><tr><td>The Entertainer（132）</td><td class="n">99.6</td><td class="n">99.6</td><td class="n">98.9</td><td class="n">98.9</td><td class="n">85.7</td><td class="n">87.6</td></tr><tr><td>給愛麗絲（79）</td><td class="n">99.4</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">78.6</td><td class="n">86.3</td></tr><tr><td>薩提 吉諾佩第 1（22）</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">81.5</td><td class="n">67.8</td></tr><tr><td>舒曼 旋律（48）</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">98.9</td><td class="n">100.0</td><td class="n">82.8</td><td class="n">88.1</td></tr><tr><td>巴哈 C 大調前奏曲（59）</td><td class="n">93.7</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">100.0</td><td class="n">62.1</td><td class="n">80.8</td></tr></tbody></table></div>
+    <p class="demo-small">分數是 F1：同時扣漏掉的音和多寫的音，100 分＝全對。</p></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>在自己的電腦跑完整四步（實測過）</span></summary><div class="body">
+    <p>需要 Python 3.10 以上。第一次會下載模型。</p>
+    <div class="codehead"><span>終端機</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">pip install dettato
+dettato song.wav -o out/</pre>
+    <p>實際輸出（24 秒的吉他範例，容器裡 129 秒，含載入模型；當時還有別的測試在跑，單獨跑會快一些）：</p><pre>dettato: 1 file(s) on cpu
+song: 24 s in 125 s -&gt; cliout/song.mid: acoustic guitar (57), Drums (2)
+430 song.json
+486 song.mid</pre>
+    <p>有 NVIDIA 顯示卡或 Apple 晶片會自動用上。作者說 4 分鐘的歌在 RTX 5060 上約 15 秒，這個我們沒有測。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>可以商用，但猜樂器、聽鼓要先看訓練資料</span></summary><div class="body">
+    <p><b>授權</b>：程式和四個模型都是 Apache-2.0（讀過 LICENSE 原文），可以放進收費產品。但作者在 README 寫明，<b>分樂器和鼓這兩個模型，有些訓練資料帶有「非商業」條款</b>。原型只用第一步，模型卡說它用合成樂器和 CC 授權的錄音訓練，沒有用有版權的錄音。這是作者的說法，沒有第三方查證；要拿去賣，請先問懂授權的人。</p>
+    <p><b>成熟度</b>：公開 46 天、16 個 commit（程式改動紀錄），主要是一個人在做。作者自己的測驗贏過 13 億參數的 MuScriptor（59.2 比 45.1）；那是他自己跑的分數，我們沒有重跑。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>費用</th><th>適合</th><th>限制</th></tr></thead><tbody>
+      <tr><td data-l="做法">本集原型</td><td data-l="費用">免費</td><td data-l="適合">練一小段，錄音不想上傳</td><td data-l="限制">要等，一次最長 60 秒</td></tr>
+      <tr><td data-l="做法"><a href="https://midi.falsaclub.com/">MIDI.PLAY</a></td><td data-l="費用">免費</td><td data-l="適合">整首歌、選樂器（要靠它的伺服器）、會等你按對、會打分數</td><td data-l="限制">錄音要上傳；準確度沒有測</td></tr>
+      <tr><td data-l="做法"><a href="https://basicpitch.spotify.com/about">Basic Pitch</a></td><td data-l="費用">免費</td><td data-l="適合">很快拿到 MIDI</td><td data-l="限制">這次考試多寫了不少音</td></tr>
+      <tr><td data-l="做法"><a href="https://klang.io/pricing/">Klangio</a></td><td data-l="費用">每月 19.99 美元，單首 4.99 美元（查的時候有冬季 7 折）</td><td data-l="適合">要五線譜</td><td data-l="限制">要上傳錄音；準確度沒有測</td></tr>
+      <tr><td data-l="做法"><a href="https://www.songscription.ai/pricing">Songscription</a></td><td data-l="費用">免費版每首前 30 秒</td><td data-l="適合">要五線譜、吉他譜</td><td data-l="限制">下載要付費；準確度沒有測</td></tr>
+      <tr><td data-l="做法"><a href="https://synthesiagame.com/">Synthesia</a></td><td data-l="費用">39 美元（查的時候特價 29）</td><td data-l="適合">長期練琴，會等你按對</td><td data-l="限制">要先有 MIDI</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>點子與跨集組合</b><span>調查紀錄、沒選的構想</span></summary><div class="body">
+    <p>原型怎麼決定的：看了 12 個來源，整理出四個需求、三個構想，完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。沒選的是「一軌就好」（單一樂器變乾淨的 MIDI）和「哼歌變伴奏」。</p>
+    <ul>
+      <li>點子「老師的示範帶」：老師錄一次，學生打開連結就能放慢、分手跟著練。工作量：一個月。</li>
+      <li>點子「離線聽寫的 Mac 小工具」：把錄音拖到選單列圖示，拿到 MIDI，錄音不離開電腦。工作量：一個月。</li>
+      <li>點子「練琴對照表」：錄下自己彈的，跟示範疊在一起，標出漏掉和彈錯的音。工作量：長期。</li>
+      <li>跨集組合：<a href="../ep-021-sfx-kit/">第 021 集 SFX Kit</a> 替影片配音效，兩個接起來，可以做「看著琴鍵學一首歌」的短片。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/kobimusic/dettato">kobimusic/dettato</a>：README、LICENSE、NOTICE、原始碼（2027-01-01 讀，commit 097b0bd）</li>
+    <li><a href="https://api.github.com/repos/kobimusic/dettato">GitHub API</a>：636 顆星、2026-11-16 建立（2027-01-01 查）</li>
+    <li>模型卡：<a href="https://huggingface.co/kobimusic/dettato">dettato</a>、<a href="https://huggingface.co/kobimusic/dettato-grouper">dettato-grouper</a>（2027-01-01 讀）；作者的<a href="https://kobi.music/research/dettato">介紹文</a>（2026-11-16）</li>
+    <li>Hacker News <a href="https://news.ycombinator.com/item?id=50526023">討論串</a>：312 分（2027-01-01 查），引用的留言在 <a href="https://news.ycombinator.com/item?id=50579487">2026-11-20</a>；MIDI.PLAY 作者的<a href="https://news.ycombinator.com/item?id=50064618">介紹</a>（2026-10-12）</li>
+    <li><a href="https://midi.falsaclub.com/">MIDI.PLAY</a> 首頁與<a href="https://midi.falsaclub.com/privacy">隱私說明</a>（2027-01-01 讀，隱私說明 2026-10-29 更新）</li>
+    <li>issue：<a href="https://github.com/kobimusic/dettato/issues/6">#6</a>（2026-11-25）、<a href="https://github.com/kobimusic/dettato/issues/9">#9</a>（2026-12-27）、<a href="https://github.com/spotify/basic-pitch/issues/169">basic-pitch #169</a>（2025-06-11）</li>
+    <li>價目頁：<a href="https://klang.io/pricing/">Klangio</a>、<a href="https://www.songscription.ai/pricing">Songscription</a>、<a href="https://synthesiagame.com/">Synthesia</a>、<a href="https://basicpitch.spotify.com/about">Basic Pitch</a>（2027-01-01 讀）</li>
+    <li>範例錄音（都剪成 24 秒、轉單聲道）：<a href="https://commons.wikimedia.org/wiki/File:Scott_Joplin_-_The_Entertainer_(1902).ogg">The Entertainer</a>，Gnissah 錄製，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>（剪過的檔案也用同一個授權）；<a href="https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg">薩提，鋼琴</a>，Robin Alciatore，來自 Musopen，公有領域；<a href="https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_No_1_performed_by_Michael_Laucke.flac">薩提，吉他</a>，Michael Laucke，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>（剪過的檔案也用同一個授權）</li>
+    <li>考題樂譜：<a href="https://www.mutopiaproject.org/">Mutopia Project</a> 的 MIDI（2027-01-01 下載）；合成用 pretty_midi 內附的 TimGM6mb 音源，合成的考題錄音沒有放上網站</li>
+    <li>瀏覽器裡的運算引擎：<a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a> 1.31.1（MIT）</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 第 124 組（2027-01-01）</li>
+  </ol></div></details>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a></p>
+  <p><a href="../">回到開源探索誌首頁</a></p>
+  <p class="folio"><span><i>029</i>開源探索誌｜Dettato</span><span>每集打開一個黑盒子</span></p>
+</section>
+<script src="app/engine.js"></script>
+<script src="app/ui.js"></script>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：慢慢彈">
+  <div class="demo-box">
+    <div class="sp-top"><p class="demo-name">慢慢彈</p><p class="demo-pitch">給想照著錄音學琴的人</p></div>
+    <div class="sp-src">
+      <p class="demo-fld" id="sp-egl">試試範例</p>
+      <div class="demo-row sp-eg" role="group" aria-labelledby="sp-egl"><button type="button" class="demo-btn" data-eg="satie" aria-pressed="true">慢鋼琴</button><button type="button" class="demo-btn" data-eg="rag" aria-pressed="false">快鋼琴</button><button type="button" class="demo-btn" data-eg="guitar" aria-pressed="false">吉他</button></div>
+      <p class="demo-fld" id="sp-ownl">換成你的錄音</p>
+      <div class="demo-row sp-own"><label class="demo-btn sp-filebtn">選你的錄音<input type="file" id="sp-file" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.flac,.ogg"></label><button type="button" class="demo-btn" id="sp-rec">用麥克風錄</button></div>
+      <div id="sp-trim" hidden>
+        <label class="sp-l" id="sp-lenrow">要練多長 <select id="sp-len"><option value="12">12 秒</option><option value="28" selected>28 秒</option><option value="60">60 秒</option></select></label>
+        <div id="sp-fromrow"><label class="sp-l" for="sp-from">從哪裡開始 <span id="sp-fromv"></span></label><input type="range" id="sp-from" min="0" max="10" step="1" value="0"></div>
+        <button type="button" class="demo-btn go" id="sp-go">開始聽</button><button type="button" class="demo-btn" id="sp-stop" hidden>停止</button>
+        <p class="demo-small" id="sp-est"></p>
+      </div>
+      <div class="sp-ctl">
+        <div role="group" aria-label="速度"><span class="sp-gl">速度</span><button type="button" class="demo-btn" data-speed="1" aria-pressed="true">原速</button><button type="button" class="demo-btn" data-speed="0.75" aria-pressed="false">75%</button><button type="button" class="demo-btn" data-speed="0.5" aria-pressed="false">50%</button><button type="button" class="demo-btn" data-speed="0.3" aria-pressed="false">30%</button></div>
+        <div role="group" aria-label="聽什麼"><span class="sp-gl">聽</span><button type="button" class="demo-btn" data-mode="rec" aria-pressed="true">原本的錄音</button><button type="button" class="demo-btn" data-mode="syn" aria-pressed="false">抓到的音</button></div>
+        <div role="group" aria-label="練哪隻手"><span class="sp-gl">練</span><button type="button" class="demo-btn" data-hand="both" aria-pressed="true">兩手</button><button type="button" class="demo-btn sp-hr" data-hand="R" aria-pressed="false">右手</button><button type="button" class="demo-btn sp-hl" data-hand="L" aria-pressed="false">左手</button></div>
+      </div>
+      <p class="demo-small">錄音只在你的瀏覽器裡處理，不會上傳。</p>
+      <p class="demo-small"><b>原型未做：</b>五線譜、分辨不同樂器、鼓、對齊拍子、真的分左右手（只用音高切）、帳號</p>
+    </div>
+    <div class="sp-out">
+      <div class="sp-sayrow"><p id="sp-say" role="status">正在打開範例</p><button type="button" class="demo-btn" id="sp-undo" disabled hidden>復原</button></div>
+      <p class="demo-small" id="sp-title"></p>
+      <progress id="sp-bar" max="1" value="0" hidden aria-label="聽寫進度"></progress>
+      <div class="sp-stage">
+        <canvas id="sp-roll" role="img" aria-label="落下的琴鍵：玫瑰紅是右手，藍色是左手。下面的鋼琴可以點；用滑鼠可以上下拖動時間"></canvas>
+        <div class="sp-overbox"><canvas id="sp-over" aria-hidden="true"></canvas><input type="range" id="sp-seek" min="0" max="24" step="0.02" value="0" aria-label="播放位置"></div>
+      </div>
+      <div class="demo-row sp-main"><button type="button" class="demo-btn go" id="sp-play" disabled>播放</button><button type="button" class="demo-btn" id="sp-again" aria-pressed="false" disabled>重複前 4 秒</button><button type="button" class="demo-btn" id="sp-midi" disabled>下載 MIDI</button><span class="sp-time num"><span id="sp-time">0:00 / 0:00</span>　<span id="sp-count"></span><span id="sp-key" hidden></span></span></div>
+      <div class="sp-fine"><div class="sp-fix"><b>有音不對？</b><span>點一下落下來的那個音，就會刪掉，刪錯可以復原</span></div><label>左右手從哪個鍵分開：<b id="sp-splitv">C4</b><span id="sp-splith">這個鍵和右邊的都算右手</span><input type="range" id="sp-split" min="36" max="84" value="60"></label></div>
+          </div>
+    <audio id="sp-audio" preload="auto"></audio>
+    <span id="sp-c" hidden><i data-c="ink"></i><i data-c="mute"></i><i data-c="bg"></i><i data-c="line"></i><i data-c="r"></i><i data-c="l"></i><i data-c="felt"></i><i data-c="lane"></i></span>
+  </div>
+</section>

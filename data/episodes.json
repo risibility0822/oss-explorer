@@ -1810,5 +1810,58 @@
   "lab": "ep-028-talktofit/lab",
   "thumb": "ep-028-talktofit/og.jpg",
   "createdAt": "2026-12-31T08:00:55+08:00"
+ },
+ {
+  "no": 29,
+  "id": "ep-029",
+  "date": "2027-01-01",
+  "title": "丟一段錄音，看琴鍵一個個落下來（Dettato）",
+  "oneliner": "Dettato 聽得出錄音裡是哪些音。我們把它搬進瀏覽器，變成會落下的琴鍵：放慢、重複、只練一隻手，再把 MIDI 帶走。",
+  "domain": "多媒體",
+  "format": "單品",
+  "tier": "新星",
+  "lens": "好玩",
+  "resources": [
+   {
+    "name": "kobimusic/dettato",
+    "url": "https://github.com/kobimusic/dettato",
+    "license": "Apache-2.0",
+    "stars": "636（2027-01-01）",
+    "lang": "Python",
+    "role": "main",
+    "title": "Dettato",
+    "what": "把錄音變成音符（MIDI）的小型 AI",
+    "commercial": "可免費商用，訓練資料有但書"
+   }
+  ],
+  "demo": "慢慢彈：丟一段錄音或用麥克風錄，瀏覽器裡聽出每個音，變成落下的琴鍵；能放慢到 30%、重複 4 秒、分左右手、刪掉錯的音、下載 MIDI。",
+  "highlights": [
+   "丟一段錄音，瀏覽器聽出每個音，變成會落下的琴鍵；能放慢、重複、只練一隻手，錄音不上傳",
+   "兩段真的鋼琴錄音共 334 個音，漏 2 個、多 2 個；同樣的錄音，Basic Pitch 漏 83 個、多 66 個",
+   "代價是慢：24 秒的錄音，在 M2 筆電的瀏覽器裡要算 40 多秒"
+  ],
+  "tags": [
+   "音樂",
+   "鋼琴",
+   "MIDI",
+   "聽寫",
+   "ONNX",
+   "瀏覽器 AI"
+  ],
+  "novelty": {
+   "kind": "new-project",
+   "date": "2026-11-16",
+   "evidence": "https://api.github.com/repos/kobimusic/dettato",
+   "why": "11 月 16 日公開，作者自測：大小約對手的 1/60，分數還更高",
+   "version": "2.0.1"
+  },
+  "prototype": {
+   "name": "慢慢彈",
+   "pitch": "給想照錄音學琴的人：丟一段錄音，看琴鍵落下來，放慢跟著彈"
+  },
+  "path": "ep-029-dettato/",
+  "lab": "ep-029-dettato/lab",
+  "thumb": "ep-029-dettato/og.jpg",
+  "createdAt": "2027-01-01T06:06:11+08:00"
  }
 ]

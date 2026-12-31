@@ -1,0 +1,26 @@
+[
+ {
+  "file": "entertainer.mp3",
+  "audio": 24,
+  "seconds": 44.9,
+  "workers": 4,
+  "notes": 283,
+  "cents": 0
+ },
+ {
+  "file": "satie-piano.mp3",
+  "audio": 24,
+  "seconds": 42.6,
+  "workers": 4,
+  "notes": 51,
+  "cents": 0
+ },
+ {
+  "file": "satie-guitar.mp3",
+  "audio": 24,
+  "seconds": 43.0,
+  "workers": 4,
+  "notes": 59,
+  "cents": 0
+ }
+]

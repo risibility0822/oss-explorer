@@ -1,5 +1,5 @@
 {
- "episodeCount": 28,
+ "episodeCount": 29,
  "domainCounts": {
   "AI 模型與推論": 2,
   "好玩・怪奇・創意程式・藝術": 3,
@@ -10,19 +10,19 @@
   "開放資料集": 2,
   "隱私・安全・網路": 2,
   "前端・設計・UI・字體・圖示": 2,
-  "多媒體": 2,
+  "多媒體": 3,
   "地圖與地理空間": 2,
   "硬體・IoT・嵌入式・機器人": 2,
   "科學・數學・生醫・氣候": 2,
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "好玩・怪奇・創意程式・藝術",
   "開放資料集",
   "硬體・IoT・嵌入式・機器人",
   "地圖與地理空間",
   "開發者工具",
-  "科學・數學・生醫・氣候"
+  "科學・數學・生醫・氣候",
+  "多媒體"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -52,27 +52,10 @@
   "https://github.com/hridaya423/kelvin",
   "https://github.com/marselnenaj/tachyon",
   "https://github.com/obsidianmd/pele",
-  "https://github.com/cihataykas/talktofit-3d-exercises"
+  "https://github.com/cihataykas/talktofit-3d-exercises",
+  "https://github.com/kobimusic/dettato"
  ],
  "pool": [
-  {
-   "name": "OpenOSC",
-   "url": "https://github.com/bve/OpenOSC",
-   "domain": "硬體・IoT・嵌入式・機器人",
-   "why": "手持示波器的開源韌體（GPL-3.0，1.1k ★，2026-11 誕生）"
-  },
-  {
-   "name": "esp-labs-web",
-   "url": "https://github.com/agharsallah/esp-labs-web",
-   "domain": "硬體・IoT・嵌入式・機器人",
-   "why": "ESP32-S3 互動教學：腳位圖與模擬器（MIT，1.2k ★，2026-10 誕生）"
-  },
-  {
-   "name": "sculta",
-   "url": "https://github.com/wrong-nebula/sculta",
-   "domain": "好玩・怪奇・創意程式・藝術",
-   "why": "1.2 MB 純 Rust 3D 建模引擎給 AI 用，12/2 建立已 1.5 萬星"
-  },
   {
    "name": "openset-llm",
    "url": "https://github.com/opensetlabs/openset-llm",
@@ -294,11 +277,29 @@
    "url": "https://github.com/azakhary/humanoit",
    "domain": "多媒體",
    "why": "瀏覽器裡捏臉、梳頭髮、做衣服的 3D 角色編輯器（程式 MIT，9k★，2026-12-15 建立）；角色素材授權另計"
+  },
+  {
+   "name": "ArchLang",
+   "url": "https://github.com/ChanMeng666/archlang",
+   "domain": "生產力・知識管理・桌面 App",
+   "why": "打字畫平面圖（MIT，HN 274 分）；等下一個大版本再當主角"
+  },
+  {
+   "name": "supergif",
+   "url": "https://github.com/jordanful/supergif",
+   "domain": "多媒體",
+   "why": "12/18 建立的 Rust GIF 壓縮器（MIT），自稱比 gifski 小 26%"
+  },
+  {
+   "name": "copista",
+   "url": "https://huggingface.co/kobimusic/copista-28m",
+   "domain": "AI 模型與推論",
+   "why": "同一位作者的樂譜辨識模型（Apache-2.0，10 月發布），可跟本集接成「拍譜→落下的琴鍵」"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-31T08:00:55+08:00",
- "nextHint": "第 029 集：新年第一集，從自架服務或隱私工具裡挑一個最近剛誕生的",
+ "lastRunAt": "2027-01-01T06:06:11+08:00",
+ "nextHint": "第 030 集：熱門話題日，從新年第一週冒出來的新專案裡挑一個",
  "feedback": {},
  "starNotes": []
 }

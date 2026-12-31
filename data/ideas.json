@@ -908,5 +908,35 @@
   "effort": "長期",
   "value": "診所訂閱；動作要先由專業人員審過",
   "starred": false
+ },
+ {
+  "id": "ep-029-1",
+  "episode": "ep-029",
+  "no": 29,
+  "title": "老師的示範帶",
+  "pitch": "鋼琴老師錄一次示範，學生打開連結就能放慢、分手跟著練，不用抄譜也不用買軟體。",
+  "effort": "一個月",
+  "value": "賣給音樂教室，按老師人數收月費",
+  "starred": false
+ },
+ {
+  "id": "ep-029-2",
+  "episode": "ep-029",
+  "no": 29,
+  "title": "離線聽寫的 Mac 小工具",
+  "pitch": "把錄音拖到選單列圖示，等一下就拿到 MIDI，再拖進編曲軟體，錄音不離開電腦。",
+  "effort": "一個月",
+  "value": "一次買斷；Klangio、Songscription 都按月收費",
+  "starred": false
+ },
+ {
+  "id": "ep-029-3",
+  "episode": "ep-029",
+  "no": 29,
+  "title": "練琴對照表",
+  "pitch": "錄下自己彈的，跟示範錄音的音符疊在一起，標出漏掉和彈錯的地方。",
+  "effort": "長期",
+  "value": "練琴 app 的進階功能，訂閱制",
+  "starred": false
  }
 ]

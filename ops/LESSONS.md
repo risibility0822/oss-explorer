@@ -92,3 +92,6 @@
 - 2026-12-31：把大型動作資料放進網頁：矩陣改存四元數＋位置（int16、對時間取差值、高低位元組分開）再 gzip，162 MB 變 16 MB、誤差不到 1 公釐；瀏覽器用 DecompressionStream 還原成原格式，原播放器一行都不用改，只覆寫它的 Library 方法。每集 20 MB 上限要先算，放不下就先砍身體／變體，不要砍動作數。
 - 2026-12-31：文字比對型原型要測：限定詞寫在數字後面（引體向上 3x8 反手）、方向詞（low to high 不等於 high to low，不能只比字詞集合）、每腳／每側、重量在前（60kg x 8 x 3）、標題行帶數字；並要求資料庫全部名稱都能配回自己，沒用到的字一律標請確認。翻譯姿勢錯誤時先看原始碼的方向（arch 是塌腰，不是拱背）。
 - 2026-12-31：卡片裡用 figure 會吃掉全頁圖號（圖 1 變圖 24），Demo 內的圖改用 div；自訂 class 不要叫 .bars（系列骨架已用）。workoutlabs.com、pmc.ncbi.nlm.nih.gov 連不到。
+- 2027-01-01：寫「沒有工具做得到」之前，先把引用的來源點到產品本身看完：第 029 集引用的 HN 留言介紹的 MIDI.PLAY 就是免費的直接競品，審查才抓到。量化權重的誤差要用真的資料量，不要用隨機雜訊（0.0013 對 0.024，差很多）。
+- 2027-01-01：把 PyTorch 模型搬進瀏覽器：ONNX 權重存 int8＋DequantizeLinear，62 MB 變 17 MB；onnxruntime-web 單執行緒，改用多個 Worker 分窗同時算（GitHub Pages 開不了多執行緒）。沙盒 5 GB 裝不下兩份模型同時跑（exit 137），要先算完一份放掉再算另一份。uv 在掛載資料夾要設 UV_CACHE_DIR=/tmp/uvcache、UV_LINK_MODE=copy。
+- 2027-01-01：手機上幾乎滿版的 canvas 不要攔上下滑（touch-action:pan-y），不然讀者捲不出去；用 CDP 的 Input.dispatchTouchEvent 模擬滑動才測得到。預設範例要挑手機上也看得清楚的那個。

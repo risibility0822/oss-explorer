@@ -1,0 +1,20 @@
+[2027-01-01 05:05] exit 0（3 秒，oss-explorer-box:1，網路開）$ bash lab/setup.sh
+[2027-01-01 05:07] exit 1（108 秒，oss-explorer-box:1，網路開）$ bash lab/install.sh
+[2027-01-01 05:07] exit 0（0 秒，oss-explorer-box:1，網路開）$ grep -q nameserver /etc/resolv.conf || echo nameserver 1.1.1.1 > /etc/resolv.conf; venv/bin/python lab/export_onnx.py 2>&1 | grep -v Warning | tail -40
+[2027-01-01 05:09] exit 0（96 秒，oss-explorer-box:1，網路開）$ bash lab/install.sh && venv/bin/python lab/export_onnx.py 2>&1 | grep -v Warning | tail -40
+[2027-01-01 05:13] exit 1（8 秒，oss-explorer-box:1，網路開）$ grep -q nameserver /etc/resolv.conf || echo nameserver 1.1.1.1 > /etc/resolv.conf; venv/bin/python lab/mix8.py; venv/bin/python lab/clips.py
+[2027-01-01 05:14] exit 0（18 秒，oss-explorer-box:1，網路開）$ venv/bin/python lab/prof.py
+[2027-01-01 05:14] exit 0（1 秒，oss-explorer-box:1，網路開）$ grep -q nameserver /etc/resolv.conf || echo nameserver 1.1.1.1 > /etc/resolv.conf; venv/bin/python lab/clips.py 2>&1 | tail -8
+[2027-01-01 05:15] exit 0（38 秒，oss-explorer-box:1，網路開）$ bash lab/eval_setup.sh; find clips/raw -size 0 -delete; venv/bin/python lab/clips.py 2>&1 | tail -6
+[2027-01-01 05:17] exit 0（59 秒，oss-explorer-box:1，網路開）$ bash lab/eval_setup2.sh; venv/bin/python lab/clips.py 2>&1 | tail -8; venv/bin/python lab/evaluate.py render 2>&1 | tail -12; ls ev clips
+[2027-01-01 05:17] exit 0（4 秒，oss-explorer-box:1，網路開）$ venv/bin/python lab/evaluate.py basic 2>&1 | tail -14
+[2027-01-01 05:32] exit 0（898 秒，oss-explorer-box:1，網路開）$ venv/bin/python lab/evaluate.py full ev/K545-1.clean.wav,ev/entertainer.clean.wav,ev/fur_Elise_WoO59.clean.wav,ev/gymnopedie_1.clean.wav,ev/K545-1.room.wav,ev/entertainer.room.wav,clips/satie-piano.wav,clips/entertainer.wav 2>&1 | tail -12
+[2027-01-01 05:32] exit 0（898 秒，oss-explorer-box:1，網路開）$ venv/bin/python lab/evaluate.py full ev/schumann-op68-01-melodie.clean.wav,ev/wtk1-prelude1.clean.wav,ev/fur_Elise_WoO59.room.wav,ev/gymnopedie_1.room.wav,ev/schumann-op68-01-melodie.room.wav,ev/wtk1-prelude1.room.wav,clips/nocturne.wav,clips/satie-guitar.wav 2>&1 | tail -12
+[2027-01-01 05:37] exit 0（167 秒，oss-explorer-box:1，網路開）$ venv/bin/python lab/how.py 2>&1 | tail -2; venv/bin/python lab/cli.py
+[2027-01-01 05:42] exit 0（1 秒，oss-explorer-box:1，網路開）$ venv/bin/python lab/evaluate.py score 2>&1 | tail -60; mkdir -p out/full out/truth out/basic out/browser; cp ev/*.full.json out/full/; cp ev/*.truth.json out/truth/; cp ev/*.basic.json out/basic/; cp ev/*.browser.json out/browser/
+[2027-01-01 05:43] exit 0（6 秒，oss-explorer-box:1，網路開）$ venv/bin/python lab/score_real.py 2>&1 | tail -8
+[2027-01-01 05:43] exit 0（2 秒，oss-explorer-box:1，網路開）$ venv/bin/python lab/score_real.py 2>&1 | tail -8; venv/bin/python lab/evaluate.py score 2>&1 | tail -2; cp ev/wtk*.browser.json out/browser/
+[2027-01-01 05:51] exit 0（22 秒，oss-explorer-box:1，網路開）$ node rev/th.js; venv/bin/python rev/real.py 2>&1 | grep -v -i warn | tail -20; venv/bin/python rev/q.py 2>&1 | tail -4
+[2027-01-01 05:55] exit 0（21 秒，oss-explorer-box:1，網路開）$ (venv/bin/python lab/drift.py 2>&1 | tail -4) & venv/bin/python lab/score_real.py 2>&1 | grep reverse; wait
+[2027-01-01 05:56] exit 0（19 秒，oss-explorer-box:1，網路開）$ venv/bin/python lab/drift.py > /tmp/d.txt 2>&1; echo rc=$?; tail -5 /tmp/d.txt
+[2027-01-01 05:57] exit 0（56 秒，oss-explorer-box:1，網路開）$ venv/bin/python lab/drift.py > /tmp/d.txt 2>&1; echo rc=$?; tail -3 /tmp/d.txt

@@ -1,0 +1,8 @@
+範例錄音都來自維基共享資源，剪成 24 秒、轉成單聲道 MP3；*.maps.bin 是用本集程式從錄音算出來的結果。
+
+entertainer.*   The Entertainer（Scott Joplin），Gnissah 演奏，CC BY-SA 3.0，剪過的檔案同樣是 CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Scott_Joplin_-_The_Entertainer_(1902).ogg
+satie-guitar.*  Gymnopedie No. 1（Erik Satie），Michael Laucke 演奏，CC BY-SA 4.0，剪過的檔案同樣是 CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_No_1_performed_by_Michael_Laucke.flac
+satie-piano.*   Gymnopedie No. 1（Erik Satie），Robin Alciatore 演奏，來自 Musopen，公有領域
+  https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg

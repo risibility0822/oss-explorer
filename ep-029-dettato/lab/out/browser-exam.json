@@ -1,0 +1,98 @@
+[
+ {
+  "file": "K545-1.clean.wav",
+  "audio": 16,
+  "seconds": 47.7,
+  "workers": 4,
+  "notes": 122,
+  "cents": 0
+ },
+ {
+  "file": "K545-1.room.wav",
+  "audio": 16,
+  "seconds": 45.9,
+  "workers": 4,
+  "notes": 122,
+  "cents": 0
+ },
+ {
+  "file": "entertainer.clean.wav",
+  "audio": 16,
+  "seconds": 47.0,
+  "workers": 4,
+  "notes": 133,
+  "cents": 0
+ },
+ {
+  "file": "entertainer.room.wav",
+  "audio": 16,
+  "seconds": 42.7,
+  "workers": 4,
+  "notes": 133,
+  "cents": 0
+ },
+ {
+  "file": "fur_Elise_WoO59.clean.wav",
+  "audio": 16,
+  "seconds": 40.9,
+  "workers": 4,
+  "notes": 80,
+  "cents": 0
+ },
+ {
+  "file": "fur_Elise_WoO59.room.wav",
+  "audio": 16,
+  "seconds": 39.5,
+  "workers": 4,
+  "notes": 79,
+  "cents": 0
+ },
+ {
+  "file": "gymnopedie_1.clean.wav",
+  "audio": 16,
+  "seconds": 39.4,
+  "workers": 4,
+  "notes": 22,
+  "cents": 0
+ },
+ {
+  "file": "gymnopedie_1.room.wav",
+  "audio": 16,
+  "seconds": 39.0,
+  "workers": 4,
+  "notes": 22,
+  "cents": 0
+ },
+ {
+  "file": "schumann-op68-01-melodie.clean.wav",
+  "audio": 16,
+  "seconds": 39.1,
+  "workers": 4,
+  "notes": 48,
+  "cents": 0
+ },
+ {
+  "file": "schumann-op68-01-melodie.room.wav",
+  "audio": 16,
+  "seconds": 40.0,
+  "workers": 4,
+  "notes": 48,
+  "cents": 0
+ },
+ {
+  "file": "wtk1-prelude1.clean.wav",
+  "audio": 16,
+  "seconds": 40.5,
+  "workers": 4,
+  "notes": 67,
+  "cents": 0
+ },
+ {
+  "file": "wtk1-prelude1.room.wav",
+  "audio": 16,
+  "seconds": 41.1,
+  "workers": 4,
+  "notes": 59,
+  "cents": 0
+ }
+]

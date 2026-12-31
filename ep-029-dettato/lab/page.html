@@ -1,0 +1,96 @@
+@@DEMO@@
+<section class="wrap" data-section="why" id="why">
+  <h2>錄音不用傳出去，<wbr>也能變成琴鍵</h2>
+  <p>喜歡的曲子找得到錄音，卻不一定找得到教學。<a href="https://synthesiagame.com/">Synthesia</a> 這類練琴軟體能放慢、能分手，但要先有 <dfn>MIDI</dfn><span class="gloss">（只記「哪個鍵、什麼時候按下、什麼時候放開」的檔案，沒有聲音）</span>。<a href="https://midi.falsaclub.com/">MIDI.PLAY</a> 可以免費把 MP3 變成落下的音符，功能比這個原型多，但錄音要<a href="https://midi.falsaclub.com/privacy">傳到伺服器</a>。</p>
+  <p>主角 <b>Dettato</b> 是 11 月公開的小型 AI，分四步：聽出每個音、檢查一遍、猜樂器、聽鼓。原型把第一步搬進瀏覽器，再接上會落下的琴鍵，錄音就不用離開你的電腦。</p>
+</section>
+
+<section class="wrap" data-section="how" id="how">
+  <h2>它不猜旋律，<wbr>只看 88 個鍵各自亮不亮</h2>
+  <figure class="sp-how">@@HOW@@
+    <figcaption>聲音裡到處是條紋，真的按下的只有 @@HOWN@@ 個音。這是慢鋼琴範例的前 5 秒：由左到右是時間，由下到上是音高，顏色愈深愈大聲。</figcaption></figure>
+  <p>彈一個音，聲音裡會同時出現好幾個更高的音，叫<dfn>泛音</dfn><span class="gloss">（琴弦除了整條在振動，也分成兩段、三段在振動）</span>。「聲音」那張圖上半部的條紋大多是影子，難就難在分出哪條是真的有人按。Dettato 對每個鍵問同一個問題：「這個鍵，現在剛被按下嗎？」每 0.02 秒問一次。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>@@FH2@@</h2>
+  <div class="finding"><figure>@@BARS@@
+    <figcaption>拿樂譜當標準答案，數漏掉的加上多寫的音；按下的時間差 0.15 秒以內算對。Basic Pitch 用預設設定，它小很多，也快很多。只測了兩段 24 秒的錄音，不代表每首都這麼準。</figcaption></figure>
+  <div><h3>@@F1H@@</h3><p>@@F1P@@</p></div></div>
+  <div class="finding"><figure>@@SPLIT@@
+    <figcaption>用完整的 Dettato 2.0.1 聽 15 段純鋼琴：12 段是電腦合成的鋼琴聲，3 段是真的錄音。每一格是一段。抱怨的人用的是 11 月 20 日的網站版，我們沒有對方的錄音，不能說問題已經修好。</figcaption></figure>
+  <div><h3>「鋼琴被聽成吉他」<wbr>這次沒重現，<wbr>倒是多了 8 下鼓</h3><p>有人<a href="https://news.ycombinator.com/item?id=50579487">抱怨</a>純鋼琴會被拆成鋼琴、吉他和鼓。我們的 15 段全都只有鋼琴，但〈The Entertainer〉多出 8 下不存在的鼓。只練一種樂器時，跳過「猜樂器」和「聽鼓」更省事，原型就是這樣做的。</p></div></div>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意：<span class="ib">它聽得準，<wbr>但不快</span></h2>
+  <ul class="gaps">
+    <li><b>要等。</b>24 秒的錄音，在 M2 筆電的瀏覽器裡要算 @@TMIN@@ 到 @@TMAX@@ 秒。手機會更久，我們沒有拿真的手機測。</li>
+    <li><b>一種樂器最準。</b>整個樂團也會寫出音，但全部疊在同一架鋼琴上，很難彈。人聲沒有測。</li>
+    <li><b>左右手是用音高切的。</b>兩手交叉時會分錯。</li>
+    <li><b>MIDI 沒有對齊拍子。</b>它照錄音的快慢記，直接轉成樂譜會很亂。</li>
+    <li><b>曲子的版權另外算。</b>聽寫自己練沒問題，要公開或販售改編，先確認那首曲子的授權。</li>
+  </ul>
+  <p><b>離產品還差什麼：</b>先把等待縮短，再補上分樂器、分左右手、對齊拍子。</p>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>怎麼搬進瀏覽器、怎麼考試、每首幾分</span></summary><div class="body">
+    <p>2027-01-01 執行，Dettato 2.0.1（commit 097b0bd）。第三方程式都在 Colima 容器裡跑（4 核、5 GB、無 GPU）；瀏覽器的部分用這台 M2 上的 Chromium。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-029-dettato/lab">lab/ 資料夾</a>。</p>
+    <ul>
+      <li>模型：只搬第一步（1,530 萬個參數）。權重存成 8 位元，從 62 MB 變 17 MB；拿三段範例錄音比，每一格的機率最多差 @@DRIFT@@，挑出來的音一個不差。</li>
+      <li>前後處理用 JavaScript 重寫。三個範例抓到的音跟原專案第一步一個不差（283、51、59 個），起音最多差 0.003 秒。原專案每 2 秒聽一次、每次 8 秒，原型改成每 4 秒一次，計算量減半。</li>
+      <li>速度：開 @@TW@@ 個背景程式同時算。@@TIMES@@。無畫面的 Chromium，各跑一次。</li>
+      <li>畫面上的「有音不對就點掉」原本是一條靈敏度滑桿，測了發現門檻從 0.1 調到 0.7，@@TH@@：鋼琴幾乎沒差，吉他少一成多，刪掉的也不一定是錯的，才換掉。</li>
+      <li>範例是事先用同一套程式在 Chromium 算好的，打開就能看；你自己的錄音才會現場算。</li>
+    </ul>
+    <h3>兩段真的錄音怎麼對答案</h3>
+    <p>錄音來自維基共享資源，樂譜來自 Mutopia。人彈的快慢不固定，所以先把樂譜對齊到錄音的時間，再逐音比對。主線用 Dettato 的結果來對齊，這對它有利；反過來用 Basic Pitch 的結果對齊，Basic Pitch 錯 @@RVB@@ 個，原型錯 @@RVP@@ 個，差距還是很大。彈的版本跟樂譜有出入時，也會算成錯。</p>
+    <h3>另一份考卷：合成的鋼琴</h3>
+    <p>六首公有領域曲子各取開頭約 15 秒，用電腦音源合成（共 @@NT@@ 個音）。「房間」是加上回音、雜訊並切掉低音，模擬手機在房間裡錄。起音差 0.05 秒以內才算對。這份考卷太簡單：Dettato 就是用合成樂器的聲音訓練的，音源可能很像，所以幾乎滿分。主線因此改放真的錄音。</p>
+    <div class="scroll">@@TABLE@@</div>
+    <p class="demo-small">分數是 F1：同時扣漏掉的音和多寫的音，100 分＝全對。</p></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>在自己的電腦跑完整四步（實測過）</span></summary><div class="body">
+    <p>需要 Python 3.10 以上。第一次會下載模型。</p>
+    <div class="codehead"><span>終端機</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">pip install dettato
+dettato song.wav -o out/</pre>
+    <p>實際輸出（24 秒的吉他範例，容器裡 @@CLIS@@ 秒，含載入模型；當時還有別的測試在跑，單獨跑會快一些）：</p><pre>@@CLIOUT@@</pre>
+    <p>有 NVIDIA 顯示卡或 Apple 晶片會自動用上。作者說 4 分鐘的歌在 RTX 5060 上約 15 秒，這個我們沒有測。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>可以商用，但猜樂器、聽鼓要先看訓練資料</span></summary><div class="body">
+    <p><b>授權</b>：程式和四個模型都是 Apache-2.0（讀過 LICENSE 原文），可以放進收費產品。但作者在 README 寫明，<b>分樂器和鼓這兩個模型，有些訓練資料帶有「非商業」條款</b>。原型只用第一步，模型卡說它用合成樂器和 CC 授權的錄音訓練，沒有用有版權的錄音。這是作者的說法，沒有第三方查證；要拿去賣，請先問懂授權的人。</p>
+    <p><b>成熟度</b>：公開 46 天、16 個 commit（程式改動紀錄），主要是一個人在做。作者自己的測驗贏過 13 億參數的 MuScriptor（59.2 比 45.1）；那是他自己跑的分數，我們沒有重跑。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>費用</th><th>適合</th><th>限制</th></tr></thead><tbody>
+      <tr><td data-l="做法">本集原型</td><td data-l="費用">免費</td><td data-l="適合">練一小段，錄音不想上傳</td><td data-l="限制">要等，一次最長 60 秒</td></tr>
+      <tr><td data-l="做法"><a href="https://midi.falsaclub.com/">MIDI.PLAY</a></td><td data-l="費用">免費</td><td data-l="適合">整首歌、選樂器（要靠它的伺服器）、會等你按對、會打分數</td><td data-l="限制">錄音要上傳；準確度沒有測</td></tr>
+      <tr><td data-l="做法"><a href="https://basicpitch.spotify.com/about">Basic Pitch</a></td><td data-l="費用">免費</td><td data-l="適合">很快拿到 MIDI</td><td data-l="限制">這次考試多寫了不少音</td></tr>
+      <tr><td data-l="做法"><a href="https://klang.io/pricing/">Klangio</a></td><td data-l="費用">每月 19.99 美元，單首 4.99 美元（查的時候有冬季 7 折）</td><td data-l="適合">要五線譜</td><td data-l="限制">要上傳錄音；準確度沒有測</td></tr>
+      <tr><td data-l="做法"><a href="https://www.songscription.ai/pricing">Songscription</a></td><td data-l="費用">免費版每首前 30 秒</td><td data-l="適合">要五線譜、吉他譜</td><td data-l="限制">下載要付費；準確度沒有測</td></tr>
+      <tr><td data-l="做法"><a href="https://synthesiagame.com/">Synthesia</a></td><td data-l="費用">39 美元（查的時候特價 29）</td><td data-l="適合">長期練琴，會等你按對</td><td data-l="限制">要先有 MIDI</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>點子與跨集組合</b><span>調查紀錄、沒選的構想</span></summary><div class="body">
+    <p>原型怎麼決定的：看了 @@NEV@@ 個來源，整理出四個需求、三個構想，完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。沒選的是「一軌就好」（單一樂器變乾淨的 MIDI）和「哼歌變伴奏」。</p>
+    <ul>
+      <li>點子「老師的示範帶」：老師錄一次，學生打開連結就能放慢、分手跟著練。工作量：一個月。</li>
+      <li>點子「離線聽寫的 Mac 小工具」：把錄音拖到選單列圖示，拿到 MIDI，錄音不離開電腦。工作量：一個月。</li>
+      <li>點子「練琴對照表」：錄下自己彈的，跟示範疊在一起，標出漏掉和彈錯的音。工作量：長期。</li>
+      <li>跨集組合：<a href="../ep-021-sfx-kit/">第 021 集 SFX Kit</a> 替影片配音效，兩個接起來，可以做「看著琴鍵學一首歌」的短片。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/kobimusic/dettato">kobimusic/dettato</a>：README、LICENSE、NOTICE、原始碼（2027-01-01 讀，commit 097b0bd）</li>
+    <li><a href="https://api.github.com/repos/kobimusic/dettato">GitHub API</a>：636 顆星、2026-11-16 建立（2027-01-01 查）</li>
+    <li>模型卡：<a href="https://huggingface.co/kobimusic/dettato">dettato</a>、<a href="https://huggingface.co/kobimusic/dettato-grouper">dettato-grouper</a>（2027-01-01 讀）；作者的<a href="https://kobi.music/research/dettato">介紹文</a>（2026-11-16）</li>
+    <li>Hacker News <a href="https://news.ycombinator.com/item?id=50526023">討論串</a>：312 分（2027-01-01 查），引用的留言在 <a href="https://news.ycombinator.com/item?id=50579487">2026-11-20</a>；MIDI.PLAY 作者的<a href="https://news.ycombinator.com/item?id=50064618">介紹</a>（2026-10-12）</li>
+    <li><a href="https://midi.falsaclub.com/">MIDI.PLAY</a> 首頁與<a href="https://midi.falsaclub.com/privacy">隱私說明</a>（2027-01-01 讀，隱私說明 2026-10-29 更新）</li>
+    <li>issue：<a href="https://github.com/kobimusic/dettato/issues/6">#6</a>（2026-11-25）、<a href="https://github.com/kobimusic/dettato/issues/9">#9</a>（2026-12-27）、<a href="https://github.com/spotify/basic-pitch/issues/169">basic-pitch #169</a>（2025-06-11）</li>
+    <li>價目頁：<a href="https://klang.io/pricing/">Klangio</a>、<a href="https://www.songscription.ai/pricing">Songscription</a>、<a href="https://synthesiagame.com/">Synthesia</a>、<a href="https://basicpitch.spotify.com/about">Basic Pitch</a>（2027-01-01 讀）</li>
+    <li>範例錄音（都剪成 24 秒、轉單聲道）：<a href="https://commons.wikimedia.org/wiki/File:Scott_Joplin_-_The_Entertainer_(1902).ogg">The Entertainer</a>，Gnissah 錄製，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>（剪過的檔案也用同一個授權）；<a href="https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg">薩提，鋼琴</a>，Robin Alciatore，來自 Musopen，公有領域；<a href="https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_No_1_performed_by_Michael_Laucke.flac">薩提，吉他</a>，Michael Laucke，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>（剪過的檔案也用同一個授權）</li>
+    <li>考題樂譜：<a href="https://www.mutopiaproject.org/">Mutopia Project</a> 的 MIDI（2027-01-01 下載）；合成用 pretty_midi 內附的 TimGM6mb 音源，合成的考題錄音沒有放上網站</li>
+    <li>瀏覽器裡的運算引擎：<a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a> 1.31.1（MIT）</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 第 124 組（2027-01-01）</li>
+  </ol></div></details>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a></p>
+  <p><a href="../">回到開源探索誌首頁</a></p>
+  <p class="folio"><span><i>029</i>開源探索誌｜Dettato</span><span>每集打開一個黑盒子</span></p>
+</section>

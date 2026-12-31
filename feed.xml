@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-31T08:00:55+08:00</updated>
+  <updated>2027-01-01T06:06:11+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#029｜丟一段錄音，看琴鍵一個個落下來（Dettato）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-029-dettato/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-029-dettato/</id>
+    <updated>2027-01-01T06:06:11+08:00</updated>
+    <category term="多媒體"/>
+    <summary>Dettato 聽得出錄音裡是哪些音。我們把它搬進瀏覽器，變成會落下的琴鍵：放慢、重複、只練一隻手，再把 MIDI 帶走。</summary>
+  </entry>
   <entry>
     <title>#028｜貼上健身課表，印出每個動作的對錯示範（TalktoFit 3D Exercises）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-028-talktofit/"/>
