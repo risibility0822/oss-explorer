@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開源探索誌 #028｜貼上健身課表，印出每個動作的對錯示範（TalktoFit 3D Exercises）</title>
+<meta name="description" content="課表一行一個動作貼上來，684 個 3D 動作在瀏覽器裡擺姿勢拍照，排成一張能印、能存手機的小抄，連常見錯誤都畫給你看。">
+<meta property="og:title" content="開源探索誌 #028｜貼上健身課表，印出每個動作的對錯示範（TalktoFit 3D Exercises）">
+<meta property="og:description" content="課表一行一個動作貼上來，684 個 3D 動作在瀏覽器裡擺姿勢拍照，排成一張能印、能存手機的小抄，連常見錯誤都畫給你看。">
+<meta property="og:image" content="https://risibility0822.github.io/oss-explorer/ep-028-talktofit/og.jpg">
+<meta property="og:url" content="https://risibility0822.github.io/oss-explorer/ep-028-talktofit/">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/atom+xml" title="開源探索誌" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700;800&family=Archivo:wght@900&family=Bodoni+Moda:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/series.css">
+<style>
+/* palette:start — 由 oss.py palette 產生，不要手改 */
+/* SlideHelper 配色第 106 組：色1 #3b3b3b、色2 #e84d5b、色3 #2bacb5、色4 #b4ccb9、色5 #f5ecd9。重點色＝第 3 色、舞台＝第 4 色；文字與重點色只調明度過對比，底色用同色相的淡色。資料 https://slidehelper.com（主人精選 24 組） */
+:root{
+  --accent:light-dark(#007f87,#2bacb5);
+  --accent-ink:light-dark(#00727a,#2bacb5);
+  --accent-soft:light-dark(#d1f3f5,#073235);
+  --stage:light-dark(#e7f0e9,#232c25);
+  --pal-1:light-dark(#3b3b3b,#737272);
+  --pal-1-ink:light-dark(#3b3b3b,#959594);
+  --pal-1-soft:light-dark(#ebebeb,#2b2b2b);
+  --pal-1-mark:light-dark(#e4e4e4,#3b3b3b);
+  --pal-2:light-dark(#e84d5b,#e84d5b);
+  --pal-2-ink:light-dark(#c72c41,#fc5f6b);
+  --pal-2-soft:light-dark(#ffe4e3,#3f2222);
+  --pal-2-mark:light-dark(#ffdada,#763639);
+  --pal-3:light-dark(#0098a1,#2bacb5);
+  --pal-3-ink:light-dark(#00757d,#2bacb5);
+  --pal-3-soft:light-dark(#d1f3f5,#073235);
+  --pal-3-mark:light-dark(#a3f5fb,#00585e);
+  --pal-4:light-dark(#788e7d,#b4ccb9);
+  --pal-4-ink:light-dark(#5a6f5f,#b4ccb9);
+  --pal-4-soft:light-dark(#e5eee7,#252e27);
+  --pal-4-mark:light-dark(#d8eadc,#3e5343);
+  --pal-5:light-dark(#918877,#f5ecd9);
+  --pal-5-ink:light-dark(#716959,#f5ecd9);
+  --pal-5-soft:light-dark(#eeebe4,#2e2b25);
+  --pal-5-mark:light-dark(#f3ecde,#544c3c);
+}
+/* palette:end */
+/* ===== 本集設計 =====
+   SUBJECT: 健身房牆上那張動作海報，縮成口袋裡的一張 A4：白紙、黑框格子、做完一組打一個勾。
+   COLOR:   SlideHelper 第 106 組：青綠塗用力的肌肉、主按鈕和圖表裡要看的那一條，紅只給錯誤示範，炭灰是槓片與橡膠地墊，淡綠是海報的底。
+   TYPE:    系列字型不變；紙上的組數次數放大，喘的時候也看得清楚。
+   LAYOUT:  product（草稿 A 改）：課表在左、印出來的那張紙在右。唯一大膽的地方：那張真的能印的白紙。
+   CHECKED: 沒有奶油底＋赤陶、沒有近黑底＋螢光、沒有側邊色條與漸層、沒有全大寫小標與「·」串字、沒有箭頭連結、沒有進場動畫；對錯同時用符號、框線和字。 */
+#demo [hidden]{display:none!important}
+#mc-tint{color-scheme:light;color:var(--accent)}
+#demo{padding-top:20px;padding-bottom:8px}
+.demo-box{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding-top:18px;padding-bottom:18px;padding-left:22px;padding-right:22px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:12px 24px;align-items:start}
+.mc-top,.demo-todo{grid-column:1/-1}
+.mc-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}
+#demo .demo-name{font-family:var(--head);font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.3;margin:0}
+.demo-pitch{margin:0;font-size:16px;max-width:none}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-top:8px;padding-bottom:8px;padding-left:13px;padding-right:13px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.demo-btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.demo-btn.go{background:var(--accent-ink);color:var(--bg);border-color:var(--accent-ink)}
+.demo-btn:disabled{background:var(--bg);color:var(--mute);border-color:var(--line);cursor:not-allowed}
+.demo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#demo :focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+.demo-small{font-size:14px;color:var(--mute);margin:0;max-width:none;line-height:1.5}
+.demo-fld{display:block;font-size:14px;font-weight:700;margin-bottom:-5px}
+.mc-src{display:grid;gap:9px}
+.mc-src .go{flex:1}.mc-src>*{min-width:0}
+.mc-eg{display:flex;flex-wrap:wrap;gap:4px 8px}.mc-eg span{flex-basis:100%}.mc-eg .demo-btn{padding-left:9px;padding-right:9px;font-size:14px}
+#demo #mc-in,#demo #mc-title,#demo #mc-q{display:block;width:100%;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.7;padding-top:9px;padding-bottom:9px;padding-left:12px;padding-right:12px}
+#mc-in{height:250px;resize:vertical}#mc-title,#mc-q{min-height:44px}
+#mc-in::placeholder,#mc-title::placeholder,#mc-q::placeholder{color:var(--mute);opacity:1}
+.mc-out{display:grid;gap:10px;min-width:0;scroll-margin-top:10px}
+.mc-take{display:grid;gap:8px}
+#mc-say{font-size:17px;font-weight:700;line-height:1.45;margin:0;max-width:none;min-height:25px}#mc-say[data-k=bad]{color:var(--risk)}
+#mc-bar{width:100%;height:8px;accent-color:var(--accent)}
+#mc-empty{max-width:none;margin:0;background:var(--bg);border:1px dashed var(--mute);text-align:center;padding-top:60px;padding-bottom:60px;padding-left:12px;padding-right:12px;color:var(--mute)}
+/* 紙：不管深色淺色都是白的 */
+.mc-paper{color-scheme:light;background:#fff;color:var(--ink);height:600px;overflow:auto;border:1px solid var(--mute);padding-top:14px;padding-bottom:14px;padding-left:18px;padding-right:18px}
+.mc-paper p{margin:0;max-width:none}
+#demo .mc-ptitle{font-family:var(--head);font-size:22px;font-weight:800;line-height:1.4}
+.mc-head{font-size:17px;margin:14px 0 0;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.mc-card{display:grid;grid-template-columns:168px minmax(0,1fr);gap:8px 14px;padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mc-card:last-child{border-bottom:0}
+.mc-name{font-size:17px;font-weight:700;line-height:1.35}.mc-en{font-size:13px;line-height:1.4;color:var(--mute)}
+.mc-paper .mc-dose{font-size:23px;font-weight:700;line-height:1.35;margin-top:4px}
+.mc-paper .mc-sets{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.mc-sets span{width:26px;height:26px;border:1.5px solid var(--ink);border-radius:4px;display:grid;place-items:center;font-size:13px}
+.mc-paper .mc-mus{font-size:14px;color:var(--mute);margin-top:6px}
+.mc-pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mc-pic{margin:0;min-width:0}.mc-img{aspect-ratio:300/340;border:1px solid var(--line);background:var(--stage)}.mc-img img{display:block;width:100%;height:100%}
+.mc-paper .mc-cap{font-size:13px;line-height:1.35;text-align:center;margin-top:4px;color:var(--ink)}
+.mc-pic.bad .mc-img{border:2px solid var(--risk)}.mc-paper .bad .mc-cap{color:var(--risk);font-weight:700}.mc-pic.good .mc-img{border:2px solid var(--ok)}.mc-paper .good .mc-cap{color:var(--ok);font-weight:700}
+.mc-pic small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.mc-tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mc-paper .mc-ask{flex-basis:100%;font-size:14px;font-weight:700;color:var(--warn)}
+#demo .mc-tools select{min-height:44px;max-width:100%;border:1px solid var(--mute);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-size:14px;padding-left:8px;padding-right:8px}
+.mc-tools .demo-btn{background:#fff;color:var(--ink);border-color:var(--ink);font-size:14px}
+.mc-card.none{grid-template-columns:minmax(0,1fr)}.mc-card.none .mc-tools{margin-top:8px}
+#demo dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding-top:16px;padding-bottom:16px;padding-left:18px;padding-right:18px;overflow:auto}
+#demo dialog[open]{display:grid;gap:10px}#demo dialog::backdrop{background:rgb(0 0 0/.5)}
+.mc-dhead{display:flex;justify-content:space-between;align-items:center;gap:12px}#demo .mc-dhead p,#demo .mc-dhead label{margin:0;font-family:var(--head);font-size:21px;font-weight:800}
+#mc-live{width:100%;height:min(400px,46dvh);display:block;background:#fff;border:1px solid var(--line);cursor:grab;touch-action:none}#mc-live:active{cursor:grabbing}
+#mc-hits{list-style:none;margin:0;padding:0;height:min(380px,50dvh);overflow:auto;border:1px solid var(--line)}#mc-hits li{border-bottom:1px solid var(--line)}
+#demo #mc-hits button{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;width:100%;min-height:44px;text-align:left;background:none;border:0;color:inherit;font-family:inherit;font-size:16px;cursor:pointer;padding-top:8px;padding-bottom:8px;padding-left:12px;padding-right:12px}#mc-hits span{font-size:13px;color:var(--mute)}
+#mc-more{display:none}
+.demo-todo{margin:0;font-size:14px;color:var(--mute);max-width:none}
+@media(max-width:860px){.dek{margin-bottom:14px}#demo{padding-top:4px}.demo-box{grid-template-columns:minmax(0,1fr);padding-top:12px;padding-bottom:14px;padding-left:12px;padding-right:12px}.demo-pitch{font-size:15px;line-height:1.5}#mc-in{height:124px}.mc-src .mc-t,#demo #mc-title{order:3}.mc-src .demo-row{order:2}
+.mc-paper{height:auto;overflow:visible;padding-left:12px;padding-right:12px}.mc-card{grid-template-columns:minmax(0,1fr)}.mc-pics{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-paper.fold .mc-late{display:none}.mc-paper.fold #mc-more{display:flex;width:100%;margin-top:10px;background:var(--bg);color:var(--ink)}.mc-tools select{flex:1 1 100%}.mc-take .demo-btn{flex:1 0 auto}}
+.nb{white-space:nowrap}.ib{display:inline-block}.dek{text-wrap:balance}
+.mc-warn{color:var(--risk)}
+#why p,.gaps li,figcaption,.finding p{text-wrap:pretty}
+/* 圖 */
+.finding{align-items:start}
+.gap-bars{display:grid;gap:10px}.gap-bars p{margin:0 0 3px;font-size:16px;font-weight:700;max-width:none}
+.gap-bars .row{display:grid;grid-template-columns:minmax(0,1fr) 6.2em;gap:12px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.gap-bars .t{height:22px;background:var(--line);border-radius:3px;overflow:hidden}.gap-bars .t i{display:block;height:100%;background:var(--pal-1)}.gap-bars .me .t i{background:var(--accent)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.duo img{width:100%;height:auto;display:block;border:1px solid var(--line)}.duo p{font-size:15px;font-weight:700;margin:0 0 4px}
+.gaps{margin:0;padding-left:1.2em}.gaps li{margin:6px 0;max-width:62ch}
+</style>
+</head>
+<body>
+<header class="wrap mast-wrap" data-section="header" style="padding-top:clamp(24px,4vw,48px)">
+  <p class="spine">開源探索誌｜每集打開一個黑盒子</p>
+  <div class="mast"><p class="logo"><a href="../" aria-label="開源探索誌首頁"><small>開源探索誌</small>OSS <br>EXPLORER</a></p><p class="no">028</p><p class="meta">2026-12-31　<br>科學・健康　<br><a class="home" href="../">回首頁</a></p></div>
+  <div class="cover">
+    <div><h1>貼上健身課表，<wbr>印出每個動作的<wbr>對錯示範</h1>
+    <p class="dek">684 個 3D 動作在你的瀏覽器裡<span class="nb">擺姿勢</span>拍照，連最常見的錯都畫給你看。</p>
+    </div>
+    <!-- subject:start -->
+      <aside class="subject" aria-label="本集主角">
+        <p class="nm"><span class="lab">本集主角</span>TalktoFit 3D Exercises</p><a class="open" href="https://github.com/cihataykas/talktofit-3d-exercises">看原始碼</a>
+        <p class="what">684 個會動、可以轉的 3D 健身動作</p>
+        <p class="facts"><span><b>★ 約 1,700</b> GitHub 星</span><span>MIT：可免費商用，但來源有人追問</span></p>
+        <p class="src">cihataykas/talktofit-3d-exercises（星數 2026-12-31 查）</p>
+        <p class="why"><b>為什麼是現在</b>聖誕節前才公開，一週 1.7 千顆星，剛好碰上立新年健身目標的時候（GitHub 近 30 天新專案，2026-12-31）</p>
+      </aside>
+      <!-- subject:end -->
+    
+  </div>
+</header>
+
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：動作小抄">
+  <i id="mc-tint" hidden></i>
+  <div class="demo-box">
+    <div class="mc-top"><p class="demo-name">動作小抄</p>
+    <p class="demo-pitch">給照課表練、但記不住姿勢的人：貼上課表，印出每個動作的樣子。</p></div>
+    <div class="mc-src" id="mc-src">
+      <div class="mc-eg"><span class="demo-small">試試範例</span><button type="button" class="demo-btn" data-eg="gym" aria-pressed="true">健身房新手</button><button type="button" class="demo-btn" data-eg="home" aria-pressed="false">在家徒手</button><button type="button" class="demo-btn" data-eg="coach" aria-pressed="false">英文課表</button></div>
+      <label class="demo-fld" for="mc-in">你的課表，一行一個動作</label>
+      <textarea id="mc-in" spellcheck="false" autocomplete="off" placeholder="例如：&#10;深蹲 3x10 40kg&#10;棒式 3 組 30 秒&#10;Bench 3x8 60"></textarea>
+      <label class="demo-fld mc-t" for="mc-title">標題</label><input id="mc-title" type="text" maxlength="60" autocomplete="off" placeholder="我的課表">
+      <div class="demo-row"><button type="button" class="demo-btn go" id="mc-go" disabled>做成小抄</button><button type="button" class="demo-btn" id="mc-clear">清空</button></div>
+    </div>
+    <div class="mc-out" id="mc-out">
+      <div class="mc-take"><p id="mc-say" role="status">正在載入動作…</p><progress id="mc-bar" max="1" value="0" aria-label="拍照進度" hidden></progress>
+      <div class="demo-row"><button type="button" class="demo-btn go" id="mc-print" disabled>列印／存 PDF</button><button type="button" class="demo-btn" id="mc-html" disabled>下載會動的離線檔</button><button type="button" class="demo-btn" id="mc-link" disabled>複製連結</button></div></div>
+      <p id="mc-empty" hidden>小抄會出現在這裡</p>
+      <div class="mc-paper fold" id="mc-paper" tabindex="0" role="region" aria-label="小抄預覽，可以捲動"><p class="mc-ptitle" id="mc-ptitle">我的課表</p><div id="mc-list"></div><button type="button" class="demo-btn" id="mc-more" hidden></button></div>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b>女生身體（原專案有，但檔案放不下）、拍照讀手寫課表、記錄重量、帳號與雲端存檔。課表只在你的瀏覽器裡處理，不會上傳。</p>
+  </div>
+  <dialog id="mc-turn" aria-labelledby="mc-tname"><div class="mc-dhead"><p id="mc-tname"></p><button type="button" class="demo-btn" data-x>關閉</button></div>
+    <canvas id="mc-live" role="img" aria-label="可以轉動的 3D 示範"></canvas><p id="mc-tsay" class="demo-small" role="status"></p>
+    <div class="demo-row" id="mc-forms"></div><div class="demo-row"><button type="button" class="demo-btn go" id="mc-use">用這個角度重拍</button><button type="button" class="demo-btn" id="mc-slow" aria-pressed="false">慢動作</button></div></dialog>
+  <dialog id="mc-find" aria-labelledby="mc-ql"><div class="mc-dhead"><label for="mc-q" id="mc-ql">搜尋 684 個動作</label><button type="button" class="demo-btn" data-x>關閉</button></div>
+    <input id="mc-q" type="search" autocomplete="off" placeholder="動作、英文名或肌肉，例如：闊背"><p id="mc-count" class="demo-small" role="status"></p><ul id="mc-hits"></ul></dialog>
+</section>
+
+<section class="wrap" data-section="why" id="why">
+  <h2>課表只寫「3x10」，<wbr>沒寫怎麼做</h2>
+  <p>3x10 是做 3 組、每組 10 下，沒告訴你手腳怎麼擺。把動作圖跟課表印在一起，是個老願望：開源健身程式 wger 的作者十年前就把它列進<a href="https://github.com/wger-project/wger/issues/261">待辦</a>。圖也不能只有一張。上週有位使用者<a href="https://github.com/DuarteSantos8/openGym/issues/2266">說</a>，現有的動作影片只有一個角度，想轉過去看手肘和腳的位置。</p>
+  <p>主角 <b>TalktoFit 3D Exercises</b> 補的就是這塊。它在 12 月 23 日公開，每個動作都是用程式寫出來的 3D 人體，可以轉、可以放慢，還附兩三種常見錯誤。原型請它擺好姿勢再拍照。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>有些錯，<wbr>看圖也不容易發現</h2>
+  <div class="finding"><figure><div class="gap-bars"><div class="me"><p>肩膀聳到耳朵</p><div class="row"><span class="t"><i style="width:16.0%"></i></span><span>6 公分</span></div></div><div class=""><p>膝蓋往內夾</p><div class="row"><span class="t"><i style="width:32.8%"></i></span><span>13 公分</span></div></div><div class=""><p>手肘外開</p><div class="row"><span class="t"><i style="width:53.5%"></i></span><span>21 公分</span></div></div><div class=""><p>背圓起來（駝背）</p><div class="row"><span class="t"><i style="width:59.7%"></i></span><span>24 公分</span></div></div><div class=""><p>上背垮掉</p><div class="row"><span class="t"><i style="width:86.2%"></i></span><span>35 公分</span></div></div></div>
+    <figcaption>錯誤姿勢和正確姿勢差最多的那一刻，身體上離得最遠的一點差幾公分；每種錯誤取排在正中間的那個數（中位數），從 30 個以上動作都有的 15 種裡挑了五種。錯的幅度是作者設定的，不是量真人。</figcaption></figure>
+  <div><h3>聳肩只差 6 公分，<wbr>還出現在 95 個動作裡</h3><p>我們比了全部 1,758 個能拍成照片的錯誤示範，有 14% 差不到 10 公分。原型會自動挑差最多的那一刻來拍，差太少的就直接寫「看圖不容易分」。這種錯，請人看比較準。</p></div></div>
+  <div class="finding"><figure><div class="duo"><div><p>✕ 屁股離開椅面</p><img src="bench-wrong.jpg" width="460" height="310" alt="臥推時屁股微微懸空，臀部標成紅色"></div><div><p>○ 對</p><img src="bench-right.jpg" width="460" height="310" alt="同一時間的正確臥推，屁股貼著椅面，臀部標成綠色"></div></div>
+    <figcaption>槓鈴臥推的同一刻、同一個角度，差 5 公分。原型拍的。</figcaption></figure>
+  <div><h3>並排再上色，<wbr>5 公分也看得到</h3><p>原專案替每個錯誤準備了專用的近拍角度。原型把錯的塗紅、對的塗綠，放在一起印出來。</p></div></div>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意：<span class="ib">這不是教練審過的教材</span></h2>
+  <ul class="gaps">
+    <li>動作是作者用程式寫的，不是拍真人。12 月 30 日有兩位教練逐一看過幾百個，<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/45">說有 38 個要修</a>；其中 8 個作者後來更新過，其他的我們沒有逐一查。會痛就停，有傷先問醫師。</li>
+    <li>有人追問動作的來源。作者承認第一版用過網路影片，後來全部重做，並<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/12">說新版沒有參考影片</a>。目前只有作者自己的說法，要放進收費產品的人請先看完討論。</li>
+    <li>課表寫得太簡單時，原型會猜。猜的多半會標出來，印之前還是每個都看一眼。</li>
+    <li>離真正的產品，最缺的是專業人員審過動作，還有補上缺的動作，例如健腹輪。</li>
+  </ul>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>怎麼量、怎麼壓、比對名稱考幾分</span></summary><div class="body">
+    <p>2026-12-31 在雲端工作區執行（沒有顯示卡），版本 2.4.1。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-028-talktofit/lab">lab/ 資料夾</a>，用法在 lab/README.md。</p>
+    <ul>
+      <li>播放器：原專案的 <code>web/src/player</code> 原封不動打包，只把讀檔換成我們的小檔。</li>
+      <li>檔案大小：同樣 684 個動作、一個身體，從 162 MB 縮到 16 MB。原始檔的小數記得比需要的還細，我們只留到 0.4 公釐左右再壓縮。只會下載用到的動作，第一次打開約 3 MB。</li>
+      <li>誤差：681 個動作不到 1 公釐。684 個動作、每種姿勢各取 4 個時間點，比原始檔和小檔算出來的身體表面。每個動作取最大誤差，中位數 0.65 公釐。另外 3 個動作在某一刻有一兩個點跳開，最多 5 公分；身體表面共有 21,804 個點，是原演算法在肩膀剛好轉到分界時的跳動，照片上幾乎看不到。</li>
+      <li>對錯差距：每個動作取 16 個時間點，每 10 個表面點量一個，取最遠的。「做太快」這種錯沒有姿勢差別，拍不出來，沒有算。有 15 個動作幾乎不動（例如棒式），只拍一張姿勢。</li>
+      <li>比對名稱：先用 30 行調整規則，再用另外 50 行沒看過的考試，第一次對 48 行，錯的都有標「請看一眼」。審查時又找到 42 行刁鑽的寫法（例如把「反手」寫在組數後面），原本有些配錯了卻沒提醒，已經修好。現在 122 行全對，但這是看過題目才修的，不能當成績。684 個動作的中英文名稱也都配得回自己。</li>
+      <li>列印：六個動作剛好一張 A4。用 Chromium 存 PDF 檢查過，沒有拿真的印表機試，也沒有在 iPhone 上測。</li>
+      <li>中文動作名和錯誤名稱是本集翻的，原專案只有英文。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>在自己的電腦打開原專案（實測過）</span></summary><div class="body">
+    <p>需要 Node.js 22 以上，下載加安裝約 600 MB。</p>
+    <div class="codehead"><span>終端機</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">git clone --depth 1 --branch v2.4.1 https://github.com/cihataykas/talktofit-3d-exercises
+cd talktofit-3d-exercises
+npm install --ignore-scripts
+npm run dev -- --port 5180</pre>
+    <p>輸出：</p><pre>VITE v8.4.5  ready in 438 ms
+  ➜  Local:   http://localhost:5180/</pre>
+    <p>只想看看，直接開<a href="https://cihataykas.github.io/talktofit-3d-exercises/">作者的網頁版</a>。要放進自己的網站或 iPhone、Android 程式，README 有寫法，那部分我們沒有測。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>MIT，可以商用，但先看來源討論</span></summary><div class="body">
+    <p><b>授權</b>（讀過 LICENSE 原文）：播放器、動作和人體模型都是 MIT，可以放進收費產品，要保留授權文字。健身器材來自 gym3d，也是 MIT，授權檔要一起附上。TalktoFit 的名字和標誌不在授權裡。</p>
+    <p><b>來源</b>：<a href="https://github.com/cihataykas/talktofit-3d-exercises/blob/main/PROVENANCE.md">PROVENANCE.md</a> 寫明動作從零寫成程式，人體模型用付費的 AI 工具 Tripo 產生。文件也承認這不是嚴格的隔離重做，因為幫忙寫的 AI 做過第一版。</p>
+    <p><b>成熟度</b>：公開 8 天、17 個 commit（程式改動紀錄），幾乎每天發新版。有人量過舊版 2.2.4，<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/24">14 種錯誤示範會穿過地板或手腕折過頭</a>；2.4.1 修了多少我們沒有查。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>費用</th><th>看得到對錯嗎</th><th>限制</th></tr></thead><tbody>
+      <tr><td data-l="做法">本集原型</td><td data-l="費用">免費</td><td data-l="看得到對錯嗎">可以，還能轉角度</td><td data-l="限制">只有男生身體，不能加自己的動作</td></tr>
+      <tr><td data-l="做法"><a href="https://workoutlabs.com/train/pricing/">WorkoutLabs Train</a></td><td data-l="費用">每月 29 美元起（搜尋摘要寫的，官網沒能打開核對）</td><td data-l="看得到對錯嗎">沒有測</td><td data-l="限制">給教練用的付費服務</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/wger-project/wger">wger</a></td><td data-l="費用">免費，可以自己架</td><td data-l="看得到對錯嗎">沒有測</td><td data-l="限制">重點是記錄訓練，要有伺服器或用它的網站</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、沒選的構想、點子</span></summary><div class="body">
+    <p>原型怎麼決定的：看了 10 個來源，整理出四個需求、三個構想。其中兩個網站打不開，只讀到搜尋摘要。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ul>
+      <li>沒選的構想：「教練的示範連結」（挑一個動作和角度傳給學員）和「動作瘦身包」（勾選動作，下載壓縮好的 3D 檔）。</li>
+      <li>點子「教練的講義機」：貼上課表、換上自己的標誌和備註，印給每位學員。工作量：一個月。</li>
+      <li>點子「健身房器材牌」：每台器材貼一張 QR 碼，掃了就看能做的動作和最常見的錯。工作量：一個週末。</li>
+      <li>點子「居家復健單」：物理治療師挑動作、標次數，病人拿到有圖的紙。動作要先由專業人員審過。工作量：長期。</li>
+      <li>跨集組合：<a href="../ep-023-pixelfx/">第 023 集 pixelfx</a> 可以把拍好的動作變成會動的貼圖；<a href="../ep-027-pele-word/">第 027 集 Pele</a> 可以把訓練流程圖一起放進 Word 講義。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/cihataykas/talktofit-3d-exercises">cihataykas/talktofit-3d-exercises</a>：README、LICENSE、<a href="https://github.com/cihataykas/talktofit-3d-exercises/blob/main/PROVENANCE.md">PROVENANCE.md</a>（2026-12-31 讀，commit 8fc05f3）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:cihataykas/talktofit-3d-exercises">GitHub API</a>：1,717 顆星、2026-12-23 建立（2026-12-31 查）</li>
+    <li>來源討論：<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/7">#7</a>（2026-12-23）、<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/12">#12</a>（2026-12-26）</li>
+    <li>品質回報：<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/24">#24</a>（2026-12-28）、<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/45">#45</a>（2026-12-30）；檔案太大：<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/20">#20</a>（2026-12-27）</li>
+    <li><a href="https://github.com/devteamdrew/gym3d">devteamdrew/gym3d</a>：健身器材模型（MIT）</li>
+    <li><a href="https://github.com/wger-project/wger/issues/261">wger #261</a>（2016-01-25）、<a href="https://github.com/DuarteSantos8/openGym/issues/2266">openGym #2266</a>（2026-12-23）、<a href="https://github.com/kit-g/heart-of-yours/issues/926">heart-of-yours #926</a>（2026-12-25，課表寫法）</li>
+    <li><a href="https://workoutlabs.com/train/pricing/">WorkoutLabs 價目頁</a>（2026-12-31，只讀到搜尋摘要）</li>
+    <li>3D 繪圖用 <a href="https://github.com/mrdoob/three.js">three.js</a>（MIT）</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 第 106 組（2026-12-31）</li>
+  </ol></div></details>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a></p>
+  <p><a href="../">回到開源探索誌首頁</a></p>
+  <p class="folio"><span><i>028</i>開源探索誌｜TalktoFit</span><span>每集打開一個黑盒子</span></p>
+</section>
+<script src="app/app.js"></script>
+<script>
+{
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  const t=document.getElementById(b.dataset.copy);if(!t)return;
+  try{await navigator.clipboard.writeText(t.textContent);b.textContent="已複製"}catch(e){b.textContent="請手動選取"}
+  setTimeout(()=>b.textContent="複製",1600)}));
+const openHash=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
+addEventListener("hashchange",openHash);openHash();
+}
+</script>
+</body>
+</html>

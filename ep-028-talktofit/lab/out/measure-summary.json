@@ -1,0 +1,12 @@
+{
+ "exercises": 684,
+ "errMaxMm": 50.273,
+ "errMedianMm": 0.651,
+ "worst": "cable-overhead-straight-bar-extensions",
+ "mistakes": 1758,
+ "gapMedianCm": 18.9,
+ "under5cm": 14,
+ "under10cm": 253,
+ "over30cm": 393,
+ "hold": 15
+}

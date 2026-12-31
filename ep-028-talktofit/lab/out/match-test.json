@@ -1,0 +1,485 @@
+{
+ "summary": {
+  "n": 50,
+  "ok": 50,
+  "wrongButSure": 0,
+  "wrongAsk": 0
+ },
+ "rows": [
+  {
+   "line": "槓鈴臥推 4 組 6 下 70kg",
+   "name": "槓鈴臥推",
+   "dose": "4 組 6 下 70kg",
+   "got": "barbell-bench-press",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "前蹲舉 3x5 @60",
+   "name": "前蹲舉",
+   "dose": "3x5 @60",
+   "got": "front-squat",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "羅馬尼亞硬舉 3x8 80kg",
+   "name": "羅馬尼亞硬舉",
+   "dose": "3x8 80kg",
+   "got": "barbell-romanian-deadlift",
+   "sure": false,
+   "assume": "沒寫清楚，先當「槓鈴」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "相撲硬舉 3x5",
+   "name": "相撲硬舉",
+   "dose": "3x5",
+   "got": "sumo-deadlift",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "啞鈴肩推 3x10",
+   "name": "啞鈴肩推",
+   "dose": "3x10",
+   "got": "standing-dumbbell-overhead-press",
+   "sure": false,
+   "assume": "沒寫清楚，先當「站姿」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "側平舉 4x15 8kg",
+   "name": "側平舉",
+   "dose": "4x15 8kg",
+   "got": "dumbbell-lateral-raise",
+   "sure": false,
+   "assume": "沒寫清楚，先當「啞鈴」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "滑輪下拉 3x12",
+   "name": "滑輪下拉",
+   "dose": "3x12",
+   "got": "lat-pulldown",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "坐姿腿彎舉 3x12",
+   "name": "坐姿腿彎舉",
+   "dose": "3x12",
+   "got": "seated-leg-curl",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "腿伸展 3x15",
+   "name": "腿伸展",
+   "dose": "3x15",
+   "got": "machine-leg-extension",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "站姿提踵 4x15",
+   "name": "站姿提踵",
+   "dose": "4x15",
+   "got": "standing-calf-raise-machine",
+   "sure": false,
+   "assume": "名稱不完全一樣，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "死蟲 3x10",
+   "name": "死蟲",
+   "dose": "3x10",
+   "got": "dead-bug",
+   "sure": false,
+   "assume": "名稱不完全一樣，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "側棒式 每邊 30 秒",
+   "name": "側棒式",
+   "dose": "每邊 30 秒",
+   "got": "elbow-side-plank",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "農夫走路 3 趟 40 公尺",
+   "name": "農夫走路",
+   "dose": "3 趟 40 公尺",
+   "got": "dumbbell-farmer-carry",
+   "sure": false,
+   "assume": "沒寫清楚，先當「啞鈴」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "波比跳 5x10",
+   "name": "波比跳",
+   "dose": "5x10",
+   "got": "burpee",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "登山者 3x30秒",
+   "name": "登山者",
+   "dose": "3x30秒",
+   "got": "mountain-climber",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "繩索三頭下壓 3x12",
+   "name": "繩索三頭下壓",
+   "dose": "3x12",
+   "got": "cable-rope-pushdown",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "錘式彎舉 3x10",
+   "name": "錘式彎舉",
+   "dose": "3x10",
+   "got": "dumbbell-hammer-curl",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "史密斯深蹲 4x10",
+   "name": "史密斯深蹲",
+   "dose": "4x10",
+   "got": "smith-machine-squat",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "杠铃划船 4组8次",
+   "name": "杠铃划船",
+   "dose": "4组8次",
+   "got": "barbell-bent-over-row",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "平板支撑 3组60秒",
+   "name": "平板支撑",
+   "dose": "3组60秒",
+   "got": "front-plank-on-elbows",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "哑铃卧推 3组10次",
+   "name": "哑铃卧推",
+   "dose": "3组10次",
+   "got": "dumbbell-bench-press",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Deadlift 1x5 140kg",
+   "name": "Deadlift",
+   "dose": "1x5 140kg",
+   "got": "barbell-deadlift",
+   "sure": false,
+   "assume": "沒寫清楚，先當「槓鈴」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Barbell row 3x8",
+   "name": "Barbell row",
+   "dose": "3x8",
+   "got": "barbell-bent-over-row",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Pull-ups 3xAMRAP",
+   "name": "Pull-ups",
+   "dose": "3xAMRAP",
+   "got": "pull-ups",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Chin ups 3x8",
+   "name": "Chin ups",
+   "dose": "3x8",
+   "got": "chin-ups",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Incline DB press 3x10",
+   "name": "Incline DB press",
+   "dose": "3x10",
+   "got": "dumbbell-incline-bench-press",
+   "sure": false,
+   "assume": "名稱不完全一樣，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Seated cable row 3x12",
+   "name": "Seated cable row",
+   "dose": "3x12",
+   "got": "machine-seated-cable-row",
+   "sure": false,
+   "assume": "名稱不完全一樣，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Face pulls 3x20",
+   "name": "Face pulls",
+   "dose": "3x20",
+   "got": "cable-rope-face-pulls",
+   "sure": false,
+   "assume": "沒寫清楚，先當「滑輪繩索」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Walking lunges 3x20",
+   "name": "Walking lunges",
+   "dose": "3x20",
+   "got": "walking-lunge",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "KB swings 10x10",
+   "name": "KB swings",
+   "dose": "10x10",
+   "got": "kettlebell-swing",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Skullcrushers 3x10",
+   "name": "Skullcrushers",
+   "dose": "3x10",
+   "got": "ez-bar-skullcrusher",
+   "sure": false,
+   "assume": "沒寫清楚，先當「W槓」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Dips 3x10",
+   "name": "Dips",
+   "dose": "3x10",
+   "got": "parallel-bar-dips",
+   "sure": false,
+   "assume": "沒寫清楚，先當「雙槓」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Push-ups 3x15",
+   "name": "Push-ups",
+   "dose": "3x15",
+   "got": "push-up",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Hanging leg raise 3x12",
+   "name": "Hanging leg raise",
+   "dose": "3x12",
+   "got": "hanging-leg-raise",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Leg curl 3x12",
+   "name": "Leg curl",
+   "dose": "3x12",
+   "got": "lying-leg-curl",
+   "sure": false,
+   "assume": "沒寫清楚，先當「俯臥機器」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Standing calf raises 4x15",
+   "name": "Standing calf raises",
+   "dose": "4x15",
+   "got": "standing-calf-raise-machine",
+   "sure": false,
+   "assume": "名稱不完全一樣，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Box jumps 5x3",
+   "name": "Box jumps",
+   "dose": "5x3",
+   "got": "box-jump",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Arnold press 3x10",
+   "name": "Arnold press",
+   "dose": "3x10",
+   "got": "arnold-press",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Preacher curl 3x10",
+   "name": "Preacher curl",
+   "dose": "3x10",
+   "got": "dumbbell-preacher-curl",
+   "sure": false,
+   "assume": "名稱不完全一樣，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Copenhagen plank 3x20s",
+   "name": "Copenhagen plank",
+   "dose": "3x20s",
+   "got": "copenhagen-plank",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Turkish get-up 3x3/side",
+   "name": "Turkish get-up",
+   "dose": "3x3/side",
+   "got": "dumbbell-turkish-get-up",
+   "sure": false,
+   "assume": "名稱不完全一樣，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Landmine press 3x8",
+   "name": "Landmine press",
+   "dose": "3x8",
+   "got": "landmine-press",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Good mornings 3x10",
+   "name": "Good mornings",
+   "dose": "3x10",
+   "got": "good-mornings",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Cable crossover 3x12",
+   "name": "Cable crossover",
+   "dose": "3x12",
+   "got": "cable-pec-fly",
+   "sure": false,
+   "assume": "沒寫清楚，先當「滑輪夾胸」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "跳繩 3 分鐘",
+   "name": "跳繩",
+   "dose": "3 分鐘",
+   "got": "jump-rope",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "高抬腿 3x30秒",
+   "name": "高抬腿",
+   "dose": "3x30秒",
+   "got": "high-knees-running",
+   "sure": false,
+   "assume": "名稱不完全一樣，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "蝴蝶機 3x12",
+   "name": "蝴蝶機",
+   "dose": "3x12",
+   "got": "machine-pec-fly",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Zercher squat 3x5",
+   "name": "Zercher squat",
+   "dose": "3x5",
+   "got": "zercher-squat",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Sauna 15 min",
+   "name": "Sauna",
+   "dose": "15 min",
+   "got": null,
+   "sure": false,
+   "ok": true,
+   "near": false
+  },
+  {
+   "line": "拳擊沙包 3 回合",
+   "name": "拳擊沙包 3 回合",
+   "dose": "",
+   "got": null,
+   "sure": false,
+   "ok": true,
+   "near": false
+  }
+ ]
+}

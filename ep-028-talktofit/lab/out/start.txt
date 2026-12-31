@@ -1,0 +1,12 @@
+  npm audit fix
+
+Run `npm audit` for details.
+
+> dev
+> vite web --port 5180
+
+
+  VITE v8.4.5  ready in 438 ms
+
+  ➜  Local:   http://localhost:5180/
+  ➜  Network: use --host to expose

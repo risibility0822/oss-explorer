@@ -1,0 +1,79 @@
+@@DEMO@@
+<section class="wrap" data-section="why" id="why">
+  <h2>課表只寫「3x10」，<wbr>沒寫怎麼做</h2>
+  <p>3x10 是做 3 組、每組 10 下，沒告訴你手腳怎麼擺。把動作圖跟課表印在一起，是個老願望：開源健身程式 wger 的作者十年前就把它列進<a href="https://github.com/wger-project/wger/issues/261">待辦</a>。圖也不能只有一張。上週有位使用者<a href="https://github.com/DuarteSantos8/openGym/issues/2266">說</a>，現有的動作影片只有一個角度，想轉過去看手肘和腳的位置。</p>
+  <p>主角 <b>TalktoFit 3D Exercises</b> 補的就是這塊。它在 12 月 23 日公開，每個動作都是用程式寫出來的 3D 人體，可以轉、可以放慢，還附兩三種常見錯誤。原型請它擺好姿勢再拍照。</p>
+</section>
+
+<section class="wrap" data-section="findings" id="findings">
+  <h2>有些錯，<wbr>看圖也不容易發現</h2>
+  <div class="finding"><figure>@@BARS@@
+    <figcaption>錯誤姿勢和正確姿勢差最多的那一刻，身體上離得最遠的一點差幾公分；每種錯誤取排在正中間的那個數（中位數），從 30 個以上動作都有的 @@N30@@ 種裡挑了五種。錯的幅度是作者設定的，不是量真人。</figcaption></figure>
+  <div><h3>聳肩只差 @@SH@@ 公分，<wbr>還出現在 @@SHN@@ 個動作裡</h3><p>我們比了全部 @@NM@@ 個能拍成照片的錯誤示範，有 @@PG@@% 差不到 10 公分。原型會自動挑差最多的那一刻來拍，差太少的就直接寫「看圖不容易分」。這種錯，請人看比較準。</p></div></div>
+  <div class="finding"><figure><div class="duo"><div><p>✕ 屁股離開椅面</p><img src="bench-wrong.jpg" width="460" height="310" alt="臥推時屁股微微懸空，臀部標成紅色"></div><div><p>○ 對</p><img src="bench-right.jpg" width="460" height="310" alt="同一時間的正確臥推，屁股貼著椅面，臀部標成綠色"></div></div>
+    <figcaption>槓鈴臥推的同一刻、同一個角度，差 5 公分。原型拍的。</figcaption></figure>
+  <div><h3>並排再上色，<wbr>5 公分也看得到</h3><p>原專案替每個錯誤準備了專用的近拍角度。原型把錯的塗紅、對的塗綠，放在一起印出來。</p></div></div>
+</section>
+
+<section class="wrap" data-section="limits-main" id="caution">
+  <h2>要注意：<span class="ib">這不是教練審過的教材</span></h2>
+  <ul class="gaps">
+    <li>動作是作者用程式寫的，不是拍真人。12 月 30 日有兩位教練逐一看過幾百個，<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/45">說有 38 個要修</a>；其中 8 個作者後來更新過，其他的我們沒有逐一查。會痛就停，有傷先問醫師。</li>
+    <li>有人追問動作的來源。作者承認第一版用過網路影片，後來全部重做，並<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/12">說新版沒有參考影片</a>。目前只有作者自己的說法，要放進收費產品的人請先看完討論。</li>
+    <li>課表寫得太簡單時，原型會猜。猜的多半會標出來，印之前還是每個都看一眼。</li>
+    <li>離真正的產品，最缺的是專業人員審過動作，還有補上缺的動作，例如健腹輪。</li>
+  </ul>
+</section>
+
+<section class="wrap deep" id="deep" aria-label="深入">
+  <h2>想深入再展開</h2>
+  <details data-section="run" id="run"><summary><b>實測紀錄</b><span>怎麼量、怎麼壓、比對名稱考幾分</span></summary><div class="body">
+    <p>2026-12-31 在雲端工作區執行（沒有顯示卡），版本 2.4.1。腳本與原始輸出在 <a href="https://github.com/risibility0822/oss-explorer/tree/main/ep-028-talktofit/lab">lab/ 資料夾</a>，用法在 lab/README.md。</p>
+    <ul>
+      <li>播放器：原專案的 <code>web/src/player</code> 原封不動打包，只把讀檔換成我們的小檔。</li>
+      <li>檔案大小：同樣 684 個動作、一個身體，從 @@BEF@@ MB 縮到 @@AFT@@ MB。原始檔的小數記得比需要的還細，我們只留到 0.4 公釐左右再壓縮。只會下載用到的動作，第一次打開約 3 MB。</li>
+      <li>誤差：@@E1@@ 個動作不到 1 公釐。684 個動作、每種姿勢各取 4 個時間點，比原始檔和小檔算出來的身體表面。每個動作取最大誤差，中位數 @@EMED@@ 公釐。另外 @@E9@@ 個動作在某一刻有一兩個點跳開，最多 @@EMAX@@ 公分；身體表面共有 21,804 個點，是原演算法在肩膀剛好轉到分界時的跳動，照片上幾乎看不到。</li>
+      <li>對錯差距：每個動作取 16 個時間點，每 10 個表面點量一個，取最遠的。「做太快」這種錯沒有姿勢差別，拍不出來，沒有算。有 @@HOLD@@ 個動作幾乎不動（例如棒式），只拍一張姿勢。</li>
+      <li>比對名稱：先用 30 行調整規則，再用另外 @@TN@@ 行沒看過的考試，第一次對 @@T1@@ 行，錯的都有標「請看一眼」。審查時又找到 @@NMORE@@ 行刁鑽的寫法（例如把「反手」寫在組數後面），原本有些配錯了卻沒提醒，已經修好。現在 @@TALL@@ 行全對，但這是看過題目才修的，不能當成績。684 個動作的中英文名稱也都配得回自己。</li>
+      <li>列印：六個動作剛好一張 A4。用 Chromium 存 PDF 檢查過，沒有拿真的印表機試，也沒有在 iPhone 上測。</li>
+      <li>中文動作名和錯誤名稱是本集翻的，原專案只有英文。</li>
+    </ul></div></details>
+  <details data-section="start" id="start"><summary><b>五分鐘上手</b><span>在自己的電腦打開原專案（實測過）</span></summary><div class="body">
+    <p>需要 Node.js 22 以上，下載加安裝約 600 MB。</p>
+    <div class="codehead"><span>終端機</span><button type="button" class="copybtn" data-copy="c1">複製</button></div>
+<pre id="c1">@@START@@</pre>
+    <p>輸出：</p><pre>@@STARTOUT@@</pre>
+    <p>只想看看，直接開<a href="https://cihataykas.github.io/talktofit-3d-exercises/">作者的網頁版</a>。要放進自己的網站或 iPhone、Android 程式，README 有寫法，那部分我們沒有測。</p></div></details>
+  <details data-section="limits" id="limits"><summary><b>授權與替代品</b><span>MIT，可以商用，但先看來源討論</span></summary><div class="body">
+    <p><b>授權</b>（讀過 LICENSE 原文）：播放器、動作和人體模型都是 MIT，可以放進收費產品，要保留授權文字。健身器材來自 gym3d，也是 MIT，授權檔要一起附上。TalktoFit 的名字和標誌不在授權裡。</p>
+    <p><b>來源</b>：<a href="https://github.com/cihataykas/talktofit-3d-exercises/blob/main/PROVENANCE.md">PROVENANCE.md</a> 寫明動作從零寫成程式，人體模型用付費的 AI 工具 Tripo 產生。文件也承認這不是嚴格的隔離重做，因為幫忙寫的 AI 做過第一版。</p>
+    <p><b>成熟度</b>：公開 8 天、17 個 commit（程式改動紀錄），幾乎每天發新版。有人量過舊版 2.2.4，<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/24">14 種錯誤示範會穿過地板或手腕折過頭</a>；2.4.1 修了多少我們沒有查。</p>
+    <table class="stack"><thead><tr><th>做法</th><th>費用</th><th>看得到對錯嗎</th><th>限制</th></tr></thead><tbody>
+      <tr><td data-l="做法">本集原型</td><td data-l="費用">免費</td><td data-l="看得到對錯嗎">可以，還能轉角度</td><td data-l="限制">只有男生身體，不能加自己的動作</td></tr>
+      <tr><td data-l="做法"><a href="https://workoutlabs.com/train/pricing/">WorkoutLabs Train</a></td><td data-l="費用">每月 29 美元起（搜尋摘要寫的，官網沒能打開核對）</td><td data-l="看得到對錯嗎">沒有測</td><td data-l="限制">給教練用的付費服務</td></tr>
+      <tr><td data-l="做法"><a href="https://github.com/wger-project/wger">wger</a></td><td data-l="費用">免費，可以自己架</td><td data-l="看得到對錯嗎">沒有測</td><td data-l="限制">重點是記錄訓練，要有伺服器或用它的網站</td></tr>
+    </tbody></table></div></details>
+  <details data-section="more" id="more"><summary><b>延伸探索與跨集組合</b><span>調查紀錄、沒選的構想、點子</span></summary><div class="body">
+    <p>原型怎麼決定的：看了 @@NEV@@ 個來源，整理出四個需求、三個構想。其中兩個網站打不開，只讀到搜尋摘要。完整紀錄在 <a href="lab/research/prototype.md">lab/research/prototype.md</a>。</p>
+    <ul>
+      <li>沒選的構想：「教練的示範連結」（挑一個動作和角度傳給學員）和「動作瘦身包」（勾選動作，下載壓縮好的 3D 檔）。</li>
+      <li>點子「教練的講義機」：貼上課表、換上自己的標誌和備註，印給每位學員。工作量：一個月。</li>
+      <li>點子「健身房器材牌」：每台器材貼一張 QR 碼，掃了就看能做的動作和最常見的錯。工作量：一個週末。</li>
+      <li>點子「居家復健單」：物理治療師挑動作、標次數，病人拿到有圖的紙。動作要先由專業人員審過。工作量：長期。</li>
+      <li>跨集組合：<a href="../ep-023-pixelfx/">第 023 集 pixelfx</a> 可以把拍好的動作變成會動的貼圖；<a href="../ep-027-pele-word/">第 027 集 Pele</a> 可以把訓練流程圖一起放進 Word 講義。</li>
+    </ul></div></details>
+  <details data-section="sources" id="sources"><summary><b>來源</b><span>都標了日期</span></summary><div class="body"><ol class="src">
+    <li><a href="https://github.com/cihataykas/talktofit-3d-exercises">cihataykas/talktofit-3d-exercises</a>：README、LICENSE、<a href="https://github.com/cihataykas/talktofit-3d-exercises/blob/main/PROVENANCE.md">PROVENANCE.md</a>（2026-12-31 讀，commit 8fc05f3）</li>
+    <li><a href="https://api.github.com/search/repositories?q=repo:cihataykas/talktofit-3d-exercises">GitHub API</a>：1,717 顆星、2026-12-23 建立（2026-12-31 查）</li>
+    <li>來源討論：<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/7">#7</a>（2026-12-23）、<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/12">#12</a>（2026-12-26）</li>
+    <li>品質回報：<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/24">#24</a>（2026-12-28）、<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/45">#45</a>（2026-12-30）；檔案太大：<a href="https://github.com/cihataykas/talktofit-3d-exercises/issues/20">#20</a>（2026-12-27）</li>
+    <li><a href="https://github.com/devteamdrew/gym3d">devteamdrew/gym3d</a>：健身器材模型（MIT）</li>
+    <li><a href="https://github.com/wger-project/wger/issues/261">wger #261</a>（2016-01-25）、<a href="https://github.com/DuarteSantos8/openGym/issues/2266">openGym #2266</a>（2026-12-23）、<a href="https://github.com/kit-g/heart-of-yours/issues/926">heart-of-yours #926</a>（2026-12-25，課表寫法）</li>
+    <li><a href="https://workoutlabs.com/train/pricing/">WorkoutLabs 價目頁</a>（2026-12-31，只讀到搜尋摘要）</li>
+    <li>3D 繪圖用 <a href="https://github.com/mrdoob/three.js">three.js</a>（MIT）</li>
+    <li>配色：<a href="https://slidehelper.com">SlideHelper</a> 第 106 組（2026-12-31）</li>
+  </ol></div></details>
+  <p><a href="https://github.com/risibility0822/oss-explorer/edit/main/feedback.md">幫這集評分或許願（feedback.md）</a></p>
+  <p><a href="../">回到開源探索誌首頁</a></p>
+  <p class="folio"><span><i>028</i>開源探索誌｜TalktoFit</span><span>每集打開一個黑盒子</span></p>
+</section>

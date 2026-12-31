@@ -878,5 +878,35 @@
   "effort": "一個週末",
   "value": "賣給維護大量技術文件的團隊",
   "starred": false
+ },
+ {
+  "id": "ep-028-1",
+  "episode": "ep-028",
+  "no": 28,
+  "title": "教練的講義機",
+  "pitch": "教練貼上課表、換上自己的標誌和備註，一鍵印給每位學員。",
+  "effort": "一個月",
+  "value": "WorkoutLabs 這類服務按月收費，可以做成一次買斷",
+  "starred": false
+ },
+ {
+  "id": "ep-028-2",
+  "episode": "ep-028",
+  "no": 28,
+  "title": "健身房器材牌",
+  "pitch": "每台器材貼一張 QR 碼，掃了就看這台能做的動作和最常見的錯。",
+  "effort": "一個週末",
+  "value": "賣給健身房，按據點收費",
+  "starred": false
+ },
+ {
+  "id": "ep-028-3",
+  "episode": "ep-028",
+  "no": 28,
+  "title": "居家復健單",
+  "pitch": "物理治療師挑動作、標次數，病人拿到有圖的紙和會動的檔案。",
+  "effort": "長期",
+  "value": "診所訂閱；動作要先由專業人員審過",
+  "starred": false
  }
 ]

@@ -1,5 +1,5 @@
 {
- "episodeCount": 27,
+ "episodeCount": 28,
  "domainCounts": {
   "AI 模型與推論": 2,
   "好玩・怪奇・創意程式・藝術": 3,
@@ -13,16 +13,16 @@
   "多媒體": 2,
   "地圖與地理空間": 2,
   "硬體・IoT・嵌入式・機器人": 2,
-  "科學・數學・生醫・氣候": 1,
+  "科學・數學・生醫・氣候": 2,
   "生產力・知識管理・桌面 App": 1
  },
  "recentDomains": [
-  "前端・設計・UI・字體・圖示",
   "好玩・怪奇・創意程式・藝術",
   "開放資料集",
   "硬體・IoT・嵌入式・機器人",
   "地圖與地理空間",
-  "開發者工具"
+  "開發者工具",
+  "科學・數學・生醫・氣候"
  ],
  "covered": [
   "https://github.com/chenglou/handwired",
@@ -51,15 +51,10 @@
   "https://github.com/alchaincyf/huashu-bird-sticker",
   "https://github.com/hridaya423/kelvin",
   "https://github.com/marselnenaj/tachyon",
-  "https://github.com/obsidianmd/pele"
+  "https://github.com/obsidianmd/pele",
+  "https://github.com/cihataykas/talktofit-3d-exercises"
  ],
  "pool": [
-  {
-   "name": "Avril",
-   "url": "https://github.com/Avril-Exoplanet/Avril",
-   "domain": "科學・數學・生醫・氣候",
-   "why": "用 TESS 公開資料找系外行星候選（Apache-2.0，462 ★，2026-11 誕生）"
-  },
   {
    "name": "OpenOSC",
    "url": "https://github.com/bve/OpenOSC",
@@ -293,11 +288,17 @@
    "url": "https://github.com/Aditya1404Sal/wasmdroid",
    "domain": "好玩・怪奇・創意程式・藝術",
    "why": "在瀏覽器分頁裡開 Android（MIT，2.8k★，2026-12-06 建立）；先確認下載量"
+  },
+  {
+   "name": "Humanoit",
+   "url": "https://github.com/azakhary/humanoit",
+   "domain": "多媒體",
+   "why": "瀏覽器裡捏臉、梳頭髮、做衣服的 3D 角色編輯器（程式 MIT，9k★，2026-12-15 建立）；角色素材授權另計"
   }
  ],
  "wishes": [],
- "lastRunAt": "2026-12-30T07:51:40+08:00",
- "nextHint": "第 028 集：熱門話題日，從開發者圈最近最紅的新專案挑一個",
+ "lastRunAt": "2026-12-31T08:00:55+08:00",
+ "nextHint": "第 029 集：新年第一集，從自架服務或隱私工具裡挑一個最近剛誕生的",
  "feedback": {},
  "starNotes": []
 }

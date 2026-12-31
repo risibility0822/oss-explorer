@@ -5,8 +5,16 @@
   <link href="https://risibility0822.github.io/oss-explorer/"/>
   <link rel="self" href="https://risibility0822.github.io/oss-explorer/feed.xml"/>
   <id>https://risibility0822.github.io/oss-explorer/</id>
-  <updated>2026-12-30T07:51:40+08:00</updated>
+  <updated>2026-12-31T08:00:55+08:00</updated>
   <author><name>開源探索誌</name></author>
+  <entry>
+    <title>#028｜貼上健身課表，印出每個動作的對錯示範（TalktoFit 3D Exercises）</title>
+    <link href="https://risibility0822.github.io/oss-explorer/ep-028-talktofit/"/>
+    <id>https://risibility0822.github.io/oss-explorer/ep-028-talktofit/</id>
+    <updated>2026-12-31T08:00:55+08:00</updated>
+    <category term="科學・數學・生醫・氣候"/>
+    <summary>課表一行一個動作貼上來，684 個 3D 動作在瀏覽器裡擺姿勢拍照，排成一張能印、能存手機的小抄，連常見錯誤都畫給你看。</summary>
+  </entry>
   <entry>
     <title>#027｜AI 寫的流程圖，直接畫進 Word（Pele）</title>
     <link href="https://risibility0822.github.io/oss-explorer/ep-027-pele-word/"/>

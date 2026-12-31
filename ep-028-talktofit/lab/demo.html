@@ -1,0 +1,26 @@
+<section class="wrap" data-section="demo" id="demo" aria-label="原型：動作小抄">
+  <i id="mc-tint" hidden></i>
+  <div class="demo-box">
+    <div class="mc-top"><p class="demo-name">動作小抄</p>
+    <p class="demo-pitch">給照課表練、但記不住姿勢的人：貼上課表，印出每個動作的樣子。</p></div>
+    <div class="mc-src" id="mc-src">
+      <div class="mc-eg"><span class="demo-small">試試範例</span><button type="button" class="demo-btn" data-eg="gym" aria-pressed="true">健身房新手</button><button type="button" class="demo-btn" data-eg="home" aria-pressed="false">在家徒手</button><button type="button" class="demo-btn" data-eg="coach" aria-pressed="false">英文課表</button></div>
+      <label class="demo-fld" for="mc-in">你的課表，一行一個動作</label>
+      <textarea id="mc-in" spellcheck="false" autocomplete="off" placeholder="例如：&#10;深蹲 3x10 40kg&#10;棒式 3 組 30 秒&#10;Bench 3x8 60"></textarea>
+      <label class="demo-fld mc-t" for="mc-title">標題</label><input id="mc-title" type="text" maxlength="60" autocomplete="off" placeholder="我的課表">
+      <div class="demo-row"><button type="button" class="demo-btn go" id="mc-go" disabled>做成小抄</button><button type="button" class="demo-btn" id="mc-clear">清空</button></div>
+    </div>
+    <div class="mc-out" id="mc-out">
+      <div class="mc-take"><p id="mc-say" role="status">正在載入動作…</p><progress id="mc-bar" max="1" value="0" aria-label="拍照進度" hidden></progress>
+      <div class="demo-row"><button type="button" class="demo-btn go" id="mc-print" disabled>列印／存 PDF</button><button type="button" class="demo-btn" id="mc-html" disabled>下載會動的離線檔</button><button type="button" class="demo-btn" id="mc-link" disabled>複製連結</button></div></div>
+      <p id="mc-empty" hidden>小抄會出現在這裡</p>
+      <div class="mc-paper fold" id="mc-paper" tabindex="0" role="region" aria-label="小抄預覽，可以捲動"><p class="mc-ptitle" id="mc-ptitle">我的課表</p><div id="mc-list"></div><button type="button" class="demo-btn" id="mc-more" hidden></button></div>
+    </div>
+    <p class="demo-todo"><b>原型未做：</b>女生身體（原專案有，但檔案放不下）、拍照讀手寫課表、記錄重量、帳號與雲端存檔。課表只在你的瀏覽器裡處理，不會上傳。</p>
+  </div>
+  <dialog id="mc-turn" aria-labelledby="mc-tname"><div class="mc-dhead"><p id="mc-tname"></p><button type="button" class="demo-btn" data-x>關閉</button></div>
+    <canvas id="mc-live" role="img" aria-label="可以轉動的 3D 示範"></canvas><p id="mc-tsay" class="demo-small" role="status"></p>
+    <div class="demo-row" id="mc-forms"></div><div class="demo-row"><button type="button" class="demo-btn go" id="mc-use">用這個角度重拍</button><button type="button" class="demo-btn" id="mc-slow" aria-pressed="false">慢動作</button></div></dialog>
+  <dialog id="mc-find" aria-labelledby="mc-ql"><div class="mc-dhead"><label for="mc-q" id="mc-ql">搜尋 684 個動作</label><button type="button" class="demo-btn" data-x>關閉</button></div>
+    <input id="mc-q" type="search" autocomplete="off" placeholder="動作、英文名或肌肉，例如：闊背"><p id="mc-count" class="demo-small" role="status"></p><ul id="mc-hits"></ul></dialog>
+</section>

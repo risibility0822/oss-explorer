@@ -1,0 +1,424 @@
+{
+ "summary": {
+  "n": 42,
+  "ok": 42,
+  "wrongButSure": 0,
+  "wrongAsk": 0
+ },
+ "rows": [
+  {
+   "line": "Low to high cable fly 3x12",
+   "name": "Low to high cable fly",
+   "dose": "3x12",
+   "got": "cable-low-to-high-fly",
+   "sure": false,
+   "assume": "名稱不完全一樣，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Cable low-to-high fly 3x12",
+   "name": "Cable low-to-high fly",
+   "dose": "3x12",
+   "got": "cable-low-to-high-fly",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "引體向上 3x8（反手）",
+   "name": "引體向上",
+   "dose": "3x8(反手)",
+   "got": "chin-ups",
+   "sure": false,
+   "assume": "把後面的「反手」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "槓鈴臥推 3x8（上斜）",
+   "name": "槓鈴臥推",
+   "dose": "3x8(上斜)",
+   "got": "barbell-incline-bench-press",
+   "sure": false,
+   "assume": "把後面的「上斜」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "滑輪下拉 3x12 窄握",
+   "name": "滑輪下拉",
+   "dose": "3x12 窄握",
+   "got": "narrow-pulldown",
+   "sure": false,
+   "assume": "把後面的「窄握」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "伏地挺身 3x10 跪姿",
+   "name": "伏地挺身",
+   "dose": "3x10 跪姿",
+   "got": "bodyweight-knee-push-ups",
+   "sure": false,
+   "assume": "把後面的「跪姿」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "棒式 3x30秒 側邊",
+   "name": "棒式",
+   "dose": "3x30秒 側邊",
+   "got": "elbow-side-plank",
+   "sure": false,
+   "assume": "把後面的「側邊」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "槓鈴硬舉 3x5 相撲",
+   "name": "槓鈴硬舉",
+   "dose": "3x5 相撲",
+   "got": "sumo-deadlift",
+   "sure": false,
+   "assume": "把後面的「相撲」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "橋式 3x15 單腳",
+   "name": "橋式",
+   "dose": "3x15 單腳",
+   "got": "single-leg-glute-bridge",
+   "sure": false,
+   "assume": "把後面的「單腳」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Pull-ups 3x8 (neutral grip)",
+   "name": "Pull-ups",
+   "dose": "3x8 (neutral grip)",
+   "got": "neutral-grip-pull-up",
+   "sure": false,
+   "assume": "把後面的「neutral grip」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Lat pulldown 3x12 close grip",
+   "name": "Lat pulldown",
+   "dose": "3x12 close grip",
+   "got": "narrow-pulldown",
+   "sure": false,
+   "assume": "把後面的「close grip」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Push-ups 3x10 (incline)",
+   "name": "Push-ups",
+   "dose": "3x10 (incline)",
+   "got": "incline-push-up",
+   "sure": false,
+   "assume": "把後面的「incline」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Barbell curl 3x10 reverse grip",
+   "name": "Barbell curl",
+   "dose": "3x10 reverse grip",
+   "got": "reverse-grip-barbell-curl",
+   "sure": false,
+   "assume": "把後面的「reverse grip」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "跑步機 30分 快走",
+   "name": "跑步機",
+   "dose": "30分 快走",
+   "got": "incline-treadmill-walk",
+   "sure": false,
+   "assume": "把後面的「快走」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "深蹲 3x10 啞鈴 20kg",
+   "name": "深蹲",
+   "dose": "3x10 啞鈴 20kg",
+   "got": "dumbbell-squat",
+   "sure": false,
+   "assume": "把後面的「啞鈴」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Squat 3x10 DB 20kg",
+   "name": "Squat",
+   "dose": "3x10 DB 20kg",
+   "got": "dumbbell-squat",
+   "sure": false,
+   "assume": "把後面的「DB」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Back squat 5x5 100kg",
+   "name": "Back squat",
+   "dose": "5x5 100kg",
+   "got": "barbell-squat",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Power clean 5x3",
+   "name": "Power clean",
+   "dose": "5x3",
+   "got": "power-clean-no-overhead-press",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Side lunge 3x10",
+   "name": "Side lunge",
+   "dose": "3x10",
+   "got": "bodyweight-alternating-lateral-lunge",
+   "sure": false,
+   "assume": "沒寫清楚，先當「徒手交替」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "單手划船 3x10",
+   "name": "單手划船",
+   "dose": "3x10",
+   "got": "dumbbell-single-arm-row",
+   "sure": false,
+   "assume": "沒寫清楚，先當「啞鈴」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "後箭步蹲 3x10",
+   "name": "後箭步蹲",
+   "dose": "3x10",
+   "got": "bodyweight-reverse-lunge",
+   "sure": false,
+   "assume": "沒寫清楚，先當「徒手」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "騎腳踏車 20 分鐘",
+   "name": "騎腳踏車",
+   "dose": "20 分鐘",
+   "got": "upright-stationary-bike",
+   "sure": false,
+   "assume": "沒寫清楚，先當「健身車」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "腿舉 3x12",
+   "name": "腿舉",
+   "dose": "3x12",
+   "got": "machine-leg-press",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "機械胸推 3x10",
+   "name": "機械胸推",
+   "dose": "3x10",
+   "got": "machine-chest-press",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "機械肩推 3x10",
+   "name": "機械肩推",
+   "dose": "3x10",
+   "got": "selectorized-overhead-press-machine",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "繩索下拉 3x12",
+   "name": "繩索下拉",
+   "dose": "3x12",
+   "got": "lat-pulldown",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "繩索夾胸 3x12",
+   "name": "繩索夾胸",
+   "dose": "3x12",
+   "got": "cable-pec-fly",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "TRX划船 3x12",
+   "name": "TRX划船",
+   "dose": "3x12",
+   "got": "suspension-row",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Lat pull-down 3x12",
+   "name": "Lat pull-down",
+   "dose": "3x12",
+   "got": "lat-pulldown",
+   "sure": true,
+   "assume": "",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Plank 3x30s side",
+   "name": "Plank",
+   "dose": "3x30s side",
+   "got": "elbow-side-plank",
+   "sure": false,
+   "assume": "把後面的「side」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Plank 60s side",
+   "name": "Plank",
+   "dose": "60s side",
+   "got": "elbow-side-plank",
+   "sure": false,
+   "assume": "把後面的「side」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Split squat 3x10 each side",
+   "name": "Split squat",
+   "dose": "3x10 each side",
+   "got": "barbell-split-squat",
+   "sure": false,
+   "assume": "名稱不完全一樣，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "槓鈴硬舉 3x5 寬握",
+   "name": "槓鈴硬舉",
+   "dose": "3x5 寬握",
+   "got": "snatch-grip-deadlift",
+   "sure": false,
+   "assume": "把後面的「寬握」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "啞鈴臥推 3x10 incline",
+   "name": "啞鈴臥推",
+   "dose": "3x10 incline",
+   "got": "dumbbell-incline-bench-press",
+   "sure": false,
+   "assume": "把後面的「上斜」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "槓鈴臥推 3x8 decline",
+   "name": "槓鈴臥推",
+   "dose": "3x8 decline",
+   "got": "decline-barbell-bench-press",
+   "sure": false,
+   "assume": "把後面的「下斜」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "槓鈴臥推 60kg 3x8 上斜 30度",
+   "name": "槓鈴臥推",
+   "dose": "60kg 3x8 上斜 30度",
+   "got": "barbell-incline-bench-press",
+   "sure": false,
+   "assume": "把後面的「上斜」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "弓箭步 每腳 12 下",
+   "name": "弓箭步",
+   "dose": "每腳 12 下",
+   "got": "forward-lunge",
+   "sure": false,
+   "assume": "沒寫清楚，先當「徒手前跨」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "保加利亞分腿蹲 每側 10 下",
+   "name": "保加利亞分腿蹲",
+   "dose": "每側 10 下",
+   "got": "bulgarian-split-squat",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "啞鈴划船 單手 12 下",
+   "name": "啞鈴划船",
+   "dose": "單手 12 下",
+   "got": "dumbbell-single-arm-row",
+   "sure": false,
+   "assume": "把後面的「單手」也算進去了，請看一眼",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "單手滑輪下拉 3x12",
+   "name": "單手滑輪下拉",
+   "dose": "3x12",
+   "got": "single-arm-lat-pulldown",
+   "sure": true,
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "Bench 60 x 8",
+   "name": "Bench",
+   "dose": "60 x 8",
+   "got": "barbell-bench-press",
+   "sure": false,
+   "assume": "沒寫清楚，先當「槓鈴」",
+   "ok": true,
+   "near": true
+  },
+  {
+   "line": "臥推 60 kg x 8 x 3",
+   "name": "臥推",
+   "dose": "60 kg x 8 x 3",
+   "got": "barbell-bench-press",
+   "sure": false,
+   "assume": "沒寫清楚，先當「槓鈴」",
+   "ok": true,
+   "near": true
+  }
+ ]
+}
