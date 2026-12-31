@@ -38,7 +38,7 @@ def check(page):
     link = page.evaluate("window.__link"); d = json.loads(base64.urlsafe_b64decode(link.split("#p=")[1] + "===")); assert d["t"] == "我的<b>課表" and "goblet" in d["x"]
     page.click("[data-eg=home]"); idle(page); page.fill("#mc-in", "深蹲 3x5"); assert page.input_value("#mc-title") == ""   # 換成自己的課表，範例標題不留
     # 審查抓到的：寫在後面的限定詞、方向詞、每腳
-    go(page, "引體向上 3x8（反手）\n槓鈴臥推 3x8（上斜）\nLow to high cable fly 3x12\n弓箭步 每腳 12 下\n臥推 60 kg x 8 x 3"); assert names(page) == ["反手引體向上", "槓鈴上斜臥推", "滑輪低到高夾胸", "前跨弓箭步", "槓鈴臥推"], names(page)
+    go(page, "# 腿日 1/2\n引體向上 3x8（反手）\n槓鈴臥推 3x8（上斜）\nLow to high cable fly 3x12\n弓箭步 每腳 12 下\n臥推 60 kg x 8 x 3"); assert names(page) == ["反手引體向上", "槓鈴上斜臥推", "滑輪低到高夾胸", "前跨弓箭步", "槓鈴臥推"], names(page)
     assert "5 個沒寫清楚" in say(page) and "3x8(反手)" in page.inner_text("#mc-list") and page.locator(".mc-card").last.locator(".mc-sets span").count() == 3
     if page.is_visible("#mc-more"): page.click("#mc-more"); assert page.locator(".mc-card").last.is_visible()
     page.evaluate("t => { document.querySelector('#mc-in').value = t; document.querySelector('#mc-title').value = '我的<b>課表' }", "週一 推\n1. BP 60kg 5/5/4\n- DB Lateral Raise 3×15\n卧推 4组8次\n健腹輪 3x10\n<img src=x onerror=window.HACK=1> 3x5\nDay 2:\n3x10 goblet squats"); page.click("#mc-go"); idle(page)
